@@ -1,0 +1,8 @@
+// Aa and BB have the same base-31 hash. The four longer names collide too.
+fn main() { println!(Aa() + BB() + AaAa() + AaBB() + BBAa() + BBBB()); }
+fn Aa() -> i64 { 1 }
+fn BB() -> i64 { 2 }
+fn AaAa() -> i64 { 4 }
+fn AaBB() -> i64 { 8 }
+fn BBAa() -> i64 { 16 }
+fn BBBB() -> i64 { 32 }

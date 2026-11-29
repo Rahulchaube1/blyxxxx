@@ -129,6 +129,20 @@ def main():
             compile_with(two, code, exe, env)
             r = run(exe, b"", env)
             assert (r.returncode, r.stdout) == (0, expected), (code, r)
+        fixtures = SOURCE.parents[3] / "tests" / "direct"
+        for name, expected in [
+            ("function-buckets", b"63\n"),
+            ("instruction-widths", b"70\n0\n2147483648\n4294967295\n4294967296\n-9223372036854775808\n"),
+        ]:
+            compile_with(two, (fixtures / (name + ".blyx")).read_bytes(), exe, env)
+            r = run(exe, b"", env)
+            assert (r.returncode, r.stdout) == (0, expected), (name, r)
+        for code, diagnostic in [
+            (b"fn main(){} fn Aa(){} fn BB(){} fn Aa(){}", b"duplicate function"),
+            (b"fn main(){ AaBB(); } fn AaAa(){}", b"unknown function"),
+        ]:
+            r = run(two, code, env)
+            assert r.returncode != 0 and diagnostic in r.stderr and not r.stdout, (code, r)
         compile_with(two,b'fn main(){println!(9223372036854775807+1);}',exe,env)
         assert run(exe,b"",env).returncode == 4
         for code in [b"fn main(){let x=1;x=2;}", b"fn main(){missing();}", b"fn main(){println!(true+1);}", b"fn missing(){}"]:

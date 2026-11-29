@@ -1,0 +1,20 @@
+// Generate a repeatable compiler workload with 768 separately named scoring rules.
+// Compile this generator with Blyx Direct. Its stdout is the source of a second Blyx program.
+fn main() {
+    let rules = 768;
+    println!("fn main() {");
+    println!("    let mut total = 0;");
+    let mut i = 0;
+    while i < rules {
+        print!("    total += scoring_rule_"); print!(i); println!("(10);");
+        i += 1;
+    }
+    println!("    println!(total);");
+    println!("}");
+    i = 0;
+    while i < rules {
+        print!("fn scoring_rule_"); print!(i); print!("(value: i64) -> i64 { value + ");
+        print!(i); println!(" }");
+        i += 1;
+    }
+}

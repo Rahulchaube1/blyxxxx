@@ -176,7 +176,17 @@ fn patch(p: i64, n: i64) {
 }
 fn branch(op: String) -> i64 { hex(op); let p = pos(); little(0,4); return p; }
 fn resolve(p: i64, dest: i64) { patch(p,dest-p-4); }
-fn literal(n: i64) { hex("48b8"); little(n,8); }
+fn literal(n: i64) {
+    // mov eax, imm32 zero-extends into rax and leaves flags untouched.
+    if n >= 0 && n <= 4294967295 { emit(184); little(n,4); }
+    else { hex("48b8"); little(n,8); }
+}
+// An rbp-relative operand has a signed one-byte displacement or a signed four-byte one.
+// Switching from mod=01 to mod=10 adds 64 to the instruction's ModR/M byte.
+fn frame_offset(short_form: i64, displacement: i64) {
+    if displacement >= -128 && displacement <= 127 { emit(short_form); emit(low(displacement)); }
+    else { emit(short_form+64); little(displacement,4); }
+}
 fn typename() -> i64 {
     if take("i64") { return 1; } if take("bool") { return 2; }
     if take("String") { return 3; }
@@ -185,9 +195,19 @@ fn typename() -> i64 {
 fn require_type(actual: i64, expected: i64) { if actual != expected && actual != 4 { reject("type mismatch"); } }
 // Function record: name, code position, result type, arity, then up to eight parameter types.
 fn record(i: i64) -> i64 { return 1400000+i*12; }
-fn find_function(name: i64) -> i64 {
-    let mut i = 0; while i < boot_get(4) {
-        if same(name,boot_get(record(i))) { return i; } i = i + 1;
+// 2,048 zero-initialized bucket heads at 1413000, then one link per function at 1415048.
+// Each link holds the record index plus one, leaving zero as the end of the chain.
+fn function_bucket(name: i64) -> i64 {
+    let mut hash = 0; let mut p = name; let mut c = source(p);
+    while letter(c) || digit(c) { hash = (hash*31+c)%2048; p = p+1; c = source(p); }
+    return 1413000+hash;
+}
+fn find_function(name: i64, bucket: i64) -> i64 {
+    let mut link = boot_get(bucket);
+    while link != 0 {
+        let i = link-1;
+        if same(name,boot_get(record(i))) { return i; }
+        link = boot_get(1415048+i);
     }
     return -1;
 }
@@ -383,7 +403,7 @@ fn primary() -> i64 {
     let id = builtin(); if id != 0 { return intrinsic(id); }
     let name = ident();
     if take("(") {
-        let f = find_function(name); if f < 0 { reject("unknown function"); }
+        let f = find_function(name,function_bucket(name)); if f < 0 { reject("unknown function"); }
         let p = record(f); let mut n = 0;
         if !take(")") {
             loop {
@@ -397,7 +417,7 @@ fn primary() -> i64 {
         return boot_get(p+2);
     }
     let p = binding(name);
-    hex("488b85"); little(boot_get(p+1),4); return boot_get(p+2);
+    hex("488b"); frame_offset(69,boot_get(p+1)); return boot_get(p+2);
 }
 fn precedence() -> i64 {
     if token("||") { return 1; } if token("&&") { return 2; }
@@ -467,7 +487,7 @@ fn statement() -> i64 {
         let mut annotation = -1; if take(":") { annotation = typename(); }
         expect("="); let t = expr(1); if annotation >= 0 { require_type(t,annotation); }
         expect(";"); let slot = boot_get(8)+1; boot_set(8,slot);
-        local(name,-slot*8,t,mutable); hex("488985"); little(-slot*8,4); return 0;
+        local(name,-slot*8,t,mutable); hex("4889"); frame_offset(69,-slot*8); return 0;
     }
     if take("return") {
         let mut t = 0; if !token(";") { t = expr(1); } require_type(t,boot_get(9));
@@ -478,13 +498,13 @@ fn statement() -> i64 {
         if boot_get(10) < 0 { reject("break outside loop"); }
         let mut t=0; if !token(";") { t=expr(1); }
         if boot_get(21)<0 { boot_set(21,t); } else { require_type(t,boot_get(21)); }
-        expect(";"); hex("488ba5"); little(boot_get(22),4); let b = branch("e9");
+        expect(";"); hex("488b"); frame_offset(101,boot_get(22)); let b = branch("e9");
         if b >= 490000 { reject("break fixup limit"); }
         boot_set(1600000+b,boot_get(11)); boot_set(11,b); return 4;
     }
     if take("continue") {
         if boot_get(10) < 0 { reject("continue outside loop"); }
-        expect(";"); hex("488ba5"); little(boot_get(22),4); resolve(branch("e9"),boot_get(10)); return 4;
+        expect(";"); hex("488b"); frame_offset(101,boot_get(22)); resolve(branch("e9"),boot_get(10)); return 4;
     }
     let was_if = token("if"); let start = boot_get(2); let end = boot_get(1);
     if letter(source(start)) && !was_if {
@@ -492,13 +512,13 @@ fn statement() -> i64 {
         if token("=") || token("+=") || token("-=") || token("*=") || token("/=") || token("%=") {
             let p = binding(start); if boot_get(p+3) == 0 { reject("immutable binding"); }
             let op = source(boot_get(2)); advance();
-            if op != 61 { hex("ffb5"); little(boot_get(p+1),4); }
+            if op != 61 { emit(255); frame_offset(117,boot_get(p+1)); }
             require_type(expr(1),boot_get(p+2)); expect(";");
             if op != 61 {
                 require_type(boot_get(p+2),1); hex("4889c1 58");
                 arithmetic(op);
             }
-            hex("488985"); little(boot_get(p+1),4); return 0;
+            hex("4889"); frame_offset(69,boot_get(p+1)); return 0;
         }
         boot_set(2,start); boot_set(1,end);
     }
@@ -509,7 +529,7 @@ fn statement() -> i64 {
 fn compile_loop() -> i64 {
     let forever=token("loop"); advance();
     let saved_stack=boot_get(22); let slot=boot_get(8)+1; boot_set(8,slot);
-    let displacement=-slot*8; hex("4889a5"); little(displacement,4);
+    let displacement=-slot*8; hex("4889"); frame_offset(101,displacement);
     let start=pos(); let mut done=-1;
     if !forever { require_type(expr(1),2); hex("4885c0"); done=branch("0f84"); }
     let outer=boot_get(10); let saved=boot_get(11); let saved_type=boot_get(21);
@@ -532,7 +552,9 @@ fn unit_functions(bind: bool, first: i64) -> i64 {
         take("pub"); expect("fn"); let main_fn = token("main"); let name = ident();
         if !bind {
             if i >= 1024 { reject("function limit"); }
-            if find_function(name) >= 0 { reject("duplicate function"); }
+            let bucket = function_bucket(name);
+            if find_function(name,bucket) >= 0 { reject("duplicate function"); }
+            boot_set(1415048+i,boot_get(bucket)); boot_set(bucket,i+1);
             boot_set(record(i),name); boot_set(4,i+1);
             if main_fn { boot_set(12,i); }
         }

@@ -1,0 +1,21 @@
+fn frame(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64, g: i64, h: i64) -> i64 {
+    let v01 = a; let v02 = v01 + 1; let v03 = v02 + 1; let v04 = v03 + 1;
+    let v05 = v04 + 1; let v06 = v05 + 1; let v07 = v06 + 1; let v08 = v07 + 1;
+    let v09 = v08 + 1; let v10 = v09 + 1; let v11 = v10 + 1; let v12 = v11 + 1;
+    let v13 = v12 + 1; let v14 = v13 + 1; let v15 = v14 + 1;
+    let mut v16 = v15 + 1; let mut v17 = v16 + 1;
+    // The frame offsets for these two locals are -128 and -136.
+    v16 += h;
+    v17 += v16;
+    let mut i = 0;
+    while i < 3 { i += 1; if i == 2 { continue; } v17 += i; }
+    v01 + v16 + v17
+}
+fn main() {
+    println!(frame(1,2,3,4,5,6,7,8));
+    println!(0);
+    println!(2147483648);
+    println!(4294967295);
+    println!(4294967296);
+    println!(-9223372036854775808);
+}
