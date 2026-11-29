@@ -1,0 +1,632 @@
+{
+  "source_sha256": "1d6c208c9a374a5306c7ecbf1dc472820bcec4b2150f2299418c90e366e519f3",
+  "corpus": "Every .blyx entry in examples/basic and examples/numerics. Successful programs must reproduce their checked-in expected UTF-8 output.",
+  "platforms": {
+    "windows": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "compiler_sha256": "a277fa6bfd810d792406bf5ab3fa7b060bad2dd4403bd18adf266ea00e316a2a",
+      "previous_compiler_sha256": "6b07351bb32283df71a91054f94b0ff5454740a9372792e2727ac6b2087d7e67",
+      "examples": {
+        "examples/basic/annotated_readings.blyx": {
+          "expected": "23 °C\n",
+          "expected_source": "tools/test-self-host.py",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "23 °C\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 157\n"
+          }
+        },
+        "examples/basic/arithmetic.blyx": {
+          "expected": "4\n3\n4.6\n20\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "expected blyxc: ) at source byte 118 (line 6, column 16)\n",
+            "build_exit": 1,
+            "build_stderr": "expected blyxc: ) at source byte 118 (line 6, column 16)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "expected blyxc: ) at source byte 118\n"
+          }
+        },
+        "examples/basic/decisions.blyx": {
+          "expected": "frozen\nmild\nhot\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: type outside the direct compiler at source byte 11 (line 1, column 12)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 11 (line 1, column 12)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 11\n"
+          }
+        },
+        "examples/basic/fibonacci.blyx": {
+          "expected": "Fibonacci(10):\n55\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Fibonacci(10):\n55\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Fibonacci(10):\n55\n",
+            "matched": true
+          }
+        },
+        "examples/basic/gcd.blyx": {
+          "expected": "6\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "6\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "6\n",
+            "matched": true
+          }
+        },
+        "examples/basic/hello.blyx": {
+          "expected": "Hello, World from Blyx!\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Hello, World from Blyx!\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Hello, World from Blyx!\n",
+            "matched": true
+          }
+        },
+        "examples/basic/literal_forms.blyx": {
+          "expected": "true\n1005\n25\nlabel\teven\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "expected blyxc: ) at source byte 165 (line 7, column 15)\n",
+            "build_exit": 1,
+            "build_stderr": "expected blyxc: ) at source byte 165 (line 7, column 15)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 23\n"
+          }
+        },
+        "examples/basic/loop_result.blyx": {
+          "expected": "12\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "12\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "12\n",
+            "matched": true
+          }
+        },
+        "examples/basic/loops.blyx": {
+          "expected": "Factorial(6):\n720\n10\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Factorial(6):\n720\n10\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Factorial(6):\n720\n10\n",
+            "matched": true
+          }
+        },
+        "examples/basic/scope.blyx": {
+          "expected": "8\n3\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "8\n3\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected semicolon at source byte 95\n"
+          }
+        },
+        "examples/basic/short_circuit.blyx": {
+          "expected": "false\ntrue\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "false\ntrue\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "false\ntrue\n",
+            "matched": true
+          }
+        },
+        "examples/basic/test_boundaries.blyx": {
+          "expected": "true\ntrue\ntrue\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: type outside the direct compiler at source byte 12 (line 1, column 13)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 12 (line 1, column 13)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 12\n"
+          }
+        },
+        "examples/basic/text_output.blyx": {
+          "expected": "Total: 21\nPaid\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Total: 21\nPaid\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Total: 21\nPaid\n",
+            "matched": true
+          }
+        },
+        "examples/basic/unit_price.blyx": {
+          "expected": "21\n29\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "21\n29\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "21\n29\n",
+            "matched": true
+          }
+        },
+        "examples/numerics/sensor_report.blyx": {
+          "expected": "total: 123.5\nabove limit: 2\nno readings\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: type outside the direct compiler at source byte 23 (line 1, column 24)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 23 (line 1, column 24)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 23\n"
+          }
+        },
+        "examples/numerics/smoothing.blyx": {
+          "expected": "10\n12\n15\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: expected identifier at source byte 29 (line 2, column 18)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 29 (line 2, column 18)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 29\n"
+          }
+        },
+        "examples/numerics/vector_peak.blyx": {
+          "expected": "-1\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31\n"
+          }
+        },
+        "examples/numerics/weighted_mean.blyx": {
+          "expected": "7.5\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31\n"
+          }
+        }
+      }
+    },
+    "linux": {
+      "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "compiler_sha256": "c1d09fdda56448da1e9948db29aabd8ef0da7b66337d59d7b810c2f69a9aa2a9",
+      "previous_compiler_sha256": "8d892d30b57652f34bd5ba9875466e5a328f2b8647b564406815a6a7ccdb3592",
+      "examples": {
+        "examples/basic/annotated_readings.blyx": {
+          "expected": "23 °C\n",
+          "expected_source": "tools/test-self-host.py",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "23 °C\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 157\n"
+          }
+        },
+        "examples/basic/arithmetic.blyx": {
+          "expected": "4\n3\n4.6\n20\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "expected blyxc: ) at source byte 118 (line 6, column 16)\n",
+            "build_exit": 1,
+            "build_stderr": "expected blyxc: ) at source byte 118 (line 6, column 16)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "expected blyxc: ) at source byte 118\n"
+          }
+        },
+        "examples/basic/decisions.blyx": {
+          "expected": "frozen\nmild\nhot\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: type outside the direct compiler at source byte 11 (line 1, column 12)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 11 (line 1, column 12)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 11\n"
+          }
+        },
+        "examples/basic/fibonacci.blyx": {
+          "expected": "Fibonacci(10):\n55\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Fibonacci(10):\n55\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Fibonacci(10):\n55\n",
+            "matched": true
+          }
+        },
+        "examples/basic/gcd.blyx": {
+          "expected": "6\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "6\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "6\n",
+            "matched": true
+          }
+        },
+        "examples/basic/hello.blyx": {
+          "expected": "Hello, World from Blyx!\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Hello, World from Blyx!\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Hello, World from Blyx!\n",
+            "matched": true
+          }
+        },
+        "examples/basic/literal_forms.blyx": {
+          "expected": "true\n1005\n25\nlabel\teven\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "expected blyxc: ) at source byte 165 (line 7, column 15)\n",
+            "build_exit": 1,
+            "build_stderr": "expected blyxc: ) at source byte 165 (line 7, column 15)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 23\n"
+          }
+        },
+        "examples/basic/loop_result.blyx": {
+          "expected": "12\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "12\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "12\n",
+            "matched": true
+          }
+        },
+        "examples/basic/loops.blyx": {
+          "expected": "Factorial(6):\n720\n10\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Factorial(6):\n720\n10\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Factorial(6):\n720\n10\n",
+            "matched": true
+          }
+        },
+        "examples/basic/scope.blyx": {
+          "expected": "8\n3\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "8\n3\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected semicolon at source byte 95\n"
+          }
+        },
+        "examples/basic/short_circuit.blyx": {
+          "expected": "false\ntrue\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "false\ntrue\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "false\ntrue\n",
+            "matched": true
+          }
+        },
+        "examples/basic/test_boundaries.blyx": {
+          "expected": "true\ntrue\ntrue\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: type outside the direct compiler at source byte 12 (line 1, column 13)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 12 (line 1, column 13)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 12\n"
+          }
+        },
+        "examples/basic/text_output.blyx": {
+          "expected": "Total: 21\nPaid\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Total: 21\nPaid\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "Total: 21\nPaid\n",
+            "matched": true
+          }
+        },
+        "examples/basic/unit_price.blyx": {
+          "expected": "21\n29\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 0,
+            "check_stderr": "",
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "21\n29\n",
+            "matched": true
+          },
+          "0.1.0": {
+            "build_exit": 0,
+            "build_stderr": "",
+            "run_exit": 0,
+            "stdout": "21\n29\n",
+            "matched": true
+          }
+        },
+        "examples/numerics/sensor_report.blyx": {
+          "expected": "total: 123.5\nabove limit: 2\nno readings\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: type outside the direct compiler at source byte 23 (line 1, column 24)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 23 (line 1, column 24)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: type outside the direct compiler at source byte 23\n"
+          }
+        },
+        "examples/numerics/smoothing.blyx": {
+          "expected": "10\n12\n15\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: expected identifier at source byte 29 (line 2, column 18)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 29 (line 2, column 18)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 29\n"
+          }
+        },
+        "examples/numerics/vector_peak.blyx": {
+          "expected": "-1\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31\n"
+          }
+        },
+        "examples/numerics/weighted_mean.blyx": {
+          "expected": "7.5\n",
+          "expected_source": "website/src/lib/samples.json",
+          "0.2.0": {
+            "check_exit": 1,
+            "check_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n",
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31 (line 2, column 20)\n"
+          },
+          "0.1.0": {
+            "build_exit": 1,
+            "build_stderr": "blyxc: expected identifier at source byte 31\n"
+          }
+        }
+      }
+    }
+  }
+}

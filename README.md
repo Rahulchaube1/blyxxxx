@@ -2,7 +2,7 @@
 
 # Blyx programming language
 
-Blyx is an experimental, open-source language for writing small numerical programs. A dot product, a recursive function, or a loop over readings fits in a single `.blyx` file. Run that file in the browser, in VS Code, or with the `blyxc` command. For the supported typed subset, build a standalone native executable from the same source.
+Blyx is an open-source programming language. Its self-hosted compiler, Blyx Direct, reads `.blyx` source and writes native executables for Windows x64 and Linux x64. The project also ships a browser interpreter and a separate numerical toolchain for vectors, datasets and machine-learning packages.
 
 [Try the playground](https://www.blyx-lang.space/play) · [Read the language guide](https://doc.blyx-lang.space/) · [Download Blyx](https://www.blyx-lang.space/download) · [Project website](https://www.blyx-lang.space/)
 

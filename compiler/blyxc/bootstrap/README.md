@@ -49,7 +49,7 @@ An error in a multi-file build identifies the input by its one-based position in
 
 | Area | Supported in this release |
 | --- | --- |
-| Values | Checked signed 64-bit integers, booleans and UTF-8 string literals. String equality compares the complete byte content, including embedded NULs. |
+| Values | Checked signed 64-bit integers, booleans and UTF-8 strings (`String` or `str`). String equality compares the complete byte content, including embedded NULs. A function with no result can use an explicit `unit` return type. |
 | Functions | Definitions across explicitly supplied source files, forward calls, recursion, up to eight parameters, explicit returns and tail expressions. |
 | Control flow | Block scope, mutable bindings, arithmetic and comparisons, short-circuit logic, conditions, `while`, `loop`, `break` and `continue`. |
 | Text | Line comments, nested block comments, ordinary UTF-8 and escapes including `\0` and `\u{1f426}`. Unicode escapes accept 1–6 hex digits denoting a Unicode scalar. |

@@ -1,7 +1,7 @@
 // Median microseconds and complete output bytes, in baseline / candidate order.
 // Raw samples and the input hashes are in measurements.json alongside this file.
 fn measured_workloads() {
-    workload("Batch counter", 88325, 91763, 3072, 3072);
-    workload("Published 0.1.0 compiler source", 527344, 343085, 47616, 40960);
-    workload("768 scoring functions", 1243228, 570587, 71680, 56832);
+    workload("Batch counter", 53341, 51169, 3072, 3072);
+    workload("Published 0.1.0 compiler source", 391984, 272691, 47616, 40960);
+    workload("768 scoring functions", 747401, 357103, 71680, 56832);
 }
