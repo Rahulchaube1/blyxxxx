@@ -20,6 +20,8 @@ URL = 'https://github.com/Rahulchaube1/blyxxxx.git'
 BRANCH = 'refs/heads/codex/github-traffic'
 TOOLS = Path(__file__).resolve().parent
 OWNER = 'Blyx GitHub traffic state v1\n'
+AUTH_FAILURES = {'credentials_missing', 'authentication_failed', 'access_denied'}
+API_FAILURES = AUTH_FAILURES | {'rate_limited', 'time_budget', 'service_unavailable', 'network_error', 'not_available', 'invalid_response', 'api_error'}
 
 
 class RefreshError(Exception):
@@ -135,18 +137,19 @@ class Cache:
 
 def prior_report(cache, base, output):
     if base is None:
-        return set()
+        return {}, set()
     entry = cache.call('Inspect previous report', 'ls-tree', base, '--', 'index.json')
     if not entry:
-        return set()
+        return {}, set()
     if not entry.startswith(b'100644 blob '):
         raise RefreshError('The prior index is not a regular Git file.')
     contents = cache.call('Read previous traffic', 'show', base + ':index.json')
-    previous = json.loads(contents)['repositories']
+    index = json.loads(contents)
+    previous = index['repositories']
     if not isinstance(previous, dict) or not all(valid_name(n) for n in previous):
         raise RefreshError('The previous traffic index contains invalid repository names.')
     (output / 'index.json').write_bytes(contents)
-    return set(previous)
+    return index, set(previous)
 
 
 def publish(cache, base, output, temp, prior):
@@ -204,16 +207,33 @@ def refresh(state, git, initialize):
         (temp / '.blyx-run').write_text(OWNER, encoding='ascii', newline='\n')
         output = temp / 'report'
         output.mkdir()
-        prior = prior_report(cache, base, output)
+        previous, prior = prior_report(cache, base, output)
         listing = temp / 'inventory.json'
-        run([sys.executable, '-B', str(TOOLS / 'discover.py'), '--auth', 'git', '--cache', str(inventory), '--output', str(listing)], env, 'Discover Blyx repositories', timeout=700)
+        # The discovery inventory is public. Avoid authenticated API requests during a recorded traffic cooldown.
+        until = previous.get('traffic_retry_after_unix')
+        discovery_auth = 'anonymous' if isinstance(until, int) and until > time.time() else 'git'
+        run([sys.executable, '-B', str(TOOLS / 'discover.py'), '--auth', discovery_auth, '--cache', str(inventory), '--output', str(listing)], env, 'Discover Blyx repositories', timeout=700)
         collected = run([sys.executable, '-B', str(TOOLS / 'collect.py'), '--auth', 'git', '--repositories', str(listing),
-                         '--output', str(output), '--budget-seconds', '2300'], env, 'Collect repository traffic', timeout=2400)
-        totals = json.loads(collected.stdout)['totals']
-        counts = f'{int(totals["views"]["current"])} current view reports, {int(totals["clones"]["current"])} current clone reports.'
+                         '--output', str(output), '--budget-seconds', '2300'], env, 'Collect repository traffic', timeout=2400, valid=(0, 1))
+        summary = json.loads(collected.stdout)
+        if collected.returncode:
+            reason = summary.get('reason')
+            raise RefreshError('Collection failed: ' + (reason if reason in API_FAILURES else 'collector_error'))
+        totals = summary['totals']
+        views, clones = (int(totals[k]['current']) for k in ('views', 'clones'))
+        failures = {k:int(v) for k,v in summary.get('endpoint_failures', {}).items() if k in API_FAILURES and type(v) is int and v > 0}
+        counts = f'Collected {views} current view reports, {clones} current clone reports.'
+        if failures:
+            counts += ' Endpoint failures: ' + ', '.join(f'{k}={v}' for k,v in sorted(failures.items())) + '.'
+        if 'rate_limited' in failures:
+            deadline = json.loads((output / 'index.json').read_bytes()).get('traffic_retry_after_unix')
+            if isinstance(deadline, int) and 0 < deadline <= 253402300799:
+                counts += ' GitHub retry after ' + datetime.fromtimestamp(deadline, timezone.utc).isoformat() + '.'
         message = publish(cache, base, output, temp, prior)
         os.replace(listing, inventory)
-        return f'{message} Collected {counts}'
+        if views + clones == 0 and failures and failures.keys() <= AUTH_FAILURES:
+            raise RefreshError(f'{message} {counts} GitHub traffic credentials require attention.')
+        return f'{message} {counts}'
 
 
 def main():

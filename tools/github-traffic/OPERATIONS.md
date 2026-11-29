@@ -18,6 +18,8 @@ Get-Content "$env:LOCALAPPDATA\Blyx\GitHubTraffic\state\latest.log"
 
 `LastTaskResult` is `0` after a successful run. The log records the latest completed attempt, its start and finish times, and how many repositories had fresh views and clones. The state directory holds the discovery cache and Git objects for the traffic branch. Each run starts with the last published index and writes the new report in an isolated directory. If another publisher updates the branch during collection, its update takes precedence and the next scheduled run refreshes the data.
 
+If GitHub rejects all traffic reads because the credential is missing, invalid or lacks access, the updater publishes the last known values with their dates and exits with a nonzero result. A successful read of zero visits or clones counts as fresh. Partial runs record the number of affected endpoints and GitHub's retry time when available.
+
 To retry after restoring network or GitHub access, run `Start-ScheduledTask -TaskName 'Blyx GitHub Traffic'`. To pause future runs, use `Disable-ScheduledTask -TaskName 'Blyx GitHub Traffic'`. The [public traffic report](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md) lists GitHub’s reporting window and the observation status for each repository.
 
 ## Add a repository card
