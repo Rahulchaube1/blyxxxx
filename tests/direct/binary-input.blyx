@@ -1,0 +1,18 @@
+use std::bootstrap;
+
+fn main() {
+    boot_set(0, 12345);
+    boot_set(2097151, 67890);
+    if boot_argc() == 3 {
+        if !boot_input(0) { boot_exit(10); }
+        boot_write(boot_read());
+        // Retain unread bytes after a failed open and discard them after a successful switch.
+        if boot_input(1) { boot_exit(11); }
+        boot_write(boot_read());
+        if !boot_input(2) { boot_exit(12); }
+    }
+    let mut byte = boot_read();
+    while byte >= 0 { boot_write(byte); byte = boot_read(); }
+    if byte != -1 || boot_read() != -1 { boot_exit(13); }
+    if boot_get(0) != 12345 || boot_get(2097151) != 67890 { boot_exit(14); }
+}
