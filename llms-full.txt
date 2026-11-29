@@ -17352,7 +17352,7 @@ Every tutorial with an editor can run in the browser. A local installation lets 
 
 On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.2.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.
 
-[Download Blyx Direct](https://www.blyx-lang.space/download#direct) · [Build a two-file program](https://doc.blyx-lang.space/guide/native-builds)
+[Download Blyx Direct](https://www.blyx-lang.space/download#direct) · [Build a two-file program](https://doc.blyx-lang.space/guide/native-builds) · [Blyx Direct packages on Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html)
 
 #### Download a release archive
 

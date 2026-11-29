@@ -14,6 +14,8 @@ Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nea
 
 Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
 
+Homebrew on Linux x64 installs Direct with `brew install rahulchaube1/blyx/blyx-direct`. On Windows x64, add the Blyx Scoop bucket shown below and run `scoop install blyx/blyx-direct`. Both expose the executable as `blyxc-direct`. [Package files and platform downloads on Blyx Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html) · [Native VS Code downloads](https://www.blyx-lang.space/vscode)
+
 ## Learn Blyx
 
 Start with a greeting you can run in your browser. The handbook takes you through decisions, functions, vectors, numerical models, tests, and a sensor-report project. Each chapter includes practice and a worked answer. [Begin the course](https://www.blyx-lang.space/learn) · [Build the sensor report](https://doc.blyx-lang.space/guide/sensor-report) · [Language reference](https://doc.blyx-lang.space/guide/language-reference) · [Plain-text handbook](https://doc.blyx-lang.space/llms-full.txt)
