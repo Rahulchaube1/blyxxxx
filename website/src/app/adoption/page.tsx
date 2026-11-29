@@ -6,6 +6,7 @@ import { repository, website } from "@/lib/site";
 import { LiveActivity } from "@/components/LiveActivity";
 import { ecosystemDownloads, snapshotUrl } from "@/lib/ecosystem-downloads";
 import styles from "./metrics.module.css";
+import GitHubTraffic from "./github-traffic";
 
 export const metadata = pageMetadata("Blyx downloads and playground activity", "See installs, downloads and voluntary usage statistics for Blyx and its frameworks.", website + "/adoption");
 export const revalidate = 600;
@@ -43,9 +44,10 @@ export default async function Adoption() {
         return (diff > 0 ? "+" : "") + format(diff);
     }
     return <main className="wrap"><header className="page-head"><h1>Blyx activity</h1>
-        <p>Follow compiler downloads, editor installs and successful runs in the browser playground.</p></header>
+        <p>Follow compiler downloads, editor installs, GitHub repository traffic and successful runs in the browser playground.</p></header>
         <LiveActivity initial={ecosystem} />
         <NestActivity />
+        <GitHubTraffic />
         <section className="block"><h2>Selected channels over time</h2><p>This daily series tracks the language and the original {s.frameworks.length} framework extensions. Snapshot for <time dateTime={s.updated}>{day} UTC</time>.</p>
             <div className={styles.table}><table><thead><tr><th>Channel</th><th>Total</th><th>7-day change</th><th>30-day change</th></tr></thead><tbody>{series.map(([key,label,href]) =>
                 <tr key={key}><th scope="row"><a href={href}>{label}</a></th><td>{format(counts[key])}</td><td>{change(key,7)}</td><td>{change(key,30)}</td></tr>)}</tbody></table></div>

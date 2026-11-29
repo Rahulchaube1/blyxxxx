@@ -1,0 +1,55 @@
+name: Publish public Blyx repository traffic
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '39 * * * *'
+
+concurrency:
+  group: public-blyx-traffic
+  cancel-in-progress: false
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: ${{ vars.BLYX_TRAFFIC_HOSTED == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: tools/github-traffic
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/github-traffic
+          path: public-data
+      - name: Read GitHub's 14-day repository traffic
+        env:
+          GH_TOKEN: ${{ secrets.BLYX_TRAFFIC_READ }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Configure BLYX_TRAFFIC_READ with repository Administration read access before enabling hosted refreshes."
+            exit 1
+          fi
+          python tools/github-traffic/discover.py --output "$RUNNER_TEMP/blyx-repositories.json"
+          python tools/github-traffic/collect.py --repositories "$RUNNER_TEMP/blyx-repositories.json" --output public-data | tee "$RUNNER_TEMP/blyx-traffic-run.json"
+      - name: Publish the timestamped cards and counts
+        working-directory: public-data
+        run: |
+          set -euo pipefail
+          git add -- README.md index.json cards/
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public Blyx repository traffic'
+            git push origin HEAD:refs/heads/codex/github-traffic
+          fi
+      - name: Report an expired or insufficient traffic credential
+        run: |
+          if jq -e '(.totals.views.current + .totals.clones.current == 0) and (.endpoint_failures | has("authentication_failed") or has("credentials_missing") or has("access_denied"))' "$RUNNER_TEMP/blyx-traffic-run.json" > /dev/null; then
+            echo "::error::GitHub returned no fresh traffic using BLYX_TRAFFIC_READ. Check the read credential and its repository access."
+            exit 1
+          fi

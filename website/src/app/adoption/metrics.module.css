@@ -12,3 +12,4 @@
 .table td,.table th { padding:10px 12px; text-align:right; border-bottom:1px solid var(--rule); }
 .table tr > :first-child { text-align:left; }
 .table thead { color:var(--muted); }
+.trafficCaption { text-align:left; color:var(--muted); padding-bottom:.5rem; }

@@ -6,11 +6,14 @@ Blyx is an open-source programming language. Its self-hosted compiler, Blyx Dire
 
 [Try the playground](https://www.blyx-lang.space/play) · [Read the language guide](https://doc.blyx-lang.space/) · [Download Blyx](https://www.blyx-lang.space/download) · [Project website](https://www.blyx-lang.space/)
 
+<!-- blyx-repository-traffic -->
+[![Blyx repository traffic for the last 14 days](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxxxx.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxxxx)
+
 Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nearest-center example](https://www.blyx-lang.space/play?example=nearest-centroid) or [read the measurements and reproduce the benchmark](https://www.blyx-lang.space/articles/vector-distance).
 
 ## Self-hosted compiler
 
-**Blyx Direct 0.2.0** checks one or more Blyx files together and compiles them directly to Windows x64 or Linux x64 executables. Its scanner, type checker, native runtime and machine-code generator are all written in Blyx. The previous Direct release compiles this version with an empty `PATH`. You can reproduce the downloaded compiler byte for byte from the included source. [Download the native compiler](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.2.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Read the compiler measurements](https://www.blyx-lang.space/articles/direct-compiler-02)
+**Blyx Direct 0.2.0** checks one or more Blyx files together and compiles them directly to Windows x64 or Linux x64 executables. Its scanner, type checker, native runtime and machine-code generator are all written in Blyx. The previous Direct release compiles this version with an empty `PATH`. You can reproduce the downloaded compiler byte for byte from the included source. [Standalone compiler repository](https://github.com/Rahulchaube1/blyx-direct) · [Download the native compiler](https://github.com/Rahulchaube1/blyx-direct/releases/tag/v0.2.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Read the compiler measurements](https://www.blyx-lang.space/articles/direct-compiler-02)
 
 Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
 
@@ -157,7 +160,7 @@ The [forecast monitoring example](examples/ml/forecast-monitor) imports LinearFi
 | --- | --- |
 | Language | Functions and recursion, block scope, mutable bindings, conditionals, loops, checked `i64` arithmetic, `f64`, and numeric vectors with `len`, `at`, `sum`, and `dot`. |
 | 0.2.3 CLI | Create a project with `blyxc new hello`, check syntax, run source and compile numerical or multi-file programs through the Rust backend. |
-| Blyx Direct | Compile a supported single-file program or the compiler itself directly to a Windows x64 or Linux x64 executable. |
+| Blyx Direct | Check and compile one or more Blyx files, including the compiler itself, to a Windows x64 or Linux x64 executable. |
 | Browser and editor | The playground and desktop extension run the Blyx interpreter compiled to WebAssembly. The editor can run an unsaved buffer and show parser errors while you type. |
 
 Blyx has its own lexer, parser, and interpreter. GPU execution, a general-purpose tensor runtime, actor scheduling, and a public dependency registry remain development work. The executable subset is the reference for supported behavior. [Executable subset](docs/executable-subset.md) · [Release capabilities](https://doc.blyx-lang.space/guide/compatibility) · [Roadmap](ROADMAP_PUBLIC.md)
