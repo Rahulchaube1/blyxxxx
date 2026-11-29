@@ -1,0 +1,54 @@
+name: Test Blyx Direct WinGet installation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'packaging/winget-direct/**'
+      - '.github/workflows/winget-direct.yml'
+  pull_request:
+    paths:
+      - 'packaging/winget-direct/**'
+      - '.github/workflows/winget-direct.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up WinGet on the disposable Windows runner
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Install-Module Microsoft.WinGet.Client -Repository PSGallery -Scope CurrentUser -Force
+          Repair-WinGetPackageManager -Latest -Force
+      - name: Install the portable compiler, check a source file and run its native executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $manifest = Get-ChildItem packaging/winget-direct -Directory |
+            Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          winget validate --manifest $manifest.FullName
+          winget settings --enable LocalManifestFiles
+          winget install --manifest $manifest.FullName --scope user --accept-source-agreements --disable-interactivity
+          $compiler = Join-Path $env:LOCALAPPDATA 'Microsoft/WinGet/Links/blyxc-direct.exe'
+          $source = (Resolve-Path 'examples/basic/annotated_readings.blyx').Path
+          $program = Join-Path $env:RUNNER_TEMP 'Blyx Direct reading.exe'
+          $originalPath = $env:PATH
+          try {
+            $env:PATH = ''
+            [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+            $version = & $compiler --version
+            if ($version -ne "blyxc direct $($manifest.Name)") { throw "Unexpected compiler version $version" }
+            & $compiler check $source
+            & $compiler build $source -o $program
+            $result = & $program
+            if ($result -ne ('23 ' + [char]0x00b0 + 'C')) { throw "Unexpected output $result" }
+            Write-Host "$version compiled the reading example and printed $result."
+          } finally {
+            $env:PATH = $originalPath
+          }
