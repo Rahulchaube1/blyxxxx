@@ -20,6 +20,44 @@ def compile_with(binary, data, path, env):
     path.chmod(0o755)
     return result.stdout
 
+def check_source_text(compiler, target, env):
+    repo = SOURCE.parents[3]
+    readings = (repo / "examples/basic/annotated_readings.blyx").read_bytes()
+    # Exercise documentation, nested comments, division and UTF-8 at all three line endings.
+    for ending in [b"\n", b"\r\n", b"\r"]:
+        src = ending.join(readings.splitlines())
+        compile_with(compiler, src, target, env)
+        output = run(target, b"", env)
+        assert (output.returncode, output.stdout) == (0, "23 °C\n".encode())
+
+    strings = (repo / "tests/direct/string_escapes.blyx").read_bytes()
+    compile_with(compiler, strings, target, env)
+    scalars = [0, 0x7f, 0x80, 0x7ff, 0x800, 0xd7ff, 0xe000, 0xffff, 0x10000, 0x1f426, 0x10ffff]
+    expected = b"/* inside a string */ and // here too\n" + "".join(map(chr, scalars)).encode()
+    output = run(target, b"", env)
+    assert (output.returncode, output.stdout) == (0, expected + b'\x00\t\n\r\\"')
+
+    for ending in [b"\n", b"\r\n", b"\r"]:
+        prefix = b"// module" + ending + 'fn main(){ print!("鳥'.encode()
+        for spelling, reason in [
+            (br"\q", "unsupported escape"),
+            (br"\u1234", "expected '{' after Unicode escape"),
+            (br"\u{}", "empty Unicode escape"),
+            (br"\u{D800}", "Unicode escape is outside the scalar range"),
+            (br"\u{110000}", "Unicode escape is outside the scalar range"),
+            (br"\u{41", "expected one to six hex digits and '}' in Unicode escape"),
+            (br"\u{1234567}", "expected one to six hex digits and '}' in Unicode escape"),
+            (b"\\", "unterminated string escape"),
+        ]:
+            suffix = b"" if spelling == b"\\" else b'"); }'
+            output = run(compiler, prefix + spelling + suffix, env)
+            error = f"blyxc: {reason} at source byte {len(prefix)} (line 2, column 21)\n".encode()
+            assert (output.returncode, output.stdout, output.stderr) == (1, b"", error), (spelling, output)
+        prefix = b"fn main() {}" + ending + b"  "
+        output = run(compiler, prefix + b"/* outer /* inner */", env)
+        assert output.returncode == 1 and not output.stdout
+        assert output.stderr == f"blyxc: unterminated block comment at source byte {len(prefix)} (line 2, column 3)\n".encode()
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=Path, help="Stage-zero or self-hosted compiler executable")
@@ -37,6 +75,7 @@ def main():
         first = compile_with(seed, src, one, env)
         second = compile_with(one, src, two, env)
         assert first == second, "self-compilation did not reach a fixed point"
+        check_source_text(two, exe, env)
         version = subprocess.run([two, "--version"], capture_output=True, env=env, check=True)
         assert version.stdout.splitlines() == [b"blyxc direct 0.1.0"]
         for example, expected in [("fibonacci", b"Fibonacci(10):\n55\n"), ("loops", b"Factorial(6):\n720\n10\n")]:

@@ -1,0 +1,13 @@
+//! Print a sensor reading with its unit.
+/// Convert tenths of a degree to whole degrees, rounding towards zero.
+fn whole_degrees(tenths: i64) -> i64 {
+    /* A sensor reports 235 for 23.5 °C.
+       /* Division below is integer division. */
+       This example displays the whole-degree portion. */
+    return tenths /* tenths of a degree */ / 10;
+}
+
+fn main() {
+    print!(whole_degrees(235));
+    println!(" \u{00B0}C");
+}

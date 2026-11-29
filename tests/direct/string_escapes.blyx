@@ -1,0 +1,6 @@
+fn main() {
+    println!("/* inside a string */ and // here too");
+    print!("\u{0}\u{7F}\u{80}\u{7ff}\u{800}\u{D7FF}\u{E000}\u{ffff}");
+    print!("\u{10000}\u{1F426}\u{10FFFF}");
+    print!("\0\t\n\r\\\"");
+}

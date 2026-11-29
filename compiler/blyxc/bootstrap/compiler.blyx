@@ -12,10 +12,30 @@ fn digits_err(n: i64) {
     if n >= 10 { digits_err(n / 10); }
     boot_err(48 + n % 10);
 }
-fn reject(s: String) {
+fn reject_at(s: String, offset: i64) {
     message("blyxc: "); message(s); message(" at source byte ");
-    digits_err(boot_get(2)); boot_err(10); boot_exit(1);
+    digits_err(offset);
+    let mut i = 0;
+    let mut line = 1;
+    let mut column = 1;
+    while i < offset && i < boot_get(0) {
+        let c = source(i);
+        if c == 13 {
+            line += 1;
+            column = 1;
+        } else if c == 10 {
+            if i == 0 || source(i - 1) != 13 { line += 1; }
+            column = 1;
+        } else if c < 128 || c >= 192 {
+            // Count one column per UTF-8 scalar, including a tab as one character.
+            column += 1;
+        }
+        i += 1;
+    }
+    message(" (line "); digits_err(line); message(", column "); digits_err(column);
+    message(")"); boot_err(10); boot_exit(1);
 }
+fn reject(s: String) { reject_at(s, boot_get(2)); }
 fn source(i: i64) -> i64 {
     if i >= boot_get(0) { return -1; }
     return boot_get(1024 + i);
@@ -38,12 +58,37 @@ fn is_pair(a: i64, b: i64) -> bool {
     return ((a == 60 || a == 62 || a == 33 || a == 61 || a == 43 || a == 45 || a == 42 || a == 47 || a == 37) && b == 61)
         || (a == 45 && b == 62) || (a == 38 && b == 38) || (a == 124 && b == 124) || (a == 58 && b == 58);
 }
+fn after_block_comment(start: i64) -> i64 {
+    let mut i = start + 2;
+    let mut depth = 1;
+    while depth > 0 {
+        let c = source(i);
+        if c < 0 { reject_at("unterminated block comment", start); }
+        if c == 47 && source(i + 1) == 42 {
+            depth += 1;
+            i += 2;
+        } else if c == 42 && source(i + 1) == 47 {
+            depth -= 1;
+            i += 2;
+        } else {
+            i += 1;
+        }
+    }
+    return i;
+}
 fn advance() {
     let mut i = boot_get(1);
     let mut c = source(i);
-    while c == 32 || c == 10 || c == 13 || c == 9 || (c == 47 && source(i + 1) == 47) {
-        if c == 47 { while source(i) >= 0 && source(i) != 10 { i = i + 1; } }
-        else { i = i + 1; }
+    loop {
+        if c == 32 || c == 10 || c == 13 || c == 9 {
+            i += 1;
+        } else if c == 47 && source(i + 1) == 47 {
+            while c >= 0 && c != 10 && c != 13 { i += 1; c = source(i); }
+        } else if c == 47 && source(i + 1) == 42 {
+            i = after_block_comment(i);
+        } else {
+            break;
+        }
         c = source(i);
     }
     boot_set(2, i);
@@ -56,9 +101,9 @@ fn advance() {
         else {
             if c == 34 {
                 while source(i) != 34 {
-                    if source(i) < 0 || source(i) == 10 { reject("unterminated string"); }
-                    if source(i) == 92 { i = i + 1; }
-                    i = i + 1;
+                    c = source(i);
+                    if c < 0 || c == 10 || c == 13 { reject("unterminated string"); }
+                    if c == 92 { i = string_escape(i, false); } else { i += 1; }
                 }
                 i = i + 1;
             } else { if is_pair(c, source(i)) { i = i + 1; } }
@@ -184,18 +229,74 @@ fn skip_body() {
         advance();
     }
 }
+fn hex_digit(c: i64) -> i64 {
+    if digit(c) { return c - 48; }
+    if c >= 65 && c <= 70 { return c - 55; }
+    if c >= 97 && c <= 102 { return c - 87; }
+    return -1;
+}
+fn emit_scalar(value: i64) {
+    if value < 128 {
+        emit(value);
+        return;
+    }
+    if value < 2048 { emit(192 + value / 64); }
+    else {
+        if value < 65536 { emit(224 + value / 4096); }
+        else {
+            emit(240 + value / 262144);
+            emit(128 + value / 4096 % 64);
+        }
+        emit(128 + value / 64 % 64);
+    }
+    emit(128 + value % 64);
+}
+// Scan the same spelling during lexing and emission. Only the latter writes bytes.
+fn string_escape(start: i64, write: bool) -> i64 {
+    let mut i = start + 1;
+    let escape = source(i);
+    i += 1;
+    let mut value = escape;
+    if escape == 117 {
+        if source(i) != 123 { reject_at("expected '{' after Unicode escape", start); }
+        i += 1;
+        let digits = i;
+        value = 0;
+        while source(i) != 125 {
+            let n = hex_digit(source(i));
+            if n < 0 || i - digits >= 6 {
+                reject_at("expected one to six hex digits and '}' in Unicode escape", start);
+            }
+            value = value * 16 + n;
+            i += 1;
+        }
+        if i == digits { reject_at("empty Unicode escape", start); }
+        if value > 1114111 || (value >= 55296 && value <= 57343) {
+            reject_at("Unicode escape is outside the scalar range", start);
+        }
+        i += 1;
+    } else if escape == 110 { value = 10; }
+    else if escape == 114 { value = 13; }
+    else if escape == 116 { value = 9; }
+    else if escape == 48 { value = 0; }
+    else if escape < 0 || escape == 10 || escape == 13 {
+        reject_at("unterminated string escape", start);
+    } else if escape != 92 && escape != 34 {
+        reject_at("unsupported escape", start);
+    }
+    if write { emit_scalar(value); }
+    return i;
+}
 fn string_value() {
     let begin = boot_get(2)+1; let end = boot_get(1)-1; advance();
     let over = branch("e9"); let data = pos(); little(0,8); let mut i = begin;
     while i < end {
-        let mut c = source(i); i = i+1;
-        if c == 92 {
-            c = source(i); i = i+1;
-            if c == 110 { c = 10; } else { if c == 114 { c = 13; } else {
-                if c == 116 { c = 9; } else { if c != 92 && c != 34 { reject("unsupported escape"); } }
-            } }
+        let c = source(i);
+        if c == 92 { i = string_escape(i, true); }
+        else {
+            emit(c);
+            i += 1;
         }
-        emit(c);
     }
     patch(data,pos()-data-8); resolve(over,pos());
     resolve(branch("488d05"),data);
