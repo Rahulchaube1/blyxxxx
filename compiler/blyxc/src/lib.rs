@@ -78,56 +78,74 @@ macro_rules! value_or_return {
 }
 
 #[derive(Debug)]
-struct Binding {
+struct Binding<'src> {
+    name: &'src str,
     value: Value,
     is_mut: bool,
+    shadowed: Option<usize>,
 }
 
 #[derive(Default)]
-struct Env {
-    scopes: Vec<HashMap<String, Binding>>,
+struct Env<'src> {
+    bindings: Vec<Binding<'src>>,
+    scope_start: usize,
+    // Small functions scan a few contiguous locals. Keep lookups bounded for wide frames.
+    by_name: Option<HashMap<&'src str, usize>>,
     loop_depth: usize,
 }
 
-impl Env {
-    fn new() -> Self {
-        Self { scopes: vec![HashMap::new()], loop_depth: 0 }
+impl<'src> Env<'src> {
+    const INDEX_THRESHOLD: usize = 16;
+
+    fn enter_scope(&mut self) -> usize {
+        std::mem::replace(&mut self.scope_start, self.bindings.len())
     }
 
-    fn define(&mut self, name: String, value: Value, is_mut: bool) {
-        self.scopes
-            .last_mut()
-            .expect("function scope exists")
-            .insert(name, Binding { value, is_mut });
+    fn leave_scope(&mut self, outer_start: usize) {
+        if let Some(index) = &mut self.by_name {
+            for binding in self.bindings.drain(self.scope_start..).rev() {
+                if let Some(previous) = binding.shadowed {
+                    index.insert(binding.name, previous);
+                } else {
+                    index.remove(binding.name);
+                }
+            }
+        } else {
+            self.bindings.truncate(self.scope_start);
+        }
+        self.scope_start = outer_start;
     }
 
-    fn binding(&self, name: &str) -> Result<&Binding, String> {
-        self.scopes
-            .iter()
-            .rev()
-            .find_map(|scope| scope.get(name))
-            .ok_or_else(|| format!("unknown variable '{name}'"))
+    fn slot(&self, name: &str) -> Option<usize> {
+        match &self.by_name {
+            Some(index) => index.get(name).copied(),
+            None => self.bindings.iter().rposition(|binding| binding.name == name),
+        }
+    }
+
+    fn define(&mut self, name: &'src str, value: Value, is_mut: bool) {
+        let shadowed = self.slot(name);
+        if let Some(existing) = shadowed.filter(|&slot| slot >= self.scope_start) {
+            let binding = &mut self.bindings[existing];
+            binding.value = value;
+            binding.is_mut = is_mut;
+            return;
+        }
+        let slot = self.bindings.len();
+        self.bindings.push(Binding { name, value, is_mut, shadowed });
+        if let Some(index) = &mut self.by_name {
+            index.insert(name, slot);
+        } else if self.bindings.len() == Self::INDEX_THRESHOLD {
+            let mut index = HashMap::with_capacity(self.bindings.len());
+            for (i, binding) in self.bindings.iter().enumerate() {
+                index.insert(binding.name, i);
+            }
+            self.by_name = Some(index);
+        }
     }
 
     fn get(&self, name: &str) -> Option<&Value> {
-        self.binding(name).ok().map(|binding| &binding.value)
-    }
-
-    fn assign(&mut self, name: &str, value: Value) -> Result<(), String> {
-        let binding = self
-            .scopes
-            .iter_mut()
-            .rev()
-            .find_map(|scope| scope.get_mut(name))
-            .ok_or_else(|| format!("unknown variable '{name}'"))?;
-        if !binding.is_mut {
-            return Err(format!("cannot assign to immutable variable '{name}'; use let mut"));
-        }
-        if std::mem::discriminant(&binding.value) != std::mem::discriminant(&value) {
-            return Err(format!("assignment to '{name}' cannot change its value type"));
-        }
-        binding.value = value;
-        Ok(())
+        self.slot(name).map(|i| &self.bindings[i].value)
     }
 }
 
@@ -136,7 +154,7 @@ const MAX_CALL_DEPTH: usize = 64;
 
 struct Interpreter<'a> {
     output: RefCell<Box<dyn Write + 'a>>,
-    functions: HashMap<String, &'a FnDef>,
+    functions: HashMap<&'a str, &'a FnDef>,
     steps_left: Cell<u64>,
     call_depth: Cell<usize>,
 }
@@ -155,7 +173,7 @@ impl<'a> Interpreter<'a> {
         for item in &file.items {
             match item {
                 Item::Fn(function) | Item::Function(function) => {
-                    functions.insert(function.name.clone(), function);
+                    functions.insert(function.name.as_str(), function);
                 }
                 _ => {}
             }
@@ -195,29 +213,15 @@ impl<'a> Interpreter<'a> {
         if !main.params.is_empty() {
             return Err("main() must not require parameters".to_string());
         }
-        self.call_function(main, Vec::new())
+        self.call_function(main, &mut Env::default())
     }
 
-    fn call_function(&self, function: &FnDef, args: Vec<Value>) -> Result<Value, String> {
-        if function.params.len() != args.len() {
-            return Err(format!(
-                "function '{}' expected {} argument(s), got {}",
-                function.name,
-                function.params.len(),
-                args.len()
-            ));
-        }
-
+    fn call_function(&self, function: &'a FnDef, frame: &mut Env<'a>) -> Result<Value, String> {
         if self.call_depth.get() >= MAX_CALL_DEPTH {
             return Err(format!("function call depth limit ({MAX_CALL_DEPTH}) exceeded"));
         }
-        let mut env = Env::new();
-        for (param, value) in function.params.iter().zip(args) {
-            env.define(param.name.clone(), value, false);
-        }
-
         self.call_depth.set(self.call_depth.get() + 1);
-        let result = self.eval_block(&function.body, &mut env);
+        let result = self.eval_block(&function.body, frame);
         self.call_depth.set(self.call_depth.get() - 1);
         match result? {
             Flow::Value(value) | Flow::Return(value) => Ok(value),
@@ -227,9 +231,9 @@ impl<'a> Interpreter<'a> {
         }
     }
 
-    fn eval_block(&self, block: &Block, env: &mut Env) -> Result<Flow, String> {
+    fn eval_block(&self, block: &'a Block, env: &mut Env<'a>) -> Result<Flow, String> {
         self.tick()?;
-        env.scopes.push(HashMap::new());
+        let outer_start = env.enter_scope();
         let result = (|| {
             let mut last = Value::Unit;
             for stmt in &block.stmts {
@@ -241,15 +245,15 @@ impl<'a> Interpreter<'a> {
             Ok(Flow::Value(last))
         })();
         // Pop on success, return, break, continue and runtime errors alike.
-        env.scopes.pop();
+        env.leave_scope(outer_start);
         result
     }
 
     fn eval_loop(
         &self,
-        condition: Option<&Expr>,
-        body: &Block,
-        env: &mut Env,
+        condition: Option<&'a Expr>,
+        body: &'a Block,
+        env: &mut Env<'a>,
     ) -> Result<Flow, String> {
         env.loop_depth += 1;
         let result = (|| {
@@ -290,14 +294,14 @@ impl<'a> Interpreter<'a> {
         result
     }
 
-    fn eval_stmt(&self, stmt: &Stmt, env: &mut Env) -> Result<Flow, String> {
+    fn eval_stmt(&self, stmt: &'a Stmt, env: &mut Env<'a>) -> Result<Flow, String> {
         match stmt {
             Stmt::Let { name, is_mut, value, .. } => {
                 let value = match value {
                     Some(expr) => value_or_return!(self.eval_expr(expr, env)),
                     None => return Err(format!("variable '{name}' requires an initializer")),
                 };
-                env.define(name.clone(), value, *is_mut);
+                env.define(name, value, *is_mut);
                 Ok(Flow::Value(Value::Unit))
             }
             Stmt::Expr(expr) => self.eval_expr(expr, env),
@@ -335,7 +339,7 @@ impl<'a> Interpreter<'a> {
         }
     }
 
-    fn eval_expr(&self, expr: &Expr, env: &mut Env) -> Result<Flow, String> {
+    fn eval_expr(&self, expr: &'a Expr, env: &mut Env<'a>) -> Result<Flow, String> {
         self.tick()?;
         match expr {
             Expr::While { cond, body, .. } => self.eval_loop(Some(cond), body, env),
@@ -344,7 +348,9 @@ impl<'a> Interpreter<'a> {
                 let Expr::Ident(name, _) = target.as_ref() else {
                     return Err("assignment target must be a variable".into());
                 };
-                let binding = env.binding(name)?;
+                // A nested RHS block can push and pop locals, but the enclosing slot stays put.
+                let slot = env.slot(name).ok_or_else(|| format!("unknown variable '{name}'"))?;
+                let binding = &env.bindings[slot];
                 if !binding.is_mut {
                     return Err(format!(
                         "cannot assign to immutable variable '{name}'; use let mut"
@@ -359,7 +365,11 @@ impl<'a> Interpreter<'a> {
                 if let Some((op, previous)) = compound {
                     value = self.binary(op, previous, value)?;
                 }
-                env.assign(name, value)?;
+                let binding = &mut env.bindings[slot];
+                if std::mem::discriminant(&binding.value) != std::mem::discriminant(&value) {
+                    return Err(format!("assignment to '{name}' cannot change its value type"));
+                }
+                binding.value = value;
                 Ok(Flow::Value(Value::Unit))
             }
             Expr::ArrayLit(items, _) => {
@@ -416,39 +426,48 @@ impl<'a> Interpreter<'a> {
                     self.print(&output, name == "println!")?;
                     return Ok(Flow::Value(Value::Unit));
                 }
-                let function = self.functions.get(name);
-                if function.is_none()
-                    && !matches!(
-                        name.as_str(),
-                        "dot" | "len" | "at" | "sum" | "squared_distance" | "cosine_similarity"
-                    )
-                {
+                if let Some(function) = self.functions.get(name.as_str()) {
+                    let mut frame = Env::default();
+                    for (i, arg) in args.iter().enumerate() {
+                        let value = value_or_return!(self.eval_expr(arg, env));
+                        if let Some(param) = function.params.get(i) {
+                            frame.define(&param.name, value, false);
+                        }
+                    }
+                    // Arguments run in the caller, left to right, even when the arity is wrong.
+                    if args.len() != function.params.len() {
+                        return Err(format!(
+                            "function '{name}' expected {} argument(s), got {}",
+                            function.params.len(),
+                            args.len()
+                        ));
+                    }
+                    return self.call_function(function, &mut frame).map(Flow::Value);
+                }
+                if !matches!(
+                    name.as_str(),
+                    "dot" | "len" | "at" | "sum" | "squared_distance" | "cosine_similarity"
+                ) {
                     return Err(format!("unknown function '{name}'"));
                 }
                 // These built-ins take one or two arguments. Keep the values on the stack.
-                if function.is_none() {
-                    match args.as_slice() {
-                        [arg] => {
-                            let v = value_or_return!(self.eval_expr(arg, env));
-                            return self.vector_call(name, &[v]).map(Flow::Value);
-                        }
-                        [left, right] => {
-                            let a = value_or_return!(self.eval_expr(left, env));
-                            let b = value_or_return!(self.eval_expr(right, env));
-                            return self.vector_call(name, &[a, b]).map(Flow::Value);
-                        }
-                        _ => {}
+                match args.as_slice() {
+                    [arg] => {
+                        let v = value_or_return!(self.eval_expr(arg, env));
+                        return self.vector_call(name, &[v]).map(Flow::Value);
                     }
+                    [left, right] => {
+                        let a = value_or_return!(self.eval_expr(left, env));
+                        let b = value_or_return!(self.eval_expr(right, env));
+                        return self.vector_call(name, &[a, b]).map(Flow::Value);
+                    }
+                    _ => {}
                 }
                 let mut values = Vec::with_capacity(args.len());
                 for arg in args {
                     values.push(value_or_return!(self.eval_expr(arg, env)));
                 }
-                let result = match function {
-                    Some(f) => self.call_function(f, values)?,
-                    None => self.vector_call(name, &values)?,
-                };
-                Ok(Flow::Value(result))
+                self.vector_call(name, &values).map(Flow::Value)
             }
             Expr::If { cond, then_branch, else_branch, .. } => {
                 let condition = value_or_return!(self.eval_expr(cond, env)).as_bool()?;
@@ -641,6 +660,19 @@ mod tests {
     }
 
     #[test]
+    fn arguments_use_the_caller_frame_and_run_before_arity_errors() {
+        let source = "fn pair(x: i64, y: i64) { x * 10 + y }
+            fn main() { let mut x = 0; pair({ x += 1; x }, { x += 3; x }) }";
+        assert_eq!(run(source).unwrap(), Value::Int(14));
+        assert_eq!(run("fn f() {} fn main() { f({ return 7; }) }").unwrap(), Value::Int(7));
+        assert!(run("fn f() {} fn main() { f(1 / 0) }").unwrap_err().contains("division by zero"));
+        assert_eq!(
+            run("fn f(x: i64) {} fn main() { f() }").unwrap_err(),
+            "function 'f' expected 1 argument(s), got 0"
+        );
+    }
+
+    #[test]
     fn short_circuits_boolean_expressions() {
         assert_eq!(run("fn main() { return false && (1 / 0 == 0); }").unwrap(), Value::Bool(false));
         assert_eq!(run("fn main() { return true || missing(); }").unwrap(), Value::Bool(true));
@@ -743,6 +775,37 @@ mod control_flow_tests {
     }
 
     #[test]
+    fn wide_frames_restore_names_shadowed_before_and_after_indexing() {
+        let locals: String = (0..32).map(|i| format!("let local_{i} = {i};\n")).collect();
+        // The first inner x is defined before promotion. The innermost x and the
+        // same-scope redeclaration of x are defined after it. Exercise RHS evaluation,
+        // early loop exits, outer mutability and reuse of the loop frame on the next turn.
+        let source = format!(
+            "fn main() {{
+                let mut x = 1;
+                let mut i = 0;
+                while i < 3 {{
+                    i += 1;
+                    x += {{
+                        let x = 10;
+                        {locals}
+                        let mut x = x + local_1;
+                        {{ let x = 99; }}
+                        x += 1;
+                        x
+                    }};
+                    if i < 3 {{ continue; }}
+                    break;
+                }}
+                x
+            }}"
+        );
+        assert_eq!(run(&source).unwrap(), Value::Int(37));
+        let escaped = format!("fn main() {{ {{ {locals} }} local_31 }}");
+        assert!(run(&escaped).unwrap_err().contains("unknown variable 'local_31'"));
+    }
+
+    #[test]
     fn invalid_assignments_are_errors() {
         for (source, message) in [
             ("fn main() { let x = 1; x = 2; }", "immutable"),
@@ -826,9 +889,10 @@ mod control_flow_tests {
         let file = parser.parse_file("test.blyx");
         let interpreter = Interpreter::new(&file);
         let main = interpreter.functions["main"];
-        let mut env = Env::new();
+        let mut env = Env::default();
         assert!(interpreter.eval_block(&main.body, &mut env).is_err());
-        assert_eq!(env.scopes.len(), 1);
+        assert_eq!(env.scope_start, 0);
+        assert!(env.bindings.is_empty());
         assert_eq!(env.loop_depth, 0);
         assert!(interpreter.run_main().is_err());
         assert_eq!(interpreter.call_depth.get(), 0);
