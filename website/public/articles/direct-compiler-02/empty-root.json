@@ -1,0 +1,170 @@
+{
+  "host_kernel": "6.18.33.1-microsoft-standard-WSL2",
+  "architecture": "x86_64",
+  "uid": 65534,
+  "gid": 65534,
+  "path": "",
+  "network_interfaces": [
+    "lo"
+  ],
+  "archive_sha256": {
+    "0.1.0": "e6feca9ad3f27542de9fc350553edb2a2e9d8ef431ca74264ac1ff32b8a5f9a1",
+    "0.2.0": "4a89f10fdce9b3ce6f981fea9fe810b23e55a1f5264537ab82a25c39ad25567d"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/seed",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "blyxc direct 0.1.0\n"
+    },
+    {
+      "argv": [
+        "/seed",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage1"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage1",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage2"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage2",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage3"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "blyxc direct 0.2.0\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "check",
+        "/scratch/main.blyx",
+        "/scratch/labels.blyx"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/main.blyx",
+        "/scratch/labels.blyx",
+        "-o",
+        "/scratch/reading-labels"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/reading-labels"
+      ],
+      "exit": 0,
+      "stdout": "Log the reading\nReview the change\n"
+    }
+  ],
+  "initial_inventory": {
+    "/compiler.blyx": {
+      "bytes": 37277,
+      "sha256": "1d6c208c9a374a5306c7ecbf1dc472820bcec4b2150f2299418c90e366e519f3"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/seed": {
+      "bytes": 50149,
+      "sha256": "8d892d30b57652f34bd5ba9875466e5a328f2b8647b564406815a6a7ccdb3592"
+    }
+  },
+  "published_compiler_sha256": "c1d09fdda56448da1e9948db29aabd8ef0da7b66337d59d7b810c2f69a9aa2a9",
+  "inventory_after_self_build": {
+    "/compiler.blyx": {
+      "bytes": 37277,
+      "sha256": "1d6c208c9a374a5306c7ecbf1dc472820bcec4b2150f2299418c90e366e519f3"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/scratch/stage1": {
+      "bytes": 58934,
+      "sha256": "1a9e7659129153c7b1d08e7915408504a33dc982fc8c7215afcee365bf6139f8"
+    },
+    "/scratch/stage2": {
+      "bytes": 50877,
+      "sha256": "c1d09fdda56448da1e9948db29aabd8ef0da7b66337d59d7b810c2f69a9aa2a9"
+    },
+    "/scratch/stage3": {
+      "bytes": 50877,
+      "sha256": "c1d09fdda56448da1e9948db29aabd8ef0da7b66337d59d7b810c2f69a9aa2a9"
+    },
+    "/seed": {
+      "bytes": 50149,
+      "sha256": "8d892d30b57652f34bd5ba9875466e5a328f2b8647b564406815a6a7ccdb3592"
+    }
+  },
+  "final_inventory": {
+    "/compiler.blyx": {
+      "bytes": 37277,
+      "sha256": "1d6c208c9a374a5306c7ecbf1dc472820bcec4b2150f2299418c90e366e519f3"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/scratch/labels.blyx": {
+      "bytes": 156,
+      "sha256": "afe7271f5c373ef59288e39e0acd87986a3873cbc45b113da3468a28e5238015"
+    },
+    "/scratch/main.blyx": {
+      "bytes": 163,
+      "sha256": "36b9e2ec5c5c93cdb45f0035da291dca5a9c6d5126a9bb115c93383bce6faa0d"
+    },
+    "/scratch/reading-labels": {
+      "bytes": 5396,
+      "sha256": "a2ec16b0b124aa081de6d73f9124360663ae5a18e90807e644cec36cd97c2b1f"
+    },
+    "/scratch/stage1": {
+      "bytes": 58934,
+      "sha256": "1a9e7659129153c7b1d08e7915408504a33dc982fc8c7215afcee365bf6139f8"
+    },
+    "/scratch/stage2": {
+      "bytes": 50877,
+      "sha256": "c1d09fdda56448da1e9948db29aabd8ef0da7b66337d59d7b810c2f69a9aa2a9"
+    },
+    "/scratch/stage3": {
+      "bytes": 50877,
+      "sha256": "c1d09fdda56448da1e9948db29aabd8ef0da7b66337d59d7b810c2f69a9aa2a9"
+    },
+    "/seed": {
+      "bytes": 50149,
+      "sha256": "8d892d30b57652f34bd5ba9875466e5a328f2b8647b564406815a6a7ccdb3592"
+    }
+  }
+}
