@@ -1,6 +1,10 @@
 # Executable alpha subset
 
-For the separate Blyx Direct 0.1.0 compiler, see its [supported syntax and self-hosting test](../compiler/blyxc/bootstrap/README.md). The interpreter and native build described below belong to the 0.2.1 toolchain.
+For the separate Blyx Direct 0.1.0 compiler, see its [supported syntax and self-hosting test](../compiler/blyxc/bootstrap/README.md). The interpreter and native build described below belong to the 0.2.4 toolchain.
+
+The lexer accepts ordinary and documentation comments. An unfinished block comment or literal is reported at its opening delimiter. The CLI, playground and editor share the same frontend.
+
+For numerical vectors, `squared_distance(a, b)` sums squared coordinate differences. `cosine_similarity(a, b)` measures direction on a scale from -1 to 1. It makes two passes over finite nonzero vectors of equal length, charging two interpreter steps per coordinate pair. Empty vectors and vectors with zero norm have no defined direction. [Run the example](https://www.blyx-lang.space/play?example=vector-directions).
 
 The interpreter executes the parsed AST. It is not a native backend, a sandbox, or a hard real-time runtime. No timing or memory-safety guarantees are claimed.
 

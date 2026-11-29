@@ -19,6 +19,11 @@ export default function Benchmarks() {
                     Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
                 </p>
             </header>
+            <section className="prose block">
+                <h2>Interpreter performance in Blyx 0.2.4</h2>
+                <p>See the same Blyx programs run on two released interpreters, with the timings, inputs and expected outputs for each comparison.</p>
+                <a href="/articles/blyx-024">Read the measurements and reproduce them</a>
+            </section>
             <section id="workflows" className="prose block">
                 <h2>Audio metering and calendar operations</h2>
                 <p>Warbler measured peak, energy and clipping on a 64-sample frame with a varying threshold. Its CPython reference used one loop. Robin calculated the day number, weekday, day of year and month length. Its reference used Python’s datetime and calendar modules.</p>

@@ -185,8 +185,10 @@ impl Lowerer<'_> {
                     )
                 } else if let Some(symbol) = self.functions.get(name.as_str()) {
                     format!("{symbol}({})", args.join(","))
-                } else if matches!(name.as_str(), "len" | "sum" | "at" | "dot" | "squared_distance")
-                {
+                } else if matches!(
+                    name.as_str(),
+                    "len" | "sum" | "at" | "dot" | "squared_distance" | "cosine_similarity"
+                ) {
                     format!("{name}({})", args.join(","))
                 } else if let Some(module) = host_module(name) {
                     if !self.imports.contains(module) {
@@ -340,6 +342,7 @@ pub fn build(file: &BlyxFile, input: &Path, output: &Path) -> Result<(), String>
         return Err("output path would replace the source file".into());
     }
     let mut code = String::from(include_str!("native_prelude.txt"));
+    code.push_str(include_str!("vector_math.rs"));
     if graph.uses_host {
         code.push_str(include_str!("native_host.rs.inc"));
     }

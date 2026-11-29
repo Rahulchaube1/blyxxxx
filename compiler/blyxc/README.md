@@ -14,6 +14,8 @@ Run `blyxc check main.blyx` to check the syntax, then `blyxc run main.blyx` to p
 
 [Installation](https://www.blyx-lang.space/download) · [Language guide](https://doc.blyx-lang.space/) · [Playground](https://www.blyx-lang.space/play)
 
+In 0.2.4, use `cosine_similarity(query, candidate)` to rank finite, nonzero vectors by direction. For example, `cosine_similarity([1e200, 0.0], [1e-200, 0.0])` returns 1. The interpreter and native backend use the same scaling algorithm. [Reproduce the release examples and timings](https://www.blyx-lang.space/articles/blyx-024).
+
 ## Native numeric buffers
 
 Compiled programs can import `std::buffer` to construct vectors at runtime.

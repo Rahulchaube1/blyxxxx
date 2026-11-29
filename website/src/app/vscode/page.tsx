@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { guideLink, repository, website } from "@/lib/site";
+import { cliVersion, editorVersion, editorVsix, guideLink, website } from "@/lib/site";
 import ResourcePage from "@/components/ResourcePage";
 export const metadata = pageMetadata(
     "Blyx for VS Code",
@@ -21,9 +21,9 @@ const sections = [
     },
     {
         heading: "Install the Blyx Language extension",
-        body: "Choose Extensions → Install from VSIX in desktop VS Code. Version 1.4.0 bundles the smaller vector runtime and a squared_distance snippet. Use Blyx: Run File to try it. Install Blyx Direct on Windows x64 or Linux x64, then choose a fresh output filename.",
-        label: "Download Blyx Language 1.4.0",
-        href: repository + "/releases/download/editor-v1.4.0/blyx-language-1.4.0.vsix",
+        body: `Choose Extensions → Install from VSIX in desktop VS Code. Version ${editorVersion} includes the Blyx ${cliVersion} interpreter, diagnostics and a cosine_similarity snippet. Open a .blyx file and choose Blyx: Run File.`,
+        label: `Download Blyx Language ${editorVersion}`,
+        href: editorVsix,
     },
     {
         heading: "Run a file",
@@ -33,7 +33,7 @@ const sections = [
     },
     {
         heading: "Extension registries",
-        body: "Each registry displays its currently published version. The release download above installs version 1.4.0 directly.",
+        body: "Install the Blyx Language extension by RahulChaube to receive editor updates from the registry.",
         label: "Visual Studio Marketplace",
         href: "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-language",
     },

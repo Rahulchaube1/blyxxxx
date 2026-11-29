@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { repository, website } from "@/lib/site";
+import { cliVersion, release, repository, website } from "@/lib/site";
 import ResourcePage from "@/components/ResourcePage";
 export const metadata = pageMetadata(
     "Blyx roadmap",
@@ -8,10 +8,10 @@ export const metadata = pageMetadata(
 );
 const sections = [
     {
-        heading: "Available in 0.2.3",
+        heading: `Available in ${cliVersion}`,
         body: "Run source on the CLI, in the browser and through the VS Code extension. Build native projects with local module imports, command-line arguments, file access and CPU vector operations.",
         label: "Read the release",
-        href: repository + "/releases/tag/v0.2.3",
+        href: release,
     },
     {
         heading: "Compiler development",

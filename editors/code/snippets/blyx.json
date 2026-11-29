@@ -1,4 +1,9 @@
 {
+  "Cosine similarity": {
+    "prefix": "cosine_similarity",
+    "body": "cosine_similarity(${1:query}, ${2:candidate})",
+    "description": "Compare the directions of two finite, nonzero vectors"
+  },
   "Squared distance": {
     "prefix": "squared_distance",
     "body": "squared_distance(${1:observation}, ${2:center})",

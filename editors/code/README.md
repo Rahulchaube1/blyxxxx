@@ -32,7 +32,7 @@ For a quick diagnostic check, remove the closing brace from `readings.blyx`. Res
 
 ## Interpreter and native builds
 
-Blyx Language 1.4.0 bundles the Blyx 0.2.3 interpreter. It runs functions, conditionals, loops, checked integers, floating-point arithmetic and numeric vectors. Use `squared_distance(a, b)` to compare two numeric vectors of equal length. Editor runs have a one-million-step budget and an eight-second worker timeout. The Blyx 0.2.3 CLI can also compile this vector example in a terminal with Rust and a host linker. [Compiler downloads](https://www.blyx-lang.space/download) · [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
+Blyx Language 1.4.1 bundles the Blyx 0.2.4 interpreter. Use `squared_distance(a, b)` to compare positions or `cosine_similarity(a, b)` to compare directions. Both operate on numerical vectors of equal length. The editor accepts documentation comments and marks unfinished comments and literals as you type. Editor runs have a one-million-step budget and an eight-second worker timeout. [Run the direction example](https://www.blyx-lang.space/play?example=vector-directions) · [Compiler downloads](https://www.blyx-lang.space/download) · [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
 
 ### Build a standalone program with Blyx Direct
 

@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { docs } from "@/lib/site";
+import { cliVersion, docs } from "@/lib/site";
 import GuideContent from "@/components/GuideContent";
 import { guides } from "@/lib/handbook";
 export const metadata = pageMetadata(
@@ -12,7 +12,7 @@ export default function Print() {
         <main className="wrap prose">
             <header className="page-head">
                 <h1>The Blyx handbook</h1>
-                <p>Blyx 0.2.3 · Print edition</p>
+                <p>Blyx {cliVersion} · Print edition</p>
             </header>
             <nav aria-label="Contents">
                 <ol>

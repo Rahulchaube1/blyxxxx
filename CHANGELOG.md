@@ -1,5 +1,13 @@
 # Blyx Changelog
 
+## 0.2.4
+
+- Reduce local-binding overhead in the interpreter. The release article includes comparable workloads and raw timings.
+- Accept documentation comments in executable source and report unterminated comments, strings and malformed character literals at their source location.
+- Add `cosine_similarity(a, b)` to interpreted and native numerical programs. It compares finite nonzero vectors using independent scale factors and constant additional storage.
+
+[Release article and benchmarks](https://www.blyx-lang.space/articles/blyx-024) · [Runnable vector example](https://www.blyx-lang.space/play?example=vector-directions)
+
 ## 0.2.3
 
 - Added squared_distance for numerical vectors in the interpreter and native backend. Common vector built-ins avoid allocating an argument list.

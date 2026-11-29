@@ -6,11 +6,11 @@ Blyx is an experimental, open-source language for writing small numerical progra
 
 [Try the playground](https://www.blyx-lang.space/play) · [Read the language guide](https://doc.blyx-lang.space/) · [Download Blyx](https://www.blyx-lang.space/download) · [Project website](https://www.blyx-lang.space/)
 
-Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nearest-center example](https://www.blyx-lang.space/play?example=nearest-centroid) or [read the measurements and reproduce the benchmark](https://www.blyx-lang.space/articles/vector-distance).
+Blyx 0.2.4 adds `cosine_similarity` for comparing vector directions, speeds up repeated local bindings in the interpreter and reports unfinished comments and literals at their opening delimiter. [Run the vector example](https://www.blyx-lang.space/play?example=vector-directions) or [read the release measurements](https://www.blyx-lang.space/articles/blyx-024).
 
 ## Self-hosted compiler
 
-**Self-hosted native compiler.** Blyx Direct 0.1.0 compiles its own Blyx source and integer/control-flow programs directly to Windows x64 or Linux x64 executables. The archive includes the source so you can reproduce the compiler with the executable you download. The separate 0.2.3 toolchain supports vectors, floating-point workloads and imported packages. [Download Blyx Direct](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.1.0) · [Build and verify it](compiler/blyxc/bootstrap/README.md) · [How Blyx learned to compile itself](https://www.blyx-lang.space/articles/blyx-direct)
+**Self-hosted native compiler.** Blyx Direct 0.1.0 compiles its own Blyx source and integer/control-flow programs directly to Windows x64 or Linux x64 executables. The archive includes the source so you can reproduce the compiler with the executable you download. The separate 0.2.4 toolchain supports vectors, floating-point workloads and imported packages. [Download Blyx Direct](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.1.0) · [Build and verify it](compiler/blyxc/bootstrap/README.md) · [How Blyx learned to compile itself](https://www.blyx-lang.space/articles/blyx-direct)
 
 ## Learn Blyx
 
@@ -50,10 +50,10 @@ brew install rahulchaube1/blyx/blyx
 With Rust and a host linker installed, build the released compiler from crates.io:
 
 ```sh
-cargo install --locked --version 0.2.3 blyxc
+cargo install --locked --version 0.2.4 blyxc
 ```
 
-Download the **Blyx 0.2.3** archive for Windows x86-64, Linux x86-64, or macOS on Apple Silicon. Verify it against the release’s `SHA256SUMS`, extract the archive, and put the directory containing `blyxc` on your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.2.3)
+Download the **Blyx 0.2.4** archive for Windows x86-64, Linux x86-64, or macOS on Apple Silicon. Verify it against the release’s `SHA256SUMS`, extract the archive, and put the directory containing `blyxc` on your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.2.4)
 
 ```sh
 blyxc --version
@@ -147,16 +147,16 @@ The [forecast monitoring example](examples/ml/forecast-monitor) imports LinearFi
 
 [Package catalog](https://www.blyx-lang.space/packages) · [Training and monitoring tutorial](https://doc.blyx-lang.space/guide/training-and-monitoring) · [Evaluation tutorial](https://doc.blyx-lang.space/guide/ai-packages) · [Machine-readable catalog](https://www.blyx-lang.space/packages.json) · [Contribute a package](docs/ecosystem-packages.md)
 
-## What ships in 0.2.3
+## What ships in 0.2.4
 
 | Component | What you can use today |
 | --- | --- |
-| Language | Functions and recursion, block scope, mutable bindings, conditionals, loops, checked `i64` arithmetic, `f64`, and numeric vectors with `len`, `at`, `sum`, and `dot`. |
-| 0.2.3 CLI | Create a project with `blyxc new hello`, check syntax, run source and compile numerical or multi-file programs through the Rust backend. |
+| Language | Functions, recursion, block scope, mutable bindings, conditionals, loops, checked `i64` arithmetic, `f64`, and numeric vectors with `len`, `at`, `sum`, `dot`, `squared_distance` and `cosine_similarity`. |
+| 0.2.4 CLI | Create a project with `blyxc new hello`, check syntax, run source and compile numerical or multi-file programs through the Rust backend. |
 | Blyx Direct | Compile a supported single-file program or the compiler itself directly to a Windows x64 or Linux x64 executable. |
 | Browser and editor | The playground and desktop extension run the Blyx interpreter compiled to WebAssembly. The editor can run an unsaved buffer and show parser errors while you type. |
 
-Blyx has its own lexer, parser, and interpreter. GPU execution, a general-purpose tensor runtime, actor scheduling, and a public dependency registry remain development work. The executable subset is the reference for supported behavior. [Executable subset](docs/executable-subset.md) · [Release capabilities](https://doc.blyx-lang.space/guide/compatibility) · [Roadmap](ROADMAP_PUBLIC.md)
+Blyx has its own lexer, parser and interpreter. Install versioned Blyx packages through Nest. The executable subset documents supported language features and the project roadmap tracks proposed changes. [Nest registry](https://nest.blyx-lang.space/) · [Executable subset](docs/executable-subset.md) · [Release capabilities](https://doc.blyx-lang.space/guide/compatibility) · [Roadmap](ROADMAP_PUBLIC.md)
 
 ## Reproduce the results
 

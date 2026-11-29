@@ -2,6 +2,11 @@
 
 All notable changes to the **Blyx Language** extension are documented here.
 
+## 1.4.1
+
+- Run files with the Blyx 0.2.4 interpreter. Documentation comments work in runnable programs, and diagnostics identify unfinished comments and literals.
+- Insert `cosine_similarity` from the snippet list and use it offline to compare vector directions.
+
 ## 1.4.0
 
 - Run squared_distance on numerical vectors with the offline interpreter and insert it with a snippet. The packaged WebAssembly module is 30,008 bytes smaller.

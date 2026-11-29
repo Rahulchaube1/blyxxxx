@@ -11,6 +11,12 @@ export default function Articles() {
             <p>Experiments from the people building Blyx, with the code and data behind each result.</p>
         </header>
         <article className={styles.feature}>
+            <div><p className={styles.byline}><time dateTime="2026-11-29">29 November 2026</time> · Blyx 0.2.4</p>
+                <h2><a href="/articles/blyx-024">What changed inside a Blyx loop?</a></h2>
+                <p>Compare interpreter timings, see how the parser handles unfinished input, and score vectors whose coordinates differ by 400 orders of magnitude.</p>
+            </div><a href="/play?example=vector-directions">Run the vector example →</a>
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}>28 November 2026 · Blyx 0.2.3</p>
                 <h2><a href="/articles/vector-distance">Finding the nearest center in one pass</a></h2>
                 <p>Follow a vector comparison from a Blyx loop to a built-in, then reproduce the timings in the editor runtime.</p>

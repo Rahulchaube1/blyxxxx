@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { guideLink, mainLink, repository, website } from "@/lib/site";
+import { cliVersion, guideLink, mainLink, repository, website } from "@/lib/site";
 import Runner from "@/components/Runner";
 import samples from "@/lib/samples.json";
 import ResourcePage from "@/components/ResourcePage";
@@ -28,8 +28,8 @@ const sections = [
         href: mainLink("/play"),
     },
     {
-        heading: "Build numerical programs with 0.2.3",
-        body: "The 0.2.3 driver builds a wider subset, including floating-point arithmetic, vectors and imported modules. Its native build command generates Rust and uses rustc and the host linker.",
+        heading: `Build numerical programs with ${cliVersion}`,
+        body: "The driver supports floating-point arithmetic, vectors, cosine similarity and imported modules. Its native build command generates Rust and uses rustc and the host linker.",
         label: "Native build guide",
         href: guideLink("native-builds"),
     },

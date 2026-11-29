@@ -1,0 +1,6 @@
+fn main() {
+    let query = [1e200, 0.0];
+    println!(cosine_similarity(query, [1e-200, 0.0]));
+    println!(cosine_similarity(query, [0.0, 1e200]));
+    println!(cosine_similarity(query, [-1e200, 0.0]));
+}

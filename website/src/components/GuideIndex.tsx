@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useHydrated } from "@/lib/useHydrated";
 import { guides, stages } from "@/lib/handbook";
-import { guideLink } from "@/lib/site";
+import { cliVersion, guideLink } from "@/lib/site";
 
 const entries = guides.map((guide) => ({
     guide,
@@ -39,7 +39,7 @@ export default function GuideIndex({ course = false, children }: { course?: bool
     return (
         <main className="wrap">
             <header className="page-head">
-                <div className="crumb">Blyx 0.2.3</div>
+                <div className="crumb">Blyx {cliVersion}</div>
                 <h1>{course ? "Blyx for beginners" : "Blyx documentation"}</h1>
                 <p>
                     {course
