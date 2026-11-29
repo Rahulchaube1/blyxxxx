@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               "articles/flightdeck",
               "articles/workbench",
               "articles/vector-distance",
-              "articles/blyx-024",
+              "articles/blyx-030",
               "libraries",
               "libraries/logos",
               ...catalog.packages.map((p) => "packages/" + p.slug),

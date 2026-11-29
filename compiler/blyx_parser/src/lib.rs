@@ -24,6 +24,13 @@ impl BlyxParser {
         Self::with_tokens(BlyxLexer::with_file(input, file).tokenize())
     }
     pub fn with_tokens(mut tokens: Vec<Token>) -> Self {
+        // Callers that assemble tokens themselves may omit the EOF sentinel.
+        // A token stores only its starting line and column, so anchor a synthetic
+        // EOF at the last known location. The lexer supplies the exact position.
+        if !matches!(tokens.last().map(|t| &t.kind), Some(TokenKind::Eof)) {
+            let span = tokens.last().map_or(Span::new(0, 0, 1, 1), |t| t.span);
+            tokens.push(Token::new(TokenKind::Eof, span));
+        }
         let mut errors = Vec::new();
         tokens.retain(|token| match token.kind {
             TokenKind::DocComment(_) => false,
@@ -964,6 +971,21 @@ mod tests {
         let mut p = BlyxParser::new("fn foo() { let mut x: i32 = 5; }");
         p.parse_file("test.blyx");
         assert_eq!(p.errors().len(), 0)
+    }
+    #[test]
+    fn accepts_manually_supplied_tokens_without_an_eof_sentinel() {
+        let mut empty = BlyxParser::with_tokens(Vec::new());
+        assert!(empty.parse_file("empty.blyx").items.is_empty());
+        assert!(!empty.has_errors());
+        for (source, items, valid) in
+            [("/// docs", 0, true), ("fn f() {}", 1, true), ("fn", 0, false)]
+        {
+            let mut tokens = BlyxLexer::new(source).tokenize();
+            assert_eq!(tokens.pop().unwrap().kind, TokenKind::Eof);
+            let mut parser = BlyxParser::with_tokens(tokens);
+            assert_eq!(parser.parse_file("tokens.blyx").items.len(), items);
+            assert_eq!(!parser.has_errors(), valid);
+        }
     }
     #[test]
     fn test_parse_binary() {

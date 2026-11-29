@@ -83,7 +83,7 @@ version = "0.1.0"
 
 [[package]]
 name = "blyx_ast"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blyx_lexer",
 ]
@@ -97,11 +97,11 @@ dependencies = [
 
 [[package]]
 name = "blyx_lexer"
-version = "0.1.1"
+version = "0.2.0"
 
 [[package]]
 name = "blyx_parser"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "blyx_ast",
  "blyx_lexer",
@@ -124,7 +124,7 @@ dependencies = [
 
 [[package]]
 name = "blyxc"
-version = "0.2.4"
+version = "0.3.0"
 dependencies = [
  "blyx_ast",
  "blyx_lexer",

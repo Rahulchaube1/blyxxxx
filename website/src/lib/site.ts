@@ -1,5 +1,5 @@
 export const repository = "https://github.com/Rahulchaube1/blyxxxx";
-export const cliVersion = "0.2.4";
+export const cliVersion = "0.3.0";
 export const editorVersion = "1.4.1";
 export const editorVsix = repository + `/releases/download/editor-v${editorVersion}/blyx-language-${editorVersion}.vsix`;
 export const release = repository + "/releases/tag/v" + cliVersion;

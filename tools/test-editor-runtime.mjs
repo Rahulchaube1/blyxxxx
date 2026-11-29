@@ -60,6 +60,24 @@ for (const [expr, status] of [["1e-2", 0], ["0b2", 1], ["1 / 0", 4], ["loop {}",
   assert.equal((await evaluate(wasm, "fn main() { println!(" + expr + "); }", true)).status, status);
 }
 assert.equal((await evaluate(wasm, "fn main() { loop {} }", false)).status, 0);
+const docsProgram = "//! Module notes\n/// Print a measurement.\nfn main() { println!(42); }";
+assert.deepEqual(await evaluate(wasm, docsProgram, true), { status: 0, output: "42\n", diagnostics: [] });
+for (const run of [false, true]) {
+  const unfinished = await evaluate(wasm, "fn main() {}\n  /* unfinished", run);
+  assert.equal(unfinished.status, 1);
+  assert.equal(unfinished.diagnostics[0].line, 2);
+  assert.equal(unfinished.diagnostics[0].column, 3);
+  assert.match(unfinished.diagnostics[0].message, /Unterminated block comment/);
+}
+for (const [expr, message] of [
+  ["cosine_similarity([1.0], [])", /equal length/],
+  ["cosine_similarity([0.0], [1.0])", /zero vector/],
+  ["cosine_similarity([1.0 \/ 0.0], [1.0])", /finite/],
+]) {
+  const result = await evaluate(wasm, `fn main() { println!(${expr}); }`, true);
+  assert.equal(result.status, 4);
+  assert.match(result.diagnostics[0].message, message);
+}
 const worker = new Worker(new URL("../editors/code/src/worker.mjs", import.meta.url), { workerData: { source: examples[0].code, run: true } });
 const result = await new Promise((resolve, reject) => { worker.once("message", resolve); worker.once("error", reject); });
 assert.deepEqual(result, { status: 0, output: "2\n10\n", diagnostics: [] });

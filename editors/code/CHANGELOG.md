@@ -4,7 +4,7 @@ All notable changes to the **Blyx Language** extension are documented here.
 
 ## 1.4.1
 
-- Run files with the Blyx 0.2.4 interpreter. Documentation comments work in runnable programs, and diagnostics identify unfinished comments and literals.
+- Run files with the Blyx 0.3.0 interpreter. Documentation comments work in runnable programs, and diagnostics identify unfinished comments and literals.
 - Insert `cosine_similarity` from the snippet list and use it offline to compare vector directions.
 
 ## 1.4.0

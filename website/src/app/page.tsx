@@ -135,7 +135,7 @@ export default async function Home() {
                 </section>
                 <section className="prose block">
                     <h2>Engineering articles</h2>
-                    <p><a href="/articles/blyx-024">Blyx 0.2.4 brings faster loops and scale-safe vector comparisons</a></p>
+                    <p><a href="/articles/blyx-030">Blyx 0.3.0 brings faster loops and scale-safe vector comparisons</a></p>
                     <p>Follow a GPU training step from logits to updated weights. The Flightdeck study includes source code, a CPU comparison and results from 50 workflows.</p>
                     <a href="/articles/flightdeck">Read the Flightdeck study →</a>
                     <div className="actions"><a href="/articles/training-in-factors">Read the matrix and circuit study →</a><a href="/articles/blyxtorch-portable-training">One checkpoint, two processors</a><a href="/articles">All articles</a></div>

@@ -19,6 +19,7 @@ pub struct Token {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum LexError {
     UnterminatedBlockComment,
     UnterminatedString,
@@ -50,6 +51,7 @@ impl Token {
 }
 
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub enum TokenKind {
     // Keywords
     Fn,

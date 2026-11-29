@@ -20,9 +20,9 @@ export default function Benchmarks() {
                 </p>
             </header>
             <section className="prose block">
-                <h2>Interpreter performance in Blyx 0.2.4</h2>
+                <h2>Interpreter performance in Blyx 0.3.0</h2>
                 <p>See the same Blyx programs run on two released interpreters, with the timings, inputs and expected outputs for each comparison.</p>
-                <a href="/articles/blyx-024">Read the measurements and reproduce them</a>
+                <a href="/articles/blyx-030">Read the measurements and reproduce them</a>
             </section>
             <section id="workflows" className="prose block">
                 <h2>Audio metering and calendar operations</h2>
