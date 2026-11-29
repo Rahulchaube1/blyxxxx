@@ -61,7 +61,7 @@ def check_source_text(compiler, target, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=Path, help="Stage-zero or self-hosted compiler executable")
-    parser.add_argument("--package-dir", type=Path, help="Copy the verified second-generation binary here")
+    parser.add_argument("--package-dir", type=Path, help="Copy the fixed-point compiler here")
     opts = parser.parse_args()
     seed = opts.seed.resolve()
     env = {**os.environ, "PATH": ""}
@@ -70,14 +70,41 @@ def main():
         root = Path(tmp)
         one = root / ("stage1" + suffix)
         two = root / ("stage2" + suffix)
+        three = root / ("stage3" + suffix)
         exe = root / ("program" + suffix)
         src = SOURCE.read_bytes()
-        first = compile_with(seed, src, one, env)
+        compile_with(seed, src, one, env)
         second = compile_with(one, src, two, env)
-        assert first == second, "self-compilation did not reach a fixed point"
+        third = compile_with(two, src, three, env)
+        assert second == third, "self-compilation did not reach a fixed point"
         check_source_text(two, exe, env)
         version = subprocess.run([two, "--version"], capture_output=True, env=env, check=True)
-        assert version.stdout.splitlines() == [b"blyxc direct 0.1.0"]
+        assert version.stdout.splitlines() == [b"blyxc direct 0.2.0"]
+        project = SOURCE.parents[3] / "examples/direct/reading-labels"
+        sources = [project / "main.blyx", project / "labels.blyx"]
+        def cli(*arguments, data=b""):
+            return subprocess.run([two, *arguments], input=data, env=env, capture_output=True, timeout=30)
+        for order in [sources, sources[::-1]]:
+            checked = cli("check", *order)
+            assert (checked.returncode, checked.stdout, checked.stderr) == (0, b"", b"")
+            compiled = cli("build", *order, "-o", exe)
+            assert compiled.returncode == 0, compiled.stderr
+            assert run(exe, b"", env).stdout == b"Log the reading\nReview the change\n"
+            exe.unlink()
+        assert cli("check", data=b"fn main(){}").returncode == 0
+        assert cli("check", sources[0]).returncode == 1
+        fixture = root / "bad.blyx"
+        fixture.write_bytes(b"// second file\r\n/* open")
+        bad = cli("build", sources[0], fixture, "-o", exe)
+        assert bad.returncode == 1 and not bad.stdout and not exe.exists()
+        assert b"input 2: unterminated block comment at source byte 16 (line 2, column 1)" in bad.stderr
+        fixture.write_bytes(b"fn other(){boot_get(0);}")
+        privileged = root / "first.blyx"
+        privileged.write_bytes(b"use std::bootstrap; fn main(){}")
+        assert b"missing use std::bootstrap" in cli("check", privileged, fixture).stderr
+        assert b"duplicate function" in cli("check", sources[0], *sources).stderr
+        assert cli("check", *([sources[0]] * 129)).returncode == 2
+        assert cli("check", root / "missing.blyx").returncode == 1
         for example, expected in [("fibonacci", b"Fibonacci(10):\n55\n"), ("loops", b"Factorial(6):\n720\n10\n")]:
             source = SOURCE.parents[3] / "examples" / "basic" / (example+".blyx")
             target = root / ("space \u03c0 " + example + suffix)
@@ -89,6 +116,7 @@ def main():
             assert subprocess.run(args, env=env, capture_output=True).returncode != 0
             assert target.read_bytes() == before, "existing output changed"
         cases = [
+            (br'fn same(s:String,t:String)->bool{s==t} fn main(){println!(same("",""));println!(same("a\0b","a\0c"));println!("\u{1f426}"=="' + "🐦".encode() + b'");println!("x"!="xy");}', b"true\nfalse\ntrue\ntrue\n"),
             (b'fn main(){println!("hello, Blyx");}', b"hello, Blyx\n"),
             (b'fn main(){println!(fib(10));} fn fib(n:i64)->i64 {if n<2{return n;} fib(n-1)+fib(n-2)}', b"55\n"),
             (b'fn main(){let mut i=0;while i<4{i+=1;if i==2{continue;} print!(i);}println!();}', b"134\n"),
@@ -106,7 +134,7 @@ def main():
         for code in [b"fn main(){let x=1;x=2;}", b"fn main(){missing();}", b"fn main(){println!(true+1);}", b"fn missing(){}"]:
             r = run(two,code,env)
             assert r.returncode != 0 and not r.stdout and r.stderr, (code,r)
-        print(f"PASS: fixed point ({len(first)} bytes), execution, overflow and diagnostic checks with empty PATH")
+        print(f"PASS: identical stages 2/3 ({len(second)} bytes), execution, overflow and diagnostic checks with empty PATH")
         if opts.package_dir:
             opts.package_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(two, opts.package_dir / ("blyxc" + suffix))

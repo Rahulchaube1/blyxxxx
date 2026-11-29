@@ -1,5 +1,5 @@
 // Blyx bootstrap compiler. Source arrives on stdin; the executable leaves on stdout.
-// Scratch cells 0..31 hold cursors. All tables have explicitly checked capacities.
+// Scratch cells 0..31 hold cursors. Cells 128..255 hold source file starts.
 // Source bytes start at 1024, code bytes at 270000, function records at 1400000,
 // call fixups at 1430000, local bindings at 1550000. Addresses are cell indices.
 use std::bootstrap;
@@ -13,9 +13,13 @@ fn digits_err(n: i64) {
     boot_err(48 + n % 10);
 }
 fn reject_at(s: String, offset: i64) {
-    message("blyxc: "); message(s); message(" at source byte ");
-    digits_err(offset);
-    let mut i = 0;
+    let mut unit = 0;
+    while unit + 1 < boot_get(24) && boot_get(129 + unit) <= offset { unit += 1; }
+    let start = boot_get(128 + unit);
+    message("blyxc: ");
+    if boot_get(24) > 1 { message("input "); digits_err(unit + 1); message(": "); }
+    message(s); message(" at source byte "); digits_err(offset - start);
+    let mut i = start;
     let mut line = 1;
     let mut column = 1;
     while i < offset && i < boot_get(0) {
@@ -24,7 +28,7 @@ fn reject_at(s: String, offset: i64) {
             line += 1;
             column = 1;
         } else if c == 10 {
-            if i == 0 || source(i - 1) != 13 { line += 1; }
+            if i == start || source(i - 1) != 13 { line += 1; }
             column = 1;
         } else if c < 128 || c >= 192 {
             // Count one column per UTF-8 scalar, including a tab as one character.
@@ -314,7 +318,7 @@ fn builtin() -> i64 {
 }
 fn invoke_builtin(id: i64) { resolve(branch("e8"),boot_get(40+id)); }
 fn intrinsic(id: i64) -> i64 {
-    if boot_get(13) == 0 { reject("missing use std::bootstrap"); }
+    if boot_get(26) == 0 { reject("missing use std::bootstrap"); }
     advance(); expect("(");
     if id != 5 && id != 9 && id != 13 {
         let needed = if id == 3 || id == 4 { 3 } else { 1 };
@@ -429,6 +433,10 @@ fn expr(level: i64) -> i64 {
             if p >= 5 {
                 require_type(ty,1);
                 arithmetic(a);
+            } else if p == 3 && ty == 3 {
+                invoke_builtin(17);
+                if a == 33 { hex("83f001"); }
+                ty = 2;
             } else {
                 if p == 3 { if ty != 1 && ty != 2 { reject("unsupported equality operands"); } }
                 else { require_type(ty,1); }
@@ -513,10 +521,13 @@ fn compile_loop() -> i64 {
     let ty=boot_get(21); boot_set(10,outer); boot_set(11,saved); boot_set(21,saved_type); boot_set(22,saved_stack);
     if ty<0 { return 4; } return ty;
 }
-fn functions(bind: bool) {
-    boot_set(1,0); advance(); boot_set(13,0);
-    if take("use") { expect("std"); expect("::"); expect("bootstrap"); expect(";"); boot_set(13,1); }
-    let mut i = 0;
+fn unit_functions(bind: bool, first: i64) -> i64 {
+    boot_set(26,0);
+    if take("use") {
+        expect("std"); expect("::"); expect("bootstrap"); expect(";");
+        boot_set(13,1); boot_set(26,1);
+    }
+    let mut i = first;
     while !token("") {
         take("pub"); expect("fn"); let main_fn = token("main"); let name = ident();
         if !bind {
@@ -533,6 +544,16 @@ fn functions(bind: bool) {
             let result = block(); require_type(result,boot_get(9)); hex("c9c3"); patch(frame,boot_get(8)*8);
         } else { skip_body(); }
         i = i+1;
+    }
+    return i;
+}
+fn functions(bind: bool) {
+    let mut unit = 0;
+    let mut first = 0;
+    while unit < boot_get(24) {
+        boot_set(1,boot_get(128+unit)); advance();
+        first = unit_functions(bind,first);
+        unit += 1;
     }
 }
 
@@ -650,6 +671,13 @@ fn fixed_text(s: String) {
     }
 }
 fn runtime() {
+    // String equality takes two length-prefixed UTF-8 values in RAX and RCX.
+    // For two empty strings the successful length comparison already sets ZF.
+    boot_set(57,pos());
+    hex("4889c6 4889cf 488b0e 483b0f");
+    let unequal = branch("0f85");
+    hex("488d7608 488d7f08 fc f3a6 0f94c0 0fb6c0 c3");
+    resolve(unequal,pos()); hex("31c0 c3");
     boot_set(40,pos()); literal(4); exit_code();
     let mut id = 1;
     while id <= 2 {
@@ -731,24 +759,46 @@ fn pe() {
     import_name(data+420,"CreateFileW"); import_name(data+436,"SetStdHandle");
     import_name(data+454,"CommandLineToArgvW"); pad(data+512);
 }
-fn main() {
-    let args=boot_argc();
-    if args==1 {
-        if boot_flag(0,"--version") { println!("blyxc direct 0.1.0"); return; }
-        if boot_flag(0,"--help") { println!("blyxc build INPUT.blyx -o NEW_EXECUTABLE"); return; }
-    }
-    if args!=0 {
-        if args!=4 || !boot_flag(0,"build") || !boot_flag(2,"-o") {
-            message("usage: blyxc build INPUT.blyx -o NEW_EXECUTABLE"); boot_err(10); boot_exit(2);
+fn load_inputs(count: i64, named: bool) {
+    if count > 128 { message("blyxc: at most 128 input files"); boot_err(10); boot_exit(2); }
+    let mut unit = 0;
+    let mut cursor = 0;
+    let mut bytes = 0;
+    while unit < count {
+        boot_set(128+unit,cursor); boot_set(24,unit+1); boot_set(2,cursor);
+        if named && !boot_input(unit+1) {
+            message("blyxc: cannot open input "); digits_err(unit+1); boot_err(10); boot_exit(1);
         }
-        if !boot_input(1) { reject("cannot open input file"); }
+        let mut c = boot_read();
+        while c >= 0 {
+            if bytes == 262144 {
+                boot_set(0,cursor); reject_at("source exceeds 256 KiB",cursor);
+            }
+            boot_set(1024+cursor,c); cursor += 1; bytes += 1; c = boot_read();
+        }
+        // Each file has its own EOF. Its final token cannot consume the next file.
+        boot_set(1024+cursor,-1); cursor += 1;
+        boot_set(0,cursor); unit += 1;
     }
-    let mut n=0; let mut c=boot_read();
-    while c>=0 {
-        if n>=262144 { reject("source exceeds 256 KiB"); }
-        boot_set(1024+n,c); n=n+1; c=boot_read();
+}
+fn main() {
+    let args = boot_argc();
+    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.2.0"); return; }
+    if args == 1 && boot_flag(0,"--help") {
+        println!("blyxc check [INPUT.blyx ...]");
+        println!("blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");
+        return;
     }
-    boot_set(0,n); boot_set(12,-1);
+    let check = args >= 1 && boot_flag(0,"check");
+    if check && args > 1 { load_inputs(args-1,true); }
+    else if args == 0 || check { load_inputs(1,false); }
+    else if args >= 4 && boot_flag(0,"build") && boot_flag(args-2,"-o") {
+        load_inputs(args-3,true);
+    } else {
+        message("usage: blyxc check [INPUT.blyx ...] or blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");
+        boot_err(10); boot_exit(2);
+    }
+    boot_set(12,-1);
     if starts_source("// blyxc-target: linux-x86_64\n") { boot_set(15,0); }
     else { if starts_source("// blyxc-target: windows-x86_64\n") || boot_windows() { boot_set(15,1); } }
     functions(false);
@@ -760,6 +810,7 @@ fn main() {
     while i<boot_get(5) {
         let entry=1430000+i*2; resolve(boot_get(entry),boot_get(record(boot_get(entry+1))+1)); i=i+1;
     }
-    if args!=0 && !boot_output(3) { reject("cannot create output (choose a new file)"); }
+    if check { return; }
+    if args!=0 && !boot_output(args-1) { reject("cannot create output (choose a new file)"); }
     if windows_target() { pe(); } else { elf(); }
 }

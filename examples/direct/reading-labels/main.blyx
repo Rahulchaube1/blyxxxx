@@ -1,0 +1,5 @@
+fn main() {
+    let status = label(23);
+    if status == "normal" { println!("Log the reading"); }
+    if label(36) != status { println!("Review the change"); }
+}

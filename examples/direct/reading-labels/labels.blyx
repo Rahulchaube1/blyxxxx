@@ -1,0 +1,5 @@
+// Thresholds for this example sensor, in degrees Celsius.
+fn label(reading: i64) -> String {
+    if reading > 30 { return "warm"; }
+    return "normal";
+}
