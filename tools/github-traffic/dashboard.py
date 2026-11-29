@@ -25,8 +25,8 @@ def card(repo):
     visible_name = name if len(name) <= 49 else name[:48] + "…"
     views, clones = repo["views"], repo["clones"]
     values = [(24, 86, "Page views", views["count"]), (230, 86, "Unique visitors", views["uniques"]),
-              (437, 86, "Stars", repo["stars"]), (24, 143, "Clones", clones["count"]),
-              (230, 143, "Unique cloners", clones["uniques"]), (437, 143, "Forks", repo["forks"])]
+              (437, 86, "Current stars", repo["stars"]), (24, 143, "Full clones", clones["count"]),
+              (230, 143, "Unique cloners", clones["uniques"]), (437, 143, "Current forks", repo["forks"])]
     lines = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 600 220" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(name)} GitHub traffic</title>',
@@ -41,8 +41,10 @@ def card(repo):
         '<path class="line" d="M24 65H576 M24 180H576"/>',
     ]
     for x, y, label, value in values:
+        number = display(value)
+        fit = ' textLength="135" lengthAdjust="spacingAndGlyphs"' if len(number) > 10 else ""
         lines += [f'<text class="label" x="{x}" y="{y}">{label}</text>',
-                  f'<text class="num" x="{x}" y="{y + 25}">{display(value)}</text>']
+                  f'<text class="num" x="{x}" y="{y + 25}"{fit}>{number}</text>']
     lines += [f'<text class="stamp" x="24" y="200">Views · {escape(freshness(views, date_only=True))}</text>',
               f'<text class="stamp" x="300" y="200">Clones · {escape(freshness(clones, date_only=True))}</text>',
               '</svg>']
@@ -75,10 +77,11 @@ def readme(index):
                     f"{s['unavailable']:,} unavailable |")
     rows += [f"| Stars | {display(t['stars'])} | {t['repositories']:,} repositories |",
              f"| Forks | {display(t['forks'])} | {t['repositories']:,} repositories |", "",
-             "GitHub reports repository views and clones over a rolling 14-day window. Each repository’s "
+             "GitHub updates visitor and full-clone statistics hourly across a rolling 14-day window. Each repository’s "
              "unique visitors and unique cloners come from GitHub’s full-window totals. The same person can "
              "visit or clone several repositories, so ecosystem totals cover page views and clones. "
-             "Views and clones measure repository activity. [GitHub traffic documentation](https://docs.github.com/en/rest/metrics/traffic)", "",
+             "Automated builds can also clone repositories. [How GitHub measures traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository) "
+             "· [REST API reference](https://docs.github.com/en/rest/metrics/traffic)", "",
              "Times below are UTC and indicate when GitHub last returned each metric. A cached value retains "
              "its earlier reporting window. Ecosystem traffic totals include only observations from this collection. "
              "A dash means the metric has no successful observation. Public stars and forks are measured separately. "
