@@ -1,0 +1,78 @@
+// Compile with results.blyx and run the executable to render the article body.
+// Measurements are integer microseconds. Convert to milliseconds for display.
+fn ms(us: i64) {
+    print!(us / 1000);
+    print!(".");
+    let fraction = us % 1000;
+    if fraction < 100 { print!("0"); }
+    if fraction < 10 { print!("0"); }
+    print!(fraction);
+}
+
+fn time_cell(us: i64, largest: i64) {
+    print!("<td>");
+    ms(us);
+    print!(" ms <meter aria-hidden=\"true\" min=\"0\" max=\"");
+    print!(largest);
+    print!("\" value=\"");
+    print!(us);
+    print!("\"></meter></td>");
+}
+
+fn workload(name: String, old_us: i64, new_us: i64, old_bytes: i64, new_bytes: i64) {
+    let largest = if old_us > new_us { old_us } else { new_us };
+    print!("<tr><th scope=\"row\">"); print!(name); print!("</th>");
+    time_cell(old_us, largest);
+    time_cell(new_us, largest);
+    print!("<td>"); print!(old_bytes); print!(" B</td><td>"); print!(new_bytes); println!(" B</td></tr>");
+}
+
+fn paragraph(body: String) { print!("<p>"); print!(body); println!("</p>"); }
+fn heading(title: String) { print!("<h2>"); print!(title); println!("</h2>"); }
+fn code(body: String) { print!("<pre><code>"); print!(body); println!("</code></pre>"); }
+
+fn main() {
+    println!("<header><p><time datetime=\"2026-11-29\">29 November 2026</time> · Blyx Direct 0.2.0</p><h1>How a Blyx compiler builds its successor</h1></header>");
+    paragraph("A compiler download usually lets you build a program. This one also contains the entire source of the program doing the compiling. On Windows x64 or Linux x64, unpack Blyx Direct 0.2.0, point it at <code>compiler.blyx</code>, and it will produce another copy of itself. You can compare every byte.");
+    paragraph("This release grew out of three problems we could reproduce. A program split across two files could not be checked in one invocation. An error in a long source file reported a byte offset that was awkward to find in an editor. And looking up the last of hundreds of function names meant visiting all the names before it.");
+
+    heading("Two files, one program");
+    paragraph("A temperature logger has a small policy decision. The example labels a reading above 30 degrees as warm. Put the policy in <code>labels.blyx</code> so the entry file can focus on what to do when the label changes.");
+    code("fn label(reading: i64) -&gt; String {\n    if reading &gt; 30 { return \"warm\"; }\n    return \"normal\";\n}");
+    paragraph("Save the next file as <code>main.blyx</code>. The two comparisons use string content. Equal strings can come from different literals or function calls. An embedded zero byte is data and participates in the comparison.");
+    code("fn main() {\n    let status = label(23);\n    if status == \"normal\" { println!(\"Log the reading\"); }\n    if label(36) != status { println!(\"Review the change\"); }\n}");
+    paragraph("In the extracted Linux archive, the commands below use the example exactly as shipped. In PowerShell, invoke <code>.\\blyxc.exe</code>, name the output <code>readings.exe</code> and run <code>.\\readings.exe</code>.");
+    code("./blyxc check examples/reading-labels/main.blyx examples/reading-labels/labels.blyx\n./blyxc build examples/reading-labels/main.blyx examples/reading-labels/labels.blyx -o readings\n./readings");
+    paragraph("The check exits silently with status zero. The executable prints <em>Log the reading</em> followed by <em>Review the change</em>. Reverse the order of the two input paths. You get the same two lines because the compiler gathers the signatures from both files before it checks either function body.");
+
+    heading("Find the line where a build failed");
+    paragraph("Cut the closing delimiter from a block comment and run the check again. Each source file has its own end of input. A bad comment in the first file cannot swallow the contents of the second. Diagnostics identify the input by its position in your command. The byte offset is relative to that file, and line and column both start at one.");
+    paragraph("Columns count Unicode scalar values. In a string, a bird written as its literal character occupies several UTF-8 bytes and one such column. The spellings <code>\"\\u{1f426}\"</code> and <code>\"🐦\"</code> compare equal. Direct also accepts nested block comments, NUL escapes, and LF, CRLF and CR source files.");
+    paragraph("To use the checker from another tool, write the program to the standard input of <code>blyxc check</code> and inspect the exit code and standard error. For file-based builds, choose a fresh output name. A rejected program creates no output, and an existing executable is preserved.");
+
+    heading("What changed inside the compiler");
+    paragraph("The old compiler searched its function records in declaration order. In a file with hundreds of definitions, repeated forward calls and duplicate-name checks repeatedly visited the same names. Direct 0.2.0 indexes names by a hash and compares the full identifiers when they share a bucket. The regression suite includes distinct names that land in the same bucket.");
+    paragraph("The instruction emitter also has a choice for common values. A small stack displacement or integer literal can fit into a short x86-64 encoding. The compiler selects that encoding when the value is representable and uses the wider form at the boundary. Tests exercise both sides of those boundaries and check the generated program's output.");
+    paragraph("The source reader takes input in blocks. It still returns one byte at a time to the scanner. The buffer is private to programs that import the bootstrap facilities. Tests switch inputs while data is buffered and read from a pipe whose writer remains open.");
+
+    heading("What the measurements cover");
+    paragraph("We compared the public Direct 0.1.0 executable with the 0.2.0 release build on a Windows x64 laptop with an Intel Core i5-12450H. We compiled identical source with each. Every sample starts a fresh compiler and ends after it writes the executable to disk. The harness runs the resulting programs and checks their output outside the timed interval.");
+    paragraph("There were two warm-ups and nine measured builds per compiler per workload. The harness alternated which compiler ran first. The middle measurement is shown below. Each pair of bars shares a scale within its row. The final columns count the complete executable, including file headers and padding.");
+    println!("<div style=\"overflow-x:auto\"><table><caption>Median build time and generated Windows executable size</caption><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">0.1.0 time</th><th scope=\"col\">0.2.0 time</th><th scope=\"col\">0.1.0 file</th><th scope=\"col\">0.2.0 file</th></tr></thead><tbody>");
+    measured_workloads();
+    println!("</tbody></table></div>");
+    paragraph("The 768-rule build fell from 1,243.228 to 570.587 ms, about 2.18 times as fast. The old compiler source built in 343.085 ms against 527.344 ms previously. The batch counter took 91.763 ms against 88.325 ms previously, and both builds occupied 3,072 bytes. The downloadable Windows compiler itself grew by 512 bytes to 48,128 bytes as it gained the new language and checking features.");
+    paragraph("The batch-counting program is small enough for process startup and file alignment to matter. The second input is the previous compiler's published source. The third declares 768 scoring functions. These observations measure compilation on one machine. Application throughput, model training and performance on other processors require their own workloads.");
+    paragraph("<a href=\"/articles/direct-compiler-02/measurements.json\">Download all raw timings and file digests</a> · <a href=\"https://github.com/Rahulchaube1/blyxxxx/blob/direct-v0.2.0/tools/bench-direct.py\">Benchmark harness</a> · <a href=\"https://github.com/Rahulchaube1/blyxxxx/blob/direct-v0.2.0/tools/benchmarks/direct-rule-table.blyx\">Blyx workload generator</a>");
+
+    heading("What a byte-identical rebuild proves");
+    paragraph("The release starts with the previous public Blyx Direct compiler and a pinned archive digest for each operating system. The old compiler builds the new source. That executable compiles the same source again. The result compiles it one more time. The final two executables must be identical for that target.");
+    code("./blyxc build compiler.blyx -o generation2\n./generation2 build compiler.blyx -o generation3\ncmp blyxc generation2 &amp;&amp; cmp generation2 generation3");
+    paragraph("Matching files establish a reproducible build for this source and target. To check program behavior independently, the suite also runs compiled examples, tests arithmetic overflow and checks diagnostics for invalid input. The compiler processes and their generated programs run with an empty PATH. The first historical seed used a Rust toolchain. The published Direct seed now supplies the entire compiler needed to build this release.");
+
+    heading("Which programs can run here?");
+    paragraph("Use Direct for checked signed integers, booleans, strings, loops, recursion and functions spread across explicitly named source files. The release targets Windows x64 and Linux x64. The numerical CLI still provides floating-point vectors and general package imports. The browser playground still uses the separate WebAssembly interpreter. BlyxTorch workloads currently require that numerical path.");
+    paragraph("This article is also a Direct project. One Blyx file formats the text, numbers and table. A second supplies the measured values. Compile the two files together and redirect the program's standard output to reproduce the article body.");
+    code("./blyxc build report.blyx results.blyx -o report\n./report &gt; body.html");
+    paragraph("<a href=\"/articles/direct-compiler-02/report.blyx\">Article source</a> · <a href=\"/articles/direct-compiler-02/results.blyx\">Measurement source</a> · <a href=\"/download#direct\">Download Blyx Direct</a> · <a href=\"https://doc.blyx-lang.space/guide/native-builds\">Native build handbook</a>");
+}

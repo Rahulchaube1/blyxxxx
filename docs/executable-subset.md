@@ -1,6 +1,6 @@
 # Executable alpha subset
 
-For the separate Blyx Direct 0.1.0 compiler, see its [supported syntax and self-hosting test](../compiler/blyxc/bootstrap/README.md). The interpreter and native build described below belong to the 0.2.1 toolchain.
+For Blyx Direct 0.2.0, including multi-file native compilation, see its [language coverage and self-hosting test](../compiler/blyxc/bootstrap/README.md). The interpreter and native build described below belong to the earlier numerical toolchain.
 
 The interpreter executes the parsed AST. It is not a native backend, a sandbox, or a hard real-time runtime. No timing or memory-safety guarantees are claimed.
 

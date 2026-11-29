@@ -82,28 +82,29 @@ def main():
         assert version.stdout.splitlines() == [b"blyxc direct 0.2.0"]
         project = SOURCE.parents[3] / "examples/direct/reading-labels"
         sources = [project / "main.blyx", project / "labels.blyx"]
+        project_exe = root / ("project" + suffix)
         def cli(*arguments, data=b""):
             return subprocess.run([two, *arguments], input=data, env=env, capture_output=True, timeout=30)
         for order in [sources, sources[::-1]]:
             checked = cli("check", *order)
             assert (checked.returncode, checked.stdout, checked.stderr) == (0, b"", b"")
-            compiled = cli("build", *order, "-o", exe)
+            compiled = cli("build", *order, "-o", project_exe)
             assert compiled.returncode == 0, compiled.stderr
-            assert run(exe, b"", env).stdout == b"Log the reading\nReview the change\n"
-            exe.unlink()
+            assert run(project_exe, b"", env).stdout == b"Log the reading\nReview the change\n"
+            project_exe.unlink()
         assert cli("check", data=b"fn main(){}").returncode == 0
         assert cli("check", sources[0]).returncode == 1
         fixture = root / "bad.blyx"
         fixture.write_bytes(b"// second file\r\n/* open")
-        bad = cli("build", sources[0], fixture, "-o", exe)
-        assert bad.returncode == 1 and not bad.stdout and not exe.exists()
+        bad = cli("build", sources[0], fixture, "-o", project_exe)
+        assert bad.returncode == 1 and not bad.stdout and not project_exe.exists()
         assert b"input 2: unterminated block comment at source byte 16 (line 2, column 1)" in bad.stderr
         fixture.write_bytes(b"fn other(){boot_get(0);}")
         privileged = root / "first.blyx"
         privileged.write_bytes(b"use std::bootstrap; fn main(){}")
         assert b"missing use std::bootstrap" in cli("check", privileged, fixture).stderr
         assert b"duplicate function" in cli("check", sources[0], *sources).stderr
-        assert cli("check", *([sources[0]] * 129)).returncode == 2
+        assert cli("check", *(["a.blyx"] * 129)).returncode == 2
         assert cli("check", root / "missing.blyx").returncode == 1
         for example, expected in [("fibonacci", b"Fibonacci(10):\n55\n"), ("loops", b"Factorial(6):\n720\n10\n")]:
             source = SOURCE.parents[3] / "examples" / "basic" / (example+".blyx")

@@ -8,8 +8,8 @@ function block(body, language = "") {
 export function handbookText(guides, samples, full) {
     const parts = [
         "# The Blyx handbook",
-        "Blyx 0.2.3 · Released language and toolchain",
-        "Start with a complete fn main(). Run your program in the playground or use blyxc check FILE followed by blyxc run FILE. For a native executable, use blyxc build FILE with Rust and a host linker installed.",
+        "Blyx Direct 0.2.0 · Numerical toolchain 0.2.3",
+        "Use the native Blyx Direct compiler on Windows x64 or Linux x64. Run blyxc check FILE, then blyxc build FILE -o NEW_EXECUTABLE. You can list multiple source files. The compiler builds from Blyx alone. The separate numerical CLI and browser interpreter support additional language features. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).",
         "[Learn Blyx](" +
             site +
             "/learn) · [Playground](" +

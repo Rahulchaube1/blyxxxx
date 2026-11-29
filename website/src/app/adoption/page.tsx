@@ -27,7 +27,7 @@ const series: [keyof Sample, string, string][] = [
     ["openVsx", "Blyx Language · Open VSX downloads", "https://open-vsx.org/extension/RahulChaube/blyx-language"],
     ["cargo", "Compiler crate · downloads", "https://crates.io/crates/blyxc"],
     ["cli", "Blyx CLI · GitHub binary downloads", repository + "/releases"],
-    ["direct", "Blyx Direct · GitHub binary downloads", repository + "/releases/tag/direct-v0.1.0"],
+    ["direct", "Blyx Direct · GitHub binary downloads", repository + "/releases?q=direct-v"],
     ["frameworkMs", "Framework extensions · reported Marketplace installs", "/frameworks"],
     ["frameworkOv", "Framework extensions · Open VSX downloads", "/frameworks"],
 ];

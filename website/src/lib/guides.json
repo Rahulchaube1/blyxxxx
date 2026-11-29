@@ -6891,6 +6891,20 @@
                 "text": "Every tutorial with an editor can run in the browser. A local installation lets you save source files and invoke the command-line tool blyxc. Building a native executable also requires rustc and a host linker on the machine doing the build."
             },
             {
+                "heading": "Install the compiler written in Blyx",
+                "text": "On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.2.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.",
+                "links": [
+                    {
+                        "text": "Download Blyx Direct",
+                        "href": "https://www.blyx-lang.space/download#direct"
+                    },
+                    {
+                        "text": "Build a two-file program",
+                        "href": "https://doc.blyx-lang.space/guide/native-builds"
+                    }
+                ]
+            },
+            {
                 "heading": "Download a release archive",
                 "text": "Choose the Windows x86-64 ZIP, Linux x86-64 tarball, or Apple Silicon macOS tarball from the download page. Compare its SHA-256 digest with the entry for the same filename in SHA256SUMS. Extract the archive and add the directory containing blyxc to PATH. In PowerShell you can run .\\blyxc.exe directly from the extracted directory."
             },
@@ -6929,6 +6943,17 @@
         "example": null,
         "sections": [
             {
+                "heading": "Start a native Direct project",
+                "text": "The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.2.0 download.",
+                "command": "./blyxc check main.blyx labels.blyx\n./blyxc build main.blyx labels.blyx -o readings",
+                "links": [
+                    {
+                        "text": "Get the two example files",
+                        "href": "https://doc.blyx-lang.space/guide/native-builds"
+                    }
+                ]
+            },
+            {
                 "heading": "Create a workspace",
                 "text": "Choose a parent directory where you want to keep your work. This command creates a fresh directory named hello. Blyx refuses to create the project if that directory already exists, which helps protect existing work.",
                 "command": "blyxc new hello"
@@ -6965,6 +6990,16 @@
         "summary": "Run an unsaved editor buffer, read a parser diagnostic and move the same program to the CLI.",
         "example": null,
         "sections": [
+            {
+                "heading": "Use the self-hosted native compiler",
+                "text": "Install the Blyx Direct 0.2.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
+                "links": [
+                    {
+                        "text": "Download the native editor",
+                        "href": "https://www.blyx-lang.space/vscode"
+                    }
+                ]
+            },
             {
                 "heading": "Open a Blyx file",
                 "text": "Install the desktop extension with ID RahulChaube.blyx-language. Open or create a file ending in .blyx. For an untitled buffer, select Blyx as its language. The editor highlighting helps you see strings, keywords and comments."
@@ -7059,43 +7094,52 @@
         "slug": "native-builds",
         "title": "Build a native executable",
         "group": "Local toolchain",
-        "summary": "Build an x86-64 program with Blyx Direct, reproduce the self-hosted compiler, or use the 0.2.3 toolchain for numerical workloads.",
+        "summary": "Check a two-file program, make a native executable and reproduce Blyx Direct 0.2.0 on Windows x64 or Linux x64.",
         "example": null,
         "sections": [
             {
-                "heading": "Build directly with Blyx Direct 0.1.0",
-                "text": "Extract the Windows x64 or Linux x64 archive into its own directory. Its blyxc executable reads Blyx source and emits x86-64 instructions in a PE or ELF file. The build needs no external compiler, assembler or linker. This edition supports integer arithmetic, booleans, string literals, functions, recursion and loops. Save the short program below as double.blyx.",
-                "command": "fn double(n: i64) -> i64 { n * 2 }\nfn main() { println!(double(21)); }",
+                "heading": "Start with the native Blyx compiler",
+                "text": "Download the Direct 0.2.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\\blyxc.exe --version.",
+                "command": "./blyxc --version\n# blyxc direct 0.2.0",
                 "links": [
                     {
-                        "text": "Download the self-hosted compiler",
+                        "text": "Windows and Linux downloads",
                         "href": "https://www.blyx-lang.space/download#direct"
                     }
                 ]
             },
             {
-                "heading": "Run the executable",
-                "text": "On Linux, use the two commands below. In PowerShell use .\\blyxc.exe build double.blyx -o double.exe followed by .\\double.exe. The output should be 42. Choose a fresh filename for the executable.",
-                "command": "./blyxc build double.blyx -o double\n./double"
+                "heading": "Check a program across two files",
+                "text": "In the extracted archive, open examples/reading-labels/main.blyx and labels.blyx. The entry file calls a function defined in the other file. Pass both paths to the checker. It reads all the signatures first, so the order of the inputs does not affect name resolution. A successful check exits silently. Leave out labels.blyx to see the diagnostic for the missing function.",
+                "command": "./blyxc check examples/reading-labels/main.blyx examples/reading-labels/labels.blyx"
+            },
+            {
+                "heading": "Build and run the same program",
+                "text": "Choose a fresh output path. The example prints Log the reading and Review the change on separate lines. In PowerShell use .\\blyxc.exe, add .exe to the output name and run .\\readings.exe. The executable runs directly on its operating system.",
+                "command": "./blyxc build examples/reading-labels/main.blyx examples/reading-labels/labels.blyx -o readings\n./readings"
+            },
+            {
+                "heading": "Read source locations",
+                "text": "Input 2 means the second source path in your command. The byte offset starts at zero within that file. Lines and columns start at one. A Unicode scalar takes one column even when its UTF-8 encoding uses several bytes. A block comment may contain nested block comments. Each file ends independently. An unclosed comment reports its opening location."
             },
             {
                 "heading": "Rebuild the compiler with itself",
-                "text": "The archive includes compiler.blyx. On Linux the commands below compile it twice and compare the binaries. A successful comparison produces no output. The release test also runs generated applications with PATH empty. Preparing the very first seed from the Rust workspace is a separate build step.",
-                "command": "./blyxc build compiler.blyx -o generation2\n./generation2 build compiler.blyx -o generation3\ncmp generation2 generation3",
+                "text": "The archive includes compiler.blyx. These Linux commands build two generations and compare them with the released compiler. Matching files produce no output from cmp. On Windows use Get-FileHash on each executable. Release builds start with the previous Blyx Direct executable, verify its archive digest and run the compilers with an empty PATH.",
+                "command": "./blyxc build compiler.blyx -o generation2\n./generation2 build compiler.blyx -o generation3\ncmp blyxc generation2 && cmp generation2 generation3",
                 "links": [
                     {
-                        "text": "Supported syntax and Windows verification commands",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.1.0/compiler/blyxc/bootstrap"
+                        "text": "Language coverage and Windows build commands",
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.2.0/compiler/blyxc/bootstrap"
                     },
                     {
-                        "text": "How Blyx learned to compile itself",
-                        "href": "https://www.blyx-lang.space/articles/blyx-direct"
+                        "text": "Release article and compiler benchmarks",
+                        "href": "https://www.blyx-lang.space/articles/direct-compiler-02"
                     }
                 ]
             },
             {
-                "heading": "Start with a known result",
-                "text": "Run the project source through the interpreter and keep a small expected output. When trying a native build for the first time, use the generated hello project or the capstone. Both have simple results that you can check by eye."
+                "heading": "Choose a toolchain for numerical code",
+                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.2.0 supports integers, booleans, strings and explicitly named source files."
             },
             {
                 "heading": "Build with the 0.2.3 toolchain",
@@ -7138,6 +7182,11 @@
             {
                 "heading": "Read the shape of a program",
                 "text": "A runnable source file declares top-level functions, including a parameterless main. A function body is a brace-delimited block of statements and an optional final expression. A semicolon ends a let declaration, return statement or expression statement. A final expression without one supplies the block’s value."
+            },
+            {
+                "heading": "Strings and comments in Direct 0.2.0",
+                "text": "Direct accepts UTF-8 text and Unicode scalar escapes in braces. The == and != operators compare the full string contents, including embedded NUL bytes. Block comments may wrap other block comments. A line or block comment ends at its own source file boundary. An unfinished block comment raises a compiler error.",
+                "command": "fn main() { println!(\"\\u{1f426}\" == \"🐦\"); }"
             },
             {
                 "heading": "Read names, literals and comments",

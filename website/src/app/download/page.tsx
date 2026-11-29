@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { assets, guideLink, release, website } from "@/lib/site";
+import { assets, directAssets, directRelease, directVersion, guideLink, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Download Blyx",
     "Install the Blyx compiler on Windows, macOS or Linux. Get the release checksums, package manager commands and installation guide.",
@@ -15,13 +15,24 @@ export default function Download() {
         <main className="wrap">
             <header className="page-head">
                 <img src="/favicon-192.png" width="56" height="56" alt="Blyx" />
-                <p className="file-label">Blyx 2026 edition · CLI 0.2.3</p>
+                <p className="file-label">Blyx 2026 edition</p>
                 <h1>Download Blyx</h1>
                 <p>
-                    Choose a Blyx 0.2.3 compiler for your machine. Each archive
-                    contains the standalone blyxc CLI.
+                    Get the self-hosted native compiler for Windows x64 or Linux x64. For numerical packages and Apple Silicon, choose the numerical toolchain below.
                 </p>
             </header>
+            <section className="prose block" id="direct">
+                <h2>Blyx Direct {directVersion}</h2>
+                <p>Check and build programs with a compiler written in Blyx. The download includes the native executable, its Blyx source and a two-file example. Run the included <code>blyxc --version</code> to identify the compiler.</p>
+                <div className="actions">
+                    <a className="button" href={directAssets + "blyxc-direct-windows-x86_64.zip"}>Windows x64 ZIP</a>
+                    <a className="button" href={directAssets + "blyxc-direct-linux-x86_64.tar.gz"}>Linux x64 tar.gz</a>
+                    <a href={directAssets + "SHA256SUMS"}>SHA-256 checksums</a>
+                    <a href={guideLink("native-builds")}>Build your first executable</a>
+                    <a href={directRelease}>Release on GitHub</a>
+                </div>
+            </section>
+            <h2>Numerical toolchain 0.2.3</h2>
             <div className="grid">
                 {targets.map(([os, arch, suffix]) => (
                     <article className="card" key={os}>
@@ -37,16 +48,6 @@ export default function Download() {
                 ))}
             </div>
             <div className="prose block">
-                <section id="direct">
-                    <h2>Blyx Direct 0.1.0</h2>
-                    <p>Build integer and control-flow programs with a compiler written in Blyx. Each archive includes the self-hosted executable and its source. Extract it into its own directory and run its version command to identify it.</p>
-                    <div className="actions">
-                        <a href="https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.1.0/blyxc-direct-windows-x86_64.zip">Windows x64 ZIP</a>
-                        <a href="https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.1.0/blyxc-direct-linux-x86_64.tar.gz">Linux x64 tar.gz</a>
-                        <a href="https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.1.0/SHA256SUMS">SHA-256 checksums</a>
-                        <a href={guideLink("native-builds")}>Build your first executable</a>
-                    </div>
-                </section>
                 <section>
                     <h2>Download Blyx AI tools</h2>
                     <p>Use the published executables with your own CSV files. Each release includes sample data and checksums.</p>
@@ -88,14 +89,14 @@ export default function Download() {
                     </div>
                 </section>
                 <section>
-                    <h2>Install with Cargo</h2>
+                    <h2>Install the Rust-hosted CLI with Cargo</h2>
                     <p>
                         With Rust and a host linker installed, Cargo can build
                         the compiler from its published source package.
                     </p>
-                    <pre>cargo install --locked --version 0.2.3 blyxc</pre>
+                    <pre>cargo install --locked --version 0.3.0 blyxc</pre>
                     <div className="actions">
-                        <a href="https://crates.io/crates/blyxc/0.2.3">Compiler on crates.io</a>
+                        <a href="https://crates.io/crates/blyxc/0.3.0">Numerical CLI on crates.io</a>
                         <a href={guideLink("installation")}>Installation guide →</a>
                     </div>
                 </section>

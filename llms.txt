@@ -1,8 +1,8 @@
 # The Blyx handbook
 
-Blyx 0.2.3 · Released language and toolchain
+Blyx Direct 0.2.0 · Numerical toolchain 0.2.3
 
-Start with a complete fn main(). Run your program in the playground or use blyxc check FILE followed by blyxc run FILE. For a native executable, use blyxc build FILE with Rust and a host linker installed.
+Use the native Blyx Direct compiler on Windows x64 or Linux x64. Run blyxc check FILE, then blyxc build FILE -o NEW_EXECUTABLE. You can list multiple source files. The compiler builds from Blyx alone. The separate numerical CLI and browser interpreter support additional language features. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).
 
 [Learn Blyx](https://www.blyx-lang.space/learn) · [Playground](https://www.blyx-lang.space/play) · [Executable subset](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/docs/executable-subset.md) · [Full handbook](https://doc.blyx-lang.space/llms-full.txt)
 
@@ -190,7 +190,7 @@ The release supports synchronous functions, recursion, control flow and numeric 
 
 - [Debug and recover from errors](https://doc.blyx-lang.space/guide/diagnostics) — Locate a syntax error, diagnose a runtime failure, and guard an operation using short-circuit evaluation.
 
-- [Build a native executable](https://doc.blyx-lang.space/guide/native-builds) — Build an x86-64 program with Blyx Direct, reproduce the self-hosted compiler, or use the 0.2.3 toolchain for numerical workloads.
+- [Build a native executable](https://doc.blyx-lang.space/guide/native-builds) — Check a two-file program, make a native executable and reproduce Blyx Direct 0.2.0 on Windows x64 or Linux x64.
 
 ## Language reference
 

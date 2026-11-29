@@ -1,5 +1,15 @@
 # Blyx Changelog
 
+## Blyx Direct 0.2.0
+
+- Build and type-check explicitly supplied Blyx source files together. The checker reports each error's input number, byte offset, line and column and can also read from standard input.
+- Compare UTF-8 strings by content, write Unicode scalar and NUL escapes, and nest block comments.
+- Function lookup uses a collision-checked name index. Common integer literals and stack accesses use shorter x86-64 encodings.
+- Native bootstrap programs read input in blocks of 4 KiB. Switching files resets the buffer. Small programs that only print results allocate no input buffer.
+- The native release builds from a checksum-pinned Blyx compiler on Windows x64 and Linux x64. The final two compiler generations must match byte for byte.
+
+[Native compiler source and examples](compiler/blyxc/bootstrap/README.md) · [Release archives](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.2.0)
+
 ## 0.2.3
 
 - Added squared_distance for numerical vectors in the interpreter and native backend. Common vector built-ins avoid allocating an argument list.

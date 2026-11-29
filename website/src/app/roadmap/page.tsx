@@ -8,6 +8,12 @@ export const metadata = pageMetadata(
 );
 const sections = [
     {
+        heading: "Available in Blyx Direct 0.2.0",
+        body: "Build the native compiler from its Blyx source on Windows x64 or Linux x64. Check multiple source files together, compare UTF-8 strings and compile directly to machine code. Floating-point vectors, general package imports and additional native targets remain work for the Direct compiler.",
+        label: "Read the compiler study",
+        href: "/articles/direct-compiler-02",
+    },
+    {
         heading: "Available in 0.2.3",
         body: "Run source on the CLI, in the browser and through the VS Code extension. Build native projects with local module imports, command-line arguments, file access and CPU vector operations.",
         label: "Read the release",

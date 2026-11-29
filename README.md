@@ -10,7 +10,9 @@ Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nea
 
 ## Self-hosted compiler
 
-**Self-hosted native compiler.** Blyx Direct 0.1.0 compiles its own Blyx source and integer/control-flow programs directly to Windows x64 or Linux x64 executables. The archive includes the source so you can reproduce the compiler with the executable you download. The separate 0.2.3 toolchain supports vectors, floating-point workloads and imported packages. [Download Blyx Direct](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.1.0) · [Build and verify it](compiler/blyxc/bootstrap/README.md) · [How Blyx learned to compile itself](https://www.blyx-lang.space/articles/blyx-direct)
+**Blyx Direct 0.2.0** checks one or more Blyx files together and compiles them directly to Windows x64 or Linux x64 executables. Its scanner, type checker, native runtime and machine-code generator are all written in Blyx. The previous Direct release compiles this version with an empty `PATH`. You can reproduce the downloaded compiler byte for byte from the included source. [Download the native compiler](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.2.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Read the compiler measurements](https://www.blyx-lang.space/articles/direct-compiler-02)
+
+Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
 
 ## Learn Blyx
 

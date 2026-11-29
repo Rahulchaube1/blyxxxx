@@ -3,10 +3,17 @@ on:
   pull_request:
     paths:
       - 'compiler/**'
+      - 'editors/direct/**'
+      - 'tools/package-direct-editor.py'
+      - 'tools/test-native-editor.py'
+      - 'examples/basic/annotated_readings.blyx'
+      - 'examples/direct/**'
+      - 'tests/direct/**'
       - 'tools/test-self-host.py'
+      - 'tools/test-direct-input.py'
       - '.github/workflows/direct-compiler.yml'
   push:
-    tags: ['direct-v0.1.0']
+    tags: ['direct-v*']
   workflow_dispatch:
 
 permissions:
@@ -20,32 +27,68 @@ jobs:
         include:
           - os: ubuntu-latest
             platform: linux-x86_64
+            archive: blyxc-direct-linux-x86_64.tar.gz
+            sha256: e6feca9ad3f27542de9fc350553edb2a2e9d8ef431ca74264ac1ff32b8a5f9a1
           - os: windows-latest
             platform: windows-x86_64
+            archive: blyxc-direct-windows-x86_64.zip
+            sha256: c510301a3cb0745b9c10055d9e3eaf1ed13e0bc24d9ef363e150afdaad6f9d90
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Bootstrap once and verify two generations with an empty PATH
+      - name: Verify the released Blyx seed and rebuild with an empty PATH
         shell: bash
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+          SHA256: ${{ matrix.sha256 }}
         run: |
-          cargo build --locked --release -p blyxc --bin blyxc
+          mkdir -p target/direct-seed
+          cd target/direct-seed
+          curl --fail --location --retry 3 --silent --show-error --output "$ARCHIVE" "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.1.0/$ARCHIVE"
+          echo "$SHA256  $ARCHIVE" | sha256sum --check --strict
           suffix=""
-          if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          "target/release/blyxc$suffix" build compiler/blyxc/bootstrap/compiler.blyx -o "target/seed$suffix"
-          python tools/test-self-host.py "target/seed$suffix" --package-dir target/direct-package
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            suffix=".exe"
+            unzip -q "$ARCHIVE" blyxc.exe
+          else
+            tar -xzf "$ARCHIVE" blyxc
+          fi
+          cd ../..
+          python tools/test-self-host.py "target/direct-seed/blyxc$suffix" --package-dir target/direct-package
+          python tools/test-direct-input.py "target/direct-package/blyxc$suffix"
+          if [[ "$GITHUB_REF" == refs/tags/direct-v* ]]; then
+            version=$(target/direct-package/blyxc$suffix --version)
+            test "${version%$'\r'}" = "blyxc direct ${GITHUB_REF_NAME#direct-v}"
+          fi
       - name: Package the verified executable
         shell: bash
         env:
           PLATFORM: ${{ matrix.platform }}
         run: |
           cp compiler/blyxc/bootstrap/{README.md,compiler.blyx} LICENSE-MIT LICENSE-APACHE target/direct-package/
+          mkdir -p target/direct-package/examples
+          cp -R examples/direct/reading-labels target/direct-package/examples/
+          cp examples/basic/annotated_readings.blyx target/direct-package/examples/
           mkdir dist
           if [[ "$RUNNER_OS" == "Windows" ]]; then
-            (cd target/direct-package && 7z a "../../dist/blyxc-direct-$PLATFORM.zip" blyxc.exe compiler.blyx README.md LICENSE-MIT LICENSE-APACHE)
+            (cd target/direct-package && 7z a "../../dist/blyxc-direct-$PLATFORM.zip" blyxc.exe compiler.blyx README.md LICENSE-MIT LICENSE-APACHE examples)
           else
-            tar -czf "dist/blyxc-direct-$PLATFORM.tar.gz" -C target/direct-package blyxc compiler.blyx README.md LICENSE-MIT LICENSE-APACHE
+            tar -czf "dist/blyxc-direct-$PLATFORM.tar.gz" -C target/direct-package blyxc compiler.blyx README.md LICENSE-MIT LICENSE-APACHE examples
           fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Package and test the matching native editor
+        shell: bash
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+        run: |
+          npm install --prefix target/vsce --no-audit --no-fund --ignore-scripts --no-package-lock @vscode/vsce@4.1.1
+          vsce="$PWD/target/vsce/node_modules/.bin/vsce"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then vsce="$vsce.cmd"; fi
+          (cd dist && sha256sum "$ARCHIVE") > target/archive.sha256
+          python tools/package-direct-editor.py "dist/$ARCHIVE" target/archive.sha256 dist --vsce "$vsce"
+          python tools/test-native-editor.py dist/*.vsix
       - uses: actions/upload-artifact@v4
         with:
           name: blyxc-direct-${{ matrix.platform }}
@@ -53,7 +96,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.ref == 'refs/tags/direct-v0.1.0'
+    if: startsWith(github.ref, 'refs/tags/direct-v')
     needs: bootstrap
     runs-on: ubuntu-latest
     permissions:
@@ -63,10 +106,10 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Publish the independent compiler preview
+      - name: Publish the tested Direct compilers
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          sha256sum *.zip *.tar.gz > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Blyx Direct 0.1.0" --notes "Self-hosted x86-64 compiler for Windows and Linux. Each archive contains the tested second-generation compiler, its Blyx source and the build guide. Supports integer, Boolean, string literal and control-flow programs. Numerical vector programs and applications with package imports still use the 0.2.1 toolchain." *.zip *.tar.gz SHA256SUMS
+          sha256sum *.zip *.tar.gz *.vsix > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Blyx Direct ${GITHUB_REF_NAME#direct-v}" --notes "Self-hosted native compiler for Windows x64 and Linux x64. Each archive includes the compiler, its complete Blyx source, runnable examples and the build guide. The matching VSIX packages contain the same compilers for desktop VS Code. The previous Blyx release built this version. Two successive self-builds produced identical executable bytes on each target. See [the native build guide](https://doc.blyx-lang.space/guide/native-builds) for language coverage and reproduction commands." *.zip *.tar.gz *.vsix SHA256SUMS

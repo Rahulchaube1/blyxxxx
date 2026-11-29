@@ -12,9 +12,9 @@ https://www.blyx-lang.space/play
 
 ### Self-hosted compiler for Windows x64 and Linux x64
 
-Download the [Blyx Direct archive](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.1.0) for your OS and extract it into its own directory. Its version command prints `blyxc direct 0.1.0`. Follow the [build and self-compilation guide](compiler/blyxc/bootstrap/README.md).
+Download the [Blyx Direct archive](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.2.0) for your OS, verify its SHA-256 digest and extract it into its own directory. Run the included executable's `--version` command. It prints `blyxc direct 0.2.0`. You can check a program, build a native executable and rebuild the compiler itself using this download alone. [Two-file example and self-compilation guide](compiler/blyxc/bootstrap/README.md)
 
-### Blyx 0.2.1 toolchain
+### Numerical toolchain
 
 On Apple Silicon macOS and x86-64 Linux, Homebrew installs the official release binary:
 
@@ -26,14 +26,14 @@ blyxc --version
 With Rust and a host linker installed, Cargo can also build the compiler from crates.io:
 
 ```sh
-cargo install --locked --version 0.2.1 blyxc
+cargo install --locked --version 0.3.0 blyxc
 ```
 
 Published binaries and installation instructions are maintained at:
 
 https://blyx-lang.space/download
 
-## Build from source
+## Build the legacy numerical toolchain from source
 
 ### Requirements
 
@@ -41,7 +41,7 @@ https://blyx-lang.space/download
 - Rust toolchain with Cargo
 - A C/C++ linker/toolchain appropriate for your platform
 
-The 0.2.1 workspace and the initial bootstrap seed use Rust. A released Blyx Direct executable can build the Direct compiler from its Blyx source.
+These requirements apply to the Rust-hosted numerical toolchain. To build Blyx Direct from source, use the previous Direct executable and the standalone instructions above.
 
 ### Clone the repository
 

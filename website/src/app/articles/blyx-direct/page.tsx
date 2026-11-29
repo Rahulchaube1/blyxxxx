@@ -26,6 +26,7 @@ export default function BlyxDirectArticle() {
             <h1>{title}</h1>
             <p className={styles.dek}>A small executable and a file called <code>compiler.blyx</code> are enough to build another copy of Blyx Direct. Here is what happens between those two files, and how to check the result yourself.</p>
         </header>
+        <p>The next release builds from this compiler. <a href="/articles/direct-compiler-02">Read how Blyx Direct 0.2.0 is built and measured.</a></p>
         <nav className={styles.contents} aria-label="In this article">
             <a href="#editions">Choose a toolchain</a><a href="#program">Build a program</a><a href="#inside">Inside the compiler</a><a href="#bootstrap">Rebuild it</a><a href="#coverage">What works today</a>
         </nav>

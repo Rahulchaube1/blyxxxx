@@ -11,7 +11,7 @@ export const metadata = pageMetadata(
 const sections = [
     {
         heading: "Compile directly with Blyx",
-        body: "Blyx Direct 0.1.0 is written in Blyx. It reads a .blyx file and writes an x86-64 executable for Windows or Linux. The download can rebuild its own source with no external compiler or linker. Use it for integer, Boolean and control-flow programs.",
+        body: "Blyx Direct 0.2.0 checks a whole program across explicitly listed .blyx files and emits a Windows x64 or Linux x64 executable. Its scanner, type checker and machine-code generator are written in Blyx. The download can rebuild its own source. Use it for integers, booleans, strings and control flow.",
         label: "Build and verify a program",
         href: guideLink("native-builds"),
     },
@@ -47,7 +47,7 @@ export default function Page() {
             intro="Try a program in the interpreter, build an executable, or rebuild the compiler itself. Choose the toolchain that supports your source and platform."
             sections={sections}
         >
-            <p><a href="/articles/blyx-direct">How Blyx learned to compile itself</a> follows a program from source to machine code and shows how to reproduce the compiler.</p>
+            <p>See how two source files become one executable, compare compiler timings and reproduce a native build. <a href="/articles/direct-compiler-02">Inside Blyx Direct 0.2.0 →</a></p>
             <section>
                 <h2>Check a program’s syntax</h2>
                 <p className="subtle">

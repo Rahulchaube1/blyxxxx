@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { guideLink, repository, website } from "@/lib/site";
+import { directAssets, guideLink, repository, website } from "@/lib/site";
 import ResourcePage from "@/components/ResourcePage";
 export const metadata = pageMetadata(
     "Blyx for VS Code",
@@ -7,6 +7,18 @@ export const metadata = pageMetadata(
     website + "/vscode",
 );
 const sections = [
+    {
+        heading: "Blyx Direct for Windows x64",
+        body: "Install this VSIX in desktop VS Code to get the self-hosted native compiler. Open a trusted project folder and follow the included walkthrough to add the check, build and run tasks.",
+        label: "Download the Windows x64 native extension",
+        href: directAssets + "blyx-direct-0.2.0-win32-x64.vsix",
+    },
+    {
+        heading: "Blyx Direct for Linux x64",
+        body: "The Linux package bundles the native ELF compiler and a starter workspace. Each task uses the compiler included in the extension. You can inspect its complete Blyx source in the installed package.",
+        label: "Download the Linux x64 native extension",
+        href: directAssets + "blyx-direct-0.2.0-linux-x64.vsix",
+    },
     {
         heading: "Install a framework",
         body: "Choose a Blyx framework to get its editor extension, example and installation instructions. Each framework also has a direct VSIX download.",

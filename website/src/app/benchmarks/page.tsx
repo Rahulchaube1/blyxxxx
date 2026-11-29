@@ -19,6 +19,10 @@ export default function Benchmarks() {
                     Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
                 </p>
             </header>
+            <section className="prose block">
+                <h2>Native compiler build times</h2>
+                <p>Compare Blyx Direct 0.1.0 and 0.2.0 on the same three source files. Each sample starts a fresh compiler process and writes a new executable. <a href="/articles/direct-compiler-02">Measurements, output sizes and reproduction commands →</a></p>
+            </section>
             <section id="workflows" className="prose block">
                 <h2>Audio metering and calendar operations</h2>
                 <p>Warbler measured peak, energy and clipping on a 64-sample frame with a varying threshold. Its CPython reference used one loop. Robin calculated the day number, weekday, day of year and month length. Its reference used Python’s datetime and calendar modules.</p>
