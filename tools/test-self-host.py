@@ -132,6 +132,7 @@ def main():
             assert (r.returncode, r.stdout) == (0, expected), (code, r)
         fixtures = SOURCE.parents[3] / "tests" / "direct"
         for name, expected in [
+            ("scoped-types", b"inner\nouter\nearly\ntail\n5\n"),
             ("function-buckets", b"63\n"),
             ("instruction-widths", b"70\n0\n2147483648\n4294967295\n4294967296\n-9223372036854775808\n"),
         ]:
@@ -139,6 +140,12 @@ def main():
             r = run(exe, b"", env)
             assert (r.returncode, r.stdout) == (0, expected), (name, r)
         for code, diagnostic in [
+            (b"fn main(){ {let local=3;} println!(local); }", b"unknown binding"),
+            (b"fn main(){ {1}+2 println!(3); }", b"expected semicolon"),
+            (b"fn main(){ if true{1}else{2}+3 println!(4); }", b"expected semicolon"),
+            (b"fn f(x:str){} fn main(){f(());}", b"type mismatch"),
+            (b"fn f()->unit{1} fn main(){}", b"type mismatch"),
+            (b"fn main()->str{\"word\"}", b"expected fn main()"),
             (b"fn main(){} fn Aa(){} fn BB(){} fn Aa(){}", b"duplicate function"),
             (b"fn main(){ AaBB(); } fn AaAa(){}", b"unknown function"),
         ]:

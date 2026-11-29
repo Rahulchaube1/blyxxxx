@@ -189,7 +189,8 @@ fn frame_offset(short_form: i64, displacement: i64) {
 }
 fn typename() -> i64 {
     if take("i64") { return 1; } if take("bool") { return 2; }
-    if take("String") { return 3; }
+    if take("String") || take("str") { return 3; }
+    if take("unit") { return 0; }
     reject("type outside the direct compiler"); return 0;
 }
 fn require_type(actual: i64, expected: i64) { if actual != expected && actual != 4 { reject("type mismatch"); } }
@@ -439,7 +440,12 @@ fn arithmetic(a:i64) {
     }
 }
 fn expr(level: i64) -> i64 {
-    let mut ty = primary(); let mut p = precedence();
+    let left = primary(); let first = precedence();
+    if first < level { return left; }
+    return binary_tail(left,level,first);
+}
+fn binary_tail(left: i64, level: i64, first: i64) -> i64 {
+    let mut ty = left; let mut p = first;
     while p >= level {
         let a = source(boot_get(2)); let pair = boot_get(1)-boot_get(2) == 2;
         advance();
@@ -506,8 +512,8 @@ fn statement() -> i64 {
         if boot_get(10) < 0 { reject("continue outside loop"); }
         expect(";"); hex("488b"); frame_offset(101,boot_get(22)); resolve(branch("e9"),boot_get(10)); return 4;
     }
-    let was_if = token("if"); let start = boot_get(2); let end = boot_get(1);
-    if letter(source(start)) && !was_if {
+    let block_form = token("if") || token("{"); let start = boot_get(2); let end = boot_get(1);
+    if letter(source(start)) && !block_form {
         advance();
         if token("=") || token("+=") || token("-=") || token("*=") || token("/=") || token("%=") {
             let p = binding(start); if boot_get(p+3) == 0 { reject("immutable binding"); }
@@ -522,8 +528,11 @@ fn statement() -> i64 {
         }
         boot_set(2,start); boot_set(1,end);
     }
-    let t = expr(1); if take(";") { if t == 4 { return 4; } return 0; }
-    if !was_if && !token("}") { reject("expected semicolon"); }
+    let left = primary(); let first = precedence();
+    let t = if first == 0 { left } else { binary_tail(left,1,first) };
+    if take(";") { if t == 4 { return 4; } return 0; }
+    // A bare block or if can end a statement. A binary expression with a block on its left still needs a separator.
+    if (!block_form || first != 0) && !token("}") { reject("expected semicolon"); }
     return t;
 }
 fn compile_loop() -> i64 {

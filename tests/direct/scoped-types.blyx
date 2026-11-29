@@ -1,0 +1,25 @@
+fn echo(value: str) -> String { value }
+
+fn label(early: bool) -> str {
+    {
+        if early { return "early"; }
+    }
+    { "tail" }
+}
+
+fn note(text: str) -> unit { println!(text); }
+fn accept_unit(value: unit) -> unit { value }
+
+fn main() -> unit {
+    let word: String = "outer";
+    {
+        let word: str = "inner";
+        note(echo(word));
+    }
+    note(word);
+    note(label(true));
+    note(label(false));
+    let n = { 2 } + 3;
+    println!(n);
+    let empty: unit = accept_unit(());
+}
