@@ -20,6 +20,18 @@ const sections = [
         href: directAssets + "blyx-direct-0.2.0-linux-x64.vsix",
     },
     {
+        heading: "Install Blyx Direct from your editor",
+        body: "Search for RahulChaube.blyx-direct in desktop VS Code. Open the Blyx Direct walkthrough to add workspace tasks for the native compiler.",
+        label: "Blyx Direct on Visual Studio Marketplace",
+        href: "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-direct",
+    },
+    {
+        heading: "Blyx Direct on Open VSX",
+        body: "The Open VSX listing provides a native package for Windows x64 and another for Linux x64. Each includes the same compiler as its corresponding GitHub archive.",
+        label: "Open the Blyx Direct listing",
+        href: "https://open-vsx.org/extension/RahulChaube/blyx-direct",
+    },
+    {
         heading: "Install a framework",
         body: "Choose a Blyx framework to get its editor extension, example and installation instructions. Each framework also has a direct VSIX download.",
         label: "Browse framework extensions",

@@ -35,6 +35,7 @@ export default function Download() {
                 <p>On Linux x64, install from the Blyx Homebrew tap. On Windows x64, add the Blyx Scoop bucket and install the Direct package. Both managers expose the command <code>blyxc-direct</code> so the numerical CLI can be installed alongside it.</p>
                 <pre>{"# Linux x64\nbrew install rahulchaube1/blyx/blyx-direct\n\n# Windows x64 · PowerShell\nscoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx-direct"}</pre>
                 <p>Check the installed version with <code>blyxc-direct --version</code>. <a href="https://nest.blyx-lang.space/tools/blyxc_direct.html">Blyx Direct on Nest →</a></p>
+                <p>The Windows package also passed a clean WinGet installation test. <a href="https://github.com/microsoft/winget-pkgs/pull/492419">View the community catalog submission and its current status →</a></p>
             </section>
             <h2>Numerical toolchain 0.2.3</h2>
             <div className="grid">

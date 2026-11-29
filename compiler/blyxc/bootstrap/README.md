@@ -81,4 +81,6 @@ The release workflow starts with the published Direct 0.1.0 executable for the t
 
 To rerun the release check from a checkout, pass the previous official executable to `python tools/test-self-host.py /absolute/path/to/seed`. Python launches the processes and checks their outputs. The compiler and the programs it builds run with an empty `PATH`.
 
+The Linux release also rebuilt inside an offline filesystem containing only the 0.1.0 executable, the 0.2.0 Blyx source and an empty scratch directory. Each new compiler ran as an unprivileged user. The second and third generations were identical to the public Linux download. [Reproduction commands](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/tools/verify-direct-empty-root.py) · [File inventory, process outputs and hashes](https://www.blyx-lang.space/articles/direct-compiler-02/empty-root.json)
+
 [Native builds handbook](https://doc.blyx-lang.space/guide/native-builds) · [Engineering article](https://www.blyx-lang.space/articles/direct-compiler-02)

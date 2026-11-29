@@ -17630,7 +17630,7 @@ The archive includes compiler.blyx. These Linux commands build two generations a
 cmp blyxc generation2 && cmp generation2 generation3
 ```
 
-[Language coverage and Windows build commands](https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.2.0/compiler/blyxc/bootstrap) · [Release article and compiler benchmarks](https://www.blyx-lang.space/articles/direct-compiler-02)
+[Language coverage and Windows build commands](https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.2.0/compiler/blyxc/bootstrap) · [Release article and compiler benchmarks](https://www.blyx-lang.space/articles/direct-compiler-02) · [Evidence from an offline Linux rebuild with only a Blyx seed and source](https://www.blyx-lang.space/articles/direct-compiler-02/empty-root.json)
 
 #### Choose a toolchain for numerical code
 
