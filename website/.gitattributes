@@ -1,0 +1,4 @@
+# Preserve downloadable sources and measurements in archives of the website subtree.
+public/articles/**/*.blyx text eol=lf
+public/articles/**/*.html text eol=lf
+public/articles/**/*.json text eol=lf
