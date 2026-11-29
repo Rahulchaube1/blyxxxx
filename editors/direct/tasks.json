@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Blyx Direct: Check active file",
+      "type": "process",
+      "command": "${extensionInstallFolder:RahulChaube.blyx-direct}/bin/blyxc",
+      "windows": {
+        "command": "${extensionInstallFolder:RahulChaube.blyx-direct}/bin/blyxc.exe"
+      },
+      "args": ["check", "${file}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Blyx Direct: Build active file",
+      "type": "process",
+      "command": "${extensionInstallFolder:RahulChaube.blyx-direct}/bin/blyxc",
+      "args": ["build", "${file}", "-o", "${fileDirname}/${input:blyxDirectOutput}"],
+      "windows": {
+        "command": "${extensionInstallFolder:RahulChaube.blyx-direct}/bin/blyxc.exe",
+        "args": ["build", "${file}", "-o", "${fileDirname}/${input:blyxDirectOutput}.exe"]
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Blyx Direct: Run named build",
+      "type": "process",
+      "command": "${fileDirname}/${input:blyxDirectOutput}",
+      "windows": { "command": "${fileDirname}/${input:blyxDirectOutput}.exe" },
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "blyxDirectOutput",
+      "type": "promptString",
+      "description": "Executable name beside the source file (omit .exe on Windows)",
+      "default": "blyx-program"
+    }
+  ]
+}

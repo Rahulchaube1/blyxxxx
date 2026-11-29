@@ -1,0 +1,48 @@
+{
+  "name": "blyx-direct",
+  "displayName": "Blyx Direct",
+  "description": "Check Blyx source and build standalone executables with the bundled self-hosted native compiler.",
+  "version": "0.2.0",
+  "publisher": "RahulChaube",
+  "license": "MIT",
+  "icon": "blyx.png",
+  "homepage": "https://www.blyx-lang.space/download",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyxxxx.git",
+    "directory": "editors/direct"
+  },
+  "bugs": "https://github.com/Rahulchaube1/blyxxxx/issues",
+  "categories": ["Programming Languages", "Snippets"],
+  "keywords": ["blyx", "compiler", "native", "self-hosted"],
+  "engines": { "vscode": "^1.93.0" },
+  "extensionKind": ["workspace"],
+  "files": [
+    "LICENSE", "blyx.png", "tasks.json", "walkthrough.md", "bin/**", "compiler/**",
+    "snippets/tasks.json", "starter/reading.blyx", "starter/.vscode/tasks.json"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "contributes": {
+    "snippets": [
+      { "language": "jsonc", "path": "./snippets/tasks.json" }
+    ],
+    "walkthroughs": [
+      {
+        "id": "nativeBuild",
+        "title": "Build a native Blyx program",
+        "description": "Use the compiler bundled with Blyx Direct.",
+        "steps": [
+          {
+            "id": "setUpTasks",
+            "title": "Add the Blyx Direct workspace tasks",
+            "description": "Create a task configuration in a trusted local folder.",
+            "media": { "markdown": "walkthrough.md" }
+          }
+        ]
+      }
+    ]
+  }
+}
