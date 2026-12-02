@@ -1,9 +1,9 @@
-"""Rebuild the published Linux Direct 0.2.0 from 0.1.0 in an empty, offline chroot.
+"""Rebuild two consecutive published Linux Direct versions in an empty, offline chroot.
 
 Run from the repository root on a Linux x86-64 host with Python 3:
   base=https://github.com/Rahulchaube1/blyxxxx/releases/download
-  curl -fL "$base/direct-v0.1.0/blyxc-direct-linux-x86_64.tar.gz" -o previous.tar.gz
-  curl -fL "$base/direct-v0.2.0/blyxc-direct-linux-x86_64.tar.gz" -o current.tar.gz
+  curl -fL "$base/direct-v0.2.0/blyxc-direct-linux-x86_64.tar.gz" -o previous.tar.gz
+  curl -fL "$base/direct-v0.3.0/blyxc-direct-linux-x86_64.tar.gz" -o current.tar.gz
   sudo unshare --net python3 tools/verify-direct-empty-root.py previous.tar.gz current.tar.gz
 """
 import argparse
@@ -22,6 +22,7 @@ import tempfile
 ARCHIVES = {
     "0.1.0": "e6feca9ad3f27542de9fc350553edb2a2e9d8ef431ca74264ac1ff32b8a5f9a1",
     "0.2.0": "4a89f10fdce9b3ce6f981fea9fe810b23e55a1f5264537ab82a25c39ad25567d",
+    "0.3.0": "7c1e4cd3ea9fc759b7292105f47094b7d6ea3fa1d271224af09ab6339560f8a5",
 }
 EXAMPLE = "examples/reading-labels/"
 UNPRIVILEGED_ID = 65534
@@ -66,12 +67,21 @@ def main():
     if interfaces != ["lo"]:
         parser.error("Run with unshare --net for an isolated network namespace")
 
-    previous = release_files("0.1.0", args.previous, ["blyxc"])
-    current = release_files("0.2.0", args.current,
-                            ["blyxc", "compiler.blyx", EXAMPLE + "main.blyx", EXAMPLE + "labels.blyx"])
+    by_digest = {checksum: version for version, checksum in ARCHIVES.items()}
+    previous_version = by_digest.get(digest(args.previous.read_bytes()))
+    current_version = by_digest.get(digest(args.current.read_bytes()))
+    if (previous_version, current_version) not in {("0.1.0", "0.2.0"), ("0.2.0", "0.3.0")}:
+        parser.error("Expected checksum-verified archives for two consecutive published releases")
+    previous = release_files(previous_version, args.previous, ["blyxc"])
+    names = ["blyxc", "compiler.blyx", EXAMPLE + "main.blyx", EXAMPLE + "labels.blyx"]
+    if current_version == "0.3.0":
+        names.append("examples/packed-reading.blyx")
+    current = release_files(current_version, args.current, names)
     report = {"host_kernel": platform.release(), "architecture": platform.machine(),
               "uid": UNPRIVILEGED_ID, "gid": UNPRIVILEGED_ID, "path": "",
-              "network_interfaces": interfaces, "archive_sha256": ARCHIVES, "commands": []}
+              "network_interfaces": interfaces, "archive_sha256": {
+                  previous_version: ARCHIVES[previous_version], current_version: ARCHIVES[current_version]
+              }, "commands": []}
     with tempfile.TemporaryDirectory(prefix="blyx-empty-root-") as tmp:
         root = Path(tmp)
         root.chmod(0o555)
@@ -101,7 +111,7 @@ def main():
             report["commands"].append({"argv": argv, "exit": result.returncode, "stdout": result.stdout.decode()})
 
         report["initial_inventory"] = inventory(root)
-        run("/seed", "--version", expected=b"blyxc direct 0.1.0\n")
+        run("/seed", "--version", expected=f"blyxc direct {previous_version}\n".encode())
         compiler = "/seed"
         for generation in ["stage1", "stage2", "stage3"]:
             target = "/scratch/" + generation
@@ -112,7 +122,7 @@ def main():
             if (scratch / name).read_bytes() != released:
                 raise ValueError(f"{name} differs from the released binary")
         report["published_compiler_sha256"] = digest(released)
-        run(compiler, "--version", expected=b"blyxc direct 0.2.0\n")
+        run(compiler, "--version", expected=f"blyxc direct {current_version}\n".encode())
         report["inventory_after_self_build"] = inventory(root)
 
         for name in ["main.blyx", "labels.blyx"]:
@@ -123,6 +133,12 @@ def main():
         run(compiler, "check", *sources)
         run(compiler, "build", *sources, "-o", "/scratch/reading-labels")
         run("/scratch/reading-labels", expected=b"Log the reading\nReview the change\n")
+        if current_version == "0.3.0":
+            source = scratch / "packed-reading.blyx"
+            source.write_bytes(current["examples/packed-reading.blyx"])
+            source.chmod(0o444)
+            run(compiler, "build", "/scratch/packed-reading.blyx", "-o", "/scratch/packed")
+            run("/scratch/packed", expected=b"ready: true\nchannel: 10\nreading: 300\nready after toggle: false\n")
         report["final_inventory"] = inventory(root)
     print(json.dumps(report, indent=2))
 
