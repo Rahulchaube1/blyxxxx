@@ -1,0 +1,659 @@
+{
+  "websiteCommit": "5bee9a3c05de35f92d8b00e9586b3ed4369ef1ba",
+  "platform": "Windows x86_64",
+  "nest": "0.1.0",
+  "compiler": "blyxc 0.2.3",
+  "passed": 65,
+  "examples": [
+    {
+      "page": "https://www.blyx-lang.space/packages/albatross",
+      "package": "albatross",
+      "version": "0.2.2",
+      "packageSha256": "ff49072e1f789f93b97000bae12823367dbd3af96f86d96fbc774fc9d5da5612",
+      "programSha256": "c0996dc0d8aa1cccd2571a0dd086528a3dc5e5fe48512cf3504d73f1c5205686",
+      "expected": "8\n11\n8\n3",
+      "stdout": "8\n11\n8\n3\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/avocet",
+      "package": "avocet",
+      "version": "0.1.1",
+      "packageSha256": "30852de5b9587bbf95ff8defffa6b4bc2c20435aa2ad9aba02d10123d2e0dd2b",
+      "programSha256": "574ed6729da7032538a2eeadb3a1ad68f7cd1b31a988ec7cb0ad771adbf37eba",
+      "expected": "3\n0\n8\n11",
+      "stdout": "3\n0\n8\n11\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/backtest",
+      "package": "backtest",
+      "version": "0.1.2",
+      "packageSha256": "c5ca83ea822297d7411a00e0abad0efb9a0beec3e129ac67c604e691b56eea9d",
+      "programSha256": "e80568f73e0140a762a7e77d7e3fb4266772fa15e9e09b9a24e3727e1e92a68b",
+      "expected": "4\n25\n30\n5",
+      "stdout": "4\n25\n30\n5\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/barnowl",
+      "package": "barnowl",
+      "version": "0.1.1",
+      "packageSha256": "88484e6833cc84f6cf59f7acf70c981ee50276e568fe83361ba0d876bff82a63",
+      "programSha256": "4bbad2291e026002058f862a79f5f2f752d5ead36337c35ef440969bd9c0d460",
+      "expected": "1\n1\n1\n2\n0",
+      "stdout": "1\n1\n1\n2\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/bittern",
+      "package": "bittern",
+      "version": "0.1.1",
+      "packageSha256": "925fae54e2e4e14da0860524d78536b70664eba0896b3655dad605d1b4adc0f9",
+      "programSha256": "34ffbc39911d98e1391d44507d23af72f815cf070ab42477ff4806e02d301f50",
+      "expected": "1\n5\n1\n0",
+      "stdout": "1\n5\n1\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/blackbird",
+      "package": "blackbird",
+      "version": "0.1.1",
+      "packageSha256": "3f1fc58fb7d90f80768f4fa4a78db803179efcb9d4991a423f09cf9fe3a0df5b",
+      "programSha256": "7dedbc629c349a80d2574c1a30d47c2535c29d7b321ca65a7417e69e5b519677",
+      "expected": "2\n11000\n0",
+      "stdout": "2\n11000\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/blyxtorch",
+      "package": "blyxtorch",
+      "version": "0.5.2",
+      "packageSha256": "c43b443b425d8621c80f00685e4720b64433470e3c5cd9ab445c76333401a63e",
+      "programSha256": "fedeb73a282705aabfef3c1b10021e0429d6b614898f469129a7a44ffac53726",
+      "expected": "9\n-12\n0",
+      "stdout": "9\n-12\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/bowerbird",
+      "package": "bowerbird",
+      "version": "0.1.1",
+      "packageSha256": "f226f33503be3b90c8aab61697dda4d90451e9353f9d561f2f37dbcdacdbfe98",
+      "programSha256": "c117f64910627c91fa20cf1c89ddab0232a070d85331c3a1c96985b6f4105ed2",
+      "expected": "1\n1\n1\n1",
+      "stdout": "1\n1\n1\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/bulbul",
+      "package": "bulbul",
+      "version": "0.1.1",
+      "packageSha256": "42172d6ae0cf69de043cf340c52121c8ff54d4137b6866d6f7bfeabe5dad3437",
+      "programSha256": "b31e74338ae8a891485aae898898ebcd0f0f7ded06c3f5903767dd1ac81bf190",
+      "expected": "0\n1\n1\n2",
+      "stdout": "0\n1\n1\n2\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/bunting",
+      "package": "bunting",
+      "version": "0.1.1",
+      "packageSha256": "ba718d4d7b4178dbbbbb59fecb10fc2ddb02471d2b9f2316af563a2d8c052dab",
+      "programSha256": "da4269c827d0aa433b0bf7b0691b7101af70eafdbd9ceb05dd1b45f4cd0f5c75",
+      "expected": "2\n2\n2",
+      "stdout": "2\n2\n2\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/chaffinch",
+      "package": "chaffinch",
+      "version": "0.2.2",
+      "packageSha256": "e2163c929ec6501bf642e40420653b3abd6b8ff19a7fd0ba35d744a3c03c9842",
+      "programSha256": "bdef70f6060284e54f6e7fee7fa38755be9958e22e978846b7dd52657a1fc937",
+      "expected": "1\n1\n2\n1",
+      "stdout": "1\n1\n2\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/conformal",
+      "package": "conformal",
+      "version": "0.1.1",
+      "packageSha256": "bb59e9ad7383b258dd834c5caa820e917df750836a83d73801c2f34df25c32e2",
+      "programSha256": "90d21b7b8422ab76c1469f4bf896b387594a3fb8b07bb9c6c44893fdb109558a",
+      "expected": "2\n18\n22",
+      "stdout": "2\n18\n22\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/cormorant",
+      "package": "cormorant",
+      "version": "0.1.1",
+      "packageSha256": "b3a40faf7e6d516d60a7eae9b2f1f2e4e455a3690446b89652328b52c001bdd6",
+      "programSha256": "522cd19b1dc4e84a90d2393f3b3fdd3eca25d8f5e535c306ec526a58629340fd",
+      "expected": "32\n2\n1",
+      "stdout": "32\n2\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/curlew",
+      "package": "curlew",
+      "version": "0.1.1",
+      "packageSha256": "942080b1793d2a49bbd747870188ef099f70e5f6658dfba9d6f2319f7aa325cc",
+      "programSha256": "d5c06eecec8519967c08ea36c56d481a4f77f9822f537f64db9ac127e4d859aa",
+      "expected": "-1\n0\n2\n1\n8",
+      "stdout": "-1\n0\n2\n1\n8\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/dipper",
+      "package": "dipper",
+      "version": "0.1.1",
+      "packageSha256": "207268d85013766fe9b320a2af88f24e7d6ae47f76ca3c24a9a6115617245fa5",
+      "programSha256": "b8c2d9d2b25caf6023ad66fa6f17fd149fdf22411935f90f01755d04079424fa",
+      "expected": "1\n2\n0",
+      "stdout": "1\n2\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/dunlin",
+      "package": "dunlin",
+      "version": "0.1.1",
+      "packageSha256": "f6501ffb1bd42ae3df15c6c88f686453fb123a692f319857bf8946d25075f6ca",
+      "programSha256": "db6fcfb4c7b22d76aa63881dc4cdb317590f740e4910aa6617788ee60f40d389",
+      "expected": "0\n1\n2\n1",
+      "stdout": "0\n1\n2\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/egret",
+      "package": "egret",
+      "version": "0.1.1",
+      "packageSha256": "197160b3bcd15117665ec401b666c385adb12bcac33d4419b5e92871023664a0",
+      "programSha256": "05028fa88e430388089c370e72bffcd7de1a8eacf79de13fc5f8025c36a2f0d7",
+      "expected": "4\n2\n0\n0.5\n2",
+      "stdout": "4\n2\n0\n0.5\n2\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/fantail",
+      "package": "fantail",
+      "version": "0.1.1",
+      "packageSha256": "b63942c365c82bdf08ee406b8d11b66e5eabf35bf2137cd9b1eb7c85e598e309",
+      "programSha256": "98fa539368c10daf4b33474589f380afd8df56aa2758d2da89cb22b92154fc12",
+      "expected": "0\n15\n1\n5",
+      "stdout": "0\n15\n1\n5\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/flamingo",
+      "package": "flamingo",
+      "version": "0.1.1",
+      "packageSha256": "15bf4dc3eee17aa5327f38f9d5d80106df6c774e8064b45f508c9d14794173a4",
+      "programSha256": "1fdb500bacb24e3fbe71ebd10e971c683aebda15a0503d518131d2f175a768e2",
+      "expected": "0\n15\n5\n4",
+      "stdout": "0\n15\n5\n4\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/fulmar",
+      "package": "fulmar",
+      "version": "0.1.1",
+      "packageSha256": "4c733422dcf3326be4d5ec13e42365c66201bc2297cf9a46c10649d2274ed2d4",
+      "programSha256": "b5924ec75e3f7c59b2cf72583fcce39297d5b5149887d352e78f3911c37a7eda",
+      "expected": "5\n1\n2\n7",
+      "stdout": "5\n1\n2\n7\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/grebe",
+      "package": "grebe",
+      "version": "0.1.1",
+      "packageSha256": "ba276653866c22a7bc447ff6fd1986123e120f140de39939985d2ecab673fb29",
+      "programSha256": "1698e97f1cd044aac5a5442c093cabe2ebef2422537e5eacd59a16ee3caf23de",
+      "expected": "1\n3\n30\n1",
+      "stdout": "1\n3\n30\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/harrier",
+      "package": "harrier",
+      "version": "0.1.1",
+      "packageSha256": "66a03fd776d905d93dad1fd66f681dae3acfb1f8f42e2b323280eb63442657f2",
+      "programSha256": "5428c05aac5073f6c6366909727d70b86136d76cc90c08755c7a058e8cee291c",
+      "expected": "1\n1\n1\n8",
+      "stdout": "1\n1\n1\n8\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/heron",
+      "package": "heron",
+      "version": "0.1.1",
+      "packageSha256": "9860ba9de2c7c75a438ae19ad42c9b4a5510c63317c5d27d3eaeb7627543d408",
+      "programSha256": "a01cc9d610cef3f498fc02d5d345d0f619f7aacc7e9eb4c13d2489860f84971f",
+      "expected": "2\n1\nlate",
+      "stdout": "2\n1\nlate\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/hoopoe",
+      "package": "hoopoe",
+      "version": "0.1.1",
+      "packageSha256": "e16c75b9febd687e9162788843019dab47be723a922e969d4c890e8466742ad5",
+      "programSha256": "8575d9a81a62b674c8424fcd947cf6e6b8571fb4c9dac54e8d37d909d9b51932",
+      "expected": "100\n50\n300\n15000\n0",
+      "stdout": "100\n50\n300\n15000\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/ibis",
+      "package": "ibis",
+      "version": "0.1.2",
+      "packageSha256": "32d66a0795872f1b4b7c16aa37bc32a2438cd4a18c5cb2c13df3443b5bed113f",
+      "programSha256": "de6555e20e0b182f06dd81a5a661ec3d1c897e69113c368e2180a8739cfecca9",
+      "expected": "300\n300\n0\n25",
+      "stdout": "300\n300\n0\n25\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/jacana",
+      "package": "jacana",
+      "version": "0.1.2",
+      "packageSha256": "b3cba298c13baf2e73abd87e4d8e045103ced8a0a2887a2c30dfe3a47acd933f",
+      "programSha256": "d461b32723fc9994ab08cfca413547a67437eed743442b0fe4d3dca5b7ed582c",
+      "expected": "0.75\n0.5\n-0.25\n8",
+      "stdout": "0.75\n0.5\n-0.25\n8\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/kestrel",
+      "package": "kestrel",
+      "version": "0.1.1",
+      "packageSha256": "d51458376e127c84598cc1973631c182d815c90b67bd4a563bb78882bba698ae",
+      "programSha256": "7c44e27d394609648225c77d09b7abc799bc2341d6f6dba885b667703fffa225",
+      "expected": "3\n5\n20\n0.5",
+      "stdout": "3\n5\n20\n0.5\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/kinglet",
+      "package": "kinglet",
+      "version": "0.2.1",
+      "packageSha256": "1a6c3714500e0a882e809aaab77e962635fe2e5be857e2aac0240ef9c0703021",
+      "programSha256": "690240a543cde08b4eaf8f1d53d90cfd42bd707bc48bc47122fbe00c80681ab5",
+      "expected": "206\n90\n10\n100",
+      "stdout": "206\n90\n10\n100\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/lapwing",
+      "package": "lapwing",
+      "version": "0.1.1",
+      "packageSha256": "c22fe1fb3859fa136669d5825ad4984ccb20781437a679099864f2db4d2a8112",
+      "programSha256": "4a7001456067dcee018384a58991751c2b7f50349168bd45fb876bb8cc327a2b",
+      "expected": "2\n3\n7\n10",
+      "stdout": "2\n3\n7\n10\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/linearfit",
+      "package": "linearfit",
+      "version": "0.2.2",
+      "packageSha256": "6a00dfe8db72fd576af9de6cc3e5932423be1e38b68fb9e9c0cfccdb367b503a",
+      "programSha256": "1e88af6fc7a789022601cca505610ad35d7c2c1b12682e6b687047a15d783460",
+      "expected": "2\n11",
+      "stdout": "2\n11\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/linnet",
+      "package": "linnet",
+      "version": "0.1.2",
+      "packageSha256": "8bd3a8bc0e3396cb9ab28dae5402b77214b81bfdca8d20caabe70464294f6b76",
+      "programSha256": "7a43266e48f96d2e103ebd4c93d3a280b4eb7c76bf4c25413ffb4fc77ad2538b",
+      "expected": "10\n70\n2\n40",
+      "stdout": "10\n70\n2\n40\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/magpie",
+      "package": "magpie",
+      "version": "0.1.1",
+      "packageSha256": "b88cc99b4d2e85e29bdac196924e8181691cd083c1e016e896913c232a829086",
+      "programSha256": "ee40d434ac6aab989edaf689bc562ea2b35295e54b2aec207ac2d4a2af3944f6",
+      "expected": "8\n2\n3\n1",
+      "stdout": "8\n2\n3\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/martin",
+      "package": "martin",
+      "version": "0.1.1",
+      "packageSha256": "ab719bc8803764adbc3e5a2f54156f7c03abc45cffc981c83638408298a1ce30",
+      "programSha256": "8beecd9ecdbd71cb9197ec583a1e8558bdc83fa722532def643af8d8a1365b8c",
+      "expected": "1\n40\n2",
+      "stdout": "1\n40\n2\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/merganser",
+      "package": "merganser",
+      "version": "0.1.1",
+      "packageSha256": "4f6e880ef899977abc48329adf0cc040a04ed7ddc409c0915e8539006e4ecc50",
+      "programSha256": "4fc2de516d365dae18f6104ac348a4065d9ba96f65101a167477b3449d1ecd13",
+      "expected": "0.25\n0\n2\n2\n1",
+      "stdout": "0.25\n0\n2\n2\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/modelgate",
+      "package": "modelgate",
+      "version": "0.1.3",
+      "packageSha256": "5dee35ef7c10952381300890fe48d5a7588081a4481945842f5d624587b6290c",
+      "programSha256": "6c16a263ecca201f55edd0a02a10a5ffaeaa90c47b37881f4209357897294477",
+      "expected": "0.25\n1.25\nfalse",
+      "stdout": "0.25\n1.25\nfalse\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/nightingale",
+      "package": "nightingale",
+      "version": "0.1.1",
+      "packageSha256": "5b312023d8fe31a596eb47da50ea9e60ef7638d6189d23774d62c194daa404d9",
+      "programSha256": "1e561f60a0617b8391fba52581e3ce9240e6b6506b6cb76f857a04fe256e3fd8",
+      "expected": "10\n30\n4\n0",
+      "stdout": "10\n30\n4\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/nuthatch",
+      "package": "nuthatch",
+      "version": "0.1.1",
+      "packageSha256": "544eb21415889145e33aa5aecf561a07251b8e0ea311c212e756a86114858148",
+      "programSha256": "7f4e5679082e86affd43762411d02c89bc5fa54b08e9affa8b214a53021eeabd",
+      "expected": "4\n2\n4\n4",
+      "stdout": "4\n2\n4\n4\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/oriole",
+      "package": "oriole",
+      "version": "0.1.1",
+      "packageSha256": "5eee1733cc182607919e3a6d7cd9214793b9ed7b4605c0c045fc345e2bd175f5",
+      "programSha256": "191ff681c301a333fa1394a7e0f42b02a3206f69c51e2ff30ff15e6a9769f787",
+      "expected": "1\n1\n0\n8",
+      "stdout": "1\n1\n0\n8\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/osprey",
+      "package": "osprey",
+      "version": "0.1.1",
+      "packageSha256": "301028fc30444ceb1eb262502bc69f0f8bafb7f0b86cb33369519b945f0c478c",
+      "programSha256": "e83b95b780b0589fbea840caabf94d00b4a8e5eba944b029f180330fca5990d9",
+      "expected": "0.5\n1\n4",
+      "stdout": "0.5\n1\n4\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/pelican",
+      "package": "pelican",
+      "version": "0.1.1",
+      "packageSha256": "575a81bde638ffea83e665e53e266087b1a49935b45b9a5429e78cb845b1a361",
+      "programSha256": "d1a3fa4b9692c4705f0437a61636095186482b1210b0bccdb5cce9e7a3ef3b53",
+      "expected": "24\n2\n10\n1",
+      "stdout": "24\n2\n10\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/petrel",
+      "package": "petrel",
+      "version": "0.1.1",
+      "packageSha256": "b0bba72493dac8acece24b0869dcd0daa50901eeafa08d2c12050216014497c1",
+      "programSha256": "36e32bbd42b5c822c11b11d959cfbc791d4b0ad03f01ccf4b05a8121ea5bc281",
+      "expected": "0\n4\n1\n2",
+      "stdout": "0\n4\n1\n2\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/pintail",
+      "package": "pintail",
+      "version": "0.1.1",
+      "packageSha256": "88b9845d61aa192f9c8fdce2a21ef783564bb79fb305a69abd8742165cb8f21b",
+      "programSha256": "7e5204fbeb746fa8589aa51c46b934eb010657466ac52bdd53758c51c8e43134",
+      "expected": "0\n0.25\n0.25\n0.125",
+      "stdout": "0\n0.25\n0.25\n0.125\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/pipit",
+      "package": "pipit",
+      "version": "0.1.1",
+      "packageSha256": "feb2dd36fe2201f39de592111b96335f31da2707e6842f16f6cdc594f8c5b01a",
+      "programSha256": "6967e8fe9895fb88f4d8d7c45afd98d5c06d8a0eba572f4e126dfed9822dde8b",
+      "expected": "3\n2\n1\n3",
+      "stdout": "3\n2\n1\n3\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/plover",
+      "package": "plover",
+      "version": "0.1.1",
+      "packageSha256": "e294db7567a2c2a98b95a56d0b044037cc371e96f2514db76bf35f29f16bf942",
+      "programSha256": "2c3b07f7dd500eebb67778030f1cbbae3f33e7ab486ff52a6176727326e2d6f1",
+      "expected": "1\n4\n2\n5",
+      "stdout": "1\n4\n2\n5\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/quail",
+      "package": "quail",
+      "version": "0.1.1",
+      "packageSha256": "36ecbce64a24dcb0461b4900c3c9f4616b4449ed32803a350f5653da5680ffcf",
+      "programSha256": "c81e4ad5b6aa0cc7256e52d45e1894925038e2a096337e7b6177ab78ad51ea43",
+      "expected": "1\n0.75\n0.25",
+      "stdout": "1\n0.75\n0.25\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/raven",
+      "package": "raven",
+      "version": "0.1.1",
+      "packageSha256": "6fda3c45bf03c12ad4ca6234f93f2812e3401beb3fbd4299be32b8534dc38c2b",
+      "programSha256": "6a8f375115f7fae0967c84b9111312ad5e9022a6f2d9c826cbb6e6083315037f",
+      "expected": "2\n0\n3\n1",
+      "stdout": "2\n0\n3\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/redstart",
+      "package": "redstart",
+      "version": "0.1.1",
+      "packageSha256": "c6080b6dcf950a7a4294e408bd3f52a46af68088ed6f01650b4888322f98d553",
+      "programSha256": "2a91bdc035329055cc4c3b35f92c56f8c8611e46cf2fe93d18e23a864fc73247",
+      "expected": "0.5\n0.05\n2\n2",
+      "stdout": "0.5\n0.05\n2\n2\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/residualwatch",
+      "package": "residualwatch",
+      "version": "0.1.1",
+      "packageSha256": "875689bc4dd79e8fe41dfee0abd9a29783d19e76bd3256b2fc4df49954e4a98b",
+      "programSha256": "18302d278f5d2e4fdd6160aae19f4c8f3e7ee4dd0fe56158d6fbcc6b78b1d315",
+      "expected": "1\n0\n1",
+      "stdout": "1\n0\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/robin",
+      "package": "robin",
+      "version": "0.1.1",
+      "packageSha256": "3c41e7c25897f3d1053c13f3483582b24a23a2ab2e571a1d00525005ea3d5d33",
+      "programSha256": "45cf39094fdc87e79b8ededdadc670f07271d9bc92f73ef4a85b999a67468654",
+      "expected": "719163\n3\n1\n31",
+      "stdout": "719163\n3\n1\n31\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/sanderling",
+      "package": "sanderling",
+      "version": "0.1.1",
+      "packageSha256": "89a700679009f9ce06e6845fbd116367e191187051429c755c0d5806095e3a64",
+      "programSha256": "e2e65f3365e7548a7599ba663bcd3c5013b5aad4c80b1b7069279e1fa62e6418",
+      "expected": "1\n13\n3",
+      "stdout": "1\n13\n3\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/sandpiper",
+      "package": "sandpiper",
+      "version": "0.1.1",
+      "packageSha256": "4ddc8ff3334fb6daef400355cb3ef33fd923c0b9e4737b87173b914669fe9621",
+      "programSha256": "96c2bae369fce0fdf3c251d0d1937720e7753180f6456d8fde41ece349717396",
+      "expected": "0\n3\n4",
+      "stdout": "0\n3\n4\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/shrike",
+      "package": "shrike",
+      "version": "0.1.1",
+      "packageSha256": "104d6e7a106adb2f0f08189562453bad7cd25f158004a723455915c6b18e10cb",
+      "programSha256": "fc2c324c22efeaef542c0bd860a3de6f55f0f99cd301745c9b775994e5874c0d",
+      "expected": "17\n83",
+      "stdout": "17\n83\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/siskin",
+      "package": "siskin",
+      "version": "0.1.1",
+      "packageSha256": "7aec0b354fa7c4d7d5da6fc05ffb9f652335c75fdfbcb1a756ce63afea67fb22",
+      "programSha256": "c5d3dfb72814656e78f6297ec258b71e3e7aeda536fb55b2297184e57ce0dda4",
+      "expected": "25\n-5\n0\n2\n15",
+      "stdout": "25\n-5\n0\n2\n15\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/skimmer",
+      "package": "skimmer",
+      "version": "0.1.1",
+      "packageSha256": "5897d6cd6026032781392f757663e596142c73a3e2086d996b667f26ff086b0d",
+      "programSha256": "3c7854d1d7226fe9ae0856daffcd12ca42e4578730ec999abcb56d5487720ba2",
+      "expected": "1\n0.5\n0.5\n1",
+      "stdout": "1\n0.5\n0.5\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/spoonbill",
+      "package": "spoonbill",
+      "version": "0.1.1",
+      "packageSha256": "4a16876c207ee051c1387dd3522f414a799b33d90d181b37312dff8ab1760c0c",
+      "programSha256": "56ee5420cee4af3d912ca3cd55048f429c0255708d6f7a2c3d1e7349a0fad183",
+      "expected": "0\n1\n1\n2",
+      "stdout": "0\n1\n1\n2\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/starling",
+      "package": "starling",
+      "version": "0.1.1",
+      "packageSha256": "6a330c92e2a5b176cc188ebf77edff2c57881ac226ba20b07e3706430f36b2a2",
+      "programSha256": "d6c9b828c7112e067e3b9eb33b61cd0b6701938131de877ba92e0767c86608bf",
+      "expected": "7\n2\n2\n1",
+      "stdout": "7\n2\n2\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/swallow",
+      "package": "swallow",
+      "version": "0.1.1",
+      "packageSha256": "9d6a652f87e0a1c3c987581248c5f013099830beb5c803d9126109feefa590ac",
+      "programSha256": "06edbcd5a065907db70d8d1c6d4ed9d9ef27b35e749836307de37d6d57009873",
+      "expected": "1\n12976260\n1\n0",
+      "stdout": "1\n12976260\n1\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/swiftlet",
+      "package": "swiftlet",
+      "version": "0.1.1",
+      "packageSha256": "8c998d72cd394b6017e1845cb60968cf9fa3a93b5c03d7d41349b3fdd4fd5e45",
+      "programSha256": "e03177088c0dcd046288e03f20d5f60a568675f825fb5c6c0235fd1e66a6136f",
+      "expected": "200\n405\n404",
+      "stdout": "200\n405\n404\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/tanager",
+      "package": "tanager",
+      "version": "0.1.1",
+      "packageSha256": "f8f802d6d84af6e8a323d07a659d951279373b87cd857763db0da57f6eecae13",
+      "programSha256": "008335e95de678a88c2c13763f70103f4e059ea1518d16a2b82d3ec732aeec02",
+      "expected": "3\n1\n1\n1\n0",
+      "stdout": "3\n1\n1\n1\n0\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/towhee",
+      "package": "towhee",
+      "version": "0.1.1",
+      "packageSha256": "dca3a446608c900b51d314220a6cd69772ad346a5eff891d31cae0201165a0cf",
+      "programSha256": "22b92e4f6e8348c677a58afcf382130a53116d319f3a5ce4ea7e1ade1cec8ad6",
+      "expected": "0\n1\n1\n1",
+      "stdout": "0\n1\n1\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/turnstone",
+      "package": "turnstone",
+      "version": "0.1.1",
+      "packageSha256": "cc52eee93410b557392c4b41ea36048ab7d72768e9fe2513474eb2f6cd993b89",
+      "programSha256": "6f15681528bb0b3bfb075d2361788be1798ccdbf3844b2dc05663dce01557953",
+      "expected": "8\n2\n1\n1",
+      "stdout": "8\n2\n1\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/warbler",
+      "package": "warbler",
+      "version": "0.1.2",
+      "packageSha256": "008116a4f86bbef0a3f07e8fb983150afd63e21a94ee5de345a68abfb133aea9",
+      "programSha256": "92eb5cc6eea554f8019e5625a8825f48894e23e51fe2ff0a63bf20cecd190c34",
+      "expected": "1\n0.5\n2\n1",
+      "stdout": "1\n0.5\n2\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/waxwing",
+      "package": "waxwing",
+      "version": "0.1.1",
+      "packageSha256": "42251d2bfd978f7b0f310be548de5828189c4c0ea47320bfe56941c35e995dec",
+      "programSha256": "ccc689261368544b6d1aec8ade8d6c176646af2b062f7a940e80378b60fc6753",
+      "expected": "0\n2\n17\n1",
+      "stdout": "0\n2\n17\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/weaver",
+      "package": "weaver",
+      "version": "0.1.1",
+      "packageSha256": "637e03d759bcbe529507f085e59c478923343c470355ce8fdbdd73f776cac47f",
+      "programSha256": "0ad81123be7589bf083d2b28457def7ab7038ef26f2f67877a42e735698e8bee",
+      "expected": "3\n112\n1",
+      "stdout": "3\n112\n1\n",
+      "exitCode": 0
+    },
+    {
+      "page": "https://www.blyx-lang.space/packages/wren",
+      "package": "wren",
+      "version": "0.1.1",
+      "packageSha256": "d6d778d89cedacfdc1cd1ff8c16474198b37116baf9f33d00e2c269a570f650f",
+      "programSha256": "476669a4050e799741e61890c279a63f0e9c3bf5bb932af18933f4a6949e4eb2",
+      "expected": "3\n1\n1\n1",
+      "stdout": "3\n1\n1\n1\n",
+      "exitCode": 0
+    }
+  ]
+}

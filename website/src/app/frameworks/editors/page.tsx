@@ -14,7 +14,7 @@ export default function FrameworkEditors() {
         <header className="page-head"><a className="crumb" href="/frameworks">← Blyx frameworks</a>
             <h1>Framework editors</h1>
             <p>Download a framework’s VSIX and choose <strong>Extensions: Install from VSIX</strong> in your editor. Select the framework name for its Blyx source and Nest installation command.</p>
-            <p>Store columns show the versions observed during this release. A verified store download matched the release checksum. Pending means the release check found no public listing. Choose <strong>Check stores now</strong> on a framework to look up its current versions.</p>
+            <p>Store columns show the versions observed during this release. Pending means the release check found no public listing. Choose <strong>Check stores now</strong> for the versions available today. When a store serves this release, the site downloads its VSIX and compares its size and SHA-256 checksum with the GitHub release. A match appears as <strong>verified</strong>.</p>
             <div className="actions"><a href="/downloads/framework-editors-2026.12.json">Download versions and SHA-256 digests (JSON)</a><a href="/vscode">Language and compiler extensions</a></div>
         </header><FrameworkEditorTable rows={rows} />
         <section className="prose block" id="collections"><h2>Collection editors</h2>

@@ -4,14 +4,16 @@ import { useEffect, useState } from "react";
 import type { FrameworkEditor, StoreListing } from "@/lib/framework-editors";
 
 type Row = FrameworkEditor & { slug: string; title: string };
-type StoreVersion = { available: boolean; version: string | null };
+type StoreVersion = { available: boolean; version: string | null; integrity: "verified" | "different" | "unavailable" | null };
 type LiveVersions = { checkedAt: string; marketplace: StoreVersion; openVsx: StoreVersion };
 
 function Listing({ snapshot, live, url }: { snapshot: StoreListing; live?: StoreVersion; url: string }) {
     if (live && !live.available) return <span>Temporarily unavailable</span>;
     const version = live ? live.version : snapshot.version;
     if (!version) return <span>{live ? "No public listing" : "Pending"}</span>;
-    return <a href={snapshot.url ?? url}>{version}{snapshot.verified && snapshot.version === version ? " (verified)" : ""}</a>;
+    const proof = live ? live.integrity : (snapshot.verified ? "verified" : null);
+    const notes = { verified: " (verified)", different: " (checksum differs)", unavailable: " (download unavailable)" };
+    return <a href={snapshot.url ?? url}>{version}{proof && notes[proof]}</a>;
 }
 
 function EditorRow({ row, ready }: { row: Row; ready: boolean }) {

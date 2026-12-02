@@ -7,6 +7,7 @@ export type FrameworkEditor = {
     packageVersion: string;
     vsix: string;
     sha256: string;
+    bytes: number;
     marketplace: StoreListing;
     openVsx: StoreListing;
 };

@@ -1,0 +1,26 @@
+[
+  {
+    "platform": "win32-x64",
+    "vsixSHA256": "b89f64af6dc1d39ab40d9ae41ae9d15dcf3e4a3d3008f0645b6f843a7b97881f",
+    "source": "https://www.blyx-lang.space/articles/packed-readings/packed-reading.blyx",
+    "registry": "https://open-vsx.org/api/RahulChaube/blyx-direct/win32-x64/0.3.0",
+    "output": [
+      "ready: true",
+      "channel: 10",
+      "reading: 300",
+      "ready after toggle: false"
+    ]
+  },
+  {
+    "platform": "linux-x64",
+    "vsixSHA256": "2cfe077ef87bbd12e063a02a2cf22ea85b2a43532c9446d41d4f7db75b831460",
+    "source": "https://www.blyx-lang.space/articles/packed-readings/packed-reading.blyx",
+    "registry": "https://open-vsx.org/api/RahulChaube/blyx-direct/linux-x64/0.3.0",
+    "output": [
+      "ready: true",
+      "channel: 10",
+      "reading: 300",
+      "ready after toggle: false"
+    ]
+  }
+]
