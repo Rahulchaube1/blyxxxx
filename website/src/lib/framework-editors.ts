@@ -12,3 +12,8 @@ export type FrameworkEditor = {
 };
 
 export const frameworkEditors: Record<string, FrameworkEditor> = releases;
+
+const collectionDownloads = "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12/";
+export const flightdeckEditor = collectionDownloads + "blyx-flightdeck-0.1.2.vsix";
+export const workbenchEditor = collectionDownloads + "blyx-workbench-0.1.1.vsix";
+export const collectionChecksums = collectionDownloads + "SHA256SUMS";

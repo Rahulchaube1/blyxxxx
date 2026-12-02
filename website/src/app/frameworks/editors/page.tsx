@@ -1,5 +1,5 @@
 import FrameworkEditorTable from "@/components/FrameworkEditorTable";
-import { frameworkEditors } from "@/lib/framework-editors";
+import { collectionChecksums, flightdeckEditor, frameworkEditors, workbenchEditor } from "@/lib/framework-editors";
 import { packageDirectory } from "@/lib/package-directory";
 import { pageMetadata } from "@/lib/metadata";
 import { website } from "@/lib/site";
@@ -16,5 +16,10 @@ export default function FrameworkEditors() {
             <p>Download a framework’s VSIX and choose <strong>Extensions: Install from VSIX</strong> in your editor. Select the framework name for its Blyx source and Nest installation command.</p>
             <p>Store columns show the versions observed during this release. A verified store download matched the release checksum. Pending means the release check found no public listing. Choose <strong>Check stores now</strong> on a framework to look up its current versions.</p>
             <div className="actions"><a href="/downloads/framework-editors-2026.12.json">Download versions and SHA-256 digests (JSON)</a><a href="/vscode">Language and compiler extensions</a></div>
-        </header><FrameworkEditorTable rows={rows} /></main>;
+        </header><FrameworkEditorTable rows={rows} />
+        <section className="prose block" id="collections"><h2>Collection editors</h2>
+            <p>Flightdeck lets you browse 50 training workflows. Workbench includes the install commands for 100 frameworks and 100 libraries. Each collection is available as a single VSIX.</p>
+            <div className="actions"><a href={flightdeckEditor}>Download Flightdeck 0.1.2</a><a href={workbenchEditor}>Download Workbench 0.1.1</a>
+                <a href={collectionChecksums}>Release checksums</a></div>
+        </section></main>;
 }
