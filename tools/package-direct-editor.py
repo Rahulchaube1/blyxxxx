@@ -62,12 +62,12 @@ def write_file(stage, name, data):
 def prepare(stage, archive, executable, version):
     files = read_members(archive, [
         executable, "compiler.blyx", "LICENSE-MIT", "LICENSE-APACHE",
-        "examples/annotated_readings.blyx",
+        "examples/annotated_readings.blyx", "examples/packed-reading.blyx",
     ])
     version_string = f"blyxc direct {version}".encode()
     if version_string + b'"' not in files["compiler.blyx"] or version_string not in files[executable]:
         raise ValueError("Compiler release version differs from editor version")
-    for name in ("package.json", "README.md", "walkthrough.md", "tasks.json"):
+    for name in ("package.json", "README.md", "CHANGELOG.md", "walkthrough.md", "tasks.json"):
         shutil.copyfile(EDITOR / name, stage / name)
     shutil.copyfile(ROOT / "editors/code/blyx.png", stage / "blyx.png")
     shutil.copyfile(ROOT / "editors/code/LICENSE", stage / "LICENSE")
@@ -76,6 +76,7 @@ def prepare(stage, archive, executable, version):
     write_file(stage, f"bin/{executable}", files[executable])
     (stage / "bin" / executable).chmod(0o755)
     write_file(stage, "starter/reading.blyx", files["examples/annotated_readings.blyx"])
+    write_file(stage, "starter/packed-reading.blyx", files["examples/packed-reading.blyx"])
     tasks = (stage / "tasks.json").read_text(encoding="utf-8")
     write_file(stage, "starter/.vscode/tasks.json", tasks.encode())
     snippet = {

@@ -21,9 +21,9 @@ def command(args, *, expected=0, env=None, cwd=None):
     return run.stdout.decode("utf-8").strip()
 
 
-def native_checks(compiler, starter, workspace):
+def native_checks(compiler, starter, packed_starter, workspace, version):
     clean = {**os.environ, "PATH": ""}
-    assert command([compiler, "--version"], env=clean) == "blyxc direct 0.2.0"
+    assert command([compiler, "--version"], env=clean) == "blyxc direct " + version
     source = workspace / "input with spaces.blyx"
     shutil.copyfile(starter, source)
     output = workspace / ("native result.exe" if os.name == "nt" else "native result")
@@ -35,6 +35,12 @@ def native_checks(compiler, starter, workspace):
     assert output.read_bytes() == original
     source.write_text("fn main() { println!(unknown); }\n", encoding="utf-8")
     command([compiler, "check", source], env=clean, expected=1)
+    packed_output = workspace / ("decoded.exe" if os.name == "nt" else "decoded")
+    command([compiler, "check", packed_starter], env=clean)
+    command([compiler, "build", packed_starter, "-o", packed_output], env=clean)
+    assert command([packed_output], env=clean).splitlines() == [
+        "ready: true", "channel: 10", "reading: 300", "ready after toggle: false",
+    ]
 
 
 def desktop_checks(cli, vsix, package, workspace, temp):
@@ -43,10 +49,12 @@ def desktop_checks(cli, vsix, package, workspace, temp):
     common = [str(cli), "--user-data-dir", str(profile), "--extensions-dir", str(extensions)]
     command([*common, "--install-extension", str(vsix), "--force"])
     installed = command([*common, "--list-extensions", "--show-versions"])
-    assert "rahulchaube.blyx-direct@0.2.0" in installed.lower(), installed
+    version = json.loads(package.read("extension/package.json"))["version"]
+    assert "rahulchaube.blyx-direct@" + version in installed.lower().splitlines(), installed
     extension_path, = extensions.glob("rahulchaube.blyx-direct-*")
     native_checks(extension_path / "bin" / ("blyxc.exe" if os.name == "nt" else "blyxc"),
-                  extension_path / "starter/reading.blyx", workspace)
+                  extension_path / "starter/reading.blyx", extension_path / "starter/packed-reading.blyx",
+                  workspace, version)
     shutil.copyfile(extension_path / "starter/reading.blyx", workspace / "reading.blyx")
     tasks = json.loads(package.read("extension/starter/.vscode/tasks.json"))
     tasks["inputs"] = [{"id": "blyxDirectOutput", "type": "command", "command": "blyx-test.outputName"}]
@@ -85,7 +93,10 @@ def main():
                 binary.chmod(member.external_attr >> 16 & 0o777)
             starter = root / "reading.blyx"
             starter.write_bytes(package.read("extension/starter/reading.blyx"))
-            native_checks(binary, starter, workspace)
+            packed_starter = root / "packed-reading.blyx"
+            packed_starter.write_bytes(package.read("extension/starter/packed-reading.blyx"))
+            version = json.loads(package.read("extension/package.json"))["version"]
+            native_checks(binary, starter, packed_starter, workspace, version)
     print("Passed native editor checks on", platform.system(), platform.machine())
 
 

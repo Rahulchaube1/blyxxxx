@@ -30,7 +30,7 @@ exports.run = async function () {
   const workspace = vscode.workspace.workspaceFolders[0].uri.fsPath;
   const extension = vscode.extensions.getExtension('RahulChaube.blyx-direct');
   assert.ok(extension, 'installed Blyx Direct extension');
-  assert.equal(extension.packageJSON.version, '0.2.0');
+  assert.ok(extension.packageJSON.version);
   assert.equal(vscode.workspace.isTrusted, true);
   const source = vscode.Uri.file(path.join(workspace, 'reading.blyx'));
   const basename = 'reading test build';
@@ -46,6 +46,7 @@ exports.run = async function () {
     });
     const originalTasks = JSON.parse(fs.readFileSync(path.join(extension.extensionPath, 'tasks.json'), 'utf8'));
     assert.deepEqual(JSON.parse(blank.getText()), originalTasks, 'snippet must preserve VS Code task variables');
+    assert.equal(await execute('Blyx Direct: Check bundled packed-reading example'), 0);
     await vscode.window.showTextDocument(source);
     assert.equal(await execute('Blyx Direct: Check active file'), 0);
     assert.equal(await execute('Blyx Direct: Build active file'), 0);
