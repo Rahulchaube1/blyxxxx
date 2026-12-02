@@ -1,0 +1,52 @@
+name: Publish checksummed Blyx editor releases
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Versioned editor release
+        type: choice
+        options: [direct-v0.3.0, framework-editors-2026.12]
+        required: true
+      registry:
+        description: Destination
+        type: choice
+        options: [both, marketplace, open-vsx]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blyx-checked-editor-publishing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Rahulchaube1/blyxxxx' && github.ref == 'refs/heads/blyx-main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        destination: ${{ fromJSON(inputs.registry == 'both' && '["marketplace","open-vsx"]' || format('["{0}"]', inputs.registry)) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Install the registry clients
+        run: npm install --prefix "$RUNNER_TEMP/editor-tools" --no-audit --no-fund @vscode/vsce@4.1.1 ovsx@1.4.0
+      - name: Publish to Microsoft
+        if: matrix.destination == 'marketplace'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+          RELEASE: ${{ inputs.release }}
+        run: python tools/publish-checked-editors.py "$RELEASE" marketplace "$RUNNER_TEMP/editor-tools/node_modules/.bin/vsce"
+      - name: Publish to Open VSX
+        if: matrix.destination == 'open-vsx'
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+          RELEASE: ${{ inputs.release }}
+        run: python tools/publish-checked-editors.py "$RELEASE" open-vsx "$RUNNER_TEMP/editor-tools/node_modules/.bin/ovsx"
