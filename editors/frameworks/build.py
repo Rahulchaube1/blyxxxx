@@ -76,11 +76,13 @@ def prior_files(row, cache):
 
 def package_sources(row, directory):
     slug, version = row["slug"], row["version"]
+    published = row.get("nestSourceTreeSha256", row["sourceTreeSha256"])
     if directory:
         folder = directory / slug
         if not folder.is_dir():
             raise ValueError(f"Missing installed package in {folder}")
         files = {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+        expected = {published, row["sourceTreeSha256"]}
     else:
         records = json.loads(get(NEST + f"api/v1/packages/{slug}.json"))["versions"]
         release, = [v for v in records if v["version"] == version and v["slug"] == slug]
@@ -88,7 +90,10 @@ def package_sources(row, directory):
         if sha(data) != release["sha256"]:
             raise ValueError(f"Registry checksum mismatch for {slug}")
         files = zip_files(data)
-    if tree_hash(files) != row["sourceTreeSha256"]:
+        expected = {published}
+    # The public Nest archive can include editor packaging and later project artwork.
+    # Both complete trees are pinned; a change to any file still fails validation.
+    if tree_hash(files) not in expected:
         raise ValueError(f"Installed package differs from the release catalog: {slug}@{version}")
     prefix = f"vendor/{slug}/"
     if not all(prefix+x in files for x in ("verify_install.blyx", "verification.blyx", row["module"] + ".blyx")):
@@ -172,7 +177,9 @@ def assemble(row, cache, directory):
     tasks = check_tasks(row)
     files["checks/tasks.json"] = encoded(tasks)
     files["checks/tasks-snippets.json"] = encoded(task_snippets(row, tasks))
-    files["checks/package.json"] = encoded({key: row[key] for key in ("slug", "module", "version", "sourceTreeSha256")})
+    provenance = {key: row[key] for key in ("slug", "module", "version")}
+    provenance["sourceTreeSha256"] = tree_hash(source)
+    files["checks/package.json"] = encoded(provenance)
     # Replace the older starter package as a unit; a removed module must not survive an upgrade.
     files = {name: val for name, val in files.items()
              if not name.startswith(f"starter/vendor/{row['slug']}/")}

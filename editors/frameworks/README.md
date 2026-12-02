@@ -12,7 +12,7 @@ Copy the extension’s `starter` directory to a writable location, open it as a 
 
 ## Build an edition
 
-`catalog.json` records each Nest slug, import module, release version, prior extension identity, checksum of its source project and its canonical editor input. The builder checks those pins before it calls Microsoft's VSIX packager. BlyxTorch's universal editor comes from its upstream release so users also receive its native trainers for Windows, Linux and macOS.
+`catalog.json` records each Nest slug, import module, release version, prior extension identity and the checksum of the starter in the published VSIX. The builder checks every file in the source project before calling Microsoft's VSIX packager. For packages whose Nest archive contains additional historical editor files or updated artwork, notices, licenses or documentation, the catalog also pins the complete Nest tree. A rebuild records the tree it used in `checks/package.json`. BlyxTorch's universal editor comes from its upstream release so users also receive its native trainers for Windows, Linux and macOS.
 
 With Python 3.10 or newer and `@vscode/vsce@4.1.1` installed, run these commands in the compiler repository. The first example produces a single Wren VSIX. Omitting the slug builds all 215 editions. An official archive-backed install can supply existing source projects via `--packages DIR`, arranged as `DIR/slug/main.blyx` and `DIR/slug/vendor/slug/`.
 
