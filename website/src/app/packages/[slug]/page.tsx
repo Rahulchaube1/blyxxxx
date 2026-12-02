@@ -37,7 +37,8 @@ export default async function Package({ params }: Props) {
     const edition = frameworkEditors[slug];
     const version = framework?.version ?? p.version;
     const packaged = condaSource({ slug, version, commit: framework?.commit ?? p.commit });
-    const clone = "git clone --depth 1 --branch v" + version + (slug === "modelgate" ? " --recurse-submodules" : "") + " " + p.repository + ".git vendor/" + slug;
+    const install = framework ? "nest add " + slug + "@" + version
+        : "git clone --depth 1 --branch v" + version + " " + p.repository + ".git vendor/" + slug;
     return (
         <main className="wrap">
             <StructuredData data={{
@@ -105,12 +106,13 @@ export default async function Package({ params }: Props) {
                         ) : (
                             <p>Extract the archive and run <code>{p.slug + "-demo.exe"}</code> on Windows or <code>{"./" + p.slug + "-demo"}</code> on Linux and macOS. Each archive includes the Blyx source and tests.</p>
                         )}
+                        <p>Native CLI version {p.workflow.binaryVersion}.</p>
                         <div className="actions">
                             {p.workflow.downloads.map((download) => <a href={download.url} key={download.platform}>{download.platform}</a>)}
                             <a href={p.workflow.checksums}>SHA-256 checksums</a>
                         </div>
                         <h3>Build from source</h3>
-                        <p>{p.releaseStudy ? "Install the pinned compiler with a Rust toolchain and a host linker, then rebuild the example." : "With Blyx " + catalog.compiler + ", Rust and a host linker installed, run these commands to edit and rebuild the example."}</p>
+                        <p>Use the <a href="/download">Blyx numerical CLI {catalog.compiler}</a> with a Rust toolchain and a host linker to build and run this project from its tagged source.</p>
                         <pre>{p.workflow.command}</pre>
                         <div className="actions">
                             <a href={p.workflow.source}>Read the project source</a>
@@ -176,7 +178,8 @@ export default async function Package({ params }: Props) {
                         <pre>{"./" + slug + " " + p.cli[0]}</pre>
                         <p>{p.cli[2]}</p>
                         <div className="actions">
-                            <a href={p.release}>Downloads and checksums</a>
+                            {p.native?.downloads.map((download) => <a key={download.platform} href={download.url}>{download.platform} · {version}</a>)}
+                            <a href={p.native?.checksums ?? p.release}>SHA-256 checksums</a>
                             <a href={"https://github.com/Rahulchaube1/homebrew-blyx/blob/main/Formula/" + slug + ".rb"}>Homebrew formula</a>
                         </div>
                         <pre>{"brew install rahulchaube1/blyx/" + slug}</pre>
@@ -198,8 +201,8 @@ export default async function Package({ params }: Props) {
                 )}
                 <section id="import">
                     <h2>Import into a Blyx project</h2>
-                    <p>Install Blyx {catalog.compiler}, Rust 1.85 or newer and a host linker. From the directory containing your entry file, clone this tagged release.</p>
-                    <pre>{clone}</pre>
+                    <p>Use the <a href="/download">Blyx numerical CLI {catalog.compiler}</a> with a Rust toolchain and a host linker. From the directory containing your entry file, {framework ? "install the tagged package with Nest." : "clone the tagged release."}</p>
+                    <pre>{install}</pre>
                     {p.collection && <p>You can also <a href={nestArchive(slug, version)}>download the {version} Nest project</a>. Extract the ZIP and open its <code>main.blyx</code> example.</p>}
                     <p>Save this as <code>main.blyx</code> beside <code>vendor</code> and run <code>blyxc native-run main.blyx</code>.</p>
                     <pre>{p.program}</pre>

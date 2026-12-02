@@ -27,7 +27,8 @@ export function GET() {
                 version: framework?.version ?? p.version,
                 commit: framework?.commit ?? p.commit,
                 repository: p.repository,
-                release: framework ? frameworkSource(framework) : p.release,
+                release: p.release,
+                ...(framework && { source: frameworkSource(framework) }),
                 module: p.module + ".blyx",
                 conda,
                 ...(conda && { sourceCollection: { archive: sourceCollectionArchive, directory: "share/blyx/" + p.slug } }),
@@ -44,8 +45,10 @@ export function GET() {
                 ...(p.workflow && {
                     project: { title: p.workflow.title, source: p.workflow.source, tutorial: "https://doc.blyx-lang.space/guide/" + p.guide },
                     downloads: p.workflow.downloads,
+                    binaryVersion: p.workflow.binaryVersion,
                     checksums: p.workflow.checksums,
                 }),
+                ...(p.native && { downloads: p.native.downloads, binaryVersion: p.version, checksums: p.native.checksums }),
                 ...(p.editor && { editor: { ...p.editor, ...(frameworkEditors[p.slug] && {
                     version: frameworkEditors[p.slug].version, vsix: frameworkEditors[p.slug].vsix,
                     sha256: frameworkEditors[p.slug].sha256,
