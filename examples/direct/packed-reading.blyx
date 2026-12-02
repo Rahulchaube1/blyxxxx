@@ -1,0 +1,13 @@
+// One 16-bit sensor reading: readiness in bit 15, channel in bits 10–13, value in bits 0–9.
+fn channel(word: i64) -> i64 { (word >> 10) & 0x0f }
+fn reading(word: i64) -> i64 { word & 0b11_1111_1111 }
+fn ready(word: i64) -> bool { (word & 0x8000) != 0 }
+
+fn main() {
+    let channel_id = 0o12;
+    let word = 0x8000 | (channel_id << 10) | 300;
+    print!("ready: "); println!(ready(word));
+    print!("channel: "); println!(channel(word));
+    print!("reading: "); println!(reading(word));
+    print!("ready after toggle: "); println!(ready(word ^ 0x8000));
+}

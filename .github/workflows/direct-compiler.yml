@@ -11,6 +11,7 @@ on:
       - 'tests/direct/**'
       - 'tools/test-self-host.py'
       - 'tools/test-direct-input.py'
+      - 'tools/test-direct-integers.py'
       - 'website/public/articles/direct-compiler-02/**'
       - '.github/workflows/direct-compiler.yml'
   push:
@@ -29,11 +30,11 @@ jobs:
           - os: ubuntu-latest
             platform: linux-x86_64
             archive: blyxc-direct-linux-x86_64.tar.gz
-            sha256: e6feca9ad3f27542de9fc350553edb2a2e9d8ef431ca74264ac1ff32b8a5f9a1
+            sha256: 4a89f10fdce9b3ce6f981fea9fe810b23e55a1f5264537ab82a25c39ad25567d
           - os: windows-latest
             platform: windows-x86_64
             archive: blyxc-direct-windows-x86_64.zip
-            sha256: c510301a3cb0745b9c10055d9e3eaf1ed13e0bc24d9ef363e150afdaad6f9d90
+            sha256: c6ea01744f8e78f7380b4306db3a7e53059072c0619594d0f87c99e3534496ac
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +46,7 @@ jobs:
         run: |
           mkdir -p target/direct-seed
           cd target/direct-seed
-          curl --fail --location --retry 3 --silent --show-error --output "$ARCHIVE" "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.1.0/$ARCHIVE"
+          curl --fail --location --retry 3 --silent --show-error --output "$ARCHIVE" "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.2.0/$ARCHIVE"
           echo "$SHA256  $ARCHIVE" | sha256sum --check --strict
           suffix=""
           if [[ "$RUNNER_OS" == "Windows" ]]; then
@@ -57,6 +58,7 @@ jobs:
           cd ../..
           python tools/test-self-host.py "target/direct-seed/blyxc$suffix" --package-dir target/direct-package
           python tools/test-direct-input.py "target/direct-package/blyxc$suffix"
+          python tools/test-direct-integers.py "target/direct-package/blyxc$suffix"
           article=website/public/articles/direct-compiler-02
           "target/direct-package/blyxc$suffix" build "$article/report.blyx" "$article/results.blyx" -o "target/report$suffix"
           "target/report$suffix" > target/body.html
@@ -74,6 +76,7 @@ jobs:
           mkdir -p target/direct-package/examples
           cp -R examples/direct/reading-labels target/direct-package/examples/
           cp examples/basic/annotated_readings.blyx target/direct-package/examples/
+          cp examples/direct/packed-reading.blyx target/direct-package/examples/
           mkdir dist
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             (cd target/direct-package && 7z a "../../dist/blyxc-direct-$PLATFORM.zip" blyxc.exe compiler.blyx README.md LICENSE-MIT LICENSE-APACHE examples)

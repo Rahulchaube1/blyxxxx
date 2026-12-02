@@ -1,0 +1,18 @@
+fn main() {
+    println!(0b1100 & 0B1010);
+    println!(0o10 | 0O03);
+    println!(0x55 ^ 0X0f);
+    println!(12_345i64);
+    println!(-0x8000_0000_0000_0000);
+    println!(0X7fff_ffff_ffff_ffffi64);
+    println!(1 << 63);
+    println!(-4 >> 1);
+    println!(-1 << 1);
+    println!(-0b10 >> 63);
+    println!(1 << 2 + 1);
+    println!(2 << 3 >> 1);
+    println!(1 | 2 ^ 3 & 1);
+    println!(3 & 1 == 1 && true);
+    println!(false && 1 << 90 == 0);
+    println!(true || 1 >> -1 == 0);
+}

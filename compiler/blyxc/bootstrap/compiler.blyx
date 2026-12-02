@@ -60,7 +60,7 @@ fn letter(c: i64) -> bool {
 fn digit(c: i64) -> bool { return c >= 48 && c <= 57; }
 fn is_pair(a: i64, b: i64) -> bool {
     return ((a == 60 || a == 62 || a == 33 || a == 61 || a == 43 || a == 45 || a == 42 || a == 47 || a == 37) && b == 61)
-        || (a == 45 && b == 62) || (a == 38 && b == 38) || (a == 124 && b == 124) || (a == 58 && b == 58);
+        || ((a == 60 || a == 62 || a == 38 || a == 124 || a == 58) && a == b) || (a == 45 && b == 62);
 }
 fn after_block_comment(start: i64) -> i64 {
     let mut i = start + 2;
@@ -101,7 +101,10 @@ fn advance() {
     if letter(c) {
         while letter(source(i)) || digit(source(i)) { i = i + 1; }
     } else {
-        if digit(c) { while digit(source(i)) { i = i + 1; } }
+        if digit(c) {
+            c = source(i);
+            while digit(c) || letter(c) { i += 1; c = source(i); }
+        }
         else {
             if c == 34 {
                 while source(i) != 34 {
@@ -260,6 +263,37 @@ fn hex_digit(c: i64) -> i64 {
     if c >= 97 && c <= 102 { return c - 87; }
     return -1;
 }
+fn integer_value(negative: bool) -> i64 {
+    let start = boot_get(2); let mut end = boot_get(1); let mut i = start;
+    let mut base = 10;
+    if source(i) == 48 {
+        let prefix = source(i+1);
+        if prefix == 120 || prefix == 88 { base = 16; }
+        if prefix == 111 || prefix == 79 { base = 8; }
+        if prefix == 98 || prefix == 66 { base = 2; }
+        if base != 10 { i += 2; }
+    }
+    if end-i >= 3 && source(end-3) == 105 && source(end-2) == 54 && source(end-1) == 52 { end -= 3; }
+    // Accumulate below zero to represent the one extra magnitude available for negative i64.
+    let limit = if negative { -9223372036854775807-1 } else { -9223372036854775807 };
+    let cutoff = limit/base; let last = -(limit%base);
+    let mut value = 0; let mut digits = 0;
+    while i < end {
+        let c = source(i);
+        if c != 95 {
+            let d = hex_digit(c);
+            if base == 10 && (c == 101 || c == 69) { reject_at("floating-point literals are outside Blyx Direct",i); }
+            if d < 0 || d >= base { reject_at("invalid digit or suffix in integer literal",i); }
+            if value < cutoff || (value == cutoff && d > last) { reject_at("integer literal exceeds i64",i); }
+            value = value*base-d; digits += 1;
+        }
+        i += 1;
+    }
+    if digits == 0 { reject_at("expected a digit after the radix prefix",i); }
+    if base == 10 && source(end) == 46 && digit(source(end+1)) { reject_at("floating-point literals are outside Blyx Direct",end); }
+    advance();
+    if negative { return value; } return -value;
+}
 fn emit_scalar(value: i64) {
     if value < 128 {
         emit(value);
@@ -371,7 +405,7 @@ fn print_value(newline: bool) -> i64 {
 fn primary() -> i64 {
     if take("(") { if take(")") { return 0; } let t = expr(1); expect(")"); return t; }
     if take("-") {
-        if take("9223372036854775808") { literal(-9223372036854775807-1); return 1; }
+        if digit(source(boot_get(2))) { literal(integer_value(true)); return 1; }
         require_type(primary(),1); hex("48f7d8"); trap_if("0f80"); return 1;
     }
     if token("loop") { return compile_loop(); }
@@ -390,15 +424,7 @@ fn primary() -> i64 {
     }
     let start = boot_get(2); let c = source(start);
     if c == 34 { string_value(); return 3; }
-    if digit(c) {
-        let mut i = start; let mut n = 0;
-        while i < boot_get(1) {
-            let d = source(i)-48;
-            if n > (9223372036854775807-d)/10 { reject("integer literal exceeds i64"); }
-            n = n*10+d; i = i+1;
-        }
-        advance(); literal(n); return 1;
-    }
+    if digit(c) { literal(integer_value(false)); return 1; }
     if take("println") { return print_value(true); }
     if take("print") { return print_value(false); }
     let id = builtin(); if id != 0 { return intrinsic(id); }
@@ -421,11 +447,24 @@ fn primary() -> i64 {
     hex("488b"); frame_offset(69,boot_get(p+1)); return boot_get(p+2);
 }
 fn precedence() -> i64 {
-    if token("||") { return 1; } if token("&&") { return 2; }
-    if token("==") || token("!=") { return 3; }
-    if token("<") || token(">") || token("<=") || token(">=") { return 4; }
-    if token("+") || token("-") { return 5; }
-    if token("*") || token("/") || token("%") { return 6; } return 0;
+    let start = boot_get(2); let width = boot_get(1)-start; let a = source(start);
+    if width == 1 {
+        if a == 60 || a == 62 { return 4; }
+        if a == 124 { return 5; } if a == 94 { return 6; } if a == 38 { return 7; }
+        if a == 43 || a == 45 { return 9; }
+        if a == 42 || a == 47 || a == 37 { return 10; }
+    } else if width == 2 {
+        let b = source(start+1);
+        if a == b {
+            if a == 124 { return 1; } if a == 38 { return 2; }
+            if a == 60 || a == 62 { return 8; }
+        }
+        if b == 61 {
+            if a == 61 || a == 33 { return 3; }
+            if a == 60 || a == 62 { return 4; }
+        }
+    }
+    return 0;
 }
 fn trap_if(op: String) { resolve(branch(op),boot_get(40)); }
 fn arithmetic(a:i64) {
@@ -456,9 +495,19 @@ fn binary_tail(left: i64, level: i64, first: i64) -> i64 {
         } else {
             emit(80); let rhs = expr(p+1);
             require_type(rhs,ty); hex("4889c1 58");
-            if p >= 5 {
+            if p >= 9 {
                 require_type(ty,1);
                 arithmetic(a);
+            } else if p >= 5 {
+                require_type(ty,1);
+                if p == 5 { hex("4809c8"); }
+                if p == 6 { hex("4831c8"); }
+                if p == 7 { hex("4821c8"); }
+                if p == 8 {
+                    // x86 masks the count. Reject negative and oversized values before shifting.
+                    hex("4883f940"); trap_if("0f83");
+                    if a == 60 { hex("48d3e0"); } else { hex("48d3f8"); }
+                }
             } else if p == 3 && ty == 3 {
                 invoke_builtin(17);
                 if a == 33 { hex("83f001"); }
@@ -834,7 +883,7 @@ fn load_inputs(count: i64, named: bool) {
 }
 fn main() {
     let args = boot_argc();
-    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.2.0"); return; }
+    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.3.0"); return; }
     if args == 1 && boot_flag(0,"--help") {
         println!("blyxc check [INPUT.blyx ...]");
         println!("blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");

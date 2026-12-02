@@ -1,10 +1,10 @@
-# Blyx Direct 0.2.0
+# Blyx Direct 0.3.0
 
 Blyx Direct compiles a program to a Windows x64 PE executable or a Linux x64 ELF executable. The scanner, parser, type checker, x86-64 code generator, executable writer and native runtime live in [compiler.blyx](compiler.blyx). One of the programs it compiles is the compiler itself.
 
 ## Check and run the example
 
-Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.2.0). Compare the archive's SHA-256 digest with `SHA256SUMS` on the same release. The executable is called `blyxc` inside the archive. Run the commands in the extracted directory.
+Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.3.0). Compare the archive's SHA-256 digest with `SHA256SUMS` on the same release. The executable is called `blyxc` inside the archive. Run the commands in the extracted directory.
 
 **Linux x64**
 
@@ -24,7 +24,7 @@ Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releas
 .\readings.exe
 ```
 
-The version is `blyxc direct 0.2.0`. The example prints two lines.
+The version is `blyxc direct 0.3.0`. The example prints two lines.
 
 ```text
 Log the reading
@@ -47,6 +47,8 @@ An error in a multi-file build identifies the input by its one-based position in
 
 ## Language coverage
 
+The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Rahulchaube1/blyx-direct/blob/v0.3.0/examples/packed-reading.blyx)
+
 | Area | Supported in this release |
 | --- | --- |
 | Values | Checked signed 64-bit integers, booleans and UTF-8 strings (`String` or `str`). String equality compares the complete byte content, including embedded NULs. A function with no result can use an explicit `unit` return type. |
@@ -57,7 +59,11 @@ An error in a multi-file build identifies the input by its one-based position in
 | Bounds | Up to 128 explicitly supplied source files, 256 KiB of combined source text, 1,024 function definitions and 1 MiB of generated instructions. |
 | Platforms | Windows x86-64 and Linux x86-64. The browser playground and the numerical toolchain have their own runtime and feature coverage. |
 
-Arithmetic overflow, division by zero and invalid bootstrap memory accesses terminate the generated program with status 4. Floating-point arithmetic, numerical vectors, general package imports and GPU execution are outside Direct 0.2.0's language coverage.
+Use `0b`, `0o` and `0x` for binary, octal and hexadecimal integer literals. Uppercase prefixes, underscore grouping and an `i64` suffix are accepted. The signed range is −2⁶³ through 2⁶³−1. A literal outside that range reports its first overflowing digit.
+
+Bitwise operators on integers are `&` (AND), `|` (OR), `^` (XOR), `<<` (left shift) and `>>` (arithmetic right shift). A left shift discards high bits. A right shift extends the sign. Shift counts are integers from 0 through 63. Arithmetic binds more tightly than shifts, followed by bitwise AND, XOR, OR and comparisons.
+
+Arithmetic overflow, division by zero, shift counts outside the supported range and invalid bootstrap memory accesses terminate the generated program with status 4. Floating-point arithmetic, numerical vectors, general package imports and GPU execution remain in the wider Blyx toolchain.
 
 ## Rebuild the executable from Blyx
 
@@ -77,10 +83,10 @@ In PowerShell on Windows, run the following commands and compare the three diges
 Get-FileHash .\blyxc.exe, .\generation2.exe, .\generation3.exe
 ```
 
-The release workflow starts with the published Direct 0.1.0 executable for the target OS and verifies its archive against a pinned SHA-256 digest. That seed compiles the new source. The resulting compiler compiles the same source twice in succession. The last two executables must match byte for byte before the tests and packaging complete. Rust was used for the historical first seed. Building 0.2.0 from the published seed and rebuilding the downloaded compiler invoke Blyx alone.
+The release workflow starts with the published Direct 0.2.0 executable for the target OS and verifies its archive against a pinned SHA-256 digest. That seed compiles the new source. The resulting compiler compiles the same source twice in succession. The last two executables must match byte for byte before the tests and packaging complete. Rust was used for the historical first seed. Direct 0.3.0 builds from the previous released Blyx executable.
 
 To rerun the release check from a checkout, pass the previous official executable to `python tools/test-self-host.py /absolute/path/to/seed`. Python launches the processes and checks their outputs. The compiler and the programs it builds run with an empty `PATH`.
 
-The Linux release also rebuilt inside an offline filesystem containing only the 0.1.0 executable, the 0.2.0 Blyx source and an empty scratch directory. Each new compiler ran as an unprivileged user. The second and third generations were identical to the public Linux download. [Reproduction commands](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/tools/verify-direct-empty-root.py) · [File inventory, process outputs and hashes](https://www.blyx-lang.space/articles/direct-compiler-02/empty-root.json)
+The earlier 0.2.0 Linux release also rebuilt inside an offline filesystem containing only the 0.1.0 executable, the 0.2.0 Blyx source and an empty scratch directory. Each new compiler ran as an unprivileged user. The second and third generations were identical to its public Linux download. [Reproduction commands](https://github.com/Rahulchaube1/blyxxxx/blob/0355f00917f9f2732aa0cf87ce7c76cc729e8b36/tools/verify-direct-empty-root.py) · [File inventory, process outputs and hashes](https://www.blyx-lang.space/articles/direct-compiler-02/empty-root.json)
 
 [Native builds handbook](https://doc.blyx-lang.space/guide/native-builds) · [Engineering article](https://www.blyx-lang.space/articles/direct-compiler-02)
