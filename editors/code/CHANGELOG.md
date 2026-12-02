@@ -2,6 +2,16 @@
 
 All notable changes to the **Blyx Language** extension are documented here.
 
+## 1.4.2
+
+- **Blyx: Check with Native Compiler** checks a saved file and shows its native diagnostic, including the source line and column. Checking leaves the workspace free of build artifacts.
+- Native checks and builds find the platform compiler in the installed **Blyx Direct** extension. An explicit user-level compiler path takes precedence.
+
+## 1.4.1
+
+- Run files with the Blyx 0.3.0 interpreter. Documentation comments work in runnable programs, and diagnostics identify unfinished comments and literals.
+- Insert `cosine_similarity` from the snippet list and use it offline to compare vector directions.
+
 ## 1.4.0
 
 - Run squared_distance on numerical vectors with the offline interpreter and insert it with a snippet. The packaged WebAssembly module is 30,008 bytes smaller.

@@ -6,6 +6,5 @@ const icon = readFileSync(path.join(__dirname, "..", require("../package.json").
 if (icon.length > 1024 * 1024 || icon.readUInt32BE(16) > 1024 || icon.readUInt32BE(20) > 1024) {
   throw new Error("Marketplace PNG icons must fit within 1024 x 1024 pixels and 1024 KB.");
 }
-for (const file of ["engine.mjs", "blyx.wasm"]) {
-  copyFileSync(path.join(__dirname, "../../../website/public/runtime", file), path.join(dest, file));
-}
+copyFileSync(path.join(__dirname, "../../../website/public/runtime/engine.mjs"), path.join(dest, "engine.mjs"));
+copyFileSync(path.join(__dirname, "../interpreter/blyx.wasm"), path.join(dest, "blyx.wasm"));
