@@ -2,7 +2,7 @@
   "name": "blyx-language",
   "displayName": "Blyx Language",
   "description": "Run Blyx with the bundled interpreter, see syntax diagnostics and build native executables with Blyx Direct.",
-  "version": "1.4.0",
+  "version": "1.4.2",
   "publisher": "RahulChaube",
   "license": "MIT",
   "icon": "blyx.png",
@@ -70,6 +70,11 @@
         "icon": "$(play)"
       },
       {
+        "command": "blyx.checkNative",
+        "title": "Blyx: Check with Native Compiler",
+        "enablement": "isWorkspaceTrusted && resourceLangId == blyx && resourceScheme == file"
+      },
+      {
         "command": "blyx.buildNative",
         "title": "Blyx: Build Native Executable",
         "enablement": "isWorkspaceTrusted && resourceLangId == blyx && resourceScheme == file"
@@ -85,6 +90,10 @@
       ],
       "commandPalette": [
         {
+          "command": "blyx.checkNative",
+          "when": "resourceLangId == blyx"
+        },
+        {
           "command": "blyx.buildNative",
           "when": "resourceLangId == blyx"
         }
@@ -97,7 +106,7 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "Absolute path to the installed Blyx Direct compiler. Leave empty to select the executable when building."
+          "description": "Absolute path to the Blyx Direct compiler. By default, native commands use the installed Blyx Direct extension or prompt for a compiler."
         }
       }
     }
