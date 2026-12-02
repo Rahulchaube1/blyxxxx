@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FrameworkEditor, StoreListing } from "@/lib/framework-editors";
 
 type Row = FrameworkEditor & { slug: string; title: string };
@@ -14,7 +14,7 @@ function Listing({ snapshot, live, url }: { snapshot: StoreListing; live?: Store
     return <a href={snapshot.url ?? url}>{version}{snapshot.verified && snapshot.version === version ? " (verified)" : ""}</a>;
 }
 
-function EditorRow({ row }: { row: Row }) {
+function EditorRow({ row, ready }: { row: Row; ready: boolean }) {
     const [busy, setBusy] = useState(false);
     const [result, setResult] = useState<LiveVersions>();
     const [failed, setFailed] = useState(false);
@@ -33,7 +33,7 @@ function EditorRow({ row }: { row: Row }) {
     }
     return <tr id={row.slug}><th scope="row">
         <a href={"https://nest.blyx-lang.space/packages/" + row.slug + ".html"}>{row.title}</a>
-        <div><button type="button" disabled={busy} onClick={check}>{busy ? "Checking…" : "Check stores now"}</button></div>
+        <div><button type="button" disabled={!ready || busy} onClick={check}>{busy ? "Checking…" : "Check stores now"}</button></div>
         <div aria-live="polite">
             {failed && <p>Couldn’t retrieve store versions. Please try again.</p>}
             {result && !failed && <small>Checked {new Date(result.checkedAt).toLocaleTimeString()}</small>}
@@ -47,15 +47,17 @@ function EditorRow({ row }: { row: Row }) {
 
 export default function FrameworkEditorTable({ rows }: { rows: Row[] }) {
     const [search, setSearch] = useState("");
+    const [ready, setReady] = useState(false);
+    useEffect(() => setReady(true), []);
     const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const shown = rows.filter((row) => words.every((word) => (row.title + " " + row.slug + " " + row.id).toLowerCase().includes(word)));
     return <section aria-label="Framework editor downloads">
         <div className="filters"><label>Find an editor
-            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Framework name or extension ID" />
-        </label><span role="status">{shown.length} editors</span></div>
+            <input type="search" disabled={!ready} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Framework name or extension ID" />
+        </label><span role="status">{shown.length} {shown.length === 1 ? "editor" : "editors"}</span></div>
         <div className="table-box"><table><thead><tr><th scope="col">Framework</th><th scope="col">Verified VSIX</th>
             <th scope="col">VS Marketplace</th><th scope="col">Open VSX</th></tr></thead>
-            <tbody>{shown.map((row) => <EditorRow key={row.slug} row={row} />)}</tbody></table></div>
+            <tbody>{shown.map((row) => <EditorRow key={row.slug} row={row} ready={ready} />)}</tbody></table></div>
         {!shown.length && <p>No editors match this search. <button onClick={() => setSearch("")}>Clear search</button></p>}
     </section>;
 }
