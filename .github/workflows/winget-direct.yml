@@ -36,7 +36,7 @@ jobs:
           winget settings --enable LocalManifestFiles
           winget install --manifest $manifest.FullName --scope user --accept-source-agreements --disable-interactivity
           $compiler = Join-Path $env:LOCALAPPDATA 'Microsoft/WinGet/Links/blyxc-direct.exe'
-          $source = (Resolve-Path 'examples/basic/annotated_readings.blyx').Path
+          $source = (Resolve-Path 'examples/direct/packed-reading.blyx').Path
           $program = Join-Path $env:RUNNER_TEMP 'Blyx Direct reading.exe'
           $originalPath = $env:PATH
           try {
@@ -47,8 +47,8 @@ jobs:
             & $compiler check $source
             & $compiler build $source -o $program
             $result = & $program
-            if ($result -ne ('23 ' + [char]0x00b0 + 'C')) { throw "Unexpected output $result" }
-            Write-Host "$version compiled the reading example and printed $result."
+            if (($result -join ',') -ne 'ready: true,channel: 10,reading: 300,ready after toggle: false') { throw "Unexpected output $result" }
+            Write-Host "$version compiled and decoded the packed sensor word."
           } finally {
             $env:PATH = $originalPath
           }
