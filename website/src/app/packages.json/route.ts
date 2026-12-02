@@ -1,6 +1,7 @@
 import { condaSource, sourceCollectionArchive } from "@/lib/source-channel";
 import catalog from "@/lib/packages.json";
-import { website } from "@/lib/site";
+import { nestRegistry, website } from "@/lib/site";
+import { frameworkReleases, frameworkSource, nestArchive } from "@/lib/framework-release";
 
 export const dynamic = "force-static";
 
@@ -9,15 +10,21 @@ export function GET() {
         schemaVersion: catalog.schemaVersion,
         compiler: catalog.compiler,
         license: catalog.license,
+        registryIndex: nestRegistry + "/api/v1/index.json",
+        frameworkReleases: Object.entries(frameworkReleases).map(([slug, info]) => ({
+            slug, ...info, archive: nestArchive(slug, info.version),
+            record: nestRegistry + "/api/v1/packages/" + slug + ".json",
+        })),
         packages: catalog.packages.map((p) => {
-            const conda = condaSource(p);
+            const framework = frameworkReleases[p.slug];
+            const conda = condaSource({ slug: p.slug, version: framework?.version ?? p.version, commit: framework?.commit ?? p.commit });
             return {
                 name: p.name ?? "blyx-" + p.slug,
                 kind: p.category,
-                version: p.version,
-                commit: p.commit,
+                version: framework?.version ?? p.version,
+                commit: framework?.commit ?? p.commit,
                 repository: p.repository,
-                release: p.release,
+                release: framework ? frameworkSource(framework) : p.release,
                 module: p.module + ".blyx",
                 conda,
                 ...(conda && { sourceCollection: { archive: sourceCollectionArchive, directory: "share/blyx/" + p.slug } }),
@@ -26,7 +33,7 @@ export function GET() {
                 ...(p.collection && {
                     family: p.collection.family,
                     libraries: p.collection.libraries.map((lib) => lib.slug),
-                    sourceDownload: p.repository + "/archive/refs/tags/v" + p.version + ".zip",
+                    sourceDownload: nestArchive(p.slug, framework?.version ?? p.version),
                     sourceBundle: website + "/downloads/blyx-ecosystem-source.zip",
                     sourceBundleVersion: "0.1.0",
                 }),

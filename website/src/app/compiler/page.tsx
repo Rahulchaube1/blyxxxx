@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { guideLink, mainLink, repository, website } from "@/lib/site";
+import { directVersion, guideLink, mainLink, repository, website } from "@/lib/site";
 import Runner from "@/components/Runner";
 import samples from "@/lib/samples.json";
 import ResourcePage from "@/components/ResourcePage";
@@ -11,7 +11,7 @@ export const metadata = pageMetadata(
 const sections = [
     {
         heading: "Compile directly with Blyx",
-        body: "Blyx Direct 0.2.0 checks a whole program across explicitly listed .blyx files and emits a Windows x64 or Linux x64 executable. Its scanner, type checker and machine-code generator are written in Blyx. The download can rebuild its own source. Use it for integers, booleans, strings and control flow.",
+        body: "Blyx Direct " + directVersion + " checks explicitly listed .blyx files together and emits a Windows x64 or Linux x64 executable. Its scanner, type checker and machine-code generator are written in Blyx. Use it for integers, booleans, strings, control flow and packed data. The release compiler can rebuild itself from the included source.",
         label: "Build and verify a program",
         href: guideLink("native-builds"),
     },

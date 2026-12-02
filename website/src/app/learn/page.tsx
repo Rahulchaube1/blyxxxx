@@ -13,6 +13,7 @@ export default function Learn() {
                 <h2>Compile two files with Blyx</h2>
                 <p>Write a function in one file and call it from another. Check the pair and build a native executable with Blyx Direct on Windows x64 or Linux x64.</p>
                 <a href={guideLink("native-builds")}>Follow the native build lesson →</a>
+                <p>Practice bit masks and shifts by decoding a sensor reading. <a href="/articles/packed-readings">Read the worked example</a>.</p>
             </section>
             <section className="prose first-lesson" aria-labelledby="first-output">
                 <h2 id="first-output">Print a greeting</h2>

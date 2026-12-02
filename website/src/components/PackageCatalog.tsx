@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { DirectoryEntry } from "@/lib/package-directory";
 import { directoryFor, packageDirectories, type PackageCategory } from "@/lib/package-categories";
 import { useHydrated } from "@/lib/useHydrated";
-import { guideLink, playLink } from "@/lib/site";
+import { guideLink, nestRegistry, playLink } from "@/lib/site";
 
 export default function PackageCatalog({ items, category }: { items: DirectoryEntry[]; category?: PackageCategory }) {
     const ready = useHydrated();
@@ -52,11 +52,10 @@ export default function PackageCatalog({ items, category }: { items: DirectoryEn
                                     <div className="actions">
                                         <a href={p.documentation}>Install and use →</a>
                                         {p.workbench && <>
-                                            <a href={"/workbench/downloads/" + p.slug + "-" + p.downloadVersion + ".zip"} download>Download Blyx project</a>
-                                            <a href={"/workbench/downloads/blyx-" + p.slug.replaceAll("_", "-") + "-" + p.downloadVersion + ".vsix"} download>Download editor VSIX</a>
+                                            <a href={nestRegistry + "/files/" + p.slug + "/" + p.version + ".zip"}>Download project {p.version}</a>
+                                            <a href={"/workbench/downloads/blyx-" + p.slug.replaceAll("_", "-") + "-" + p.downloadVersion + ".vsix"} download>Editor VSIX {p.downloadVersion}</a>
                                         </>}
                                         {p.workbench ? <a href={p.repository}>GitHub repository</a> : p.flightdeck ? <a href={"https://nest.blyx-lang.space/packages/" + p.slug + ".html"}>Install from Nest</a> : <a href={playLink(p.example)}>Run example</a>}
-                                        {p.workbench && p.version !== "0.1.0" && <a href={p.repository + "/releases/tag/v" + p.version}>Editor download</a>}
                                         {p.category === "framework" && !p.workbench && <a href={p.flightdeck ? "/frameworks/flightdeck#editor" : "/packages/" + p.slug + "#editor"}>Install in editor</a>}
                                         {p.category === "framework" && !p.workbench && !p.flightdeck && <a href={guideLink(p.guide)}>Handbook</a>}
                                     </div>

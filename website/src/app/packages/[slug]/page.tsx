@@ -4,7 +4,8 @@ import StructuredData from "@/components/StructuredData";
 import { notFound } from "next/navigation";
 import catalog from "@/lib/packages.json";
 import { directoryFor } from "@/lib/package-categories";
-import { guideLink, nestRegistry, playLink, website } from "@/lib/site";
+import { editorVersion, editorVsix, guideLink, nestRegistry, playLink, website } from "@/lib/site";
+import { frameworkReleases, frameworkSource, nestArchive } from "@/lib/framework-release";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -31,8 +32,10 @@ export default async function Package({ params }: Props) {
     const p = catalog.packages.find((item) => item.slug === slug);
     if (!p) notFound();
     const directory = directoryFor(p.category);
-    const packaged = condaSource(p);
-    const clone = "git clone --depth 1 --branch v" + p.version + (slug === "modelgate" ? " --recurse-submodules" : "") + " " + p.repository + ".git vendor/" + slug;
+    const framework = frameworkReleases[slug];
+    const version = framework?.version ?? p.version;
+    const packaged = condaSource({ slug, version, commit: framework?.commit ?? p.commit });
+    const clone = "git clone --depth 1 --branch v" + version + (slug === "modelgate" ? " --recurse-submodules" : "") + " " + p.repository + ".git vendor/" + slug;
     return (
         <main className="wrap">
             <StructuredData data={{
@@ -52,22 +55,29 @@ export default async function Package({ params }: Props) {
                 </nav>
                 <div className="package-heading package-title">
                     <img className="package-logo" src={p.logo} alt={p.logoAlt ?? ""} width="88" height="88" />
-                    <div><h1>{p.title}</h1><span>{p.kind} · {p.version}</span></div>
+                    <div><h1>{p.title}</h1><span>{p.kind} · {version}</span></div>
                 </div>
                 <p>{p.description}</p>
                 <div className="actions">
-                    {packaged && <a href={nestRegistry + "/packages/" + slug + ".html"}>Install from Blyx Nest</a>}
+                    <a href={nestRegistry + "/packages/" + slug + ".html"}>Install from Blyx Nest</a>
                     {packaged && <a href="#conda">Install with Conda</a>}
                     {p.editor && <a className="button" href="#editor">Install in your editor</a>}
                     {p.projects && <a href="#projects">Try the projects</a>}
                     {p.trainedExample && <a href={playLink(p.trainedExample)}>Run the trained XOR network →</a>}
                     <a className={p.trainedExample ? undefined : "button"} href={playLink(p.example)}>{p.workflow?.browserTitle ?? (p.trainedExample ? "Differentiate a loss" : "Run the Blyx example →")}</a>
                     <a href={"/examples/source/" + p.example} download>Download runnable Blyx example</a>
-                    <a href={p.release}>Release on GitHub</a>
+                    <a href={framework ? frameworkSource(framework) : p.release}>{framework ? "Source for " + version : "Release on GitHub"}</a>
                     <a href={p.logo} download={p.slug + ".png"}>Download logo (PNG)</a>
                 </div>
             </header>
             <article className="prose">
+                {framework?.installCheck && <section id="verify">
+                    <h2>Verify your installation</h2>
+                    <p>Run these commands from your project directory with Nest and the Blyx numerical CLI installed. The second command exercises the copy of {p.title} in your project and returns exit code zero when its checks pass.</p>
+                    <pre>{`nest add ${slug}@${version}\nblyxc native-run ${framework.installCheck}`}</pre>
+                    <div className="actions"><a href={nestArchive(slug, version)}>Download the {version} source package</a>
+                        <a href={nestRegistry + "/releases/" + slug + "/" + version + ".html"}>Files and checksums</a></div>
+                </section>}
                 {slug === "blyxtorch" && <section><h2>GPU training workflows</h2><p>Export FP32 loss, normalization and optimizer graphs for CPU or Vulkan with Blyx Flightdeck.</p><a href="/frameworks/flightdeck">Find a workflow</a></section>}
                 {p.releaseStudy && (
                     <section id="release-study">
@@ -124,7 +134,7 @@ export default async function Package({ params }: Props) {
                         </div>
                         <p>Create an empty <code>.blyx</code> file, type <code>{p.editor.examplePrefix}</code> and accept the completion. Choose <strong>Blyx: Run File</strong> to run the example.</p>
                         <p>For an offline installation, choose <strong>Extensions: Install from VSIX</strong> for Blyx Language first, then for {p.title}.</p>
-                        <a href="https://github.com/Rahulchaube1/blyxxxx/releases/download/editor-v1.4.0/blyx-language-1.4.0.vsix">Download the companion Blyx Language VSIX</a>
+                        <a href={editorVsix}>Download Blyx Language {editorVersion}</a>
                     </section>
                 )}
                 {p.collection && (
@@ -187,7 +197,7 @@ export default async function Package({ params }: Props) {
                     <h2>Import into a Blyx project</h2>
                     <p>Install Blyx {catalog.compiler}, Rust 1.85 or newer and a host linker. From the directory containing your entry file, clone this tagged release.</p>
                     <pre>{clone}</pre>
-                    {p.collection && <p>You can also <a href={p.repository + "/archive/refs/tags/v" + p.version + ".zip"}>download {p.title} as a ZIP</a>. Extract its contents into <code>{"vendor/" + slug}</code>.</p>}
+                    {p.collection && <p>You can also <a href={nestArchive(slug, version)}>download the {version} Nest project</a>. Extract the ZIP and open its <code>main.blyx</code> example.</p>}
                     <p>Save this as <code>main.blyx</code> beside <code>vendor</code> and run <code>blyxc native-run main.blyx</code>.</p>
                     <pre>{p.program}</pre>
                     <p>Expected output</p><pre>{p.output.trimEnd()}</pre>
@@ -203,7 +213,7 @@ export default async function Package({ params }: Props) {
                     <h2>Develop and contribute</h2>
                     <p>Open the tagged source to read the implementation and examples. Include the smallest reproducible Blyx program, compiler version and expected result when reporting an issue.</p>
                     <div className="actions">
-                        <a href={p.repository + "/tree/" + p.commit}>Tagged source</a>
+                        <a href={framework ? frameworkSource(framework) : p.repository + "/tree/" + p.commit}>Source for {version}</a>
                         {slug === "blyxtorch" && <a href="/articles/blyxtorch-portable-training">CPU and GPU training study →</a>}
                         <a href={p.repository + "/actions"}>Build and test runs</a>
                         <a href={p.repository + "/issues"}>Package issues</a>

@@ -1,6 +1,6 @@
 # The Blyx handbook
 
-Blyx Direct 0.2.0 · Numerical toolchain 0.2.3
+Blyx Direct 0.3.0 · Numerical toolchain binaries 0.2.3
 
 Use the native Blyx Direct compiler on Windows x64 or Linux x64. Run blyxc check FILE, then blyxc build FILE -o NEW_EXECUTABLE. You can list multiple source files. The compiler builds from Blyx alone. The separate numerical CLI and browser interpreter support additional language features. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).
 
@@ -17586,15 +17586,15 @@ false
 
 ### [Build a native executable](https://doc.blyx-lang.space/guide/native-builds)
 
-Check a two-file program, make a native executable and reproduce Blyx Direct 0.2.0 on Windows x64 or Linux x64.
+Build a multi-file program, read bit fields and reproduce Blyx Direct 0.3.0 on Windows x64 or Linux x64.
 
 #### Start with the native Blyx compiler
 
-Download the Direct 0.2.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\blyxc.exe --version.
+Download the Direct 0.3.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\blyxc.exe --version.
 
 ```
 ./blyxc --version
-# blyxc direct 0.2.0
+# blyxc direct 0.3.0
 ```
 
 [Windows and Linux downloads](https://www.blyx-lang.space/download#direct)
@@ -17615,6 +17615,21 @@ Choose a fresh output path. The example prints Log the reading and Review the ch
 ./blyxc build examples/reading-labels/main.blyx examples/reading-labels/labels.blyx -o readings
 ./readings
 ```
+
+#### Extract a channel from a packed reading
+
+Direct 0.3.0 reads decimal, binary (0b), octal (0o) and hexadecimal (0x) integers. In the bundled example, (word >> 10) & 0x0f selects a four-bit channel. A shift count outside 0 through 63 exits with status 4. Run the example on Linux as shown, or build and run reading.exe on Windows.
+
+```
+./blyxc build examples/packed-reading.blyx -o reading
+./reading
+# ready: true
+# channel: 10
+# reading: 300
+# ready after toggle: false
+```
+
+[Source, field layout and measured compile times](https://www.blyx-lang.space/articles/packed-readings)
 
 #### Read source locations
 

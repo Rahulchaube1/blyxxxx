@@ -135,6 +135,7 @@ export default async function Home() {
                 </section>
                 <section className="prose block">
                     <h2>Engineering articles</h2>
+                    <p><a href="/articles/packed-readings">Read a packed sensor word with Blyx Direct 0.3.0</a></p>
                     <p><a href="/articles/direct-compiler-02">Blyx Direct 0.2.0 compiles its next generation</a></p>
                     <p><a href="/articles/vector-distance">Finding the nearest center in one pass</a></p>
                     <p>Follow a GPU training step from logits to updated weights. The Flightdeck study includes source code, a CPU comparison and results from 50 workflows.</p>

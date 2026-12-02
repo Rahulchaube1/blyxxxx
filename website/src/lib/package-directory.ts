@@ -2,6 +2,7 @@ import flightdeck from "./flightdeck.json";
 import workbench from "./workbench.json";
 import catalog from "./packages.json";
 import type { PackageCategory } from "./package-categories";
+import { flightdeckPackageId, flightdeckRelease, frameworkReleases } from "./framework-release";
 
 export function packageDirectory(category?: PackageCategory) {
     const packages = catalog.packages
@@ -11,7 +12,7 @@ export function packageDirectory(category?: PackageCategory) {
             title: p.title,
             kind: p.kind,
             category: p.category,
-            version: p.version,
+            version: frameworkReleases[p.slug]?.version ?? p.version,
             description: p.description,
             group: p.group,
             logo: p.logo,
@@ -25,16 +26,17 @@ export function packageDirectory(category?: PackageCategory) {
             )].join(" "),
         }));
     const additions = workbench.filter((p) => !category || p.kind === category).map((p) => ({
-        ...p, category: p.kind, logo: "/workbench/" + p.slug + ".png?v=" + (p.art ?? p.version),
+        ...p, version: frameworkReleases[p.slug]?.version ?? p.version,
+        category: p.kind, logo: "/workbench/" + p.slug + ".png?v=" + (p.art ?? p.version),
         documentation: "https://nest.blyx-lang.space/packages/" + p.slug + ".html",
         flightdeck: false, workbench: true, guide: "", example: "",
         search: [p.slug, p.title, p.kind, p.group, p.description, p.bird ?? "", "workbench"].join(" ").toLowerCase(),
     }));
     if (category === "library") return [...packages, ...additions];
     const workflows = flightdeck.map((tool) => ({
-        slug: "fd_" + tool.slug.replaceAll("-", "_"),
+        slug: flightdeckPackageId(tool.slug),
         title: tool.slug, category: "framework", kind: "Flightdeck workflow",
-        version: "0.1.1", group: tool.group, description: tool.description,
+        version: flightdeckRelease(tool.slug).version, group: tool.group, description: tool.description,
         logo: "/flightdeck/" + tool.slug + ".png?v=" + tool.art,
         documentation: "/frameworks/flightdeck#" + tool.slug,
         flightdeck: true, workbench: false, repository: "", downloadVersion: "", guide: "", example: "",

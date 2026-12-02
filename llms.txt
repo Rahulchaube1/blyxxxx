@@ -1,6 +1,6 @@
 # The Blyx handbook
 
-Blyx Direct 0.2.0 · Numerical toolchain 0.2.3
+Blyx Direct 0.3.0 · Numerical toolchain binaries 0.2.3
 
 Use the native Blyx Direct compiler on Windows x64 or Linux x64. Run blyxc check FILE, then blyxc build FILE -o NEW_EXECUTABLE. You can list multiple source files. The compiler builds from Blyx alone. The separate numerical CLI and browser interpreter support additional language features. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).
 
@@ -190,7 +190,7 @@ The release supports synchronous functions, recursion, control flow and numeric 
 
 - [Debug and recover from errors](https://doc.blyx-lang.space/guide/diagnostics) — Locate a syntax error, diagnose a runtime failure, and guard an operation using short-circuit evaluation.
 
-- [Build a native executable](https://doc.blyx-lang.space/guide/native-builds) — Check a two-file program, make a native executable and reproduce Blyx Direct 0.2.0 on Windows x64 or Linux x64.
+- [Build a native executable](https://doc.blyx-lang.space/guide/native-builds) — Build a multi-file program, read bit fields and reproduce Blyx Direct 0.3.0 on Windows x64 or Linux x64.
 
 ## Language reference
 

@@ -23,19 +23,20 @@ export default function Download() {
             </header>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>
-                <p>Check and build programs with a compiler written in Blyx. The download includes the native executable, its Blyx source and a two-file example. Run the included <code>blyxc --version</code> to identify the compiler.</p>
+                <p>Build native programs with a compiler written in Blyx. This release adds binary, octal and hexadecimal integer literals, bit masks and checked shifts. The download includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
                 <div className="actions">
                     <a className="button" href={directAssets + "blyxc-direct-windows-x86_64.zip"}>Windows x64 ZIP</a>
                     <a className="button" href={directAssets + "blyxc-direct-linux-x86_64.tar.gz"}>Linux x64 tar.gz</a>
                     <a href={directAssets + "SHA256SUMS"}>SHA-256 checksums</a>
                     <a href={guideLink("native-builds")}>Build your first executable</a>
+                    <a href="/articles/packed-readings">Decode a packed sensor reading</a>
                     <a href={directRelease}>Release on GitHub</a>
                 </div>
                 <h3>Install as blyxc-direct</h3>
                 <p>On Linux x64, install from the Blyx Homebrew tap. On Windows x64, add the Blyx Scoop bucket and install the Direct package. Both managers expose the command <code>blyxc-direct</code> so the numerical CLI can be installed alongside it.</p>
                 <pre>{"# Linux x64\nbrew install rahulchaube1/blyx/blyx-direct\n\n# Windows x64 · PowerShell\nscoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx-direct"}</pre>
                 <p>Check the installed version with <code>blyxc-direct --version</code>. <a href="https://nest.blyx-lang.space/tools/blyxc_direct.html">Blyx Direct on Nest →</a></p>
-                <p>The Windows package also passed a clean WinGet installation test. <a href="https://github.com/microsoft/winget-pkgs/pull/492419">View the community catalog submission and its current status →</a></p>
+                <p>The Windows package passed an isolated WinGet installation test. <a href="https://github.com/microsoft/winget-pkgs/pull/494837">Check Microsoft’s catalog review for 0.3.0 →</a></p>
             </section>
             <h2>Numerical toolchain 0.2.3</h2>
             <div className="grid">
