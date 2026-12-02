@@ -9,9 +9,9 @@ export const metadata = pageMetadata(
 const sections = [
     {
         heading: "Available in Blyx Direct 0.3.0",
-        body: "Build the native compiler from its Blyx source on Windows x64 or Linux x64. Check multiple source files together, compare UTF-8 strings and compile directly to machine code. Floating-point vectors, general package imports and additional native targets remain work for the Direct compiler.",
+        body: "Build the native compiler from its Blyx source on Windows x64 or Linux x64. Check multiple files together, compare UTF-8 strings or decode integer fields with masks and checked shifts. Programs using floating-point vectors or package imports use the numerical toolchain.",
         label: "Read the compiler study",
-        href: "/articles/direct-compiler-02",
+        href: "/articles/packed-readings",
     },
     {
         heading: "Available in 0.2.3",

@@ -6892,7 +6892,7 @@
             },
             {
                 "heading": "Install the compiler written in Blyx",
-                "text": "On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.2.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.",
+                "text": "On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.3.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.",
                 "links": [
                     {
                         "text": "Download Blyx Direct",
@@ -6948,7 +6948,7 @@
         "sections": [
             {
                 "heading": "Start a native Direct project",
-                "text": "The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.2.0 download.",
+                "text": "The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.3.0 download.",
                 "command": "./blyxc check main.blyx labels.blyx\n./blyxc build main.blyx labels.blyx -o readings",
                 "links": [
                     {
@@ -6979,6 +6979,21 @@
             {
                 "heading": "Add a package to a native project",
                 "text": "Clone a tagged Blyx library beside your entry file and import its public functions with use. The native runner and native build follow these local paths. The “Evaluate models with Blyx packages” chapter builds a working example. A Git submodule or a recorded commit keeps the dependency reproducible."
+            },
+            {
+                "heading": "Verify a framework dependency",
+                "text": "Run Nest in your project directory to install the exact version. The second command runs the installed framework’s own Blyx checks with the numerical CLI. A successful run prints “linearfit: installation checks passed” and exits with status zero. Use the same command in a continuous integration job.",
+                "command": "nest add linearfit@0.2.2\nblyxc native-run vendor/linearfit/verify_install.blyx",
+                "links": [
+                    {
+                        "text": "LinearFit source and checksum",
+                        "href": "https://nest.blyx-lang.space/packages/linearfit.html"
+                    },
+                    {
+                        "text": "Framework editor versions",
+                        "href": "https://www.blyx-lang.space/frameworks/editors"
+                    }
+                ]
             }
         ],
         "exercise": {
@@ -6996,7 +7011,7 @@
         "sections": [
             {
                 "heading": "Use the self-hosted native compiler",
-                "text": "Install the Blyx Direct 0.2.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
+                "text": "Install the Blyx Direct 0.3.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
                 "links": [
                     {
                         "text": "Download the native editor",
@@ -7019,6 +7034,16 @@
             {
                 "heading": "Use a local extension file",
                 "text": "For an offline installation, download blyx-language-1.2.3.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file."
+            },
+            {
+                "heading": "Check a saved file with Direct",
+                "text": "Install Blyx Language 1.4.2 and the Blyx Direct 0.3.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.",
+                "links": [
+                    {
+                        "text": "Language and native editor downloads",
+                        "href": "https://www.blyx-lang.space/vscode"
+                    }
+                ]
             }
         ],
         "exercise": {
@@ -7144,21 +7169,21 @@
                 "links": [
                     {
                         "text": "Language coverage and Windows build commands",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.2.0/compiler/blyxc/bootstrap"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.3.0/compiler/blyxc/bootstrap"
                     },
                     {
                         "text": "Release article and compiler benchmarks",
-                        "href": "https://www.blyx-lang.space/articles/direct-compiler-02"
+                        "href": "https://www.blyx-lang.space/articles/packed-readings"
                     },
                     {
                         "text": "Evidence from an offline Linux rebuild with only a Blyx seed and source",
-                        "href": "https://www.blyx-lang.space/articles/direct-compiler-02/empty-root.json"
+                        "href": "https://www.blyx-lang.space/articles/packed-readings/empty-root.json"
                     }
                 ]
             },
             {
                 "heading": "Choose a toolchain for numerical code",
-                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.2.0 supports integers, booleans, strings and explicitly named source files."
+                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.3.0 supports integers, booleans, strings and explicitly named source files."
             },
             {
                 "heading": "Build with the 0.2.3 toolchain",
@@ -7322,6 +7347,17 @@
             {
                 "heading": "Use a branch as a value",
                 "text": "The classify function below uses if and else to produce a result. Both branch blocks end in string expressions and have the same result type. show returns unit and exists to print the result. The explicit -> unit annotation may be omitted there. Function parameters and any native return values use the types in the table above."
+            },
+            {
+                "heading": "Integer bit fields in Blyx Direct",
+                "text": "The Direct compiler accepts 0b, 0o and 0x integer prefixes and underscores between digits. Use & to select bits, | to combine fields and ^ to toggle bits. The operators << and >> accept a count from 0 to 63. Right shift preserves the sign of an i64. A shift count outside the supported range exits with status 4.",
+                "command": "fn channel(word: i64) -> i64 { (word >> 10) & 0x0f }\n\nfn main() {\n    println!(channel(0xA92C));\n}\n// Output: 10",
+                "links": [
+                    {
+                        "text": "Build the full sensor example",
+                        "href": "https://www.blyx-lang.space/articles/packed-readings"
+                    }
+                ]
             }
         ],
         "exercise": {

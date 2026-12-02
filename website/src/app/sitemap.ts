@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               "packages",
               "frameworks",
               "frameworks/logos",
+              "frameworks/editors",
               "frameworks/flightdeck",
               "articles/flightdeck",
               "articles/workbench",

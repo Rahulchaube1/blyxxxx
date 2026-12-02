@@ -35,7 +35,7 @@ const sections = [
         heading: "Install a framework",
         body: "Choose a Blyx framework to get its editor extension, example and installation instructions. Each framework also has a direct VSIX download.",
         label: "Browse framework extensions",
-        href: "/frameworks/logos",
+        href: "/frameworks/editors",
     },
     {
         heading: "Train a model with BlyxTorch",

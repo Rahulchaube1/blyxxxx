@@ -6,6 +6,7 @@ import catalog from "@/lib/packages.json";
 import { directoryFor } from "@/lib/package-categories";
 import { editorVersion, editorVsix, guideLink, nestRegistry, playLink, website } from "@/lib/site";
 import { frameworkReleases, frameworkSource, nestArchive } from "@/lib/framework-release";
+import { frameworkEditors } from "@/lib/framework-editors";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -33,6 +34,7 @@ export default async function Package({ params }: Props) {
     if (!p) notFound();
     const directory = directoryFor(p.category);
     const framework = frameworkReleases[slug];
+    const edition = frameworkEditors[slug];
     const version = framework?.version ?? p.version;
     const packaged = condaSource({ slug, version, commit: framework?.commit ?? p.commit });
     const clone = "git clone --depth 1 --branch v" + version + (slug === "modelgate" ? " --recurse-submodules" : "") + " " + p.repository + ".git vendor/" + slug;
@@ -122,14 +124,15 @@ export default async function Package({ params }: Props) {
                 {p.editor && (
                     <section id="editor">
                         <h2>Install {p.title} in your editor</h2>
-                        <p>Extension <strong>{p.editor.id}</strong> · {p.editor.version}</p>
+                        <p>Extension <strong>{edition?.id ?? p.editor.id}</strong> · {edition?.version ?? p.editor.version}</p>
                         {slug === "blyxtorch"
                             ? <p>The extension includes native trainers for Windows x64, Linux x64 and Apple Silicon macOS, plus editable classical and quantum projects. CPU training runs offline. The optional device host can train feature models on a compatible Vulkan GPU.</p>
                             : <p>The extension includes a runnable Blyx example, function completions and the framework source. For the modular project, extract the starter, open its folder and run <code>blyxc native-run main.blyx</code> with the native toolchain installed.</p>}
                         <div className="actions">
                             {p.editor.marketplace && <a className="button" href={p.editor.marketplace}>Visual Studio Marketplace</a>}
                             {p.editor.openVsx && <a href={p.editor.openVsx}>Open VSX</a>}
-                            <a href={p.editor.vsix}>Download the VSIX</a>
+                            <a href={edition?.vsix ?? p.editor.vsix}>Download VSIX {edition?.version ?? p.editor.version}</a>
+                            {edition && <a href={"/frameworks/editors#" + slug}>Check store versions and SHA-256</a>}
                             {slug !== "blyxtorch" && <a href={p.editor.starter}>Download the starter ZIP</a>}
                         </div>
                         <p>Create an empty <code>.blyx</code> file, type <code>{p.editor.examplePrefix}</code> and accept the completion. Choose <strong>Blyx: Run File</strong> to run the example.</p>
@@ -151,7 +154,7 @@ export default async function Package({ params }: Props) {
                 {p.projects && p.editor && (
                     <section id="projects">
                         <h2>Build a project with BlyxTorch</h2>
-                        <p>Train a filter and a transformer with <code>blyxtorch layer-demo</code>. The sensor project checks a causal block on separate streams. A second tutorial fits a classifier on your own features and moves the checkpoint between CPU and GPU. <a href={p.repository + "/blob/v" + p.version + "/sequence_example.blyx"}>Read the sequence project</a> · <a href={p.repository + "/blob/v" + p.version + "/PORTABLE.md"}>Train a portable feature model</a> · <a href={p.editor.vsix}>Download the {p.editor.version} framework VSIX</a></p>
+                        <p>Train a filter and a transformer with <code>blyxtorch layer-demo</code>. The sensor project checks a causal block on separate streams. A second tutorial fits a classifier on your own features and moves the checkpoint between CPU and GPU. <a href={p.repository + "/blob/v" + p.version + "/sequence_example.blyx"}>Read the sequence project</a> · <a href={p.repository + "/blob/v" + p.version + "/PORTABLE.md"}>Train a portable feature model</a> · <a href={edition?.vsix ?? p.editor.vsix}>Download the {edition?.version ?? p.editor.version} framework VSIX</a></p>
                         {p.projects.map((project) => (
                             <div key={project.id}>
                                 <h3>{project.title}</h3>

@@ -21,6 +21,8 @@ Homebrew on Linux x64 installs Direct with `brew install rahulchaube1/blyx/blyx-
 
 ## Learn Blyx
 
+The December framework release covers 215 packages. Each includes a Blyx program that checks its own installation. For example, run `nest add linearfit@0.2.2` in a project directory and then `blyxc native-run vendor/linearfit/verify_install.blyx` with the numerical CLI. The 50 Flightdeck packages also export their shaped StableHLO modules as strings. [Frameworks on Nest](https://nest.blyx-lang.space/) · [Framework editor downloads and store versions](https://www.blyx-lang.space/frameworks/editors) · [Conda source collection](https://github.com/Rahulchaube1/blyx-packages/releases/tag/v2026.12.02)
+
 Start with a greeting you can run in your browser. The handbook takes you through decisions, functions, vectors, numerical models, tests, and a sensor-report project. Each chapter includes practice and a worked answer. [Begin the course](https://www.blyx-lang.space/learn) · [Build the sensor report](https://doc.blyx-lang.space/guide/sensor-report) · [Language reference](https://doc.blyx-lang.space/guide/language-reference) · [Plain-text handbook](https://doc.blyx-lang.space/llms-full.txt)
 
 ## Your first program

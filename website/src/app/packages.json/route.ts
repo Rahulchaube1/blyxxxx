@@ -2,6 +2,7 @@ import { condaSource, sourceCollectionArchive } from "@/lib/source-channel";
 import catalog from "@/lib/packages.json";
 import { nestRegistry, website } from "@/lib/site";
 import { frameworkReleases, frameworkSource, nestArchive } from "@/lib/framework-release";
+import { frameworkEditors } from "@/lib/framework-editors";
 
 export const dynamic = "force-static";
 
@@ -11,8 +12,10 @@ export function GET() {
         compiler: catalog.compiler,
         license: catalog.license,
         registryIndex: nestRegistry + "/api/v1/index.json",
+        editorManifest: website + "/downloads/framework-editors-2026.12.json",
         frameworkReleases: Object.entries(frameworkReleases).map(([slug, info]) => ({
             slug, ...info, archive: nestArchive(slug, info.version),
+            conda: condaSource({ slug, version: info.version, commit: info.commit }),
             record: nestRegistry + "/api/v1/packages/" + slug + ".json",
         })),
         packages: catalog.packages.map((p) => {
@@ -43,7 +46,10 @@ export function GET() {
                     downloads: p.workflow.downloads,
                     checksums: p.workflow.checksums,
                 }),
-                ...(p.editor && { editor: p.editor }),
+                ...(p.editor && { editor: { ...p.editor, ...(frameworkEditors[p.slug] && {
+                    version: frameworkEditors[p.slug].version, vsix: frameworkEditors[p.slug].vsix,
+                    sha256: frameworkEditors[p.slug].sha256,
+                }) } }),
                 ...(p.projects && { projects: p.projects.map((project) => ({
                     title: project.title, source: project.source, playground: website + "/play?example=" + project.id,
                 })) }),

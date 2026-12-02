@@ -56,6 +56,7 @@ export default function Article() {
             <pre><code>{`nest add linearfit@${linearfit.version}\nblyxc native-run ${linearfit.installCheck}`}</code></pre>
             <p>One check fits the line through the points (1, 3), (2, 5), (3, 7) and (4, 9). The fitted slope must be 2, and the prediction at 5 must be 11. Another fits two batches separately, merges their statistics and checks the resulting prediction. The final line of a successful run reads <code>linearfit: installation checks passed</code>.</p>
             <p>Across the release, the 65 original frameworks contribute 521 assertions, the 100 Workbench frameworks contribute 1,447, and the 50 Flightdeck packages contribute 350. The installation tests also exercise failure reporting. A caller can use the package’s verification function to retrieve the first failed check and continue running its own test suite.</p>
+            <p>Every installed checker ran on Windows. The Linux suite also ran the original examples, called the verifier from another program and tested how both interfaces report a deliberate fault. The release report links each package to its tagged verifier and records its archive digest. <a href={path + "/framework-checks.json"}>Download the results for all 215 frameworks (JSON).</a></p>
         </>}
         {frameworkReleases.fd_adamw_step.installCheck && <>
             <h2>Use a Flightdeck graph in a program</h2>
@@ -64,6 +65,6 @@ export default function Article() {
             <p>For this input the AdamW workflow declares two rows of seven 32-bit floats per tensor. Its package checks the argument and result shapes, the operations in the generated module and the trailing newline. Passing an invalid dimension returns an empty string. Generating this text runs on the CPU. Executing the tensor graph requires a compatible backend. <a href={nestRegistry + "/packages/fd_adamw_step.html"}>Inspect the AdamW package.</a></p>
         </>}
         <p>Use Direct for the packed-integer example. Use the numerical CLI for frameworks that import modules or work with floating-point tensors. The download page lists the supported platforms for each executable.</p>
-        <div className="actions"><a href="/frameworks">Browse Blyx frameworks</a><a href={nestRegistry + "/packages/linearfit.html"}>Inspect the LinearFit release</a><a href="/download">Choose a compiler</a></div>
+        <div className="actions"><a href="/frameworks">Browse Blyx frameworks</a><a href="/frameworks/editors">Framework editors and registry versions</a><a href={nestRegistry + "/packages/linearfit.html"}>Inspect the LinearFit release</a><a href="/download">Choose a compiler</a></div>
     </article></main>;
 }

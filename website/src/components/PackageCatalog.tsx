@@ -53,10 +53,10 @@ export default function PackageCatalog({ items, category }: { items: DirectoryEn
                                         <a href={p.documentation}>Install and use →</a>
                                         {p.workbench && <>
                                             <a href={nestRegistry + "/files/" + p.slug + "/" + p.version + ".zip"}>Download project {p.version}</a>
-                                            <a href={"/workbench/downloads/blyx-" + p.slug.replaceAll("_", "-") + "-" + p.downloadVersion + ".vsix"} download>Editor VSIX {p.downloadVersion}</a>
+                                            {p.category === "library" && <a href={"/workbench/downloads/blyx-" + p.slug.replaceAll("_", "-") + "-" + p.downloadVersion + ".vsix"} download>Editor VSIX {p.downloadVersion}</a>}
                                         </>}
                                         {p.workbench ? <a href={p.repository}>GitHub repository</a> : p.flightdeck ? <a href={"https://nest.blyx-lang.space/packages/" + p.slug + ".html"}>Install from Nest</a> : <a href={playLink(p.example)}>Run example</a>}
-                                        {p.category === "framework" && !p.workbench && <a href={p.flightdeck ? "/frameworks/flightdeck#editor" : "/packages/" + p.slug + "#editor"}>Install in editor</a>}
+                                        {p.category === "framework" && <a href={"/frameworks/editors#" + p.slug}>Install in editor</a>}
                                         {p.category === "framework" && !p.workbench && !p.flightdeck && <a href={guideLink(p.guide)}>Handbook</a>}
                                     </div>
                                 </article>
