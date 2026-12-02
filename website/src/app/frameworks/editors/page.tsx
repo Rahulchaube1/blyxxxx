@@ -15,7 +15,8 @@ export default function FrameworkEditors() {
             <h1>Framework editors</h1>
             <p>Download a framework’s VSIX and choose <strong>Extensions: Install from VSIX</strong> in your editor. Select the framework name for its Blyx source and Nest installation command.</p>
             <p>Store columns show the versions observed during this release. Pending means the release check found no public listing. Choose <strong>Check stores now</strong> for the versions available today. When a store serves this release, the site downloads its VSIX and compares its size and SHA-256 checksum with the GitHub release. A match appears as <strong>verified</strong>.</p>
-            <div className="actions"><a href="/downloads/framework-editors-2026.12.json">Download versions and SHA-256 digests (JSON)</a><a href="/vscode">Language and compiler extensions</a></div>
+            <p>At the release check, {rows.filter(row => row.openVsx.verified).length} of {rows.length} individual framework downloads matched on Open VSX and {rows.filter(row => row.marketplace.verified).length} matched on Visual Studio Marketplace.</p>
+            <div className="actions"><a href="/downloads/framework-editors-2026.12.json">Framework versions and SHA-256 digests (JSON)</a><a href="/downloads/open-vsx-2026.12.json">Open VSX verification for all 220 files (JSON)</a><a href="/vscode">Language and compiler extensions</a></div>
         </header><FrameworkEditorTable rows={rows} />
         <section className="prose block" id="collections"><h2>Collection editors</h2>
             <p>Flightdeck lets you browse 50 training workflows. Workbench includes the install commands for 100 frameworks and 100 libraries. Each collection is available as a single VSIX.</p>
