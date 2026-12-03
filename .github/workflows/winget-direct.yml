@@ -48,7 +48,11 @@ jobs:
             & $compiler build $source -o $program
             $result = & $program
             if (($result -join ',') -ne 'ready: true,channel: 10,reading: 300,ready after toggle: false') { throw "Unexpected output $result" }
-            Write-Host "$version compiled and decoded the packed sensor word."
+            $policySource = (Resolve-Path 'examples/direct/status-policy.blyx').Path
+            $policy = Join-Path $env:RUNNER_TEMP 'Blyx Direct policy.exe'
+            & $compiler build $policySource -o $policy
+            if ((@(& $policy) -join ',') -ne 'accept,retry,investigate,retry budget exhausted') { throw 'Unexpected status policy output' }
+            Write-Host "$version compiled the sensor decoder and status policy."
           } finally {
             $env:PATH = $originalPath
           }

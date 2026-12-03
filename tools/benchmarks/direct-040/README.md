@@ -18,3 +18,7 @@ python3 tools/bench-direct.py /path/to/0.3.0/blyxc /path/to/0.4.0/blyxc /path/to
 ```
 
 The raw samples record each compiler and source digest, generated executable size and digest, command output and all timing samples. [Windows samples](windows.json) · [Linux WSL2 samples](linux.json) · [Benchmark harness](../../bench-direct.py) · [Field generator](../direct-field-table.blyx)
+
+## Rebuild in an empty filesystem
+
+The separate offline test started with the released 0.3.0 Linux executable, the 0.4.0 compiler source and an empty scratch directory. It ran each compiler as user 65534 with an empty `PATH` in a network namespace with only loopback. The second and third generations matched the public 0.4.0 executable byte for byte. The rebuilt compiler also compiled and ran the two-file reading example, the packed sensor decoder and the status policy. [Inputs, commands, outputs and checksums](empty-root.json) · [Reproduce the test](../../verify-direct-empty-root.py)
