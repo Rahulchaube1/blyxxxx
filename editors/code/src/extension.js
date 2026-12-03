@@ -1,12 +1,14 @@
 const vscode = require("vscode");
 const path = require("node:path");
 const { buildNative, checkNative } = require("./direct");
+const { registerFrameworkCommand } = require("./frameworks");
 const { Worker } = require("node:worker_threads");
 
 function activate(context) {
   const diagnostics = vscode.languages.createDiagnosticCollection("blyx");
   const output = vscode.window.createOutputChannel("Blyx");
   const pending = new Map();
+  registerFrameworkCommand(vscode, context, output);
 
   async function selectDirectCompiler() {
     const configured = vscode.workspace.getConfiguration("blyx").inspect("directCompilerPath")?.globalValue;

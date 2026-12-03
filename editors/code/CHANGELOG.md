@@ -2,6 +2,11 @@
 
 All notable changes to the **Blyx Language** extension are documented here.
 
+## 1.5.0
+
+- Run an installed framework’s starter or batch example from the command palette in a trusted workspace. The general Blyx CLI builds a temporary copy, and the output channel identifies the first difference from the package’s expected output.
+- Existing December 2 framework editions also work with their original starter. Select the general CLI through **Blyx › General CLI Path** when it is outside the editor’s PATH.
+
 ## 1.4.2
 
 - **Blyx: Check with Native Compiler** checks a saved file and shows its native diagnostic, including the source line and column. Checking leaves the workspace free of build artifacts.

@@ -32,7 +32,13 @@ For a quick diagnostic check, remove the closing brace from `readings.blyx`. Res
 
 ## Interpreter and native builds
 
-Blyx Language 1.4.2 includes the same offline interpreter shipped in 1.4.1. Use `squared_distance(a, b)` to compare positions or `cosine_similarity(a, b)` to compare directions. Both operate on numerical vectors of equal length. Editor runs have a one-million-step budget and an eight-second worker timeout. [Compiler downloads](https://www.blyx-lang.space/download) · [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
+Use `squared_distance(a, b)` to compare positions or `cosine_similarity(a, b)` to compare directions in the offline interpreter. Both operate on numerical vectors of equal length. Interpreter runs have a one-million-step budget and an eight-second worker timeout. [Compiler downloads](https://www.blyx-lang.space/download) · [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
+
+### Run an installed framework’s example
+
+Install an individual framework editor such as **Blyx Wren**, then open a workspace you trust. On the machine running the extension host, install the general Blyx CLI and its native toolchain. Run **Blyx: Run Installed Framework Example** from the Command Palette, choose the framework, and select **Starter example** or **Batch example**. The December 2 editions supply the starter choice. [Framework packages](https://nest.blyx-lang.space/)
+
+The extension builds a temporary copy of the shipped project. Its output and comparison appear in the **Blyx** output channel. On a difference, the report shows the first differing line and column, the expected text and the text produced. Comparison accepts Windows and Unix line endings and preserves spaces and blank lines. Use **Blyx › General CLI Path** in User Settings to select `blyxc` if VS Code cannot find it. You can cancel a running example from the progress notification.
 
 ### Build a standalone program with Blyx Direct
 
