@@ -1,0 +1,23 @@
+// Generate a schema with 384 named fields and four independent sums over them.
+// Compiling its output exercises resolution of repeated names in a large function.
+fn main() {
+    let fields = 384;
+    println!("fn main() {");
+    let mut field = 0;
+    while field < fields {
+        print!("    let reading_field_"); print!(field); print!(" = "); print!(field + 1); println!(";");
+        field += 1;
+    }
+    println!("    let mut total = 0;");
+    let mut pass = 0;
+    while pass < 4 {
+        field = 0;
+        while field < fields {
+            print!("    total += reading_field_"); print!(field); println!(";");
+            field += 1;
+        }
+        pass += 1;
+    }
+    println!("    println!(total);");
+    println!("}");
+}

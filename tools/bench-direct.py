@@ -74,12 +74,17 @@ def main():
         executable_output(baseline, ["build", ROOT / "tools/benchmarks/direct-rule-table.blyx", "-o", generator], env)
         rules = folder / "rules.blyx"
         rules.write_bytes(executable_output(generator, [], env))
+        field_generator = folder / ("generate-fields" + suffix)
+        executable_output(baseline, ["build", ROOT / "tools/benchmarks/direct-field-table.blyx", "-o", field_generator], env)
+        fields = folder / "fields.blyx"
+        fields.write_bytes(executable_output(field_generator, [], env))
         cases = [
             ("batch_counts", ROOT / "website/public/articles/blyx-direct/batches.blyx", [],
              b"0\n1\n2\n4611686018427387904\n-1\n"),
             ("compiler_source", args.compiler_source.resolve(), ["--version"],
              executable_output(baseline, ["--version"], env)),
             ("scoring_rules_768", rules, [], b"302208\n"),
+            ("named_fields_384", fields, [], b"295680\n"),
         ]
         for name, source, invoke, expected in cases:
             raw = source.read_bytes()

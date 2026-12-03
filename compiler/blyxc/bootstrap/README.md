@@ -1,10 +1,10 @@
-# Blyx Direct 0.3.0
+# Blyx Direct 0.4.0
 
 Blyx Direct compiles a program to a Windows x64 PE executable or a Linux x64 ELF executable. The scanner, parser, type checker, x86-64 code generator, executable writer and native runtime live in [compiler.blyx](compiler.blyx). One of the programs it compiles is the compiler itself.
 
 ## Check and run the example
 
-Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.3.0). Compare the archive's SHA-256 digest with `SHA256SUMS` on the same release. The executable is called `blyxc` inside the archive. Run the commands in the extracted directory.
+Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.4.0). Compare the archive's SHA-256 digest with `SHA256SUMS` on the same release. The executable is called `blyxc` inside the archive. Run the commands in the extracted directory.
 
 **Linux x64**
 
@@ -24,7 +24,7 @@ Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releas
 .\readings.exe
 ```
 
-The version is `blyxc direct 0.3.0`. The example prints two lines.
+The version is `blyxc direct 0.4.0`. The example prints two lines.
 
 ```text
 Log the reading
@@ -45,9 +45,37 @@ The entry file calls `label` in the second file. The compiler collects function 
 
 An error in a multi-file build identifies the input by its one-based position in the command, followed by the byte offset within that file and its one-based line and column. The byte offset starts at zero. A UTF-8 character counts as one column. LF, CRLF and CR line endings are supported.
 
+## Choose a response with `match`
+
+The status-policy example classifies a response code and checks the retry budget for a rate-limited request. The subject is evaluated once. The first matching arm supplies the value of the expression.
+
+```blyx
+fn response(status: i64, retries: i64) -> str {
+    match status {
+        200 => "accept",
+        429 => match retries > 0 {
+            true => "retry",
+            false => "retry budget exhausted",
+        },
+        _ => "investigate",
+    }
+}
+```
+
+Patterns can be signed integer literals, UTF-8 string literals, booleans or the wildcard `_`. An integer or string match needs a final wildcard. A boolean match can cover both `true` and `false` explicitly. Arms that produce a value must agree on its type. A block can also return from the enclosing function or leave an enclosing loop.
+
+Run `./blyxc build examples/status-policy.blyx -o policy` followed by `./policy` on Linux. In PowerShell, run `.\blyxc.exe build examples/status-policy.blyx -o policy.exe` followed by `.\policy.exe`. The example prints four lines.
+
+```text
+accept
+retry
+investigate
+retry budget exhausted
+```
+
 ## Language coverage
 
-The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Rahulchaube1/blyx-direct/blob/v0.3.0/examples/packed-reading.blyx)
+The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Rahulchaube1/blyx-direct/blob/v0.4.0/examples/packed-reading.blyx)
 
 | Area | Supported in this release |
 | --- | --- |
@@ -83,7 +111,7 @@ In PowerShell on Windows, run the following commands and compare the three diges
 Get-FileHash .\blyxc.exe, .\generation2.exe, .\generation3.exe
 ```
 
-The release workflow starts with the published Direct 0.2.0 executable for the target OS and verifies its archive against a pinned SHA-256 digest. That seed compiles the new source. The resulting compiler compiles the same source twice in succession. The last two executables must match byte for byte before the tests and packaging complete. Rust was used for the historical first seed. Direct 0.3.0 builds from the previous released Blyx executable.
+The release workflow starts with the published Direct 0.3.0 executable for the target OS and verifies its archive against a pinned SHA-256 digest. That seed compiles the new source. The resulting compiler compiles the same source twice in succession. The last two executables must match byte for byte before the tests and packaging complete. Rust was used for the historical first seed. Direct 0.4.0 builds from the previous released Blyx executable.
 
 To rerun the release check from a checkout, pass the previous official executable to `python tools/test-self-host.py /absolute/path/to/seed`. Python launches the processes and checks their outputs. The compiler and the programs it builds run with an empty `PATH`.
 

@@ -12,6 +12,7 @@ on:
       - 'tools/test-self-host.py'
       - 'tools/test-direct-input.py'
       - 'tools/test-direct-integers.py'
+      - 'tools/test-direct-match.py'
       - 'website/public/articles/direct-compiler-02/**'
       - '.github/workflows/direct-compiler.yml'
   push:
@@ -30,11 +31,11 @@ jobs:
           - os: ubuntu-latest
             platform: linux-x86_64
             archive: blyxc-direct-linux-x86_64.tar.gz
-            sha256: 4a89f10fdce9b3ce6f981fea9fe810b23e55a1f5264537ab82a25c39ad25567d
+            sha256: 7c1e4cd3ea9fc759b7292105f47094b7d6ea3fa1d271224af09ab6339560f8a5
           - os: windows-latest
             platform: windows-x86_64
             archive: blyxc-direct-windows-x86_64.zip
-            sha256: c6ea01744f8e78f7380b4306db3a7e53059072c0619594d0f87c99e3534496ac
+            sha256: e992708ee549b0d13ef2692b064361c910e9603c85920c80e3a308b55a256186
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -46,7 +47,7 @@ jobs:
         run: |
           mkdir -p target/direct-seed
           cd target/direct-seed
-          curl --fail --location --retry 3 --silent --show-error --output "$ARCHIVE" "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.2.0/$ARCHIVE"
+          curl --fail --location --retry 3 --silent --show-error --output "$ARCHIVE" "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.3.0/$ARCHIVE"
           echo "$SHA256  $ARCHIVE" | sha256sum --check --strict
           suffix=""
           if [[ "$RUNNER_OS" == "Windows" ]]; then
@@ -59,6 +60,7 @@ jobs:
           python tools/test-self-host.py "target/direct-seed/blyxc$suffix" --package-dir target/direct-package
           python tools/test-direct-input.py "target/direct-package/blyxc$suffix"
           python tools/test-direct-integers.py "target/direct-package/blyxc$suffix"
+          python tools/test-direct-match.py "target/direct-package/blyxc$suffix"
           article=website/public/articles/direct-compiler-02
           "target/direct-package/blyxc$suffix" build "$article/report.blyx" "$article/results.blyx" -o "target/report$suffix"
           "target/report$suffix" > target/body.html
@@ -76,7 +78,7 @@ jobs:
           mkdir -p target/direct-package/examples
           cp -R examples/direct/reading-labels target/direct-package/examples/
           cp examples/basic/annotated_readings.blyx target/direct-package/examples/
-          cp examples/direct/packed-reading.blyx target/direct-package/examples/
+          cp examples/direct/{packed-reading,status-policy}.blyx target/direct-package/examples/
           mkdir dist
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             (cd target/direct-package && 7z a "../../dist/blyxc-direct-$PLATFORM.zip" blyxc.exe compiler.blyx README.md LICENSE-MIT LICENSE-APACHE examples)
@@ -120,4 +122,4 @@ jobs:
         run: |
           cd dist
           sha256sum *.zip *.tar.gz *.vsix > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Blyx Direct ${GITHUB_REF_NAME#direct-v}" --notes "Self-hosted native compiler for Windows x64 and Linux x64. Each archive includes the compiler, its complete Blyx source, runnable examples and the build guide. The matching VSIX packages contain the same compilers for desktop VS Code. The previous Blyx release built this version. Two successive self-builds produced identical executable bytes on each target. See [the native build guide](https://doc.blyx-lang.space/guide/native-builds) for language coverage and reproduction commands." *.zip *.tar.gz *.vsix SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Blyx Direct ${GITHUB_REF_NAME#direct-v}" --notes "Self-hosted native compiler for Windows x64 and Linux x64. Typed match expressions dispatch on signed integers, booleans and UTF-8 strings. Local name lookup scales to larger functions. Each archive includes the compiler, its complete Blyx source, runnable examples and the build guide. The matching VSIX packages contain the same compilers for desktop VS Code. The previous Blyx release built this version. Two successive self-builds produced identical executable bytes on each target. See [the native build guide](https://doc.blyx-lang.space/guide/native-builds) for language coverage and reproduction commands." *.zip *.tar.gz *.vsix SHA256SUMS

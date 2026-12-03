@@ -12,12 +12,13 @@ fn digits_err(n: i64) {
     if n >= 10 { digits_err(n / 10); }
     boot_err(48 + n % 10);
 }
-fn reject_at(s: String, offset: i64) {
+fn diagnostic_at(s: String, offset: i64, expected: bool) {
     let mut unit = 0;
     while unit + 1 < boot_get(24) && boot_get(129 + unit) <= offset { unit += 1; }
     let start = boot_get(128 + unit);
     message("blyxc: ");
     if boot_get(24) > 1 { message("input "); digits_err(unit + 1); message(": "); }
+    if expected { message("expected "); }
     message(s); message(" at source byte "); digits_err(offset - start);
     let mut i = start;
     let mut line = 1;
@@ -39,6 +40,7 @@ fn reject_at(s: String, offset: i64) {
     message(" (line "); digits_err(line); message(", column "); digits_err(column);
     message(")"); boot_err(10); boot_exit(1);
 }
+fn reject_at(s: String, offset: i64) { diagnostic_at(s, offset, false); }
 fn reject(s: String) { reject_at(s, boot_get(2)); }
 fn source(i: i64) -> i64 {
     if i >= boot_get(0) { return -1; }
@@ -60,7 +62,7 @@ fn letter(c: i64) -> bool {
 fn digit(c: i64) -> bool { return c >= 48 && c <= 57; }
 fn is_pair(a: i64, b: i64) -> bool {
     return ((a == 60 || a == 62 || a == 33 || a == 61 || a == 43 || a == 45 || a == 42 || a == 47 || a == 37) && b == 61)
-        || ((a == 60 || a == 62 || a == 38 || a == 124 || a == 58) && a == b) || (a == 45 && b == 62);
+        || ((a == 60 || a == 62 || a == 38 || a == 124 || a == 58) && a == b) || ((a == 45 || a == 61) && b == 62);
 }
 fn after_block_comment(start: i64) -> i64 {
     let mut i = start + 2;
@@ -99,7 +101,8 @@ fn advance() {
     if c < 0 { boot_set(1, i); return; }
     i = i + 1;
     if letter(c) {
-        while letter(source(i)) || digit(source(i)) { i = i + 1; }
+        c = source(i);
+        while letter(c) || digit(c) { i += 1; c = source(i); }
     } else {
         if digit(c) {
             c = source(i);
@@ -124,31 +127,33 @@ fn token(s: String) -> bool {
     if n != boot_len(s) { return false; }
     let mut i = 0;
     while i < n {
-        if source(p + i) != boot_char(s, i) { return false; }
+        if boot_get(1024 + p + i) != boot_char(s, i) { return false; }
         i = i + 1;
     }
     return true;
 }
 fn take(s: String) -> bool { if token(s) { advance(); return true; } return false; }
-fn expect(s: String) { if !take(s) { message("expected "); reject(s); } }
+fn expect(s: String) { if !take(s) { diagnostic_at(s, boot_get(2), true); } }
 fn ident() -> i64 {
     let p = boot_get(2);
     if !letter(source(p)) { reject("expected identifier"); }
     advance(); return p;
 }
 fn same(a: i64, b: i64) -> bool {
-    let mut i = 0;
-    while letter(source(a+i)) || digit(source(a+i)) {
-        if source(a+i) != source(b+i) { return false; }
-        i = i + 1;
+    if a == b { return true; }
+    let mut i = 0; let mut c = source(a);
+    while letter(c) || digit(c) {
+        if c != source(b+i) { return false; }
+        i += 1; c = source(a+i);
     }
-    return !letter(source(b+i)) && !digit(source(b+i));
+    let end = source(b+i); return !letter(end) && !digit(end);
 }
 fn pos() -> i64 { return boot_get(3); }
 fn emit(n: i64) {
-    if pos() >= 1048576 { reject("machine code size limit"); }
+    let length = pos();
+    if length >= 1048576 { reject("machine code size limit"); }
     if n < 0 || n > 255 { reject("invalid instruction byte"); }
-    boot_set(270000 + pos(), n); boot_set(3, pos() + 1);
+    boot_set(270000 + length, n); boot_set(3, length + 1);
 }
 fn nibble(c: i64) -> i64 {
     if digit(c) { return c - 48; }
@@ -163,12 +168,8 @@ fn hex(s: String) {
         else { emit(nibble(boot_char(s,i))*16 + nibble(boot_char(s,i+1))); i = i + 2; }
     }
 }
-fn low(n: i64) -> i64 { return (n % 256 + 256) % 256; }
-fn next_byte(n: i64) -> i64 {
-    let q = n / 256;
-    if n % 256 < 0 { return q - 1; }
-    return q;
-}
+fn low(n: i64) -> i64 { return n & 255; }
+fn next_byte(n: i64) -> i64 { return n >> 8; }
 fn little(n: i64, count: i64) {
     let mut x = n; let mut i = 0;
     while i < count { emit(low(x)); x = next_byte(x); i = i + 1; }
@@ -201,11 +202,12 @@ fn require_type(actual: i64, expected: i64) { if actual != expected && actual !=
 fn record(i: i64) -> i64 { return 1400000+i*12; }
 // 2,048 zero-initialized bucket heads at 1413000, then one link per function at 1415048.
 // Each link holds the record index plus one, leaving zero as the end of the chain.
-fn function_bucket(name: i64) -> i64 {
+fn identifier_hash(name: i64) -> i64 {
     let mut hash = 0; let mut p = name; let mut c = source(p);
-    while letter(c) || digit(c) { hash = (hash*31+c)%2048; p = p+1; c = source(p); }
-    return 1413000+hash;
+    while letter(c) || digit(c) { hash = (hash*31+c)&2047; p = p+1; c = source(p); }
+    return hash;
 }
+fn function_bucket(name: i64) -> i64 { return 1413000+identifier_hash(name); }
 fn find_function(name: i64, bucket: i64) -> i64 {
     let mut link = boot_get(bucket);
     while link != 0 {
@@ -226,12 +228,34 @@ fn local(name: i64, displacement: i64, ty: i64, mutable: i64) {
     if n >= 1024 { reject("local binding limit"); }
     let p = 1550000+n*4;
     boot_set(p,name); boot_set(p+1,displacement); boot_set(p+2,ty); boot_set(p+3,mutable);
+    // The first eight bindings are cheaper to scan and include every function parameter.
+    // Later declarations push onto name buckets; popping a scope restores prior shadows.
+    if n >= 8 {
+        let bucket = 1556300+identifier_hash(name);
+        boot_set(1554100+n,bucket); boot_set(1555200+n,boot_get(bucket)); boot_set(bucket,n+1);
+    }
     boot_set(6,n+1);
+}
+fn restore_bindings(mark: i64) {
+    let mut n = boot_get(6);
+    while n > mark && n > 8 {
+        n -= 1; boot_set(boot_get(1554100+n),boot_get(1555200+n));
+    }
+    boot_set(6,mark);
 }
 fn binding(name: i64) -> i64 {
     let mut i = boot_get(6);
+    if i > 8 {
+        let mut link = boot_get(1556300+identifier_hash(name));
+        while link > 0 {
+            let index = link-1; let p = 1550000+index*4;
+            if same(name,boot_get(p)) { return p; }
+            link = boot_get(1555200+index);
+        }
+        i = 8;
+    }
     while i > 0 { i = i-1; let p = 1550000+i*4; if same(name,boot_get(p)) { return p; } }
-    reject("unknown binding"); return 0;
+    reject_at("unknown binding",name); return 0;
 }
 fn typed_params(i: i64, bind: bool) {
     let f = record(i); let mut n = 0;
@@ -251,9 +275,13 @@ fn typed_params(i: i64, bind: bool) {
 fn skip_body() {
     expect("{"); let mut depth = 1;
     while depth > 0 {
-        if token("") { reject("unclosed function"); }
-        if token("{") { depth = depth+1; }
-        if token("}") { depth = depth-1; }
+        let start = boot_get(2); let length = boot_get(1)-start;
+        if length == 0 { reject("unclosed function"); }
+        if length == 1 {
+            let c = source(start);
+            if c == 123 { depth += 1; }
+            if c == 125 { depth -= 1; }
+        }
         advance();
     }
 }
@@ -363,6 +391,7 @@ fn string_value() {
 
 // Builtin ids also index their generated runtime entry points, at cells 40..53.
 fn builtin() -> i64 {
+    if source(boot_get(2)) != 98 { return 0; }
     if token("boot_argc") { return 13; } if token("boot_flag") { return 14; }
     if token("boot_input") { return 15; } if token("boot_output") { return 16; }
     if token("boot_get") { return 1; } if token("boot_set") { return 2; }
@@ -413,6 +442,7 @@ fn primary() -> i64 {
     if take("!") { require_type(primary(),2); hex("4883f001"); return 2; }
     if take("true") { literal(1); return 2; }
     if take("false") { literal(0); return 2; }
+    if take("match") { return match_value(); }
     if take("if") {
         require_type(expr(1),2); hex("4885c0"); let alt = branch("0f84");
         let yes = block(); let done = branch("e9"); resolve(alt,pos());
@@ -526,6 +556,64 @@ fn binary_tail(left: i64, level: i64, first: i64) -> i64 {
     }
     return ty;
 }
+// Until a target is known, its four-byte displacement holds the preceding fixup plus one.
+fn linked_jump(previous: i64) -> i64 {
+    emit(233); let p = pos(); little(previous+1,4); return p;
+}
+fn resolve_jumps(last: i64) {
+    let dest = pos(); let mut p = last;
+    while p >= 0 {
+        let address = 270000+p;
+        // Code is limited to 1 MiB, so the whole saved position fits in three bytes.
+        let previous = boot_get(address)+(boot_get(address+1)<<8)+(boot_get(address+2)<<16)-1;
+        resolve(p,dest); p = previous;
+    }
+}
+fn match_value() -> i64 {
+    let begin = boot_get(2); let subject = expr(1);
+    if subject != 1 && subject != 2 && subject != 3 { reject_at("unsupported match subject",begin); }
+    expect("{");
+    // A frame slot survives calls and early exits without leaving a temporary on the operand stack.
+    let slot = boot_get(8)+1; boot_set(8,slot);
+    let displacement = -8*slot; hex("4889"); frame_offset(69,displacement);
+    let mut result = 4; let mut pending = -1; let mut complete = false; let mut seen = 0;
+    while !token("}") {
+        if token("") { reject("unclosed match"); }
+        if complete { reject("unreachable match arm"); }
+        let pattern = boot_get(2); let mut skip = -1;
+        if take("_") { complete = true; }
+        else {
+            let mut ty = 1; let mut flag = 0;
+            if take("true") { ty = 2; flag = 2; literal(1); }
+            else if take("false") { ty = 2; flag = 1; literal(0); }
+            else if source(pattern) == 34 { ty = 3; string_value(); }
+            else {
+                let negative = take("-");
+                if !digit(source(boot_get(2))) { reject_at("expected a literal or _ in match",pattern); }
+                literal(integer_value(negative));
+            }
+            if ty != subject { reject_at("match pattern type mismatch",pattern); }
+            if ty == 2 {
+                if (seen & flag) != 0 { reject_at("duplicate boolean match pattern",pattern); }
+                seen = seen | flag; complete = seen == 3;
+            }
+            if ty == 3 {
+                hex("488b"); frame_offset(77,displacement); invoke_builtin(17);
+                hex("4885c0"); skip = branch("0f84");
+            } else {
+                hex("483b"); frame_offset(69,displacement); skip = branch("0f85");
+            }
+        }
+        expect("=>"); let arm = boot_get(2); let output = expr(1);
+        if result == 4 { result = output; }
+        else if output != 4 && output != result { reject_at("match arm result type mismatch",arm); }
+        if !complete { pending = linked_jump(pending); }
+        if skip >= 0 { resolve(skip,pos()); }
+        if !take(",") && !token("}") { reject("expected comma between match arms"); }
+    }
+    if !complete { reject("non-exhaustive match: add a final _ arm"); }
+    advance(); resolve_jumps(pending); return result;
+}
 fn block() -> i64 {
     expect("{"); let mark = boot_get(6); let mut ty = 0; let mut falls = true;
     while !take("}") {
@@ -533,7 +621,7 @@ fn block() -> i64 {
         ty = statement();
         if ty == 4 { falls = false; }
     }
-    boot_set(6,mark);
+    restore_bindings(mark);
     if !falls { return 4; } return ty;
 }
 fn statement() -> i64 {
@@ -553,15 +641,14 @@ fn statement() -> i64 {
         if boot_get(10) < 0 { reject("break outside loop"); }
         let mut t=0; if !token(";") { t=expr(1); }
         if boot_get(21)<0 { boot_set(21,t); } else { require_type(t,boot_get(21)); }
-        expect(";"); hex("488b"); frame_offset(101,boot_get(22)); let b = branch("e9");
-        if b >= 490000 { reject("break fixup limit"); }
-        boot_set(1600000+b,boot_get(11)); boot_set(11,b); return 4;
+        expect(";"); hex("488b"); frame_offset(101,boot_get(22));
+        boot_set(11,linked_jump(boot_get(11))); return 4;
     }
     if take("continue") {
         if boot_get(10) < 0 { reject("continue outside loop"); }
         expect(";"); hex("488b"); frame_offset(101,boot_get(22)); resolve(branch("e9"),boot_get(10)); return 4;
     }
-    let block_form = token("if") || token("{"); let start = boot_get(2); let end = boot_get(1);
+    let block_form = token("if") || token("{") || token("match"); let start = boot_get(2); let end = boot_get(1);
     if letter(source(start)) && !block_form {
         advance();
         if token("=") || token("+=") || token("-=") || token("*=") || token("/=") || token("%=") {
@@ -593,9 +680,7 @@ fn compile_loop() -> i64 {
     let outer=boot_get(10); let saved=boot_get(11); let saved_type=boot_get(21);
     boot_set(10,start); boot_set(11,-1); boot_set(21,if forever {-1} else {0}); boot_set(22,displacement);
     block(); resolve(branch("e9"),start); if done>=0 { resolve(done,pos()); }
-    let mut br=boot_get(11); while br>=0 {
-        let prev=boot_get(1600000+br); resolve(br,pos()); br=prev;
-    }
+    resolve_jumps(boot_get(11));
     let ty=boot_get(21); boot_set(10,outer); boot_set(11,saved); boot_set(21,saved_type); boot_set(22,saved_stack);
     if ty<0 { return 4; } return ty;
 }
@@ -883,7 +968,7 @@ fn load_inputs(count: i64, named: bool) {
 }
 fn main() {
     let args = boot_argc();
-    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.3.0"); return; }
+    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.4.0"); return; }
     if args == 1 && boot_flag(0,"--help") {
         println!("blyxc check [INPUT.blyx ...]");
         println!("blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");

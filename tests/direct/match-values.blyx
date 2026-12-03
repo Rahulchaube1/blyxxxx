@@ -1,0 +1,20 @@
+fn sample() -> i64 { println!("sampled"); return -1; }
+fn early(value: i64) -> i64 {
+    match value { 1 => { return 4; }, _ => 7 }
+}
+fn main() {
+    println!(match sample() { -1 => "low", 0 => "zero", _ => "high" });
+    println!(match "bird\0\u{1f426}" { "bird" => 0, "bird\0🐦" => 1, _ => 2 });
+    println!(match "" { "" => true, _ => false });
+    println!(3 + match 0xff { 0b1111_1111 => 4, _ => 8 });
+    println!(match -9223372036854775808 { -0x8000_0000_0000_0000 => 8, _ => 3 });
+    println!(early(1) + early(0));
+    let mut stage = 0;
+    let amount = loop {
+        stage += 1;
+        let number = 10 + match stage { 1 => { continue; }, 2 => { break 17; }, _ => 1 };
+        println!(number);
+    };
+    println!(amount);
+    match false { true => { println!("wrong"); }, false => { println!("done"); } }
+}

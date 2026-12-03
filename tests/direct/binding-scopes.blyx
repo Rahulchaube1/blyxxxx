@@ -1,0 +1,20 @@
+fn names(seed: i64) -> i64 {
+    let a = seed; let b = a; let c = b; let d = c; let e = d;
+    let f = e; let g = f; let key = g + 1;
+    let Aa = 11; let BB = 20; // Different spellings with the same identifier hash.
+    let mut total = 0;
+    {
+        let key = 8; let Aa = 19;
+        total += key + Aa + BB;
+        {
+            let BB = 2; let key = 3;
+            total += Aa + BB + key;
+        }
+        total += Aa + BB + key;
+    }
+    return total + Aa + BB + key;
+}
+fn main() {
+    println!(names(1));
+    println!(names(3));
+}
