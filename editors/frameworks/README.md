@@ -1,14 +1,14 @@
 # Blyx framework editors
 
-Each framework has its own VS Code extension ID, bird artwork, runnable starter and versioned installation check. The December 2026 collection contains 65 original framework editions, 100 Workbench framework editions and 50 Flightdeck editions. The release also contains the Workbench and Flightdeck catalog browsers. [Individual downloads and SHA-256 checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/framework-editors-2026.12)
+Each framework has its own VS Code extension ID, bird artwork, starter project, batch example and installation check. This release contains 65 original framework editions, 100 Workbench framework editions, 50 Flightdeck editions and two catalog browsers. [Individual downloads and SHA-256 checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/framework-editors-2026.12.03)
 
 ## Try a framework
 
-1. Download its VSIX, then choose **Extensions: Install from VSIX** in VS Code.
-2. Open a trusted desktop workspace and install the general Blyx CLI and its native toolchain. Open an empty `.vscode/tasks.json`, then select **Snippets: Fill File with Snippet → Verify [framework] (workspace tasks)**. The editor also supplies a single-task snippet for existing configurations.
-3. Select **Tasks: Run Task → Blyx: Verify bundled [framework]**. The task runs the installed extension's actual Blyx source. The terminal reports the first failed check or confirms the package passed. Linux and Windows use the same process task.
+1. Install Blyx Language 1.5.0 and your chosen framework editor. For a downloaded VSIX, choose **Extensions: Install from VSIX**. [Blyx Language editor](https://github.com/Rahulchaube1/blyxxxx/releases/tag/editor-v1.5.0)
+2. Install the general Blyx CLI and its native toolchain. Open a trusted workspace, then choose **Blyx: Run Installed Framework Example**. Select the framework and choose **Starter example** or **Batch example**.
+3. See the program's stdout in the Blyx output channel. The editor compares it with the expected result from that same package. If they differ, it shows the first differing line and column. You can set the general CLI executable in your user settings if it is installed outside PATH.
 
-Copy the extension’s `starter` directory to a writable location, open it as a workspace and choose **Blyx: Run supplied example**. Compare its output with `expected.txt`. The installed-package tasks also work with a Nest dependency in `vendor` or `src/vendor`. These framework checks use the general CLI's `native-run` command. [Blyx CLI installation](https://www.blyx-lang.space/download) · [Blyx Nest](https://nest.blyx-lang.space/)
+The workspace tasks also work independently. In an empty `.vscode/tasks.json`, choose **Snippets: Fill File with Snippet → Verify [framework] (workspace tasks)**. Choose **Tasks: Run Task → Blyx: Verify bundled [framework]** to run its installation checks. The snippets also support projects with a Nest dependency in `vendor` or `src/vendor`. To edit examples, copy the extension’s `starter` directory to a writable location. [Blyx CLI installation](https://www.blyx-lang.space/download) · [Blyx Nest](https://nest.blyx-lang.space/)
 
 ## Build an edition
 
@@ -21,4 +21,4 @@ python editors/frameworks/build.py --output dist/frameworks --cache .cache/frame
 python editors/frameworks/collections/build.py --output dist/collections --vsce vsce
 ```
 
-In the catalog browsers, **Copy versioned Nest install command** pins the selected package. **Copy framework verification command** copies the command for its actual Nest ID. Workbench includes 100 frameworks and 100 libraries. Flightdeck provides source and install commands for 50 training and inference packages.
+In either catalog browser, **Explore framework examples** opens a batch program and its expected output offline, or runs it through the installed framework editor. **Copy versioned Nest install command** pins the selected package, and **Copy framework verification command** copies the check for that package. Workbench includes 100 frameworks and 100 libraries. Flightdeck provides source and install commands for 50 training and inference frameworks.

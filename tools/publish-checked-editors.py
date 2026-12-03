@@ -126,7 +126,7 @@ def release_files(tag):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tag",choices=["direct-v0.3.0","framework-editors-2026.12"])
+    parser.add_argument("tag",choices=sorted(json.loads(LOCK.read_bytes())))
     parser.add_argument("registry",choices=["marketplace","open-vsx"])
     parser.add_argument("client")
     parser.add_argument("--dry-run",action="store_true")

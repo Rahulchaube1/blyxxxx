@@ -2,155 +2,154 @@
   {
     "slug": "accessible_images",
     "module": "accessible_images",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Accessible Images",
     "repository": "https://github.com/Rahulchaube1/blyx-accessible-images",
     "license": "MIT",
-    "sourceTreeSha256": "9264cec47f2bf1c985c53ff1641afdbce3b815b7c1b6805772bdf50839dcbb84",
     "name": "blyx-accessible-images",
     "description": "Track unresolved image alternatives and count explicitly decorative images as reviewed.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-accessible-images-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f0f29708827272291ff8958d7bd2cb3cdcd7318c12f054eeb9c751f38475b881"
-    }
+    },
+    "sourceTreeSha256": "d2e83ffb1d0bd74d4d30aa035d453ede7d27336f979a31a4d12677a75d626bed"
   },
   {
     "slug": "albatross",
     "module": "albatross",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "title": "Albatross",
     "repository": "https://github.com/Rahulchaube1/blyx-albatross",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "fe4c9e00575166435a3e5fc9c9a61c0c2bf13e0df36198d77fc2c72b37a1149c",
     "name": "blyx-albatross",
     "description": "Estimate a build’s scheduling lower bound and budget each worker’s memory for sharded model training.",
     "previous": {
       "url": "https://github.com/Rahulchaube1/blyx-albatross/releases/download/v0.2.0/blyx-albatross-0.2.0.vsix",
       "version": "0.2.0",
       "sha256": "6c5cf7d553ce2c753068f94d398df6b9200cc7436ddba1bb68a9ab7d5e621565"
-    }
+    },
+    "sourceTreeSha256": "d7bf19b0e6537409d4d27fe0c35a82a65ed9f8b927cb698519ebc69627d086c6"
   },
   {
     "slug": "alias_cutover",
     "module": "alias_cutover",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Alias Cutover",
     "repository": "https://github.com/Rahulchaube1/blyx-alias-cutover",
     "license": "MIT",
-    "sourceTreeSha256": "ac295f045f0953451d76511c8dddf27b47cd446b4cb010ac44c4c119af9f491f",
     "name": "blyx-alias-cutover",
     "description": "Keep a canonical URL active until the replacement target passes a probe for the same revision.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-alias-cutover-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "077671e2ce344ee1624420f098c9bf67617173ed71b305b4f1b494fc61a36a0d"
-    }
+    },
+    "sourceTreeSha256": "045020d4b35ca725b23377d4ded0393467b4fdf42fae3cae319beeb0853025b8"
   },
   {
     "slug": "animation_scrub",
     "module": "animation_scrub",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Animation Scrub",
     "repository": "https://github.com/Rahulchaube1/blyx-animation-scrub",
     "license": "MIT",
-    "sourceTreeSha256": "0e39cfbf47204c4fc9bd1dcf999bd1b69368529f426d242373885eddf52446d5",
     "name": "blyx-animation-scrub",
     "description": "Fence asynchronous preview callbacks to the most recently selected animation frame.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-animation-scrub-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f78fe778c1e039b1391b6b2b452cc68a123de40899c58d811ace7abffa563a88"
-    }
+    },
+    "sourceTreeSha256": "403b7e1162018684339dc0de25337454ff74b19162c379427401c8efcdeb41a4"
   },
   {
     "slug": "annotation_budget",
     "module": "annotation_budget",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Annotation Budget",
     "repository": "https://github.com/Rahulchaube1/blyx-annotation-budget",
     "license": "MIT",
-    "sourceTreeSha256": "a984a856e22c3b24c86a457952da1ddbf1109c4dcdeede32153e41e661f84e6b",
     "name": "blyx-annotation-budget",
     "description": "Reserve a bounded labeling budget, route affordable tasks and close the campaign when funds run out.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-annotation-budget-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "0d6c3e24fd820d9ec33c8b304057e5d37bfa1b8a86cfb6138a4757bba1b89d42"
-    }
+    },
+    "sourceTreeSha256": "93300c1492af452b252c75b197d3b4e00592b9e2be8f3b4489acc1f1debfece2"
   },
   {
     "slug": "archive_verify",
     "module": "archive_verify",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Archive Verify",
     "repository": "https://github.com/Rahulchaube1/blyx-archive-verify",
     "license": "MIT",
-    "sourceTreeSha256": "3d5e10a91519fc70fdcd00bbd4205e98b033949ff169953ed8500fbbace8190f",
     "name": "blyx-archive-verify",
     "description": "Compare uncompressed member counts and request integrity checks before accepting a document archive.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-archive-verify-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "c89620a6b54628014c0964b353fce2908b8f2676a70ad3db710940a46d30dc5d"
-    }
+    },
+    "sourceTreeSha256": "8ab7d57782f6871f87401ebb6fe1cef098a0b06a5554b98fef76f89007bba798"
   },
   {
     "slug": "artifact_promote",
     "module": "artifact_promote",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Artifact Promote",
     "repository": "https://github.com/Rahulchaube1/blyx-artifact-promote",
     "license": "MIT",
-    "sourceTreeSha256": "f1203c2f252bdf267626a60dd5d6920958c858553aad6569f532e2242086291e",
     "name": "blyx-artifact-promote",
     "description": "Promote exactly the artifact digest token that passed staging and block substituted build IDs.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-artifact-promote-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "38f81b036ba9c45f257f2bc65682d607a74924e7f50ea0a1a11d4e901425b34c"
-    }
+    },
+    "sourceTreeSha256": "5fd147643c02ead823af07035add187693e2a5f22a8de09c8180996ba05aef38"
   },
   {
     "slug": "auction_close",
     "module": "auction_close",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Auction Close",
     "repository": "https://github.com/Rahulchaube1/blyx-auction-close",
     "license": "MIT",
-    "sourceTreeSha256": "ba5046cac51dfe577672c24aed7ae2d578c082efdb495f423713b6cd53e80f69",
     "name": "blyx-auction-close",
     "description": "Drive a single-item ascending auction with a reserve, strictly increasing bids and a settlement handoff.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-auction-close-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "4de9868471b6e336e0d091a746fb7c3d3cf83ed90136066dcd8d9ac113c6bff7"
-    }
+    },
+    "sourceTreeSha256": "4c50427d0a3a5dad0ac9d258622518c1ee5494ac5cb5c67c27d946cc8a1cbe41"
   },
   {
     "slug": "audio_preroll",
     "module": "audio_preroll",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Audio Preroll",
     "repository": "https://github.com/Rahulchaube1/blyx-audio-preroll",
     "license": "MIT",
-    "sourceTreeSha256": "9bd890cccd92bc0335ed7813b15ccd2e3444656d7caf63cd278277b130ffb0af",
     "name": "blyx-audio-preroll",
     "description": "Prime a playback buffer and recover from underrun without emitting premature play commands.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-audio-preroll-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "9a485a2f1a0aa1459ee3240ec38bbe8db4b55f58e71dc8c41b1575618788f152"
-    }
+    },
+    "sourceTreeSha256": "72ee72c3d5bba2ea7a7caf9c9919d141067b08d58dc6d75ea79c2e058807a22e"
   },
   {
     "slug": "avocet",
     "module": "avocet",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Avocet",
     "repository": "https://github.com/Rahulchaube1/blyx-avocet",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "dfe5193193933f8922c192f586163ff1fd29fd2d1f3dc1a458a6c4f3dd14efe2",
     "name": "blyx-avocet",
     "description": "Plan replenishment after existing reservations and supplier lot sizes.",
     "previous": {
@@ -158,32 +157,31 @@
       "version": "0.1.0",
       "sha256": "19fcf6eac24489b54f8a12e26cedff7ffa086b480f0f8cde6289d0b460afe509"
     },
-    "nestSourceTreeSha256": "c14045f672b770db511e584b1488828ed527cf985b74d9190515fb3971b73098"
+    "sourceTreeSha256": "7dc202f920f608ecba001ea5e9ddd28ee9722e96a4bbc5e8baf5d6d1afedcedb"
   },
   {
     "slug": "backorder_fill",
     "module": "backorder_fill",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Backorder Fill",
     "repository": "https://github.com/Rahulchaube1/blyx-backorder-fill",
     "license": "MIT",
-    "sourceTreeSha256": "57468fdaca3d81b2f3441a037901f5245ff3ff3455a8fba3b3e4eef70222badc",
     "name": "blyx-backorder-fill",
     "description": "Release a backordered line only after cumulative inbound receipts satisfy its shortage.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-backorder-fill-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "1a139580d8a13156d443770fdd95fd1b0da26b8a84a98db7c74ea368e3f7ebb8"
-    }
+    },
+    "sourceTreeSha256": "66d236e544644ee56236abc5d52a87fbeffeaf30addcaeb9a1f05b301b8d1054"
   },
   {
     "slug": "backtest",
     "module": "backtest",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Backtest",
     "repository": "https://github.com/Rahulchaube1/blyx-backtest",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "59670f3010821f9d4b55df6669e0db152b4a584cd243bda097ce84ab14962ae8",
     "name": "blyx-backtest",
     "description": "Evaluate forecasts in time order with a gap for delayed observations and disjoint test windows.",
     "previous": {
@@ -191,32 +189,31 @@
       "version": "0.1.0",
       "sha256": "ddacc55ce9633bc86a4fee052789e089d8f4437a5905cf1fabc8e009ef658cee"
     },
-    "nestSourceTreeSha256": "cc1e794b6d6259cb587492e40eb4e5f00c0baab874aee8bfcb219f1bbfc5e3d8"
+    "sourceTreeSha256": "fd34b7aa6eddd7aa5c63d50dbc2eb6b23c08939df5aaac35c814f8a21a8dac7e"
   },
   {
     "slug": "backup_chain",
     "module": "backup_chain",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Backup Chain",
     "repository": "https://github.com/Rahulchaube1/blyx-backup-chain",
     "license": "MIT",
-    "sourceTreeSha256": "509e51a6faf83a4ada9a5dd0d1a72667e666f683647351cc7fcda6d3077dab91",
     "name": "blyx-backup-chain",
     "description": "Require a base snapshot and contiguous increments before sealing a restorable backup chain.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-backup-chain-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "19ac2e95d730862946bb07807649e800b4862f4c61cf86b23190843deb66c20c"
-    }
+    },
+    "sourceTreeSha256": "2cf13d7a596d2c73854c1c03325500ec46c3dc250e23d433dfea808171701701"
   },
   {
     "slug": "barnowl",
     "module": "barnowl",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Barnowl",
     "repository": "https://github.com/Rahulchaube1/blyx-barnowl",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "467a24e1a5bb976d4e142d0ad3b97d6feb175ec13838b186365ea05c2a39a769",
     "name": "blyx-barnowl",
     "description": "Inspect a supplied audit export for sequence gaps, replays and clock reversals.",
     "previous": {
@@ -224,16 +221,15 @@
       "version": "0.1.0",
       "sha256": "c98c8b95e3d09e3e304b8d9224496933d46560ef28d100bdfa7a8df2bbfdd302"
     },
-    "nestSourceTreeSha256": "8fffd2152c55d0e97f6869fca6ac4f7207de7399c917a60bde40411160eacf1a"
+    "sourceTreeSha256": "6f8023f6fc86c85dca0554dead1c81f6018bab96a4093bbc759d6f64bb3417df"
   },
   {
     "slug": "bittern",
     "module": "bittern",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Bittern",
     "repository": "https://github.com/Rahulchaube1/blyx-bittern",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "cb0c93469223b02cde56ccab5f39b2b7056653397595f405bbc847c8cf74f8d5",
     "name": "blyx-bittern",
     "description": "Plan the next migration only after history, fingerprints and dirty state agree.",
     "previous": {
@@ -241,16 +237,15 @@
       "version": "0.1.0",
       "sha256": "dcd288d55d8b9410b0c06b675578c8444a4f2bf50990709e71cbee6bfa13e75c"
     },
-    "nestSourceTreeSha256": "a62b80701eef5188f85a8222365dbeefc99574d9cbb7f3440903a3effcca8f5b"
+    "sourceTreeSha256": "b9770111eecc8e4e803ca71978b786a2003a67508c48eaaf5497610fda49596f"
   },
   {
     "slug": "blackbird",
     "module": "blackbird",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Blackbird",
     "repository": "https://github.com/Rahulchaube1/blyx-blackbird",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f0e75d2b08256efd81d880a411576da95e387e15360e0ff6dc4e16fbf633edcc",
     "name": "blyx-blackbird",
     "description": "Resolve a wall-clock timestamp at a known gap or fold without guessing its offset.",
     "previous": {
@@ -258,16 +253,15 @@
       "version": "0.1.0",
       "sha256": "9f50f0e3f25b51e37e740a7db641cfd4662b17cb73b9cbec009f55d99ad74972"
     },
-    "nestSourceTreeSha256": "e782dbc97bcbd06dffe3958b66645b2c50ce5636f09048bdc46eb63fdec42a23"
+    "sourceTreeSha256": "2eef82572ef461a9f9e7a2b9bc12793bd2bdb0bc70bbe47e501ad178309b9aee"
   },
   {
     "slug": "blyxtorch",
     "module": "blyxtorch",
-    "version": "0.5.2",
+    "version": "0.6.0",
     "title": "BlyxTorch",
     "repository": "https://github.com/Rahulchaube1/blyxtorch",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "946aa8e9198a8c830cfb6d83fdf3c6bc89972ba9ddfc3e95845223e84ef7a2f3",
     "name": "blyxtorch",
     "description": "Train neural networks on CPU or Vulkan GPU, differentiate Ry/CNOT circuits on CPU and export OpenQASM 3.",
     "previous": {
@@ -275,19 +269,19 @@
       "version": "0.5.0",
       "sha256": "bd3143152e691c920cd3af1ed1635955119b2dd605e7dc9336ce4e8da786abdd"
     },
+    "sourceTreeSha256": "561022535baafaf006a0fbfe85ba606d69f79de738102827d80b04c473d83be6",
     "canonical": {
-      "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.5.2/blyxtorch-0.5.2.vsix",
-      "sha256": "8de04d26e26050c7a1bf3f15fa294a5efe8fa56c3ed6ab6bc11e5b74c4b23202"
+      "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-0.6.0.vsix",
+      "sha256": "ba1b70dcb821deacd20cc998d9f659fa7396d139a492eda42bbab0eb27dff82f"
     }
   },
   {
     "slug": "bowerbird",
     "module": "bowerbird",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Bowerbird",
     "repository": "https://github.com/Rahulchaube1/blyx-bowerbird",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "3641a6dcf1eb46596c9ee0a803e0cc3eb7e3d39a8194f2ae368c943d31012234",
     "name": "blyx-bowerbird",
     "description": "Decide whether a proposed numeric-core dependency upgrade fits a declared version range.",
     "previous": {
@@ -295,32 +289,31 @@
       "version": "0.1.0",
       "sha256": "64d21dbcb05acfe0045b86ee54a1d8189697a12eaa8b9725c22c92daaf5c4cee"
     },
-    "nestSourceTreeSha256": "cd49fb08137640f130752556571df59fce04823fa353a237a258b28a999343de"
+    "sourceTreeSha256": "8b6d3ccab29b9a18d4bbe858b1e3b22375acabc39145cfa0ead4e693ea5cd92c"
   },
   {
     "slug": "breaker_probe",
     "module": "breaker_probe",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Breaker Probe",
     "repository": "https://github.com/Rahulchaube1/blyx-breaker-probe",
     "license": "MIT",
-    "sourceTreeSha256": "c5aecdd966b6bd5c827e846a6a8b41304583cd05f3299bbbb3fb4f8dc697a852",
     "name": "blyx-breaker-probe",
     "description": "Open a circuit after a configured number of consecutive failures and admit a single recovery probe.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-breaker-probe-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f4ee57c960429b9b0edb10825b98c5ba36cca57144f6729496dec80e58f62152"
-    }
+    },
+    "sourceTreeSha256": "7a15b2d5276e41d0f8aa5eaf7ad2301aa4a7b994220314236903451dd56a8e8d"
   },
   {
     "slug": "bulbul",
     "module": "bulbul",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Bulbul",
     "repository": "https://github.com/Rahulchaube1/blyx-bulbul",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "dc907336fb3fa2faa71f643eea6110f37bf64d9682ae485aa8b894d438d77d43",
     "name": "blyx-bulbul",
     "description": "Check required and extra fields in an already parsed object.",
     "previous": {
@@ -328,16 +321,15 @@
       "version": "0.1.0",
       "sha256": "bf51c4a32020ea66ed3400c34ef8a66f2c30806c3eaf94e7fb42d3bd598075e3"
     },
-    "nestSourceTreeSha256": "996af0f1f07ac5997a620e7724fe57032c486f6ef46ff11263d53264593c8745"
+    "sourceTreeSha256": "9c4796fb2df389d0d2742298da837e2f434a0d7897fa0d425b69c9079363ec02"
   },
   {
     "slug": "bunting",
     "module": "bunting",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Bunting",
     "repository": "https://github.com/Rahulchaube1/blyx-bunting",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "245e7a4e7d2f2b78864e5fb35273120b742639b1074279b4a87cb5a0e11d6f9a",
     "name": "blyx-bunting",
     "description": "Publish a distribution as a standalone HTML table with interval labels, counts and meters. Reuse the same bin definitions in reports and tests.",
     "previous": {
@@ -345,160 +337,159 @@
       "version": "0.1.0",
       "sha256": "136828d76cc19bdd790295254d8980e6c89f32e52a60f92f1796a3b28355fbba"
     },
-    "nestSourceTreeSha256": "b346dc89fa3f2c0912c2d3f736bbe2f774037c3cce2cb48ad054d6272fc33bdf"
+    "sourceTreeSha256": "151071e3cc8726d2990bdfd998e809737c0e9ca1192a8b0fd82f3cd67a7b6130"
   },
   {
     "slug": "canary_traffic",
     "module": "canary_traffic",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Canary Traffic",
     "repository": "https://github.com/Rahulchaube1/blyx-canary-traffic",
     "license": "MIT",
-    "sourceTreeSha256": "97df67dc292e398b703502bfef146989a36e4ea5cb3d84cf9936f3c026f6e331",
     "name": "blyx-canary-traffic",
     "description": "Gate ordered traffic increases on the health of the current rollout percentage.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-canary-traffic-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "19a66fd627cb672e8affd38bc84f86e2acbdd5188e723be5752c68f71e9790d1"
-    }
+    },
+    "sourceTreeSha256": "4ed97e2f80569b928678ccb5d47de515b670b91ddcc38fb35f9b0dcfdcc77af6"
   },
   {
     "slug": "caption_review",
     "module": "caption_review",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Caption Review",
     "repository": "https://github.com/Rahulchaube1/blyx-caption-review",
     "license": "MIT",
-    "sourceTreeSha256": "f53f00528ed08d917d6b005a458e2d653ee6b0901975a6596c4b32af60607e63",
     "name": "blyx-caption-review",
     "description": "Track outstanding subtitle corrections and return a corrected track for listening approval.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-caption-review-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "463ee047d4b6eb8b5e4566c149160c7ca7e9e4334dcf1b498429af535e966003"
-    }
+    },
+    "sourceTreeSha256": "b4f91bc0e949e1dbcc17a8b0a91c6c8d5b6dd0264ad9b5760411f172144fa518"
   },
   {
     "slug": "cart_reserve",
     "module": "cart_reserve",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Cart Reserve",
     "repository": "https://github.com/Rahulchaube1/blyx-cart-reserve",
     "license": "MIT",
-    "sourceTreeSha256": "0949008ad7b1f9a16a556d657d1c26f59e6fbca064dbbd4fea2ac34602dde4ce",
     "name": "blyx-cart-reserve",
     "description": "Reserve a fixed cart quantity, release unneeded units and commit the exact remainder.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-cart-reserve-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "66684c03ad8fb237b4abae5beeec98e5f1f4adffc09e204f9ee24374a3ee9407"
-    }
+    },
+    "sourceTreeSha256": "5253a9f2fb4cc084df09159120de82038e4006b94fe6301484425f787effafdf"
   },
   {
     "slug": "chaffinch",
     "module": "chaffinch",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "title": "Chaffinch",
     "repository": "https://github.com/Rahulchaube1/blyx-chaffinch",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "3599c1faf124fef0af094ff08a150b0934f049b017b5ba46f85dc239fa7cb7df",
     "name": "blyx-chaffinch",
     "description": "Merge counts and reconcile sparse gradient sums from training workers.",
     "previous": {
       "url": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.2.0/blyx-chaffinch-0.2.0.vsix",
       "version": "0.2.0",
       "sha256": "3088f67a689d89cf5816bec69fa4de3504a355acbb8b8d82d9997ddfa7304eac"
-    }
+    },
+    "sourceTreeSha256": "941ed30533c423f57c45b9c89dcdc60f8dfa079cbaa0c3d6ce2406fcd4a6e6de"
   },
   {
     "slug": "chapter_lock",
     "module": "chapter_lock",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Chapter Lock",
     "repository": "https://github.com/Rahulchaube1/blyx-chapter-lock",
     "license": "MIT",
-    "sourceTreeSha256": "347859feb0fa2fae0bfc6ef8ad5e462ad5690a5bc8571f5b2ce2b0f7761cb45a",
     "name": "blyx-chapter-lock",
     "description": "Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-chapter-lock-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "cb850f603eb4bf7cbe68b85a72a0a81ef01b872ed510983cf40bb85e5d82fdb2"
-    }
+    },
+    "sourceTreeSha256": "5cbec0e5f184b20f92ebe5b910640a2d7b8853f04e419cb3c71e204497aa2dff"
   },
   {
     "slug": "charge_session",
     "module": "charge_session",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Charge Session",
     "repository": "https://github.com/Rahulchaube1/blyx-charge-session",
     "license": "MIT",
-    "sourceTreeSha256": "67198006736d60c345ca26e55fff71f4b76e446829f6f514c03a9ef00afbc92e",
     "name": "blyx-charge-session",
     "description": "Schedule a battery charging session to a target percentage with pause, resume and completion.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-charge-session-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "6b513bdf19724d335cfcbd1c9a4ffefb8023ec8ff416eb9937aac925a60be5ae"
-    }
+    },
+    "sourceTreeSha256": "1808c1f717b6cf94debde1d9a0eda5decbcd3d10a6e609f2c6b6cd0563db0e40"
   },
   {
     "slug": "checkpoint_elect",
     "module": "checkpoint_elect",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Checkpoint Elect",
     "repository": "https://github.com/Rahulchaube1/blyx-checkpoint-elect",
     "license": "MIT",
-    "sourceTreeSha256": "33d532a3160b403130bc2000ebea97c979cc24463ef17b6fa6b4a9de42312506",
     "name": "blyx-checkpoint-elect",
     "description": "Keep the best model checkpoint under integer loss minimization and restore it on a stop request.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-checkpoint-elect-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "416e568fee652dec5d9baa02ad2407cddb63e5a6533ca33893fd8115b5ecaebe"
-    }
+    },
+    "sourceTreeSha256": "f1758c441ed90ccc6d80f5578ba075dd3c22a71c44e1630e6f45bc9e96fc5835"
   },
   {
     "slug": "comment_appeals",
     "module": "comment_appeals",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Comment Appeals",
     "repository": "https://github.com/Rahulchaube1/blyx-comment-appeals",
     "license": "MIT",
-    "sourceTreeSha256": "01a4d7c0c5e36fd8d46c1220cf07b9a2a29fee1d0980ca938640ddb3b5999e11",
     "name": "blyx-comment-appeals",
     "description": "Preserve a moderation case ID across hiding, appeal, review and restoration.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-comment-appeals-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "048fd59b456bb206fc46914ff0084db3921451a2e8735b96d2d31b1dbc648e97"
-    }
+    },
+    "sourceTreeSha256": "bb10c89f35b199842685290af767fcfac90d6f01e627af40b9f5695d79e45673"
   },
   {
     "slug": "compaction_swap",
     "module": "compaction_swap",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Compaction Swap",
     "repository": "https://github.com/Rahulchaube1/blyx-compaction-swap",
     "license": "MIT",
-    "sourceTreeSha256": "124f87ac491af0983bca00b8eb325efe53604e8236f2d5573791cdc5d2f1087d",
     "name": "blyx-compaction-swap",
     "description": "Retain old table segments until the replacement file has the expected record count and readers drain.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-compaction-swap-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "8bb6772759d611f3d5fd086407ac4e628ae64676e5c068b5b095f16554f1c6ef"
-    }
+    },
+    "sourceTreeSha256": "296a8f45d7bd8c352ee5abdc60536254663965ad9fab390dde8e458de8935e59"
   },
   {
     "slug": "conformal",
     "module": "conformal",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Conformal",
     "repository": "https://github.com/Rahulchaube1/blyx-conformal",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "91e4c9be88fdaf1679c4c55243cb3acf6f2f09985c51d3a069ef59d94f256b10",
     "name": "blyx-conformal",
     "description": "Calibrate a regression interval from held-out errors and measure coverage on a separate test set.",
     "previous": {
@@ -506,16 +497,15 @@
       "version": "0.1.0",
       "sha256": "0164b500f520d1f4c0977ca7b69c251bca93ae1204cec931f2de34df8ec59a97"
     },
-    "nestSourceTreeSha256": "723696284f02f08c71d31e212d0c39bf6d8d7b0aac38307c6d172cbee50458fe"
+    "sourceTreeSha256": "ff294673372e7cf72952ab4d6347e69e39f95970ef8e61f65c053c7ae919b957"
   },
   {
     "slug": "cormorant",
     "module": "cormorant",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Cormorant",
     "repository": "https://github.com/Rahulchaube1/blyx-cormorant",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "e20201c399a77a47b29bb2813528c22405a3475fed2a1177f7df40fe42ec17ee",
     "name": "blyx-cormorant",
     "description": "Separate variation in packet delivery from a constant difference between clocks.",
     "previous": {
@@ -523,48 +513,47 @@
       "version": "0.1.0",
       "sha256": "afffcd6172512627e2059fce61174122a60115704d37806423679a0aa0fd01d8"
     },
-    "nestSourceTreeSha256": "2fac435a08333d62c93b1ea1363082b32da5cffbc1bb188a250b4837410509fe"
+    "sourceTreeSha256": "ea5aa4dea267d43b6156e6b8553ebde12a00f060378322b5a5c576669cfdd495"
   },
   {
     "slug": "coupon_pool",
     "module": "coupon_pool",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Coupon Pool",
     "repository": "https://github.com/Rahulchaube1/blyx-coupon-pool",
     "license": "MIT",
-    "sourceTreeSha256": "91d560c04e5ce5995fbf6256fcd9b662f570131defa2009dd1fbb013bebe4e5f",
     "name": "blyx-coupon-pool",
     "description": "Manage a finite campaign redemption pool with replenishment and explicit suspension.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-coupon-pool-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "6f400239751666867711a4a025a5b5bbf7548ee2903ceee5707de5c9e83cd260"
-    }
+    },
+    "sourceTreeSha256": "b4dc22a99aa1080033bfd7b15e020702847f0b865ed2990f54869a67d1b22974"
   },
   {
     "slug": "crs_handoff",
     "module": "crs_handoff",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Crs Handoff",
     "repository": "https://github.com/Rahulchaube1/blyx-crs-handoff",
     "license": "MIT",
-    "sourceTreeSha256": "005fdd7211cf443946ea91bc761a65e7298bffa7b95b77a687d6be189ca57b33",
     "name": "blyx-crs-handoff",
     "description": "Require the expected coordinate-system identifier before allowing a vector-layer merge.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-crs-handoff-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f44c407775a84efa256a183b09237df6c7e594e0bde66633359c01cc81468b3e"
-    }
+    },
+    "sourceTreeSha256": "8eddc44fec04678f851dc9bc339f9cdb9ee0da8d2717e2f4e62ca5dd4dc58bb0"
   },
   {
     "slug": "curlew",
     "module": "curlew",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Curlew",
     "repository": "https://github.com/Rahulchaube1/blyx-curlew",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "ff5c8ba083c1f840c409591a55729373e55710eaa33a9b78c8795da8d309b379",
     "name": "blyx-curlew",
     "description": "Plan grid tiles covering every observation in a projected point survey.",
     "previous": {
@@ -572,80 +561,79 @@
       "version": "0.1.0",
       "sha256": "43207c29fdf34b715e0f49f8f8433aa3426e6df3b93347acf32f491cda596edb"
     },
-    "nestSourceTreeSha256": "0d7851f8602ed4b7785f9772bbc6d61f1df1fe1a862caeafefddb6b276ca8f50"
+    "sourceTreeSha256": "02f3fa2f073bb7a6affaebc7a1a0ee65ea111a7f771c37c9fff86a78ebb14441"
   },
   {
     "slug": "cycle_count",
     "module": "cycle_count",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Cycle Count",
     "repository": "https://github.com/Rahulchaube1/blyx-cycle-count",
     "license": "MIT",
-    "sourceTreeSha256": "1ded0b1ae67a4483a4ddf86221f371e242d8b7b11f7c3aa6e0158f0fcf20c129",
     "name": "blyx-cycle-count",
     "description": "Freeze a bin for a blind stock count and require reconciliation for discrepancies.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-cycle-count-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "8135e120d7d18dd714a2a7327aa86b6ecd4160f1fe13f5ee68837b27ac35a8e7"
-    }
+    },
+    "sourceTreeSha256": "d0d1c56da0398ec338a6a495a3cbd75d22790a208e191296df080bd29bbfd580"
   },
   {
     "slug": "dark_frame_stack",
     "module": "dark_frame_stack",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Dark Frame Stack",
     "repository": "https://github.com/Rahulchaube1/blyx-dark-frame-stack",
     "license": "MIT",
-    "sourceTreeSha256": "885964672b8577844a15bb6551cf803c0fbc61b963f637b1c8f58fcb87ab6024",
     "name": "blyx-dark-frame-stack",
     "description": "Acquire a required stack of dark frames and repeat the acquisition when a light leak is detected.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-dark-frame-stack-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "96efb3d73faf2580dfe2ef0cc882b9e94eeffc3b339458292129636f7b774c54"
-    }
+    },
+    "sourceTreeSha256": "3cf24efef8e1ddb9b58b1c4ee03f4258ee6c032fe71471a791f6722b2fe054ec"
   },
   {
     "slug": "deadletter_replay",
     "module": "deadletter_replay",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Deadletter Replay",
     "repository": "https://github.com/Rahulchaube1/blyx-deadletter-replay",
     "license": "MIT",
-    "sourceTreeSha256": "a13c36bc4292285bb0665d2ad9ecf1ebad9331f657849c26f08302da5c6f72a2",
     "name": "blyx-deadletter-replay",
     "description": "Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-deadletter-replay-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "86255d30008784ed56fb9d875a6e62c2ee7325017e0e6e4a35283d9f5c440749"
-    }
+    },
+    "sourceTreeSha256": "0d475afb3d15336e3870460280b4a01af22c5698a49259b60c5b5012ec68b878"
   },
   {
     "slug": "device_pairing",
     "module": "device_pairing",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Device Pairing",
     "repository": "https://github.com/Rahulchaube1/blyx-device-pairing",
     "license": "MIT",
-    "sourceTreeSha256": "f2bc50ba6e491f54612ed2333e0fa459cfd85b339caa7960fcb24728341e205d",
     "name": "blyx-device-pairing",
     "description": "Match a nonsecret device discovery ID across discovery, user selection and connection callbacks.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-device-pairing-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "a747919c6949eadfb8f6f81e2e8fc0c7bb6d32294c43dae7316ac7a9d2abc8c4"
-    }
+    },
+    "sourceTreeSha256": "80dd85240b0f981851dfa08d2325b165523749f75eb7ed569289729660f5371b"
   },
   {
     "slug": "dipper",
     "module": "dipper",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Dipper",
     "repository": "https://github.com/Rahulchaube1/blyx-dipper",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "43cb98abb57af95cdb5bdcbb0acf205a26568d4743d794d4a2b8b31baa5f9848",
     "name": "blyx-dipper",
     "description": "Parse quoted CSV records, preserve embedded line breaks, and validate a row width before consuming a file.",
     "previous": {
@@ -653,96 +641,95 @@
       "version": "0.1.0",
       "sha256": "8ebea95fae166205a2f52faa08aec4f5014dde13b89e68dc542e4512150b598d"
     },
-    "nestSourceTreeSha256": "e5b8fc4468ded79641dcf186ce2a3806b5bbfdeca9cbeb5f3212e3819575a292"
+    "sourceTreeSha256": "117aa5392ab1c1ac6798e43ef88795b2ddd823771b60dc06163ee6536e0e1b36"
   },
   {
     "slug": "dispatch_manifest",
     "module": "dispatch_manifest",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Dispatch Manifest",
     "repository": "https://github.com/Rahulchaube1/blyx-dispatch-manifest",
     "license": "MIT",
-    "sourceTreeSha256": "ea3dafa3f72c8f700bdb7ecd7516fe5975945ec5ad40f45e74653f460921630a",
     "name": "blyx-dispatch-manifest",
     "description": "Seal one route manifest only after all listed stops have been scanned or explicitly removed.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-dispatch-manifest-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "89e2ab9954a81c3a973ae2d0609351c33f1cc0bfd384fca622fc059a4fae46c5"
-    }
+    },
+    "sourceTreeSha256": "b7f92bab9d59093085d79a78f3b999d40a774c2990b006e33c0fab81c27e2b05"
   },
   {
     "slug": "distill_cache",
     "module": "distill_cache",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Distill Cache",
     "repository": "https://github.com/Rahulchaube1/blyx-distill-cache",
     "license": "MIT",
-    "sourceTreeSha256": "6c755f62bd00240b7a81c3ae42cfce8ecb6d6b0b41ee37522d3b6277485a34b8",
     "name": "blyx-distill-cache",
     "description": "Seal teacher predictions at a pinned teacher revision and invalidate stale targets when it changes.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-distill-cache-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "3c178d85990724e0de88b2ab2c9eeda447670b47331e1c898d4c1cf9c7e1544c"
-    }
+    },
+    "sourceTreeSha256": "c25a4dc2fc949b47870feedf26c1d420c5b4a4d65353d431842d8321879160da"
   },
   {
     "slug": "dock_appointments",
     "module": "dock_appointments",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Dock Appointments",
     "repository": "https://github.com/Rahulchaube1/blyx-dock-appointments",
     "license": "MIT",
-    "sourceTreeSha256": "331cbcc214f148f80f7d9da2b92c7ee2486d460d9560c05ae94d818152835dee",
     "name": "blyx-dock-appointments",
     "description": "Keep a loading bay available until its booked arrival time and account for late arrivals.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-dock-appointments-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "fa63ad423aad72748304bc7660e7ae1ff8961672f034d070c29f2eb5d449bacf"
-    }
+    },
+    "sourceTreeSha256": "b50d7d8b304441974ebc5320c6bd55f957bfe6a6df871bb362012a4940c7d682"
   },
   {
     "slug": "drag_capture",
     "module": "drag_capture",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Drag Capture",
     "repository": "https://github.com/Rahulchaube1/blyx-drag-capture",
     "license": "MIT",
-    "sourceTreeSha256": "55b86c3978e69ad33e4540cb7d9a9ad67ed5b817c7e4c3ccfea54398db265d4b",
     "name": "blyx-drag-capture",
     "description": "Keep pointer capture with its originating pointer during drag, cancel and drop.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-drag-capture-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "9ed1d60b70f477d1e38393b6cf1a17010511f0b75e0df0ad7081821f6e29e831"
-    }
+    },
+    "sourceTreeSha256": "63af7f2fde408ed87034950689610cade7dbb84dc7d9224ba8c9ea3b065fd44e"
   },
   {
     "slug": "drain_workers",
     "module": "drain_workers",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Drain Workers",
     "repository": "https://github.com/Rahulchaube1/blyx-drain-workers",
     "license": "MIT",
-    "sourceTreeSha256": "2e56f558ab5f1527a67a082c3c88e7becfbd917dc12bf961cafa04538a0a4c6a",
     "name": "blyx-drain-workers",
     "description": "Stop new admissions before draining the known count of active workers and terminating a deployment.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-drain-workers-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "33c3dd2365f7b4a64529fdaaecd6569da0a5567afa70f318d4098936ba93d1ff"
-    }
+    },
+    "sourceTreeSha256": "881ea81c53aa05556998c30ccd4e16f2813d4b3554c2ad3a429eccb15ad0f95f"
   },
   {
     "slug": "dunlin",
     "module": "dunlin",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Dunlin",
     "repository": "https://github.com/Rahulchaube1/blyx-dunlin",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "3397c28e820ac8efbdb637daa7389ef2ed62ba24c0e0ebd349bec421ae4a27e9",
     "name": "blyx-dunlin",
     "description": "Audit a table export for duplicate parents and orphaned child rows.",
     "previous": {
@@ -750,64 +737,63 @@
       "version": "0.1.0",
       "sha256": "2ef34622febdf6873fa9d98add579f6c67740c8abeff9db6703992b28f2b7b81"
     },
-    "nestSourceTreeSha256": "8682a4f2b8e880342c8ee6e93e644df87c6ba3c8ecabd20f1b2ecf33c76ba86f"
+    "sourceTreeSha256": "034c334a0863b4e0ef61829129b84658a701c2112995804774e96b972c22092b"
   },
   {
     "slug": "early_plateau",
     "module": "early_plateau",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Early Plateau",
     "repository": "https://github.com/Rahulchaube1/blyx-early-plateau",
     "license": "MIT",
-    "sourceTreeSha256": "8b1eeb3764c10a9a52fa99b13e75134e2e335dde49106b117bcdf16c36b39a00",
     "name": "blyx-early-plateau",
     "description": "Track consecutive unimproved evaluations against a caller-selected patience budget.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-early-plateau-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f6c337c1f7be7a1c2b3b0e3222b12aec844ff696d6fa012392af38e9fcc6a877"
-    }
+    },
+    "sourceTreeSha256": "53b9e3a1041720877649a258d101c0e2f00f9c25db5baadb869e2589e138a476"
   },
   {
     "slug": "edit_lease",
     "module": "edit_lease",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Edit Lease",
     "repository": "https://github.com/Rahulchaube1/blyx-edit-lease",
     "license": "MIT",
-    "sourceTreeSha256": "e80c59584adb3e3ccdda82ab8ce0218760fea7ad4e1f9be4ba64eb8472373acd",
     "name": "blyx-edit-lease",
     "description": "Control an exclusive editing window with renewal, expiry and explicit release using logical timestamps.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-edit-lease-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f12dd12b808c7f56b08e66503d01f7cf8128858eddfd6c74b1f2216c6da4d62f"
-    }
+    },
+    "sourceTreeSha256": "594367caeef261572af19e1d5b815391096452ee3eabf33255d791218b4f81c4"
   },
   {
     "slug": "edition_review",
     "module": "edition_review",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Edition Review",
     "repository": "https://github.com/Rahulchaube1/blyx-edition-review",
     "license": "MIT",
-    "sourceTreeSha256": "da31e6930145bcb8c69254154988d5592f99a2369cdc1b0c87698ffebc0eabdc",
     "name": "blyx-edition-review",
     "description": "Keep editorial approval tied to the submitted revision even when an author edits during review.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-edition-review-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "23c42b04767a03b108f2d0fbf7ea29b7cb1e7b8c5a53700968448b49eeae9d68"
-    }
+    },
+    "sourceTreeSha256": "8bd401682b6bb0c15de45cc3fb84ae58d9aea35559e518870598852c7bae38c9"
   },
   {
     "slug": "egret",
     "module": "egret",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Egret",
     "repository": "https://github.com/Rahulchaube1/blyx-egret",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f475161f7093617315cfa969c497a71c9899ff7e25661214534a2a34762c1cb3",
     "name": "blyx-egret",
     "description": "Summarize richness, singletons and dominance in an ecological field survey.",
     "previous": {
@@ -815,64 +801,63 @@
       "version": "0.1.0",
       "sha256": "e57b7c917623879b245f2c0732717bcca3322e7be5231a2bef5ab3cea7a50747"
     },
-    "nestSourceTreeSha256": "59d14e7111e21967319c959a973afae6da217e8e85a6f7ec424d90d0ba1ba216"
+    "sourceTreeSha256": "1e252223612ed918ac130fd7d1a90a2cfb6345b26c41add1e42b8e45d34cefba"
   },
   {
     "slug": "embargo_clock",
     "module": "embargo_clock",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Embargo Clock",
     "repository": "https://github.com/Rahulchaube1/blyx-embargo-clock",
     "license": "MIT",
-    "sourceTreeSha256": "351b5c15968788444637270b0fb410c828bff2a3a9efd55d596f444cd90ab704",
     "name": "blyx-embargo-clock",
     "description": "Release an embargoed story only after its scheduled timestamp and support postponement.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-embargo-clock-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "284c2cac591b74f620c7cd351513820112d87fbe2d95e0c7c8801d63ef795e86"
-    }
+    },
+    "sourceTreeSha256": "5c82e9387587b560c3b3219396df88b5bb7bb7f11545300e8752f3b229660e37"
   },
   {
     "slug": "embedding_reindex",
     "module": "embedding_reindex",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Embedding Reindex",
     "repository": "https://github.com/Rahulchaube1/blyx-embedding-reindex",
     "license": "MIT",
-    "sourceTreeSha256": "3f248c93ed43e1e025e7dab40e85dd37e72970667911823524fc04a51c1d415c",
     "name": "blyx-embedding-reindex",
     "description": "Build and verify a new embedding index without routing queries to partially ingested vectors.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-embedding-reindex-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "26abd1c0c7d360f37a4e7bd63a08cd7fa271364aeea6ae67b602ee425c6ab877"
-    }
+    },
+    "sourceTreeSha256": "0200a709838fdcd78bc06b9a82b340ccad52b5d2f0a1c48210c11375a02c5747"
   },
   {
     "slug": "exchange_stock",
     "module": "exchange_stock",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Exchange Stock",
     "repository": "https://github.com/Rahulchaube1/blyx-exchange-stock",
     "license": "MIT",
-    "sourceTreeSha256": "98b2267f03d43cda8122295ef142321c06207f49cdf5645786e423f280d2cc58",
     "name": "blyx-exchange-stock",
     "description": "Keep a replacement item reserved until receipt of the matching returned item.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-exchange-stock-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "3228f0e4b3f75daee89a1f92e97debacbd6c9e8bbfce9a5751003a243e6c7e3b"
-    }
+    },
+    "sourceTreeSha256": "c1fb7adf8b3e03287d647e87f9a821e7d8f3e2278b84e6f2ceb2425a59a7362f"
   },
   {
     "slug": "fantail",
     "module": "fantail",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Fantail",
     "repository": "https://github.com/Rahulchaube1/blyx-fantail",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "44483e0f36aa6d70f3ad0369eb84600d0ca511aa3717e906f692aab66fd31310",
     "name": "blyx-fantail",
     "description": "Resolve a layered setting and report where an invalid override came from.",
     "previous": {
@@ -880,682 +865,631 @@
       "version": "0.1.0",
       "sha256": "c5998420f9b5e929aabe04e81dee244b9a52ae130797572c5231cb05f191067c"
     },
-    "nestSourceTreeSha256": "3f704334c6960814e73e97460a41e6e6cf1eff75620030dc1c3926142d3db367"
+    "sourceTreeSha256": "124c18c9d6af0e1023befcf08323ff7e8a9e6f800ee67f77f4c28d6c80d852ad"
   },
   {
     "slug": "fd_adadelta_step",
     "module": "adadelta_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Adadelta Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "0568e4b3baaaecb617929ae74ac7fc5c521a0ca4cb5cab45c58c86ab1de89252",
     "name": "blyx-fd-adadelta-step",
     "description": "Track gradient and update energies for AdaDelta with decay 0.95. Return both histories for the next batch.",
     "icon": "website/public/flightdeck/adadelta-step.png",
-    "nestSourceTreeSha256": "03407f7b6f5186260d31f4d3ffa19d816dd6837df157bac4df6a08acf8d6b88b"
+    "sourceTreeSha256": "df063cbcc3c284fad6d9f84d68c52737e35faea05de2af11352a37040987bf62"
   },
   {
     "slug": "fd_adagrad_step",
     "module": "adagrad_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Adagrad Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "96069c9d98ca045c63d1630764df2200279f35b7452c03b8c82962e6cdcaa696",
     "name": "blyx-fd-adagrad-step",
     "description": "Accumulate squared gradients and normalize each parameter update by its own history.",
     "icon": "website/public/flightdeck/adagrad-step.png",
-    "nestSourceTreeSha256": "1d77f60cf0d8e48e22046963d6651a4f5830862b2c91f88ae26818589c4ec82d"
+    "sourceTreeSha256": "2b190687a319c2fb44408487e55532ef4fdb3fcae69271a6dd6a55d92e01e100"
   },
   {
     "slug": "fd_adamw_step",
     "module": "adamw_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Adamw Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "11d667d43b337f0c23e9851104c4a559ccee9b77c9f0135ff113956aff178f3f",
     "name": "blyx-fd-adamw-step",
     "description": "Apply AdamW with decoupled decay, beta1=0.9 and beta2=0.999. Pass bias denominators 1-beta^step and nonnegative second moments.",
     "icon": "website/public/flightdeck/adamw-step.png",
-    "nestSourceTreeSha256": "1b561140adb1f3f71d241e9107aca1bea92e0a964a48ff5ab773f583d11dea88"
+    "sourceTreeSha256": "9d9c9705d4a159575a8a85fd0fb579fd90269242c32b9af7ac26f0916bfcfa0e"
   },
   {
     "slug": "fd_adaptive_clip",
     "module": "adaptive_clip",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Adaptive Clip (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "5f0a44e3c3b8faa9b9ef18a165b32109adbcda89693109af15ee8e3245a4f0e0",
     "name": "blyx-fd-adaptive-clip",
     "description": "Clip a gradient relative to the parameter-row norm. Supply a positive clipping factor fixed within the row.",
     "icon": "website/public/flightdeck/adaptive-clip.png",
-    "nestSourceTreeSha256": "a27f4b51cffd527785f9064d6a10faabe9fedb33d31ca6b636b2c2400f54ebe4"
+    "sourceTreeSha256": "93cd0fe2ce0ca266a28a16a25d1db176ec319d6a1e9445607b0a3fc2074bf056"
   },
   {
     "slug": "fd_affine_quantize",
     "module": "affine_quantize",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Affine Quantize (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "639d54e57ead9528a471f22304625bb42fe33f18d2d5d0b19ce37cdc5408cdb8",
     "name": "blyx-fd-affine-quantize",
     "description": "Simulate 8-bit asymmetric activation quantization with zero included in the range and integer zero point. Outputs use FP32 storage.",
     "icon": "website/public/flightdeck/affine-quantize.png",
-    "nestSourceTreeSha256": "9456781da3299efe571e17bf072d5cdc812bffd667897c87bb38930e406b4f04"
+    "sourceTreeSha256": "cab021ef60a491ee7d5bf3360cad852782f2a4dc09be7dbb94dae890b6868a36"
   },
   {
     "slug": "fd_amsgrad_step",
     "module": "amsgrad_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Amsgrad Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "5fc43116c5171e84d3d5a4c54cde8a2ce5c4b354e2a6c041fdd2751d100547c8",
     "name": "blyx-fd-amsgrad-step",
     "description": "Track the maximum uncorrected second moment for AMSGrad and apply the bias-corrected step.",
     "icon": "website/public/flightdeck/amsgrad-step.png",
-    "nestSourceTreeSha256": "74b5c42882fc2bd7df550f2c300e3a93841bffe984aaab74e2b7bc2f0d9d0d2c"
+    "sourceTreeSha256": "9d2b2e231a8aae0932ddf4381919a7c420d4c8a1dd0cfaaa8decbd256618badc"
   },
   {
     "slug": "fd_brier_fit",
     "module": "brier_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Brier Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "b79e97b7749c2d4229c2165d59e855e3524376bb8184b70dcd016656cef603c9",
     "name": "blyx-fd-brier-fit",
     "description": "Score binary probability calibration from logits with the Brier loss and its chain-rule gradient.",
     "icon": "website/public/flightdeck/brier-fit.png",
-    "nestSourceTreeSha256": "ba8aea49b9351c69951b5c7b5fd77c258112d13fc9df9ea45148dbba77d6d36a"
+    "sourceTreeSha256": "e8592ae0fb53d2064233accad563c5577f0d004c5600445243dfb3b939750538"
   },
   {
     "slug": "fd_cauchy_fit",
     "module": "cauchy_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Cauchy Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "43884d01666c7c3f17428ee7c744901c1d20a0c5475a80304306562f61d1f6d4",
     "name": "blyx-fd-cauchy-fit",
     "description": "Downweight large regression residuals using a unit-scale Cauchy objective.",
     "icon": "website/public/flightdeck/cauchy-fit.png",
-    "nestSourceTreeSha256": "8b69bc4c68e8aba592c695be17fc7cda5029fbd243886fdcc361e6ca6bd6217a"
+    "sourceTreeSha256": "0840783c7493578385cd04132f8e83f6baf9539e56a8a43097e77b3d2b292d1c"
   },
   {
     "slug": "fd_centralize_grad",
     "module": "centralize_grad",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Centralize Grad (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "a631e082080d43725870b1e8870647f015800f69ea55a374411e7434494ce12d",
     "name": "blyx-fd-centralize-grad",
     "description": "Subtract each filter row’s mean gradient and measure its remaining RMS magnitude.",
     "icon": "website/public/flightdeck/centralize-grad.png",
-    "nestSourceTreeSha256": "6c801724f73aff570c0a13c35bc1e57ce55a510afb87a7fe97692e2169500812"
+    "sourceTreeSha256": "4933fe1d2944bc881e52b29d89e1fcff2a44dde5357ee7ae11ebe8dfbafa51a4"
   },
   {
     "slug": "fd_clip_row_grad",
     "module": "clip_row_grad",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Clip Row Grad (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "c7d21ceb4536d53042c51a5a019cf781366c7a47c062ac860c1b60866d0a37bf",
     "name": "blyx-fd-clip-row-grad",
     "description": "Clip each gradient row to a supplied positive L2 bound. Repeat the same bound across features in a row.",
     "icon": "website/public/flightdeck/clip-row-grad.png",
-    "nestSourceTreeSha256": "ded81892e933ccbaf43316977b1ef2c920b1427e1efbb1e6c11051306f05756c"
+    "sourceTreeSha256": "aeeeeb75682a466cc5df6b2c51fd5ca0c24b4259913511588acac5a21a6a9d3f"
   },
   {
     "slug": "fd_cosine_fit",
     "module": "cosine_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Cosine Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "0fb242c09166a0f4e2b58b7f915e1d4f327a0e08ee00eab0d40ea017a9a3e111",
     "name": "blyx-fd-cosine-fit",
     "description": "Train an embedding direction against a target row. A squared-norm epsilon stabilizes empty signal.",
     "icon": "website/public/flightdeck/cosine-fit.png",
-    "nestSourceTreeSha256": "4896e6f4435881874adfa139840e90400f94b2bae6d9f13105acae68d3f9e74a"
+    "sourceTreeSha256": "121117ce86500caf80e48b3e3fae23e28fa5d8088e935b1ab65117fa2bd9bca1"
   },
   {
     "slug": "fd_dice_fit",
     "module": "dice_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Dice Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "863cdf35b3cb673256d1df06da51562b6cf7ebc0eb79677c763ffbf88fe632b1",
     "name": "blyx-fd-dice-fit",
     "description": "Compute smoothed soft Dice loss over a row and its probability-space gradient. Use targets and predictions in [0,1].",
     "icon": "website/public/flightdeck/dice-fit.png",
-    "nestSourceTreeSha256": "4391c5a6ee8db14728dbd3d6711005bfdea2327203711de187a549c71f019acf"
+    "sourceTreeSha256": "6ce5db44c99635f9e67452fa98427ba3b5fd2befa166dca8cf3bfdc14a0c6e4d"
   },
   {
     "slug": "fd_error_feedback",
     "module": "error_feedback",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Error Feedback (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "42ac3214b1477ecbc4a360aee002e031a32b6cc3e8c53d0e7498fe36e579dd6d",
     "name": "blyx-fd-error-feedback",
     "description": "Compress a gradient to one sign and one row scale and carry the untransmitted residual to the next step.",
     "icon": "website/public/flightdeck/error-feedback.png",
-    "nestSourceTreeSha256": "b74d794ac3590c26d39a05430eaff4b3414fa4ce2516d07533ce106ef877865d"
+    "sourceTreeSha256": "0026f1f12f72e7e8638669f69042c24c26d5521c87bc3e537425c09cff06655e"
   },
   {
     "slug": "fd_geglu_backward",
     "module": "geglu_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Geglu Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "05074c8bd4ca0efc8b71a4e464fd70402f5b097c489d819d21ce23fec40d8052",
     "name": "blyx-fd-geglu-backward",
     "description": "Use a tanh-approximate GELU gate and propagate both value and gate derivatives.",
     "icon": "website/public/flightdeck/geglu-backward.png",
-    "nestSourceTreeSha256": "4252bdf04562f2df2f127e39909a1f14001674395d7716b7d2b346eeb25d2e6f"
+    "sourceTreeSha256": "418b7bc8548b032e768dc42c3513d4dcd709c541bc4a12db30b97e3f3d026c13"
   },
   {
     "slug": "fd_glu_backward",
     "module": "glu_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Glu Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "22766bb7a3665237688c54518c0c9a3e916b74d1ffb878c51397dbb8fda2d1ab",
     "name": "blyx-fd-glu-backward",
     "description": "Apply a sigmoid gate and return both activation and gate gradients for a gated linear unit.",
     "icon": "website/public/flightdeck/glu-backward.png",
-    "nestSourceTreeSha256": "078a7feb41254533fba4b64e743f82fbf2e0ba455c20c22eb99977450f9f0ef6"
+    "sourceTreeSha256": "e11eb6712588ddc4e75a7e70276f2f628726f62fdfde679504bdfe230d1d269f"
   },
   {
     "slug": "fd_gradient_conflict",
     "module": "gradient_conflict",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Gradient Conflict (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "b9357cf1c3ee9db1137e59295222f64e30264a8dbfc617b9b0a5ca00d9512160",
     "name": "blyx-fd-gradient-conflict",
     "description": "Project one task gradient away from a conflicting task gradient. Output the projected gradient and original row dot product.",
     "icon": "website/public/flightdeck/gradient-conflict.png",
-    "nestSourceTreeSha256": "a68cfcee7de10a742f553bdb0f9ee884e555f955740772c0a33835d4a9ed019d"
+    "sourceTreeSha256": "6532df460dc3ad2b6d825e0d7a68975aa3e05e995e4cfcdeb7f32fa8924e071f"
   },
   {
     "slug": "fd_guidance_mix",
     "module": "guidance_mix",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Guidance Mix (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "43826862f97a9e9266e03cfa007072c4b6984b1dd4ecfa00f0694aef510d55de",
     "name": "blyx-fd-guidance-mix",
     "description": "Apply classifier-free guidance and report the RMS size of the conditional correction relative to the unconditional prediction.",
     "icon": "website/public/flightdeck/guidance-mix.png",
-    "nestSourceTreeSha256": "99de63a0c1d357e71fbe1730eb0d86ebdf981d0a0acaa73c2fc9ce4ec2fcc61f"
+    "sourceTreeSha256": "b328c93c1d4263653214bfbb2212d78c96a3ba6232e7082df4f420364ed847d0"
   },
   {
     "slug": "fd_huber_fit",
     "module": "huber_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Huber Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "4ba6364a7aae3432458817f7e0d939693f55a3dfa59b95e844ecbb7c97e7c9f2",
     "name": "blyx-fd-huber-fit",
     "description": "Fit continuous targets with unit-transition Huber loss. Clip the residual influence of large errors.",
     "icon": "website/public/flightdeck/huber-fit.png",
-    "nestSourceTreeSha256": "d0158457176140e924fd49ad20f4325e673f9326f3c2e47175806dbe1292bc77"
+    "sourceTreeSha256": "66fda1e2b25a17df46dd9f0beea113c981fd0a84bede0e6de49f4225a169c79b"
   },
   {
     "slug": "fd_int8_roundtrip",
     "module": "int8_roundtrip",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Int8 Roundtrip (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "ecc1b2f61e8eb864f4a285edc326a349f79af90993015d173137c93463c5c9cd",
     "name": "blyx-fd-int8-roundtrip",
     "description": "Simulate symmetric per-row INT8 weight quantization with nearest-even rounding. Return FP32 codes, reconstruction and scale for error analysis.",
     "icon": "website/public/flightdeck/int8-roundtrip.png",
-    "nestSourceTreeSha256": "6554b591d9282a1797598c63b404c9744c169a32ecf87d25bb36db6552d53b40"
+    "sourceTreeSha256": "de7e60840ec80418dc0007091f336ee76f5263800c815f54e2b288ef98ad82e7"
   },
   {
     "slug": "fd_lars_step",
     "module": "lars_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Lars Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "cc89777e896eb0586683a5d8d5c72da6aad09d0b70bfef8ac66e0cb2516e928b",
     "name": "blyx-fd-lars-step",
     "description": "Scale each parameter row by a LARS trust ratio before an SGD step. Zero norms fall back to unit scaling.",
     "icon": "website/public/flightdeck/lars-step.png",
-    "nestSourceTreeSha256": "54266f359f128b3ce2332c68d95983ed83742eb9a1cd1d873a7fedd0463bb684"
+    "sourceTreeSha256": "d32713098f2ccf2c4ee55d2d0c9ae01bc8df3834b74dd2389b21a8a244950f80"
   },
   {
     "slug": "fd_layernorm_backward",
     "module": "layernorm_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Layernorm Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "fc80d296bbc0856a4f47d2ae9be4bf2f28192f91962da460491e284918c0ce8e",
     "name": "blyx-fd-layernorm-backward",
     "description": "Normalize each embedding row, add affine gain and bias, and propagate an upstream derivative. Sum gain contributions across rows externally.",
     "icon": "website/public/flightdeck/layernorm-backward.png",
-    "nestSourceTreeSha256": "62af3dc1643c45b8bf8ab1b816713a2c7d4471dbc73c551e13ede9765674cbda"
+    "sourceTreeSha256": "8858de8b6b58c6e3b11344d581d821bf3b6e827f9721e77b02dda3d760e02299"
   },
   {
     "slug": "fd_lion_step",
     "module": "lion_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Lion Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "aec6264beb08c3f5eef324968a8c7cdcb0ce5ee6f0714e4391ef8ae25b8dcf37",
     "name": "blyx-fd-lion-step",
     "description": "Use a signed interpolated momentum update and decoupled weight decay. The persistent buffer uses beta2=0.99.",
     "icon": "website/public/flightdeck/lion-step.png",
-    "nestSourceTreeSha256": "81e37efd126c96cefb761c928614b469b43d713e27c789e8f77a330e9dc62b88"
+    "sourceTreeSha256": "9a70b988c5234e3f6d7ef9ba378ee7ac9dc933a4741555622e6e4ea8e2b34589"
   },
   {
     "slug": "fd_listwise_fit",
     "module": "listwise_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Listwise Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "d1431a41ccce4dfb24986aa400053129332bf72f3cca8a7dab2801526ab076f3",
     "name": "blyx-fd-listwise-fit",
     "description": "Train a row of logits against a normalized nonnegative target distribution. Return row cross entropy and its logit gradient.",
     "icon": "website/public/flightdeck/listwise-fit.png",
-    "nestSourceTreeSha256": "a6bd20145e3bf936bd642c9b668dc6afd9b035e967ab90e71a1575b89995d8eb"
+    "sourceTreeSha256": "9c0f0c04b53c4ac8a00ecf32af74f2a503e11e9477486a9febc11b1cbff49423"
   },
   {
     "slug": "fd_log_cosh",
     "module": "log_cosh",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Log Cosh (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "c6fc84efeea8bc0c27d8410e9237ceb0be39b3a839a905817ec1f6b1f859a9bf",
     "name": "blyx-fd-log-cosh",
     "description": "Measure robust regression error in log space and compute its bounded tanh derivative.",
     "icon": "website/public/flightdeck/log-cosh.png",
-    "nestSourceTreeSha256": "c24c3ee2a523a9c8db787650834d1b14462a4102dbfe8534506e30c1ba6be137"
+    "sourceTreeSha256": "eb9a4058567213a450ee2b103003e7f0504bba5ec0a78056c1f5827254d37da5"
   },
   {
     "slug": "fd_logistic_loss",
     "module": "logistic_loss",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Logistic Loss (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "c347f25bb8e4164c4ce969c7b927984eaf29f29d266a997bb576713207c1bd5b",
     "name": "blyx-fd-logistic-loss",
     "description": "Compute stable binary cross entropy from logits and its derivative. Supply binary or soft targets in [0,1].",
     "icon": "website/public/flightdeck/logistic-loss.png",
-    "nestSourceTreeSha256": "66bec5ce60b8ef8293b55fa6bb1fc01250bf80e11ba85274b84903e060aeb9fc"
+    "sourceTreeSha256": "4e258b6f120a1c9c0b58981830cbeca9d3e838ba654f820efea8bac6bd692416"
   },
   {
     "slug": "fd_logit_ensemble",
     "module": "logit_ensemble",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Logit Ensemble (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "b7dbeaf093d653f02969e7b650dd9ab3fd979ad0bcb642bbe6dc31c950077cc8",
     "name": "blyx-fd-logit-ensemble",
     "description": "Ensemble two model distributions by a probability-space mixture. Supply a row-constant mixing weight in [0,1].",
     "icon": "website/public/flightdeck/logit-ensemble.png",
-    "nestSourceTreeSha256": "60a7ebff25d05ef81605b03509f97a054b0439b150fc17c123032f37b11355d4"
+    "sourceTreeSha256": "1d057b3bfb73da7ff8570f3e1c41e34bb387b817378bdd2667347c14a167ed21"
   },
   {
     "slug": "fd_logsoftmax_backward",
     "module": "logsoftmax_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Logsoftmax Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f22d2cc79c44a355ba7a9aff61b1ee77808b833c03d128ada0e11130ac809d9c",
     "name": "blyx-fd-logsoftmax-backward",
     "description": "Compute stable log probabilities and propagate an upstream derivative through row log-softmax.",
     "icon": "website/public/flightdeck/logsoftmax-backward.png",
-    "nestSourceTreeSha256": "87372339e9856cd41f4df0f1436cc5c1136c518349bb11123c8c8fada442fefd"
+    "sourceTreeSha256": "68cce2694cc1ca67e2d25913e99839fc9129a9641bc39ae6c69bce42e13f8524"
   },
   {
     "slug": "fd_lookahead_sync",
     "module": "lookahead_sync",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Lookahead Sync (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "57f3976fe880148c124ed1949cfbc6bfb3fddc083d2c491e3dde225c4ba54581",
     "name": "blyx-fd-lookahead-sync",
     "description": "Synchronize fast and slow weights at a caller-selected Lookahead boundary and measure the correction.",
     "icon": "website/public/flightdeck/lookahead-sync.png",
-    "nestSourceTreeSha256": "750ac676b248c37f78697321be71453ef1e2f02cc00442d66a06b772a0c043e2"
+    "sourceTreeSha256": "5400ae6f5dd735568c40c189347ac33fabdb8722c6653e976bd486eab9b5cea9"
   },
   {
     "slug": "fd_masked_attention",
     "module": "masked_attention",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Masked Attention (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "b66c79c29606423ffb0c97de1b849ab08cb1e4f54fbdb380a6c0df2190c82b1a",
     "name": "blyx-fd-masked-attention",
     "description": "Normalize only unmasked attention scores and propagate through allowed positions. Fully masked rows return zeros. Use a binary mask.",
     "icon": "website/public/flightdeck/masked-attention.png",
-    "nestSourceTreeSha256": "5bb9a81c96f607f6a582a2aad48b3d3adc434999d0623334fff4a96ae645cb7b"
+    "sourceTreeSha256": "65779a70c3b84a8bfc388030b26c4a883cac009b46cb44047b0f6dd1a5923d9c"
   },
   {
     "slug": "fd_momentum_step",
     "module": "momentum_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Momentum Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "24653ff1de5a7edfc810e07bbeb10a390a2a99b3cf1a11482cb5534911ee72df",
     "name": "blyx-fd-momentum-step",
     "description": "Advance weights and their velocity with classical momentum 0.9. Supply the learning rate as an input.",
     "icon": "website/public/flightdeck/momentum-step.png",
-    "nestSourceTreeSha256": "c86a6b99b5ec717287fe2287b96427893a34ee4e4568aff388656655ed31385d"
+    "sourceTreeSha256": "440624032e8908d61d58781eda1764e2b5a5d17e815cf93c50cb62192796511a"
   },
   {
     "slug": "fd_nesterov_step",
     "module": "nesterov_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Nesterov Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "42e064cd159604a0eb5e6214e02517fe640f83002ff55398986c3be0f43f7d41",
     "name": "blyx-fd-nesterov-step",
     "description": "Advance a momentum buffer and apply the look-ahead gradient used by Nesterov SGD. Momentum is 0.9.",
     "icon": "website/public/flightdeck/nesterov-step.png",
-    "nestSourceTreeSha256": "7480f4601e977a5aa1c79ca77d5ee2ce4079410e4ddba6e7b80d726f95d2ab2a"
+    "sourceTreeSha256": "cc481d9b9c7103bba7ef7c4c168b98c80c0150b4ea5c78bb493cd178989dee5f"
   },
   {
     "slug": "fd_pairwise_rank",
     "module": "pairwise_rank",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Pairwise Rank (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "ab4d438624c1ab6c782f0a88220536d5005cd1d7fd54e3ba1b6b97ef15d30a7b",
     "name": "blyx-fd-pairwise-rank",
     "description": "Train a pairwise ranker on preferred and rejected scores and return both gradients.",
     "icon": "website/public/flightdeck/pairwise-rank.png",
-    "nestSourceTreeSha256": "e0c5bcd7d89f527d035d916127b475a33646d48fb355cf08c44eeed48f10fa67"
+    "sourceTreeSha256": "21087ec630bcf28e08229ad562fced3b371b66d867ec70c3bbfedb758eb3527e"
   },
   {
     "slug": "fd_poisson_fit",
     "module": "poisson_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Poisson Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "2699a3067f272d8154896f8674426e36dfa778f289062ff3ea4070e16e4fc351",
     "name": "blyx-fd-poisson-fit",
     "description": "Fit nonnegative counts using a log-rate prediction. Returns Poisson NLL without the target-only factorial term and the log-rate gradient.",
     "icon": "website/public/flightdeck/poisson-fit.png",
-    "nestSourceTreeSha256": "39e81774ee6c6798d7257cc141df3abd035d0485aaa8c1509e65c0de296e2913"
+    "sourceTreeSha256": "78578a985c05692958e22c782ebb16e4e66d7e0a29334261dc32c8e5761f53dd"
   },
   {
     "slug": "fd_policy_ratio",
     "module": "policy_ratio",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Policy Ratio (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "13c096a46bc2bfa76bcb7dca3b616544f5fce8fbed01c0b494c18fe8e472ab6b",
     "name": "blyx-fd-policy-ratio",
     "description": "Compute the clipped PPO surrogate and clipping fraction using sampled-token log probabilities. Supply a fixed positive clip radius in each row.",
     "icon": "website/public/flightdeck/policy-ratio.png",
-    "nestSourceTreeSha256": "37bc535b2191115a402bf6ec48c58709ef25de4456aa901009bedf635a997701"
+    "sourceTreeSha256": "1a350018bfce1c0690e2f065dcb360705b118d860623e35f75d4a7d3c136e70a"
   },
   {
     "slug": "fd_preference_dpo",
     "module": "preference_dpo",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Preference Dpo (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f1fabde3d88bc0a3e64de1f0796a425dafd9dff6a513823b798b82608dcb5982",
     "name": "blyx-fd-preference-dpo",
     "description": "Score a preferred/rejected response pair against a reference policy. Return the DPO loss and gradient to the policy log-ratio.",
     "icon": "website/public/flightdeck/preference-dpo.png",
-    "nestSourceTreeSha256": "4136476d637f5d11d141bb96b7df175c604855e6f1308202f1125b9089b0b125"
+    "sourceTreeSha256": "7bd941fc9bd73c5bb8acbc327c3f4a56fb3c442fd0ae80bfdb0b5f05a453824a"
   },
   {
     "slug": "fd_pseudo_huber",
     "module": "pseudo_huber",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Pseudo Huber (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "9db07074ddeab6d15735da6bfc0332f9ab43f2cb8f5602c4aa5c25c5ddbfd6fe",
     "name": "blyx-fd-pseudo-huber",
     "description": "Use a smooth robust regression objective and its bounded influence function with scale one.",
     "icon": "website/public/flightdeck/pseudo-huber.png",
-    "nestSourceTreeSha256": "758f4b2c07ccc2bef657af321d9426579d56e0d2ddcd6297f3776e423f45a3a4"
+    "sourceTreeSha256": "7ca40e8a58c07086c4453d59a0377e53bb8b7c79d1b97ca4788fba645e63a410"
   },
   {
     "slug": "fd_quantile_fit",
     "module": "quantile_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Quantile Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f8e68deda3750b3a942b61caac034c5c097a7b774edb2425a8bb5823f379ef76",
     "name": "blyx-fd-quantile-fit",
     "description": "Train conditional quantiles with pinball loss. Supply a quantile between zero and one. Use zero subgradient at a tie.",
     "icon": "website/public/flightdeck/quantile-fit.png",
-    "nestSourceTreeSha256": "1bf722d00d0d1c1a25dfc7e7fb346374b6812545be73a67a31f291de28edfacd"
+    "sourceTreeSha256": "947ba3724f35c5637f96e9c01f460e81040db3aa50408de5e5f37adc43fd01d6"
   },
   {
     "slug": "fd_reglu_backward",
     "module": "reglu_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Reglu Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "e7f84ae6ed29d59544e05730c707fcce35aaaf1311c4960a079a87151f9a9563",
     "name": "blyx-fd-reglu-backward",
     "description": "Route feed-forward activations through a ReLU gate. At a zero gate choose the zero subgradient.",
     "icon": "website/public/flightdeck/reglu-backward.png",
-    "nestSourceTreeSha256": "3cd02b95fa13187f833727e32e1a76db5b8b4ec464252b4e20866c150b202585"
+    "sourceTreeSha256": "89ee8814a1367204866ff15078c5b9fa15b4fa24c200a3c093975b164d8d496e"
   },
   {
     "slug": "fd_residual_rms",
     "module": "residual_rms",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Residual Rms (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "fbe1fe072caa1c23a2a7ba9b05e0ed048dbc83960e85cf4c86d1e59fea423cfe",
     "name": "blyx-fd-residual-rms",
     "description": "Fuse a residual addition with pre-normalization and return the combined residual stream and scaled output.",
     "icon": "website/public/flightdeck/residual-rms.png",
-    "nestSourceTreeSha256": "d712bfa90aa473267f8bac6a5e51d9934fd9b8710475d2e7a4c96e4c7b62ef87"
+    "sourceTreeSha256": "c0d4a30bcc1794083a8b6933da673f8d43a02c8521ece871923e0f53ca83eec7"
   },
   {
     "slug": "fd_rmsnorm_backward",
     "module": "rmsnorm_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Rmsnorm Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "0b48fcc40c24629d9c918e377ddc19b674a2e849be99d0b58bf18c3775c4179b",
     "name": "blyx-fd-rmsnorm-backward",
     "description": "Apply row RMS normalization with per-feature gain and return the input gradient and per-row gain contribution.",
     "icon": "website/public/flightdeck/rmsnorm-backward.png",
-    "nestSourceTreeSha256": "21703f9711418a38a31cfc4abe7b2d932c0ab5fb4df47c895f156aa620d45661"
+    "sourceTreeSha256": "99b6f6986d364f9cfd69bfb6311a4f35f160a3df7c5704c01f3d44f7a2902082"
   },
   {
     "slug": "fd_rmsprop_step",
     "module": "rmsprop_step",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Rmsprop Step (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "0ea6a563cababdedb5a09e90582393ac53fe2a3cd47d73894dc71cde58383590",
     "name": "blyx-fd-rmsprop-step",
     "description": "Smooth squared gradients with decay 0.99 and update parameters with a scale-adjusted step.",
     "icon": "website/public/flightdeck/rmsprop-step.png",
-    "nestSourceTreeSha256": "937d4f8be8cc99b9bec96cc20037a35bb9fee873cb983028a863dbb73d96a070"
+    "sourceTreeSha256": "0f2a297f859ad513e7ebd0799257bd42a0b7589e8799e07a84a088716c22cf74"
   },
   {
     "slug": "fd_rope_pairs",
     "module": "rope_pairs",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Rope Pairs (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "897a977ea1edfd4194f488d48e35e9024a4a1fac2d9fa314d347e5bd11522f32",
     "name": "blyx-fd-rope-pairs",
     "description": "Rotate even and odd feature pairs with supplied sine and cosine tables and backpropagate to the input pair.",
     "icon": "website/public/flightdeck/rope-pairs.png",
-    "nestSourceTreeSha256": "30262fdc380964c9a017afd1c6f193bf78b3cd1474f4d495bb486477dcbd8eb5"
+    "sourceTreeSha256": "e663da6f9fd6df4008dde6a30fd1f85f98ed2197f3304679a4ab80edf31d8b2b"
   },
   {
     "slug": "fd_softmax_backward",
     "module": "softmax_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Softmax Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "31cd4d4bcf3513129094a9e787b5e7f55b10c6a024e6929de049e65deeb95851",
     "name": "blyx-fd-softmax-backward",
     "description": "Normalize attention scores along each row and compute the softmax vector-Jacobian product.",
     "icon": "website/public/flightdeck/softmax-backward.png",
-    "nestSourceTreeSha256": "6cbd5357e7e60bfd61b1cfa0f240dbdf63637e7f598879dd9748d14d4e11a15f"
+    "sourceTreeSha256": "0f1e2cdd358c02b5f858d99532ae7c4489bac8887c7ab2350a8ec2da6e0b2c8f"
   },
   {
     "slug": "fd_squared_hinge",
     "module": "squared_hinge",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Squared Hinge (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "79292c2fc648277184143f89fac2ad936f29f8ffc691236dc55998009ae08281",
     "name": "blyx-fd-squared-hinge",
     "description": "Train a margin classifier with labels minus one or plus one and a squared margin deficit.",
     "icon": "website/public/flightdeck/squared-hinge.png",
-    "nestSourceTreeSha256": "2f9218d7804fa3ec8644c9c072547a2a5c12b21470b06dc5bd43ef9230605207"
+    "sourceTreeSha256": "0481d2de791276e8c5d373ecae27559a7881b81fe9f5a880464f23183bfd58ce"
   },
   {
     "slug": "fd_swiglu_backward",
     "module": "swiglu_backward",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Swiglu Backward (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "fa346dea178148ade0b59ec0fcb4d674e2578f3831c924c7c0e1e2df767fc7a6",
     "name": "blyx-fd-swiglu-backward",
     "description": "Run a SwiGLU gate and return gradients to both halves of a transformer feed-forward projection.",
     "icon": "website/public/flightdeck/swiglu-backward.png",
-    "nestSourceTreeSha256": "6c266579969bb5f95cafb079077ecb23050a6df59caf535f0e145cdf50afc810"
+    "sourceTreeSha256": "fd50f3d59776ebab14197ede8bdb4876b01567d8076fc59f0e303a6e676308b0"
   },
   {
     "slug": "fd_teacher_ema",
     "module": "teacher_ema",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Teacher Ema (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "cb8d3991f878584cd21404a76002719d0dbf400efe493981a6d27c005e1a8bff",
     "name": "blyx-fd-teacher-ema",
     "description": "Advance an exponential-moving-average teacher and track the mean squared gap from the current student. Decay lies in [0,1].",
     "icon": "website/public/flightdeck/teacher-ema.png",
-    "nestSourceTreeSha256": "21c19624ac050de12afb07195fb69037286f66e1f6681b8cf5f56abe141ed8fb"
+    "sourceTreeSha256": "bf4a7a0c7d36b49d1e52e9a265c3a0d816951e4a4cd36358bceaf5fa4b1a2c2c"
   },
   {
     "slug": "fd_teacher_fit",
     "module": "teacher_fit",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Teacher Fit (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "d486fac7ed5ae5b957b270419a6fa8b6e0c77cad60387ed0f2687f1c4656609d",
     "name": "blyx-fd-teacher-fit",
     "description": "Distil a teacher into student logits with temperature two and the temperature-squared loss convention.",
     "icon": "website/public/flightdeck/teacher-fit.png",
-    "nestSourceTreeSha256": "f6f291bc54e05315600efe730aaada65087bd9b55724b2247e77a8a17069464c"
+    "sourceTreeSha256": "25baac76fc182f8721d1efda22207fb3bd85ac7d43618ea3398d1182fe9d8dca"
   },
   {
     "slug": "fd_ternary_compress",
     "module": "ternary_compress",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Ternary Compress (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "7081ec570af28ca2bfd05e8101f6506d5c26aa47f0a7edef8187f08a1789c83a",
     "name": "blyx-fd-ternary-compress",
     "description": "Threshold small gradient coordinates and reconstruct retained signs with their mean absolute magnitude. Supply a nonnegative per-row threshold.",
     "icon": "website/public/flightdeck/ternary-compress.png",
-    "nestSourceTreeSha256": "61c7ac100a632ed0a02155850095c817dab460fe02e380942fc24c5ca918e917"
+    "sourceTreeSha256": "272981d33caf287910baf93c59382f18d99e345698177385f1e183cfafcf0597"
   },
   {
     "slug": "fd_unit_embeddings",
     "module": "unit_embeddings",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Unit Embeddings (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "94fe08e8d606901423b222db40729f21725c7ae595791126091e1898cd9ceb53",
     "name": "blyx-fd-unit-embeddings",
     "description": "Normalize retrieval embeddings to near-unit length and differentiate a row objective through the normalization.",
     "icon": "website/public/flightdeck/unit-embeddings.png",
-    "nestSourceTreeSha256": "4e2e1c26991361051f28873a48f3bca5a24f6e5c3a09af3dc448ed1fbf48e74b"
+    "sourceTreeSha256": "bb9bc9df467c63a6c367173f3a0fd034c6fa7508bd39011c4f36fb3d066f283a"
   },
   {
     "slug": "fd_weighted_accumulation",
     "module": "weighted_accumulation",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Weighted Accumulation (Flightdeck)",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "e96f003a0d3a6e2facc4331b4e6f3d0dc489188f398e1404e77123cb35562f91",
     "name": "blyx-fd-weighted-accumulation",
     "description": "Merge two per-example mean gradients using their counts, then emit the merged mean and new count. Nonnegative counts are row constants.",
     "icon": "website/public/flightdeck/weighted-accumulation.png",
-    "nestSourceTreeSha256": "36d3a4e2a75ecb0121fb2c66f5a29330e7e1f59aafdfac73db516c9a0f90cd4a"
+    "sourceTreeSha256": "8feac5340c9ef3d96fb602f2a8544287b2d134a94c39a2ba506fbed462949ee8"
   },
   {
     "slug": "feature_freeze",
     "module": "feature_freeze",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Feature Freeze",
     "repository": "https://github.com/Rahulchaube1/blyx-feature-freeze",
     "license": "MIT",
-    "sourceTreeSha256": "df030f1ae926d1bda3496a12a5e0ef99b99e2cd8295c933545628c4fa878d5b9",
     "name": "blyx-feature-freeze",
     "description": "Bind a model fit to one feature schema and request re-encoding when a serving schema differs.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-feature-freeze-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "586d79e3d63f9a8c7e122b92475f97e4efa6535b9924e9aa178f5b9b99823c05"
-    }
+    },
+    "sourceTreeSha256": "48ffd38824e6ab47bcbe81b2dc8c29b318b0e28d8aec07e95c55b80a42447932"
   },
   {
     "slug": "flamingo",
     "module": "flamingo",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Flamingo",
     "repository": "https://github.com/Rahulchaube1/blyx-flamingo",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "47953fd4611054d2e3e2aeec438ce31c3ac61caaaf6fe41faa1b11eb66dade31",
     "name": "blyx-flamingo",
     "description": "Produce chart-ready axis limits and labeled tick spacing from raw data.",
     "previous": {
@@ -1563,80 +1497,79 @@
       "version": "0.1.0",
       "sha256": "4f80751d148b3961ccfe3733626af287b4e46a4170d4cbcb1c9f53515a7ed78e"
     },
-    "nestSourceTreeSha256": "108915196005b7fbfe8a24360838bee586db9566fadbe4f41c2bde3fc22fa376"
+    "sourceTreeSha256": "76d644602278b4fa26a4fdc5924975c730c07a957632840536cc536ad7fc7466"
   },
   {
     "slug": "focus_trap",
     "module": "focus_trap",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Focus Trap",
     "repository": "https://github.com/Rahulchaube1/blyx-focus-trap",
     "license": "MIT",
-    "sourceTreeSha256": "d4f3f599e3b448adf5d097b920de35eed705e357dc7edf1f17c9f5b7e151e842",
     "name": "blyx-focus-trap",
     "description": "Cycle keyboard focus around a modal boundary and release focus on dismissal.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-focus-trap-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "c8d3b8eb83661d21ea920136c7bb780c3d017e8b900ac3f7ccc62d6f0eeabead"
-    }
+    },
+    "sourceTreeSha256": "ec015051da9ce747e7846569db9cffc640ffd3a63f63e2c23f6b3dedd49bfb5e"
   },
   {
     "slug": "fold_holdout",
     "module": "fold_holdout",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Fold Holdout",
     "repository": "https://github.com/Rahulchaube1/blyx-fold-holdout",
     "license": "MIT",
-    "sourceTreeSha256": "2a64f336ce369e3dace3b237208e0b4f39109ab37168d3891b2f0cdbaab6b4a0",
     "name": "blyx-fold-holdout",
     "description": "Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-fold-holdout-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f35146e44c9b615dc848cee748b6829914edd5f625f51c10b3705d0cf4200f9c"
-    }
+    },
+    "sourceTreeSha256": "ebe2aa3d6b315868eab6852a3bea09edd21f8f7781aa29aefc3f87632dd1f5f8"
   },
   {
     "slug": "footnote_bind",
     "module": "footnote_bind",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Footnote Bind",
     "repository": "https://github.com/Rahulchaube1/blyx-footnote-bind",
     "license": "MIT",
-    "sourceTreeSha256": "5b4c3967bcc3feb76b0f41a2a34c076b8ecae23d2213dad0948c6fea085a495f",
     "name": "blyx-footnote-bind",
     "description": "Resolve forward footnote references and block typesetting while the outstanding count is positive.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-footnote-bind-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "89c4d542c8d88781b760b7684dc05b8f62ee43ac0a181ad93ac5bcdb26895508"
-    }
+    },
+    "sourceTreeSha256": "12e94af8ee48965ada2620b4618bdaa84ecc6105d90a00419d838f161e86feb4"
   },
   {
     "slug": "frame_reorder",
     "module": "frame_reorder",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Frame Reorder",
     "repository": "https://github.com/Rahulchaube1/blyx-frame-reorder",
     "license": "MIT",
-    "sourceTreeSha256": "5c9941fae3a48876a6759ef7a06c498184d369a203ae884dd3b5e3d8d60a7ded",
     "name": "blyx-frame-reorder",
     "description": "Deliver frames on the expected sequence number and signal missing ranges to the decoder.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-frame-reorder-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f69424981dcf50d24d6d7c15f2215b736e69dc75849336ec7f0d0954ea781853"
-    }
+    },
+    "sourceTreeSha256": "aa99eb3ca9f028bd2416b8de5828b4865b9b01591254c885650217e143e2bfa4"
   },
   {
     "slug": "fulmar",
     "module": "fulmar",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Fulmar",
     "repository": "https://github.com/Rahulchaube1/blyx-fulmar",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "ebbd691d5a663071975a8a98a6bc08fbbd6df6f8d2b66f9ab090ef8c89be4c43",
     "name": "blyx-fulmar",
     "description": "Choose a contiguous commit offset from an out-of-order delivery trace.",
     "previous": {
@@ -1644,96 +1577,95 @@
       "version": "0.1.0",
       "sha256": "2ef75b54f3fa452e3e69de66cd7e5bc0d6c75acaaa226e8f9c23e637a6692d4a"
     },
-    "nestSourceTreeSha256": "4174c5618381b744bbcd9879bd3118e2f29bb8e6b272f09c48946ffc1223a92b"
+    "sourceTreeSha256": "11cd4804cb270288227403ef58a36103cc4fc690df8885a1e506c442f95434cd"
   },
   {
     "slug": "game_rounds",
     "module": "game_rounds",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Game Rounds",
     "repository": "https://github.com/Rahulchaube1/blyx-game-rounds",
     "license": "MIT",
-    "sourceTreeSha256": "12eff19529c3e735f11c61327c28fca57eb0a0e9c13c1cc0eeb3d495b8c6b316",
     "name": "blyx-game-rounds",
     "description": "Advance a fixed-length round counter through scoring, disputes and finalization.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-game-rounds-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "bf0f2f40d2cdccf2b318465771df15d4348c5dba2d36a339f6a76c74479eb8a2"
-    }
+    },
+    "sourceTreeSha256": "e03c8ce6bdada483245e0c063d9c0f91f0fbdd9edbb23713ddc6c046480f047a"
   },
   {
     "slug": "gauge_hysteresis",
     "module": "gauge_hysteresis",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Gauge Hysteresis",
     "repository": "https://github.com/Rahulchaube1/blyx-gauge-hysteresis",
     "license": "MIT",
-    "sourceTreeSha256": "aa1157ef6743ecdc63c68e951de52001987b78e86df2057154604e444a4f133a",
     "name": "blyx-gauge-hysteresis",
     "description": "Raise and clear a flood-gauge advisory with a lower reset band using integer level units.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-gauge-hysteresis-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "2c1968e0960e0a55d59b960dfb82ad1adee418b5a9ab75c6a90013e72e1b668c"
-    }
+    },
+    "sourceTreeSha256": "87e15269998086bffdb106bb0aac979c3d19f38a4a54a63a274a68ced48c2227"
   },
   {
     "slug": "gesture_hold",
     "module": "gesture_hold",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Gesture Hold",
     "repository": "https://github.com/Rahulchaube1/blyx-gesture-hold",
     "license": "MIT",
-    "sourceTreeSha256": "6f22c0441f848143dc86ce2c8fe15c9cc96fc9af64b36550f8cf1859456c678b",
     "name": "blyx-gesture-hold",
     "description": "Recognize a long press on a logical clock and suppress it after sufficient movement or early release.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-gesture-hold-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "d778a8a91b94891d25d069d1bdb3a2180decfa4c431a1809fe87da1214f932a7"
-    }
+    },
+    "sourceTreeSha256": "fac00b3ac0a09b6b7295c59ad53999a9d2c558213f3ee7d08f62a3ab24846dbb"
   },
   {
     "slug": "gift_balance",
     "module": "gift_balance",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Gift Balance",
     "repository": "https://github.com/Rahulchaube1/blyx-gift-balance",
     "license": "MIT",
-    "sourceTreeSha256": "4413948bea4a0036820468984d91438c608a5114bdf1097b4bb439f841d955bd",
     "name": "blyx-gift-balance",
     "description": "Redeem a prepaid balance multiple times, decline overdrafts, and close an exhausted card.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-gift-balance-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "7d6626a0887cf2f10679e9d94464207345dd023ac97318c32c109fde551e1263"
-    }
+    },
+    "sourceTreeSha256": "a3583f20937f0dfb1e0008903be330d8cf5199f3c2aa4009430dd1770903fe1b"
   },
   {
     "slug": "gradient_barrier",
     "module": "gradient_barrier",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Gradient Barrier",
     "repository": "https://github.com/Rahulchaube1/blyx-gradient-barrier",
     "license": "MIT",
-    "sourceTreeSha256": "c46b8217f2e695112165dad91e1f8c6878bbc65f196b24b23e4815a22d5a7b85",
     "name": "blyx-gradient-barrier",
     "description": "Coordinate a fixed count of host-deduplicated gradient contributions before a single optimizer step.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-gradient-barrier-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "4f1982d734beffcfbfedda12e40f37a1ed919a96895aba75bd23320e338cd21b"
-    }
+    },
+    "sourceTreeSha256": "d9776220807ec46def18efd1c4986c884ba1eb2499e9048f3d0e87a33b60310a"
   },
   {
     "slug": "grebe",
     "module": "grebe",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Grebe",
     "repository": "https://github.com/Rahulchaube1/blyx-grebe",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "b94a3680999c80db81123a097f7759b0352ab42f8453185fb7312a9d9595cb23",
     "name": "blyx-grebe",
     "description": "Build a repeatable keyset page and return the exact next cursor.",
     "previous": {
@@ -1741,32 +1673,31 @@
       "version": "0.1.0",
       "sha256": "a01bfd2ebd69b1cd1b9fbaac641ab0849cf00096244bb63f7faf971d73892fa0"
     },
-    "nestSourceTreeSha256": "83267412d6cd6a86ab6c5d474095754edde46639ce6087bd6815588a84a69c7c"
+    "sourceTreeSha256": "4fb485ac18c9e669d4dc4f167414653137540ba2b3a600d73959dfe473562738"
   },
   {
     "slug": "grid_resample",
     "module": "grid_resample",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Grid Resample",
     "repository": "https://github.com/Rahulchaube1/blyx-grid-resample",
     "license": "MIT",
-    "sourceTreeSha256": "c54e0ff2178d65b41959e5be3544ba4f05dc9df87ecdd01275a7dbd7d235c921",
     "name": "blyx-grid-resample",
     "description": "Track remaining destination rows during raster reprojection and require an explicit nodata audit before release.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-grid-resample-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "0b750e7a8cf998c5784457008e339c47cffaee6a69b669a3f1edf9b007ad7025"
-    }
+    },
+    "sourceTreeSha256": "90669b6611761247f9edf5d8d2b516f6a48efa1b25c51eee62a6e02e25bcbc86"
   },
   {
     "slug": "harrier",
     "module": "harrier",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Harrier",
     "repository": "https://github.com/Rahulchaube1/blyx-harrier",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "94a602da708eb5546e9876f696594c857b58414298afd74189c918a45e3f1b66",
     "name": "blyx-harrier",
     "description": "Apply time and assurance policy to a session after upstream identity verification.",
     "previous": {
@@ -1774,16 +1705,15 @@
       "version": "0.1.0",
       "sha256": "1a37bd21026182f8436727253c4f1217be6d4039a1f5e26e5fa0ed058c4694ad"
     },
-    "nestSourceTreeSha256": "f3c1c593b87c9b66bb1248732dfe7dc1f4f39d066c73773e3f644612151e8e5c"
+    "sourceTreeSha256": "137f2c9d682c84ee8a2543799c1b92de11dae2b692812efc76a05cad8f653da9"
   },
   {
     "slug": "heron",
     "module": "heron",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Heron",
     "repository": "https://github.com/Rahulchaube1/blyx-heron",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "e6424b311762d2a436472b3234fd6b1e7be08191351fe190a6f772a0adf4f421",
     "name": "blyx-heron",
     "description": "Track one sensor feed’s accepted messages, duplicate sequence numbers, out-of-order arrivals and missed deadlines.",
     "previous": {
@@ -1791,16 +1721,15 @@
       "version": "0.1.0",
       "sha256": "0453a8d4dac1561ae6442182280f2736343f55f9bfca50538ea3eaf981f1f18b"
     },
-    "nestSourceTreeSha256": "6c76acc6da8c42cd1c6482e4c6b2310ff4b2468f88b5099a9f5ba5d1caa39a7c"
+    "sourceTreeSha256": "9b558ea9fa755fd04fc4dbe25ac962668938ed47f3a469ef460904a5e505b7f8"
   },
   {
     "slug": "hoopoe",
     "module": "hoopoe",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Hoopoe",
     "repository": "https://github.com/Rahulchaube1/blyx-hoopoe",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "1f0dddee3923f3309031f3aed1706d47f5e0842177d7cc4425792b48f5a12c31",
     "name": "blyx-hoopoe",
     "description": "Plan a thumbnail and check the decoded pixel buffer against a byte budget.",
     "previous": {
@@ -1808,16 +1737,15 @@
       "version": "0.1.0",
       "sha256": "b774e767b8ea0880afdde3c24aec12c37d10b853a7a1c4dbf658f2f867bb2d99"
     },
-    "nestSourceTreeSha256": "21bdee73cf29321ac1a4ab93c315e137576c699e256c59c246550711187ab3ad"
+    "sourceTreeSha256": "e512db8d406720200c342821dc8c0017b9e8c82450bfd645c501df7e229c6036"
   },
   {
     "slug": "ibis",
     "module": "ibis",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Ibis",
     "repository": "https://github.com/Rahulchaube1/blyx-ibis",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "10f5001ad847ceff95d8ffbe57c2243b110ef2596c07eb86790f26990f143e4f",
     "name": "blyx-ibis",
     "description": "Reconcile an invoice with split payments in integer minor units.",
     "previous": {
@@ -1825,80 +1753,79 @@
       "version": "0.1.0",
       "sha256": "ad7d40f36899922752a13ea550319d25d1e29a999e8f920060a56016444e2063"
     },
-    "nestSourceTreeSha256": "bacba06e3e942506ec5283b8b3c7dd84194571642fccdc8e367da8c83fef0208"
+    "sourceTreeSha256": "7dafd8d659897103949f10e1f6bae7b2336ab2393d4d1a57b89b59771197ab03"
   },
   {
     "slug": "incident_silence",
     "module": "incident_silence",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Incident Silence",
     "repository": "https://github.com/Rahulchaube1/blyx-incident-silence",
     "license": "MIT",
-    "sourceTreeSha256": "1d408b3529eacdac22c391de1f466645878096c0bec7b1b2919198c9b6770faf",
     "name": "blyx-incident-silence",
     "description": "Suppress repeated notifications until a quiet period expires while allowing severity escalation.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-incident-silence-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "0db8a0860b732d2eb3987e19ad17d3a2617a903ac693aa1abf083da7374ce04c"
-    }
+    },
+    "sourceTreeSha256": "30103fcf38a02a6fa963ff3f7a035dd4d7f9618b028341ac0e12f7c41b0ef103"
   },
   {
     "slug": "inference_batch",
     "module": "inference_batch",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Inference Batch",
     "repository": "https://github.com/Rahulchaube1/blyx-inference-batch",
     "license": "MIT",
-    "sourceTreeSha256": "531e980548d1078fef3f01774bf394e753e71d3bce983bf49a2c21e2a845544b",
     "name": "blyx-inference-batch",
     "description": "Seal variable-size inference requests by a token budget and carry the first oversized arrival to the next batch.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-inference-batch-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "864536beacf83850e578b24f38646f9a61caa0978c216781412297ac55cfaee7"
-    }
+    },
+    "sourceTreeSha256": "dce292b8eefadcfdac359141a1ef6028ba1910c4c169ef724f949ac597a762b3"
   },
   {
     "slug": "inspection_lot",
     "module": "inspection_lot",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Inspection Lot",
     "repository": "https://github.com/Rahulchaube1/blyx-inspection-lot",
     "license": "MIT",
-    "sourceTreeSha256": "c5d14fe95b737554fbe0dddcd2063f1a5f1f71b0314f2aa33ad4a842bf06b2b9",
     "name": "blyx-inspection-lot",
     "description": "Release, reject or rework a lot based on observed defects and its configured acceptance limit.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-inspection-lot-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "e22df845f69bcbc0f048241209291317dc7db500a1f17b4017c3a7d20dc66682"
-    }
+    },
+    "sourceTreeSha256": "d4633591e9397dc2f1cba9dbf83e80d679e57cfdf64f1ed604b7d7a66bceb596"
   },
   {
     "slug": "instrument_zero",
     "module": "instrument_zero",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Instrument Zero",
     "repository": "https://github.com/Rahulchaube1/blyx-instrument-zero",
     "license": "MIT",
-    "sourceTreeSha256": "fd689dfa3e1adeba488f37ba282c9f8726ae83706dfe990bbab32e0f9d01ba3f",
     "name": "blyx-instrument-zero",
     "description": "Apply a zero-offset correction only after repeated reference measurements agree within one count.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-instrument-zero-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "9be326f66fbf9f40c39bdf762678b2f3d11e78574c29aa0af7bd2707615c0a5e"
-    }
+    },
+    "sourceTreeSha256": "91d3962585f6995250fadc2f3b4a6d538098646de353878e5c92a638e83bda9b"
   },
   {
     "slug": "jacana",
     "module": "jacana",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Jacana",
     "repository": "https://github.com/Rahulchaube1/blyx-jacana",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "8174a6dd2238d96443780482f843efe2c56bac609265047004c4992dbfe88809",
     "name": "blyx-jacana",
     "description": "Compare a crude event rate with a directly standardized rate.",
     "previous": {
@@ -1906,16 +1833,15 @@
       "version": "0.1.0",
       "sha256": "0c7f4b6e2131935547303a770292a0fdbb67fe2e8faea3f84bff71399c7e52a5"
     },
-    "nestSourceTreeSha256": "c813118244f8bdfdce57ef6ac9e262f8148e96a0c1614821da3b4b9dbe24838e"
+    "sourceTreeSha256": "f86306aa4f9aafc11abef09912cd920b57c76088e44d53cd52f1bf4c215ecec9"
   },
   {
     "slug": "kestrel",
     "module": "kestrel",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Kestrel",
     "repository": "https://github.com/Rahulchaube1/blyx-kestrel",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "416685ab8b5cbfe6f238a10c73ab34e9a633b73a91791555d2905b292cf15d23",
     "name": "blyx-kestrel",
     "description": "Run a bounded number of simulation ticks per rendered frame, carry fractional frame time and interpolate a moving object between updates.",
     "previous": {
@@ -1923,64 +1849,63 @@
       "version": "0.1.0",
       "sha256": "6ade650f3cf7ed7f7797a66a07d4325ef5feadfca5761cd81d48bdffcfcddd29"
     },
-    "nestSourceTreeSha256": "e0bc7552693c1fe8461e06be1f1ac5c38be058f830cc790933754e8766c76e18"
+    "sourceTreeSha256": "0decdb5e55d8e2278f79f1c68b295c4de691114471e515fb7bb207030765de49"
   },
   {
     "slug": "kinglet",
     "module": "kinglet",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "title": "Kinglet",
     "repository": "https://github.com/Rahulchaube1/blyx-kinglet",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "7561cc764c3ae4a8b688a82176f3750d66b24536ba96b39302981922b874801e",
     "name": "blyx-kinglet",
     "description": "Plan HTTP byte ranges and map checkpoint tensor slices across fixed-width shards.",
     "previous": {
       "url": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.2.0/blyx-kinglet-0.2.0.vsix",
       "version": "0.2.0",
       "sha256": "71ae2c7bc00dc1f43492569d6944fd08b80e8ed44e91b626a60e233ba5f97c29"
-    }
+    },
+    "sourceTreeSha256": "012f02448be0acf118a9ecbaaca90ce7949f24d06657a818072a937fad0d0d70"
   },
   {
     "slug": "kit_assembly",
     "module": "kit_assembly",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Kit Assembly",
     "repository": "https://github.com/Rahulchaube1/blyx-kit-assembly",
     "license": "MIT",
-    "sourceTreeSha256": "95beae005647e5b3b347265df299219a1152173fc0ba5d6e71e0ad0f206208c1",
     "name": "blyx-kit-assembly",
     "description": "Prevent packaging an incomplete kit and permit discovery of additional required components.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-kit-assembly-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "5101379a9433758fd04ac7a9511ba7200042219f044e5065a5657f8d0dec4b43"
-    }
+    },
+    "sourceTreeSha256": "7c063b47e58a3332724d043e0370ac4d52ee602e38193939dd846cdcedbaf905"
   },
   {
     "slug": "label_consensus",
     "module": "label_consensus",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Label Consensus",
     "repository": "https://github.com/Rahulchaube1/blyx-label-consensus",
     "license": "MIT",
-    "sourceTreeSha256": "3317a53b2986af57c9d627aed653c8865497acad430d0762ccf936f93900d643",
     "name": "blyx-label-consensus",
     "description": "Require a second independent host-provided label to agree or route the sample for adjudication.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-label-consensus-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "52ec6cc68ded67782bd3ca1ec01f15ef95ecde4a7ab1fcc9ca4d1062bedd5372"
-    }
+    },
+    "sourceTreeSha256": "b10885e555e3abdc34f7fc832f154ec942436f1a52eb03721a5ef1672e78eb7a"
   },
   {
     "slug": "lapwing",
     "module": "lapwing",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Lapwing",
     "repository": "https://github.com/Rahulchaube1/blyx-lapwing",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "d6bfd5debd37bd1b9ab744834e2b35419d682fbb688c91ec9ba8ad7e497a06e9",
     "name": "blyx-lapwing",
     "description": "Preflight fixed-line document pagination with indivisible paragraphs.",
     "previous": {
@@ -1988,48 +1913,47 @@
       "version": "0.1.0",
       "sha256": "4eb9194b06ea8220deb8f322bfffbc3674d23bf8545df49b9a008cae6ef7508d"
     },
-    "nestSourceTreeSha256": "e200e83ea7061e039fae9f1017d64df7b52cb6aa0e96b6a06686e68650944c36"
+    "sourceTreeSha256": "bd138c46982407e40a7a84ef9678ccef8fe75a26c31b359b05a88c7b36702293"
   },
   {
     "slug": "level_checkpoint",
     "module": "level_checkpoint",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Level Checkpoint",
     "repository": "https://github.com/Rahulchaube1/blyx-level-checkpoint",
     "license": "MIT",
-    "sourceTreeSha256": "7477e2029a74a1d8db9bbc92c0fd902b53d757d006f65ddb2683730a9fe3c828",
     "name": "blyx-level-checkpoint",
     "description": "Track forward game progress while allowing respawns only at a previously committed checkpoint.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-level-checkpoint-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "deb37a912191214649f4923e7140c993ab09553efd38284d4e3237be18c22e38"
-    }
+    },
+    "sourceTreeSha256": "738e817423f74b9654b2596ed9e64575a31d195d80656f601de1e3c256299f3e"
   },
   {
     "slug": "linearfit",
     "module": "linearfit",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "title": "LinearFit",
     "repository": "https://github.com/Rahulchaube1/blyx-linearfit",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "67afc071ed81d6f495c66285ec5f24605a20e653f10b1f0d8272ed8f39b92d30",
     "name": "blyx-linearfit",
     "description": "Fit single-feature or ridge regression, train a bilinear model on paired features and inspect individual matrix coefficients.",
     "previous": {
       "url": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.2.0/blyx-linearfit-0.2.0.vsix",
       "version": "0.2.0",
       "sha256": "c5e73250d7c8c92906821a19bbf71183049247afe5c365fb20d7dcda91f92e23"
-    }
+    },
+    "sourceTreeSha256": "4bed8b91c9298db67a06356920fa4dc90338fca7843cabd149fe934ff6115ef2"
   },
   {
     "slug": "linnet",
     "module": "linnet",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Linnet",
     "repository": "https://github.com/Rahulchaube1/blyx-linnet",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "af7cd27c22243315677b25d9971a27fd3a136de0dee74b803f872d07595a392b",
     "name": "blyx-linnet",
     "description": "Summarize speech-activity intervals from a precomputed frame-level envelope.",
     "previous": {
@@ -2037,48 +1961,47 @@
       "version": "0.1.0",
       "sha256": "94cdd92a658cc6ef1ede0df74d506e44c009fd62137ba436532105cb2daaeaca"
     },
-    "nestSourceTreeSha256": "86c327b9ddebe629593e422005c75e82d93bc88c81b958816bfd55ab122a60fa"
+    "sourceTreeSha256": "36475ae0bfc3728d27e84fb566ecc944834a65c449181fa4390d352f7579b54f"
   },
   {
     "slug": "locale_bundle",
     "module": "locale_bundle",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Locale Bundle",
     "repository": "https://github.com/Rahulchaube1/blyx-locale-bundle",
     "license": "MIT",
-    "sourceTreeSha256": "b87dca1960953c55953a78aad78def63fabf7ab0aa77a929b63d2cb43b054a11",
     "name": "blyx-locale-bundle",
     "description": "Collect a declared number of translated segments and hold publication while segments remain.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-locale-bundle-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "6fef6d4f2284609453392c22b70518765df3897c10d28fcc2ece49737d39d3b4"
-    }
+    },
+    "sourceTreeSha256": "4f5b9c726b657987fd934404ef494dddb63a11ea9425002d4aef7992409a37ec"
   },
   {
     "slug": "loudness_pass",
     "module": "loudness_pass",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Loudness Pass",
     "repository": "https://github.com/Rahulchaube1/blyx-loudness-pass",
     "license": "MIT",
-    "sourceTreeSha256": "7711bb060968dcae4218a500cb50fbfc06be7af718637f3d58baa5669e540e58",
     "name": "blyx-loudness-pass",
     "description": "Require a measured peak from a first pass before applying a bounded mastering target.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-loudness-pass-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "4fe4adaa4777186f2954ae2c90db3f13ebd1c3009e6778ddc9182c834025f3c4"
-    }
+    },
+    "sourceTreeSha256": "63d0924902fe79cdf2e71f8544e871935a1c579e40ad87f4c32d5f05b39fd2ca"
   },
   {
     "slug": "magpie",
     "module": "magpie",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Magpie",
     "repository": "https://github.com/Rahulchaube1/blyx-magpie",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "2a847d9755156681afab4fc6cc17711c9bb13f56bf666ba22c925abe1c24c6ea",
     "name": "blyx-magpie",
     "description": "Integrate an increasing sample grid and flag under-sampled sections.",
     "previous": {
@@ -2086,48 +2009,47 @@
       "version": "0.1.0",
       "sha256": "d81b25b022bb77f89f4bde242542f18e28258b7bb6bf4d8f3ec4b947532bc5e9"
     },
-    "nestSourceTreeSha256": "2c13e7240f94abc317cd41bb075b2915edefda442f747effbf84c0c05b96919c"
+    "sourceTreeSha256": "b755b9c5509ff5649d13f80ab79768a1070bd0205a8ce04a8e06205075a10ad8"
   },
   {
     "slug": "mail_merge_batch",
     "module": "mail_merge_batch",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Mail Merge Batch",
     "repository": "https://github.com/Rahulchaube1/blyx-mail-merge-batch",
     "license": "MIT",
-    "sourceTreeSha256": "296cfbe5aaef8ac85fe0b4901d62ecbbf591b3cc691c71fc6d7913328cb00dc1",
     "name": "blyx-mail-merge-batch",
     "description": "Track unsent records through merge, exclusion and validated spooling of an output batch.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-mail-merge-batch-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "0061136cd20c1a1b4a414f4284eda69b18d3d1c843573d053f3c826827ed5ea6"
-    }
+    },
+    "sourceTreeSha256": "12b61d80c205bd1057601830232d9dcaab40139d1703abfe635215f8ed6ea64e"
   },
   {
     "slug": "maintenance_slot",
     "module": "maintenance_slot",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Maintenance Slot",
     "repository": "https://github.com/Rahulchaube1/blyx-maintenance-slot",
     "license": "MIT",
-    "sourceTreeSha256": "625610ecb0f2738241c50f5fc0669583b839a408587d11845ad5b2a0821cc48a",
     "name": "blyx-maintenance-slot",
     "description": "Track the maintenance window deadline, prevent late starts and flag overrun on completion.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-maintenance-slot-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "fc821bd1400dd4ad6c56f170eb58878717fdad7e4a22feb346e2e35f5665e5cb"
-    }
+    },
+    "sourceTreeSha256": "ebb1882e3e47e6162038ab96647279d5a57452c29c4b6180229f711c7f019831"
   },
   {
     "slug": "martin",
     "module": "martin",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Martin",
     "repository": "https://github.com/Rahulchaube1/blyx-martin",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "2cd0fa54b58e915ac9b19fc33ffa6bd1762aa95265f9354465e71e22cef5c028",
     "name": "blyx-martin",
     "description": "Decide whether another RPC attempt fits the remaining end-to-end deadline.",
     "previous": {
@@ -2135,32 +2057,31 @@
       "version": "0.1.0",
       "sha256": "0f9d93726020850ce90c70cf00799d6b671b96bfb498a4683232b3827d43c59a"
     },
-    "nestSourceTreeSha256": "20d6ba0817fba7859d766f45ca63c3299ddcfec829650cbb3d76667ffa4d95dc"
+    "sourceTreeSha256": "b61f5592197520b7c70357545677a286666bc178b8ac2d8f035e66cac032c442"
   },
   {
     "slug": "media_rights",
     "module": "media_rights",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Media Rights",
     "repository": "https://github.com/Rahulchaube1/blyx-media-rights",
     "license": "MIT",
-    "sourceTreeSha256": "3b6d1d05973b4f6cbde97b882ba3023dd02251cf49ac896e4884d71860bd1f12",
     "name": "blyx-media-rights",
     "description": "Track the expiry of a licensed asset and direct the host to withdraw an expired public copy.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-media-rights-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "ee385df2180c53dede8b3a0d83aaaf3b79b1a73f8f5d778b78362637a57ab8b8"
-    }
+    },
+    "sourceTreeSha256": "c908d7f3b1b551657c11cd573cc4e3f2a127098cd69757e04934f300f7d3d188"
   },
   {
     "slug": "merganser",
     "module": "merganser",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Merganser",
     "repository": "https://github.com/Rahulchaube1/blyx-merganser",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "120c14feba4fed991003792de7827bcb06bd124548c087934d54628b8469a983",
     "name": "blyx-merganser",
     "description": "Report drawdown depth and time below the running peak for a historical series.",
     "previous": {
@@ -2168,96 +2089,95 @@
       "version": "0.1.0",
       "sha256": "8eec38f0b2260951b616825b46b3144ef7021891299026eec587e9504346b515"
     },
-    "nestSourceTreeSha256": "8971957ae66b08dc2d398860170ba4a9a87e77302dd617de375111de9782d5c6"
+    "sourceTreeSha256": "6f60d81467e109f080247246fefeee05ec758196f2629f30de9e1973787db151"
   },
   {
     "slug": "meter_rollover",
     "module": "meter_rollover",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Meter Rollover",
     "repository": "https://github.com/Rahulchaube1/blyx-meter-rollover",
     "license": "MIT",
-    "sourceTreeSha256": "ad0adab7eac53abe9214ba7b17ec467aa1343d57baa025588f795ff2ad128373",
     "name": "blyx-meter-rollover",
     "description": "Detect dial rollover and report monotonically increasing meter readings or rollover corrections.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-meter-rollover-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "66eed2a6e4fd181e74ca80f034878e5f907459b183391b9670a22acde3736730"
-    }
+    },
+    "sourceTreeSha256": "16f6aa97da64933025c8b20fda43a5fc5b71c186138bac9fea79d6e4f0184759"
   },
   {
     "slug": "microbatch_seal",
     "module": "microbatch_seal",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Microbatch Seal",
     "repository": "https://github.com/Rahulchaube1/blyx-microbatch-seal",
     "license": "MIT",
-    "sourceTreeSha256": "572810d5595f266e92ce169c24d81c58f6c4afa0ba0a11f7d79f249eb17405b3",
     "name": "blyx-microbatch-seal",
     "description": "Close a microbatch on its target row count or an early flush and release only after sink confirmation.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-microbatch-seal-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "baef99ff9c81199562904138f99cf32ec89b4050caf52e74abe535fc11809226"
-    }
+    },
+    "sourceTreeSha256": "54754240b9edaeef62c80fd8c2101da77ebe428a3b768ea5eef3e6ffa07f8611"
   },
   {
     "slug": "mirror_repair",
     "module": "mirror_repair",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Mirror Repair",
     "repository": "https://github.com/Rahulchaube1/blyx-mirror-repair",
     "license": "MIT",
-    "sourceTreeSha256": "132aa22ff3a58be8717af9e1e108bc7bf3adf5eb199c2c843072e8e3693d30e0",
     "name": "blyx-mirror-repair",
     "description": "Schedule missing mirror blocks and disclose availability only after a consistency probe.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-mirror-repair-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "592b0a12838bd93fa87ad4300ba1feb8e1e3f62d81e305ab992712e0ecfbc9c7"
-    }
+    },
+    "sourceTreeSha256": "3a27f76ac8c0b64c16c84a7996e63bbbd71378271d5e7bff50f8cee84586a571"
   },
   {
     "slug": "modelgate",
     "module": "gate",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "ModelGate",
     "repository": "https://github.com/Rahulchaube1/blyx-modelgate",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "80c0449ca8298268a968ff3094a290b48f33c6f1c4f68848e2d6d1ba8704c7e9",
     "name": "blyx-modelgate",
     "description": "Compare two binary classifiers on the same observations and stop a release when mistake costs or Brier score regress.",
     "previous": {
       "url": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-modelgate-0.1.0.vsix",
       "version": "0.1.0",
       "sha256": "48efb0fe51664af785da2049489da2ed3e4987303aa77af5c4ccbfb181578a12"
-    }
+    },
+    "sourceTreeSha256": "0f91dc928db7e8bd05ca8c05e4e669f4bf2968e64509c381c109be55354f1f76"
   },
   {
     "slug": "newsletter_proof",
     "module": "newsletter_proof",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Newsletter Proof",
     "repository": "https://github.com/Rahulchaube1/blyx-newsletter-proof",
     "license": "MIT",
-    "sourceTreeSha256": "fd751c21e2bdb1353087c5e3c9414e95b85f3c58aeddf224763130d30e9c878b",
     "name": "blyx-newsletter-proof",
     "description": "Invalidate a newsletter proof after a revision and bind the send request to the approved proof.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-newsletter-proof-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "8780aded68ee3b8d15dffc6cb00d43ebebce0b4590d9fedace1f90925279853d"
-    }
+    },
+    "sourceTreeSha256": "25527f1004c1119afdd32a1625f46fe2ef1049fc5ffedb930c787e62c6cf4616"
   },
   {
     "slug": "nightingale",
     "module": "nightingale",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Nightingale",
     "repository": "https://github.com/Rahulchaube1/blyx-nightingale",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "97a1afa79e28829d307475faee8a07c0908f23fca71baffa6a861eb178e10b9a",
     "name": "blyx-nightingale",
     "description": "Bound a percentile from histogram counts without inventing a within-bin value.",
     "previous": {
@@ -2265,16 +2185,15 @@
       "version": "0.1.0",
       "sha256": "a2ffb81354b533fa4a825086e691bd9ec6ed50106493b5fefb5c23ba8bd3fd3c"
     },
-    "nestSourceTreeSha256": "297a281017549490bea903899895a0795b7b790ce956fa6eedce07a9e06110d0"
+    "sourceTreeSha256": "4b80cc319daa17ee4d5086e4d2ec304764f3079c1be034dd9761cb7bdb9b8489"
   },
   {
     "slug": "nuthatch",
     "module": "nuthatch",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Nuthatch",
     "repository": "https://github.com/Rahulchaube1/blyx-nuthatch",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "7598a144db89463fe6197fd9c426d6f6d12c85de99f517364efd858e8427ce3f",
     "name": "blyx-nuthatch",
     "description": "Wrap a message and preserve a valid scroll position after resizing a terminal.",
     "previous": {
@@ -2282,48 +2201,47 @@
       "version": "0.1.0",
       "sha256": "8e34d3440c1643ea16bb98cfb83672950122cdcb4ffe638da5f4b9abe89b1508"
     },
-    "nestSourceTreeSha256": "10d920f13d60d537ebfcc60ae2ce5bce87ce29e39778360c0aa34ce5aa0716ab"
+    "sourceTreeSha256": "2640cf16baf6e153f45514d27598931ab5a2fa534a6c6b93b261c5a86dadf772"
   },
   {
     "slug": "ocr_review",
     "module": "ocr_review",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Ocr Review",
     "repository": "https://github.com/Rahulchaube1/blyx-ocr-review",
     "license": "MIT",
-    "sourceTreeSha256": "15f9fa12aec1efa5fcb07719eaa61aca7167db8752e9f7f410c399d95c231618",
     "name": "blyx-ocr-review",
     "description": "Route pages below a caller-provided confidence cutoff to human correction before indexing.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-ocr-review-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "15b9c5dc1cd063a6cc82d1c05d7683641e8e222b3734c5632663079be4bb2a54"
-    }
+    },
+    "sourceTreeSha256": "0611deb17bee5981674fbb079bd221a456009a847892503d377613c424f93a0e"
   },
   {
     "slug": "offline_drafts",
     "module": "offline_drafts",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Offline Drafts",
     "repository": "https://github.com/Rahulchaube1/blyx-offline-drafts",
     "license": "MIT",
-    "sourceTreeSha256": "0295bd4fc462ccdd9cf4f64075d0771ab4c279dfbff18b14c5d1463e495b1ac1",
     "name": "blyx-offline-drafts",
     "description": "Accumulate offline edits and keep dirty status until the uploaded revision is acknowledged.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-offline-drafts-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "a077ddab2f6afd82c6accd5781d2ae9fb156ca409e1dec42b451e9f9142daef2"
-    }
+    },
+    "sourceTreeSha256": "01b31d0b44d8b3eeffb3d0e3fd2f1e66608f12d32500ff38d92f77d87f01c4d8"
   },
   {
     "slug": "oriole",
     "module": "oriole",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Oriole",
     "repository": "https://github.com/Rahulchaube1/blyx-oriole",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "26f95d85ac759280e7ace17da16dd06f00a9b0910f7e7392e1e27de0844ed151",
     "name": "blyx-oriole",
     "description": "Decide whether a scheduled revision can go live after independent review.",
     "previous": {
@@ -2331,16 +2249,15 @@
       "version": "0.1.0",
       "sha256": "49634f92a1e45b72431eb6f6959bdffb6494d393ec51384e2694b023eaadffad"
     },
-    "nestSourceTreeSha256": "83b7c0235b1c2d6a54907b22e78ebdb40f1bec11dd4b9bfa2b79e2c0afc81161"
+    "sourceTreeSha256": "3151b552b832a1c0d057bbf4e1d209edfb304e468caa09c71f9dc2192d2cdaaf"
   },
   {
     "slug": "osprey",
     "module": "osprey",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Osprey",
     "repository": "https://github.com/Rahulchaube1/blyx-osprey",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "3e8751b75c59f82e5e071707559a5b8171ca1898d70d4ee418f768ca90a2caf0",
     "name": "blyx-osprey",
     "description": "Score a detection against a reference after clipping both to the camera frame.",
     "previous": {
@@ -2348,112 +2265,111 @@
       "version": "0.1.0",
       "sha256": "af59cd6fc19b14958ca9e866651b23fd641aad183c8ab451eb5b675cc1241646"
     },
-    "nestSourceTreeSha256": "67b42e83bf84aa4896a059b9d0b9a71524fd925a61606c5255139ec903093fd0"
+    "sourceTreeSha256": "192d68ad7ad885cdced45be1397475681dbe811e0681f5959f6a4da44cd14162"
   },
   {
     "slug": "outbox_delivery",
     "module": "outbox_delivery",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Outbox Delivery",
     "repository": "https://github.com/Rahulchaube1/blyx-outbox-delivery",
     "license": "MIT",
-    "sourceTreeSha256": "8f5cd279603a0892ecec0cb74b39930925971e83bc9e7e7474a8da5c828a0f77",
     "name": "blyx-outbox-delivery",
     "description": "Coordinate durable outbox insertion, delivery and acknowledgement with a stable message ID.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-outbox-delivery-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "5338f04d530116eeba1655302cd67c3d934e76f839b542baf3c7639765986fd4"
-    }
+    },
+    "sourceTreeSha256": "5b38de8b7676708444251f80a5844183269d1b3157139a5b28bd4bc0b0beea4c"
   },
   {
     "slug": "outline_depth",
     "module": "outline_depth",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Outline Depth",
     "repository": "https://github.com/Rahulchaube1/blyx-outline-depth",
     "license": "MIT",
-    "sourceTreeSha256": "82a7c83700967b1def22ae7f360ce048875abc7986d14ad2acbc07b5a125bf66",
     "name": "blyx-outline-depth",
     "description": "Enforce one-level heading descent while allowing returns to outer levels when constructing an outline.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-outline-depth-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "cf65298b8ced0369cbb9fcd86fcbe0630db218c27951b15924ee9869689b9d73"
-    }
+    },
+    "sourceTreeSha256": "af516d7b49670937c97b1bbca20ea4b63ea94b0f11b8c8cf4f6e0220f3af180f"
   },
   {
     "slug": "pallet_break",
     "module": "pallet_break",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Pallet Break",
     "repository": "https://github.com/Rahulchaube1/blyx-pallet-break",
     "license": "MIT",
-    "sourceTreeSha256": "4d54a164ce90d0e7a327287d9f473e5d39ed62f90da9a689b5ff2cb89ee2e601",
     "name": "blyx-pallet-break",
     "description": "Pick whole cases from a pallet and direct residual loose units to repacking.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-pallet-break-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "54b9317a3078206bec47288e889a7b49eeaedb1fc94097b3f733cd255caace85"
-    }
+    },
+    "sourceTreeSha256": "3ceda9f7f619d1386082a38265ad8668f424348f77d4f2b7935ef4e822a4fea9"
   },
   {
     "slug": "panorama_stitch",
     "module": "panorama_stitch",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Panorama Stitch",
     "repository": "https://github.com/Rahulchaube1/blyx-panorama-stitch",
     "license": "MIT",
-    "sourceTreeSha256": "4703874a27eac1632f8a0af75c7c246e7ee156a337b0b3a8c7dbca12a48eb1cd",
     "name": "blyx-panorama-stitch",
     "description": "Track overlapping frame pairs and require a solved alignment before blending.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-panorama-stitch-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "b8e4db892f736a173d888877dddfbf6909eec42f72a799b75d045c0ac847aa46"
-    }
+    },
+    "sourceTreeSha256": "f8b8b317ece3aa8fd1ec79b732322b12877bc74eda09b9310f8cf4b30d431833"
   },
   {
     "slug": "parcel_claim",
     "module": "parcel_claim",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Parcel Claim",
     "repository": "https://github.com/Rahulchaube1/blyx-parcel-claim",
     "license": "MIT",
-    "sourceTreeSha256": "e9bace75e167497589df785d62b298af8bacf512dce197bc11351c569634ef0f",
     "name": "blyx-parcel-claim",
     "description": "Hold a lost-parcel claim during carrier investigation and cancel compensation when delivery wins the race.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-parcel-claim-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "b23c72ac5d58fcc6ad574461eead447b5b25ddd2e47cc34e48dd5c8440f53c52"
-    }
+    },
+    "sourceTreeSha256": "981a67a0914da14ecf8ba102e5096b2a67b21d1c99ab0b3892e57cc58c534503"
   },
   {
     "slug": "pdf_signature_set",
     "module": "pdf_signature_set",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Pdf Signature Set",
     "repository": "https://github.com/Rahulchaube1/blyx-pdf-signature-set",
     "license": "MIT",
-    "sourceTreeSha256": "956367c6b28360c368a4670ef565a574fd312fdc049170c8e9951289e3420e70",
     "name": "blyx-pdf-signature-set",
     "description": "Collect signature fields for a PDF packet and prevent flattening while fields remain empty.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-pdf-signature-set-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "366c9d76da84013a0a4b9effa3f390c8f4bb6ddaf1f115cf820bcdc52d094c77"
-    }
+    },
+    "sourceTreeSha256": "3351de4b7d5a7ff533f4dc33bab60195b2d3f934391ead3a36ad0599ffd4d863"
   },
   {
     "slug": "pelican",
     "module": "pelican",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Pelican",
     "repository": "https://github.com/Rahulchaube1/blyx-pelican",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "5d45c954816b50c2bfe414d534756c10ebdd2c3fbf7892b58d5d22e95af7cf39",
     "name": "blyx-pelican",
     "description": "Compare per-request aligned I/O with coalesced unaligned reads for a sorted trace.",
     "previous": {
@@ -2461,16 +2377,15 @@
       "version": "0.1.0",
       "sha256": "bfd02a82dbac7a11e6331b32176fbf7bef4bb96f48978a0225cddd59899c22c9"
     },
-    "nestSourceTreeSha256": "e80ca00f4677de304f11a0e961e9e8369de0216a06b9767b2a29e072a979c3e8"
+    "sourceTreeSha256": "ec3f9bd85f728df981e99a917cb7de072dc4daadead459d06a0ac17744418c12"
   },
   {
     "slug": "petrel",
     "module": "petrel",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Petrel",
     "repository": "https://github.com/Rahulchaube1/blyx-petrel",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "9a2048a75e70630f76e2fc05343c454938aa7a674f5102620509fa8dd73eae34",
     "name": "blyx-petrel",
     "description": "Admit an immediate charge or report the wait a request can afford.",
     "previous": {
@@ -2478,16 +2393,15 @@
       "version": "0.1.0",
       "sha256": "5c5b0dfc55a60b98f2346a6fcd9a66df9ccfceac85bfb2f2f3b380571b56537e"
     },
-    "nestSourceTreeSha256": "1d9b5f65d5880ba9568c59b287da69965b910c1aea0992035e128ef0b2f1cf53"
+    "sourceTreeSha256": "103dfc80c574ab9252bf125b942ad0e33dae274db9e758f8aeacaef184a1d4f9"
   },
   {
     "slug": "pintail",
     "module": "pintail",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Pintail",
     "repository": "https://github.com/Rahulchaube1/blyx-pintail",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "97a59bc20f4ca870624a837f28f7127099aff2ac8b80097cdb76068562f108e9",
     "name": "blyx-pintail",
     "description": "Compare long-only portfolio snapshots under a one-way turnover budget.",
     "previous": {
@@ -2495,16 +2409,15 @@
       "version": "0.1.0",
       "sha256": "f3b8e340691fa3b9e637f313e0846ac94a363af8299f22f445bde47dc0e580e2"
     },
-    "nestSourceTreeSha256": "77c803e1eb39270d44e45464458dde5cf59b41b6521eb4635dc5e5ff59f67163"
+    "sourceTreeSha256": "816148523fedde6143c089f3784410906f7ee0ea09fa93284830e385ff50803d"
   },
   {
     "slug": "pipit",
     "module": "pipit",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Pipit",
     "repository": "https://github.com/Rahulchaube1/blyx-pipit",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "5174fad20603f181e53bfb6e2db66953d55cf22969b0725737ee3c37d462e1a5",
     "name": "blyx-pipit",
     "description": "Plan the next CLI batch from child exit codes and a failure allowance.",
     "previous": {
@@ -2512,16 +2425,15 @@
       "version": "0.1.0",
       "sha256": "c8f106b6c745d5be57ee219c59f8bd683d9849549b139e2d7f08d85fb9a5a6a3"
     },
-    "nestSourceTreeSha256": "248f33773f0d65bb81eb1943ebab8dcd04d05f744fc133bb4a7931786b1ed085"
+    "sourceTreeSha256": "dcbcde0dc910873b320dbab1a85824ce1545e412b9892495e1608497a54be5cf"
   },
   {
     "slug": "plover",
     "module": "plover",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Plover",
     "repository": "https://github.com/Rahulchaube1/blyx-plover",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "6cee329ae75770a5c6cc9d6b1ee5f11fa2f3869948567fce0d815d99fca9cc73",
     "name": "blyx-plover",
     "description": "Gate alerts on error-budget burn in both a short and a long window.",
     "previous": {
@@ -2529,48 +2441,47 @@
       "version": "0.1.0",
       "sha256": "0d910e16e7d6ed6af39b23b859b7726046c1f7c236b4042f4be78f9da6a04a03"
     },
-    "nestSourceTreeSha256": "b8fab61f594b1ca9c01fcd75d867140c438aa9c0a1da930871adfed10d853310"
+    "sourceTreeSha256": "bb4c659e7adc62c1d080a9e21dd445fe511f8c6bcef5e7a7b572eb3e4f76d652"
   },
   {
     "slug": "print_imposition",
     "module": "print_imposition",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Print Imposition",
     "repository": "https://github.com/Rahulchaube1/blyx-print-imposition",
     "license": "MIT",
-    "sourceTreeSha256": "e5d5c31c2734558adf2d72b2fa50bf04a94bd3751a7f890ec88814377730eb1c",
     "name": "blyx-print-imposition",
     "description": "Complete paired front and back impressions before counting a duplex sheet as finished.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-print-imposition-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "339c9970320cbb7b79b5aa243817b993cc7638ee1129a0640da36bd1afc41f73"
-    }
+    },
+    "sourceTreeSha256": "c5a5753afda26c3a0f736cb4fd2f3dde053dc859cffb18b8810f6442d23fe06d"
   },
   {
     "slug": "proxy_encode",
     "module": "proxy_encode",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Proxy Encode",
     "repository": "https://github.com/Rahulchaube1/blyx-proxy-encode",
     "license": "MIT",
-    "sourceTreeSha256": "e1cded51346acdb8cd2160d805e52bf1fce3c2edb51047aa425fed5758137ebd",
     "name": "blyx-proxy-encode",
     "description": "Bind a low-resolution editing proxy to an original asset ID and support regeneration after rejection.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-proxy-encode-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "e1e3872a0b313c9a7889b90c5b7ad8bdc1b69f92f3effb41415b774cda4491ff"
-    }
+    },
+    "sourceTreeSha256": "3ad55206df8a11ecc7a9072e8446221c2c47f1bb0c2ba8fb729fec845b629828"
   },
   {
     "slug": "quail",
     "module": "quail",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Quail",
     "repository": "https://github.com/Rahulchaube1/blyx-quail",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "6ce90343bf09351c5bcb76af21646c54e23e5d1dc574521723c0dba7e858344e",
     "name": "blyx-quail",
     "description": "Simulate a short real-amplitude single-qubit circuit and compare shot counts.",
     "previous": {
@@ -2578,16 +2489,15 @@
       "version": "0.1.0",
       "sha256": "d6e24ac82be2e4d6535b621d5eed67ea644313234f1bb1521f66435da403ec60"
     },
-    "nestSourceTreeSha256": "acb63585188976594f6d20150727bd2a6283d7b17ecf9ef20b29712f7497522d"
+    "sourceTreeSha256": "29e41f657e5c9e7b1ec8bd5e199d5a4012627faad0033d1c443b27be7f9586ae"
   },
   {
     "slug": "raven",
     "module": "raven",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Raven",
     "repository": "https://github.com/Rahulchaube1/blyx-raven",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "81a57bbc3a85440110bf595d2fe15a91f798fa325abc49443c83936e20c6139d",
     "name": "blyx-raven",
     "description": "Budget a bounded log buffer while preserving higher-severity events first.",
     "previous": {
@@ -2595,32 +2505,31 @@
       "version": "0.1.0",
       "sha256": "ec4d8da59176e55ad3ab70611bb765254f1fdfe711fdecc7b0de1900a2291faf"
     },
-    "nestSourceTreeSha256": "b6c3a83bd69a528279a7cb5d71d704b32f7f311c7336692f0c7a1864bd3fe694"
+    "sourceTreeSha256": "4bf97ca8974a5e0e4f5828970390325a08377a76ebefc1a2d357acb1c4cf09f5"
   },
   {
     "slug": "reboot_ring",
     "module": "reboot_ring",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Reboot Ring",
     "repository": "https://github.com/Rahulchaube1/blyx-reboot-ring",
     "license": "MIT",
-    "sourceTreeSha256": "25674eb2342c5c67aa9d1e9c5c302bd63e15d1f83e5b83ba7fb1781c0f64f49f",
     "name": "blyx-reboot-ring",
     "description": "Admit nodes to a rolling reboot one at a time and wait for each health check before the next node.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-reboot-ring-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "a610b6f630ae3b27c2d78360dfe2e9f5b0375aab4cc1544726df9f342e075657"
-    }
+    },
+    "sourceTreeSha256": "66b3b3d12c484f3a9052339998d3fb57e159d7817c07e5579cb36a0b993888ce"
   },
   {
     "slug": "redstart",
     "module": "redstart",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Redstart",
     "repository": "https://github.com/Rahulchaube1/blyx-redstart",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "2e00900dc6a2a1621c2eb8392e9c7f67ad3cb4cad37de27447488ab962364738",
     "name": "blyx-redstart",
     "description": "Update a binary-event model and report uncertainty in its probability.",
     "previous": {
@@ -2628,48 +2537,47 @@
       "version": "0.1.0",
       "sha256": "394c593e5331f9644e02ecd07120f79e692cc97309f4dfdb0ecbb06053cb7f43"
     },
-    "nestSourceTreeSha256": "4bb2d8dbd8a1a6f50e21084d4b6b1c3e0256b391ef8db95a47c6b57cf95a6f13"
+    "sourceTreeSha256": "b0df392f1cc6a9b5cf57bad4646bd13844a92826276680c93fce98493d220948"
   },
   {
     "slug": "rental_turnaround",
     "module": "rental_turnaround",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Rental Turnaround",
     "repository": "https://github.com/Rahulchaube1/blyx-rental-turnaround",
     "license": "MIT",
-    "sourceTreeSha256": "2c3b5c4742504c68e7581a02d835209ca95d298cc1be69a72846251a85a45919",
     "name": "blyx-rental-turnaround",
     "description": "Bind returned equipment to its rental ID and require cleaning or repair before reissue.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-rental-turnaround-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "49128fc098d78c356206c71da422e59880266f0ee27c1654d65c361e99a6b29e"
-    }
+    },
+    "sourceTreeSha256": "6117363ad3e54a35da022def14d98c13a6355d491343a0660f22bbca209d629d"
   },
   {
     "slug": "replica_promote",
     "module": "replica_promote",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Replica Promote",
     "repository": "https://github.com/Rahulchaube1/blyx-replica-promote",
     "license": "MIT",
-    "sourceTreeSha256": "7407e5c782201c833e749c24cbc05c8b4ef3d2a7f080c89c83d96574b6a9de8d",
     "name": "blyx-replica-promote",
     "description": "Fence a replica promotion against its required log offset before announcing a new primary.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-replica-promote-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "84b4c2741e09c9cd2e9c96da2cec3eff4aa785de674923c6c9ce240a7645791e"
-    }
+    },
+    "sourceTreeSha256": "81e9b234e885bb2b2de38f81259751abf2a202de050d1c8fbbc84757a1cb26b5"
   },
   {
     "slug": "residualwatch",
     "module": "residualwatch",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "ResidualWatch",
     "repository": "https://github.com/Rahulchaube1/blyx-residualwatch",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f6136f27742d1f63de83fc1178f9c6ff79a92ec4822088afcceaac48f58eab3f",
     "name": "blyx-residualwatch",
     "description": "Monitor prediction drift by detecting sustained upward or downward changes in errors against a frozen reference period.",
     "previous": {
@@ -2677,48 +2585,47 @@
       "version": "0.1.0",
       "sha256": "6539b427b16302fdb478e4dbe15227dd268adec834c078cbc5c762d41eae7fd9"
     },
-    "nestSourceTreeSha256": "db9941554b20b0fe90364c58eadbad1a583174ffb0749baddebfdf4c36e7ff0f"
+    "sourceTreeSha256": "cda1d6cef161d0e2354ff8d4dfecdc329945df3eeb2fde3961fbeb22524ce24d"
   },
   {
     "slug": "restore_drill",
     "module": "restore_drill",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Restore Drill",
     "repository": "https://github.com/Rahulchaube1/blyx-restore-drill",
     "license": "MIT",
-    "sourceTreeSha256": "ffbb530b0c259ab3c9e0403de1c4ce991081080935532e73681a54dc3faed961",
     "name": "blyx-restore-drill",
     "description": "Verify restored row counts and run a read probe before declaring a recovery drill successful.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-restore-drill-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "0e371908db5a8c7fa97ab06920174fef96368fa01a479e15aa2e37ac06079b43"
-    }
+    },
+    "sourceTreeSha256": "36f2ec0a778747cfc20edbaebc22a8e350482695b934da3aa78155c1b3ac4e48"
   },
   {
     "slug": "return_triage",
     "module": "return_triage",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Return Triage",
     "repository": "https://github.com/Rahulchaube1/blyx-return-triage",
     "license": "MIT",
-    "sourceTreeSha256": "ff7f61fecfbe254b2ab15ea1349ad907aa105a46c9e3ca8397f364f3becf64f2",
     "name": "blyx-return-triage",
     "description": "Route inspected returns to stock, repair, or disposal while preserving the return authorization ID.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-return-triage-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "4a3cbee5359669c9c4a696aa7adb33e3afbd55d1040f5dbe4174cee139d581ef"
-    }
+    },
+    "sourceTreeSha256": "905d4d835321dc09cfeaaaac6fe331598c6bf14b46d1a64f466d232c3422e7ab"
   },
   {
     "slug": "robin",
     "module": "robin",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Robin",
     "repository": "https://github.com/Rahulchaube1/blyx-robin",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "6ef2459bafc3a616bb3331b8f455d5b87438bbcfd5a385f0aed679726e1422e6",
     "name": "blyx-robin",
     "description": "Convert a validated civil date into an ordinal, weekday and comparable day number.",
     "previous": {
@@ -2726,32 +2633,31 @@
       "version": "0.1.0",
       "sha256": "b11e54b42e5b9bb85089da30cd1f869e51120422ffb5df8274dfce5759b62182"
     },
-    "nestSourceTreeSha256": "83c226bf64d73c72f7d6445bcc16191acec17344a2d8aba46d767481de675392"
+    "sourceTreeSha256": "21b3a717bb9e5acd24f46e70fc8317e76f178f88f15221d46a8b9804f8bdd4c5"
   },
   {
     "slug": "sample_custody",
     "module": "sample_custody",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Sample Custody",
     "repository": "https://github.com/Rahulchaube1/blyx-sample-custody",
     "license": "MIT",
-    "sourceTreeSha256": "936690c36652fb78ec5227b76c1c5517ddbce088454d7f5bf99dc0f00b58ed29",
     "name": "blyx-sample-custody",
     "description": "Track custody of a field sample across dispatch and receipt with a matching seal number.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-sample-custody-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f7896bb440b9d1e4730b518474f1db2785fd50dfb1dd43c1d99f600ef58dcca4"
-    }
+    },
+    "sourceTreeSha256": "ce51375a60bb1ddcb0336ce482770eecc9c34341d866c2d3035d72f3fde6126b"
   },
   {
     "slug": "sanderling",
     "module": "sanderling",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Sanderling",
     "repository": "https://github.com/Rahulchaube1/blyx-sanderling",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "89c3750776eb0e971d498f0bcd5b55957f553986a5d928357dad73da637d6407",
     "name": "blyx-sanderling",
     "description": "Choose a cache serving mode from stored age, local elapsed time and grace policy.",
     "previous": {
@@ -2759,16 +2665,15 @@
       "version": "0.1.0",
       "sha256": "a076735cd92a293c942d86d61d01e73031fdf2a307ed3102b21919b5d2494ee0"
     },
-    "nestSourceTreeSha256": "5c8ee7b728b2f4870fd8bf4463258091744d206291ec8e45c60774f18aede646"
+    "sourceTreeSha256": "0103a9b03fec7b4203299baa77b239e7ba83012c3ef288b5d306a3df819f9a01"
   },
   {
     "slug": "sandpiper",
     "module": "sandpiper",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Sandpiper",
     "repository": "https://github.com/Rahulchaube1/blyx-sandpiper",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "5a42e58bd716c1be986340d77778cbee80504f2b500ab62b1b5f1a7225447775",
     "name": "blyx-sandpiper",
     "description": "Schedule a deterministic redelivery after both lease expiry and retry backoff.",
     "previous": {
@@ -2776,112 +2681,111 @@
       "version": "0.1.0",
       "sha256": "0b5877268741411337767544f0576478436981d71c6c4b985396b0a9db0b33ff"
     },
-    "nestSourceTreeSha256": "4cb814c6fe5eda60d4ce64ef36b707f50f7c91284e67bdd66c76d374c731315c"
+    "sourceTreeSha256": "7bff9c84a95b5d87b16aaaaad9590e563048998400671ded7ac02b82ae4c2775"
   },
   {
     "slug": "savepoint_batch",
     "module": "savepoint_batch",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Savepoint Batch",
     "repository": "https://github.com/Rahulchaube1/blyx-savepoint-batch",
     "license": "MIT",
-    "sourceTreeSha256": "aa84ff0e52c20d959aa3a77a1553ff18d3eb05115529615501d6aee9cf7b376a",
     "name": "blyx-savepoint-batch",
     "description": "Control a nested transaction using a savepoint depth and reject outer commit before nested scopes close.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-savepoint-batch-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "e8495680b21f88159f8063651a9a2b7ae69e850384f16b03c4944a8355b487bd"
-    }
+    },
+    "sourceTreeSha256": "3d6582826544c4eef0d5d8337b705f477503b7a550720fe96eba05194303ba69"
   },
   {
     "slug": "scene_stream",
     "module": "scene_stream",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Scene Stream",
     "repository": "https://github.com/Rahulchaube1/blyx-scene-stream",
     "license": "MIT",
-    "sourceTreeSha256": "9791125c5c32fcf9c893e75ab4fde0aed4dddd6fc9377da469edb7e6d0382771",
     "name": "blyx-scene-stream",
     "description": "Load a destination game scene before detaching the current scene and discard stale load callbacks.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-scene-stream-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "29775065152dd854a86a326f4d5679bd56a6e0d97bb5b177917308a1130d656d"
-    }
+    },
+    "sourceTreeSha256": "f6f5eb58d2cf98af5daafd841b3c1255f2fedba22da52b9361a8f2b23b8aef3e"
   },
   {
     "slug": "schema_shadow",
     "module": "schema_shadow",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Schema Shadow",
     "repository": "https://github.com/Rahulchaube1/blyx-schema-shadow",
     "license": "MIT",
-    "sourceTreeSha256": "da7f854faaefa98f7808e08753fe480cd7321f613b75902ab6b91d5a412ebeea",
     "name": "blyx-schema-shadow",
     "description": "Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-schema-shadow-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "17f06352e478582e6697ab3ccd8a3acd031e5ffbc32e8a2004b8fd0a805e175f"
-    }
+    },
+    "sourceTreeSha256": "096d8e794b377a1b3a95eccbf8edfddec9296294926a30d1cde3334db2bc5069"
   },
   {
     "slug": "segment_roll",
     "module": "segment_roll",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Segment Roll",
     "repository": "https://github.com/Rahulchaube1/blyx-segment-roll",
     "license": "MIT",
-    "sourceTreeSha256": "f7609b5d7c9aad0aa897284a8e071769d9d5d0b608786d85e2874db015778462",
     "name": "blyx-segment-roll",
     "description": "Roll bounded log segments without losing the append that triggered rotation.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-segment-roll-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "1d1505932ef23ae94656fb54cd8c53b725f6b2e33e6fa4acc168a7030b2a58fe"
-    }
+    },
+    "sourceTreeSha256": "7aa585594a7ce76df00fde0d93e082970cf01c1ea7fac8d66a68a792c131bc03"
   },
   {
     "slug": "sensor_warmup",
     "module": "sensor_warmup",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Sensor Warmup",
     "repository": "https://github.com/Rahulchaube1/blyx-sensor-warmup",
     "license": "MIT",
-    "sourceTreeSha256": "9fa9471e1f3663d1f2381dc3f5fed6ed6a3d0c4803c7f6bb53c3eda7f8a3451b",
     "name": "blyx-sensor-warmup",
     "description": "Hold measurements during a sensor warm-up countdown and restart calibration after a reset.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-sensor-warmup-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "f3370922e6782db7b19ceac3f4a027825d59173d03c4624ef8e237fedcc1e8b0"
-    }
+    },
+    "sourceTreeSha256": "823834f6f538d6d27487db995640e7a6e4b88c77830b7ebf3f78250c3e6f66fe"
   },
   {
     "slug": "sheet_recalc",
     "module": "sheet_recalc",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Sheet Recalc",
     "repository": "https://github.com/Rahulchaube1/blyx-sheet-recalc",
     "license": "MIT",
-    "sourceTreeSha256": "472a2687688d0420e4d8add077b3947b1bbe85119bb6ab1f57795e6ea85dbe5e",
     "name": "blyx-sheet-recalc",
     "description": "Fence cached spreadsheet results to the revision that triggered recalculation.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-sheet-recalc-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "4b1ef35bc722821b7b3584b879a61508522f09fe9d9789d4d0726b732b5a2652"
-    }
+    },
+    "sourceTreeSha256": "8287686fe40247b6c21ab20f0e98d7f71f73989fff238a9bb3825f362169667d"
   },
   {
     "slug": "shrike",
     "module": "shrike",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Shrike",
     "repository": "https://github.com/Rahulchaube1/blyx-shrike",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "5fb209ac2e1430eecd94eb7fd3a155c189ab2a9898671e95291f72b0114821d0",
     "name": "blyx-shrike",
     "description": "Combine lexical and semantic search results by rank, then walk the merged list in a deterministic order.",
     "previous": {
@@ -2889,32 +2793,31 @@
       "version": "0.1.0",
       "sha256": "3ac70396050a1892e3db4374651bfdaf67f3758989143f334fbef4d1222fb406"
     },
-    "nestSourceTreeSha256": "29f0a9a183d66d81e375b5498374e38d24636a2df9f1ed90143756797e35cad0"
+    "sourceTreeSha256": "37d3c5001c5f148c26bae87a9d571d243e1ebf19d449232529e22757f6441845"
   },
   {
     "slug": "silence_gate",
     "module": "silence_gate",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Silence Gate",
     "repository": "https://github.com/Rahulchaube1/blyx-silence-gate",
     "license": "MIT",
-    "sourceTreeSha256": "9d348e6a4a76f34fb44ed5d189ce83cb17afa997734c0510683494426f38772c",
     "name": "blyx-silence-gate",
     "description": "Use separate open and close amplitude thresholds to prevent chatter in an audio gate.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-silence-gate-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "5bc8f9a2380ed3ed5d0e6961fff07b5455c2eaf2bf50f7fa1d0100716fc5ea99"
-    }
+    },
+    "sourceTreeSha256": "2c4bdfa4224073e9b90d2040f172e7b01b83babc82b83b3969adf010c8b03fd8"
   },
   {
     "slug": "siskin",
     "module": "siskin",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Siskin",
     "repository": "https://github.com/Rahulchaube1/blyx-siskin",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "a887e3babd69faf6f0f64e7a95f92b81abd9f08f1daf655575ac556cbc05532f",
     "name": "blyx-siskin",
     "description": "Inspect a cash-flow schedule for shortfalls that disappear by the closing date.",
     "previous": {
@@ -2922,16 +2825,15 @@
       "version": "0.1.0",
       "sha256": "4f8c37796468dd5d026cc85050668a70f440d132d30f47a9e24514b9567b7d5e"
     },
-    "nestSourceTreeSha256": "c0fe42d3a94dd10f24defe8c38328010ace443aba94e29b07381ac6c544a9c6f"
+    "sourceTreeSha256": "c386df5372639244af44f17290b39137c87ff379a5d14a923aceac017b6e4200"
   },
   {
     "slug": "skimmer",
     "module": "skimmer",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Skimmer",
     "repository": "https://github.com/Rahulchaube1/blyx-skimmer",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "69c328fb35ba305443def8189dbdf66129915f114d17cf2348f13e3ab185cc79",
     "name": "blyx-skimmer",
     "description": "Compare parity and marginal balance in two-bit shot data.",
     "previous": {
@@ -2939,48 +2841,47 @@
       "version": "0.1.0",
       "sha256": "07a8e965c10fee59e7f33cca83c17e8335650010a52c0ad315659b10e090fd94"
     },
-    "nestSourceTreeSha256": "b8c99908a35381a2eb4d2b06236fd7ef7d55e3ea631911c39becdc2aa748e03b"
+    "sourceTreeSha256": "303d0028e9591fcdb339a4ed80a45733dfe27cb80d5c8516a9dc4cf716792698"
   },
   {
     "slug": "snapshot_fence",
     "module": "snapshot_fence",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Snapshot Fence",
     "repository": "https://github.com/Rahulchaube1/blyx-snapshot-fence",
     "license": "MIT",
-    "sourceTreeSha256": "79d57cce8d599c56d086e85a7011b68856fa088e03031cf3cd4b3ea7c325f083",
     "name": "blyx-snapshot-fence",
     "description": "Buffer changes during snapshot export and release the change feed only at a matching snapshot fence.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-snapshot-fence-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "00cd9b50a3b0ae13511cdcc0e120edbf520a4dfa34643b15504577ebbf0ffc2d"
-    }
+    },
+    "sourceTreeSha256": "e22d84697ec81c1c9873e28b24a7d7f6be6f3194b50251143a5dda118b4239e5"
   },
   {
     "slug": "split_tender",
     "module": "split_tender",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Split Tender",
     "repository": "https://github.com/Rahulchaube1/blyx-split-tender",
     "license": "MIT",
-    "sourceTreeSha256": "b6a9f95f611be6f73022f43a4aa3def5f607d0c48e006c22bd7315e7b8e6e90d",
     "name": "blyx-split-tender",
     "description": "Collect installments in minor units and prevent capture above the outstanding order balance.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-split-tender-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "1c425f397e9c2b18fef587c1e5cc4cf81d3cd9ea2dc7d5717b24478fd5cf03f4"
-    }
+    },
+    "sourceTreeSha256": "16022658dc4f17fb26bb0e3e8bf613828f211ec0673e2c321d4c0ffc39c1100f"
   },
   {
     "slug": "spoonbill",
     "module": "spoonbill",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Spoonbill",
     "repository": "https://github.com/Rahulchaube1/blyx-spoonbill",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "6881da56addda67ae9742f22048d3a385eee7fe39a2f8417c90f2d0c26275926",
     "name": "blyx-spoonbill",
     "description": "Preflight caption cue timings against an explicit overlap policy.",
     "previous": {
@@ -2988,32 +2889,31 @@
       "version": "0.1.0",
       "sha256": "95103444503a65d815b3d8ffab578a262da1628aab2ae2d3224922ab33c62ec0"
     },
-    "nestSourceTreeSha256": "617b7c7a4d4bbc07b55f28f98e62df0f8d6f2a73c3b343ecf1b67a1f894c1bab"
+    "sourceTreeSha256": "58656848a6b7da1eebedf16637d3f0ba3067daae98514a2e1f6da5c5f6ad6c05"
   },
   {
     "slug": "sprite_sheet",
     "module": "sprite_sheet",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Sprite Sheet",
     "repository": "https://github.com/Rahulchaube1/blyx-sprite-sheet",
     "license": "MIT",
-    "sourceTreeSha256": "33477563ffae51048c0cdee4fe34ea7c2e2e2c1d6c99247253079c9763b44b48",
     "name": "blyx-sprite-sheet",
     "description": "Assign frames into a fixed-capacity sprite atlas and reject an incomplete finalization.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-sprite-sheet-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "3da645b0428dd2a2dd18304075a9f74f9fad6dde0272859e317ef7cf16bc88fc"
-    }
+    },
+    "sourceTreeSha256": "439d72db1470de995c6f15de312d2c5b127a2cf2155631368ed3ce62d33cace6"
   },
   {
     "slug": "starling",
     "module": "starling",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Starling",
     "repository": "https://github.com/Rahulchaube1/blyx-starling",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f3f8ec9d627560b0ec5233cc81812fa9edd78ae750a545cd835ba481918ca0a4",
     "name": "blyx-starling",
     "description": "Estimate resource capacity and actual occupied time from a booking schedule.",
     "previous": {
@@ -3021,96 +2921,95 @@
       "version": "0.1.0",
       "sha256": "76afae31b8098481c5fe43fa09c1a3378f8f51bee0dd4f5d66c94c3151bae561"
     },
-    "nestSourceTreeSha256": "160d54af1fc0de65618c101d9e9c6e87212fb1fdcbd250108c5c2de60a203d6b"
+    "sourceTreeSha256": "032c7d6784d82cc3d88ecc12af11df53f3e298f80ed4bd2f28d704ecfb784203"
   },
   {
     "slug": "stream_watermark",
     "module": "stream_watermark",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Stream Watermark",
     "repository": "https://github.com/Rahulchaube1/blyx-stream-watermark",
     "license": "MIT",
-    "sourceTreeSha256": "0708a1ed438a08be6e6de2903c2ae5562ea166e906363a49d0935cb97ed05311",
     "name": "blyx-stream-watermark",
     "description": "Advance an event-time watermark monotonically and route late arrivals for correction.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-stream-watermark-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "950fc3162ba23bcafd3d06d24453fcbd41b0341e5a38b0ed52be75eedd93f3e2"
-    }
+    },
+    "sourceTreeSha256": "266bf975981b9b5aeb46ae460012f883b5bbfe37ada0fa6bf88b7482818173d3"
   },
   {
     "slug": "subscription_grace",
     "module": "subscription_grace",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Subscription Grace",
     "repository": "https://github.com/Rahulchaube1/blyx-subscription-grace",
     "license": "MIT",
-    "sourceTreeSha256": "5cb0e0b59e5e08ea6c11f1713bc4c281d9044035ccf970282fc15e70bd15a3f8",
     "name": "blyx-subscription-grace",
     "description": "Control renewal, grace-period expiration and reactivation by comparing absolute billing deadlines.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-subscription-grace-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "becd98d82f32160e166853a1f3c9bc3e8014e5e5b25cc3618a6221e57997fbcc"
-    }
+    },
+    "sourceTreeSha256": "bb22b0324ae02322d5049a0e8399569c932073a154af62848b36451471c97cf2"
   },
   {
     "slug": "subtitle_clock",
     "module": "subtitle_clock",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Subtitle Clock",
     "repository": "https://github.com/Rahulchaube1/blyx-subtitle-clock",
     "license": "MIT",
-    "sourceTreeSha256": "0fa4a8bf55bf150df679a0d36bb6414e5dcda9871a6db91adc202cf9851a4a2d",
     "name": "blyx-subtitle-clock",
     "description": "Accept nonoverlapping cues in timestamp order and mark the last closed cue for export.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-subtitle-clock-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "1f456593053437da3d4e27e92fc5437b30119b54331f4cf0f68b2a9dc8d466a4"
-    }
+    },
+    "sourceTreeSha256": "28b67f83f4f6d1cc20d639affdb3ae8a984442c922dc5570895d89ce81497153"
   },
   {
     "slug": "survey_closure",
     "module": "survey_closure",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Survey Closure",
     "repository": "https://github.com/Rahulchaube1/blyx-survey-closure",
     "license": "MIT",
-    "sourceTreeSha256": "5b2328407c21ccd1c4e572a6a88b7b8ceeec1aa59166f3c8593d6e5b6b9b6a06",
     "name": "blyx-survey-closure",
     "description": "Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-survey-closure-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "91bc0dbf89bbc23adf6bb358c62276c09fd45ebba26b23b5ed5c7a31ab55f851"
-    }
+    },
+    "sourceTreeSha256": "321e4363f4a8ca1c8cf71d5978816625640a35bc08785e858413d6dbe23d2bf3"
   },
   {
     "slug": "survey_transect",
     "module": "survey_transect",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Survey Transect",
     "repository": "https://github.com/Rahulchaube1/blyx-survey-transect",
     "license": "MIT",
-    "sourceTreeSha256": "4957898f4be04bd6cc3070e53f4263e3eded5fa47a163cd4f6f932d3fbbac259",
     "name": "blyx-survey-transect",
     "description": "Visit field waypoints in order and distinguish revisits from the next required station.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-survey-transect-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "c415131eb46c7d1e574cc2e42402f0f5a9b25455790fc106bae77970a8478df3"
-    }
+    },
+    "sourceTreeSha256": "0156d13b5c86efb9b8a3cc6c6cd744c3ae82373be023205275701d656f738296"
   },
   {
     "slug": "swallow",
     "module": "swallow",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Swallow",
     "repository": "https://github.com/Rahulchaube1/blyx-swallow",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "896d8ddfa7f6227e69a7878a789ca834c035590ee353e38eaa3c093f5e89161f",
     "name": "blyx-swallow",
     "description": "Validate an exported payload's declared spans and checksum, then locate a byte.",
     "previous": {
@@ -3118,16 +3017,15 @@
       "version": "0.1.0",
       "sha256": "945ed59aa5b488c71f151323702783c00b69b466bf2b264501bb193fb13b443e"
     },
-    "nestSourceTreeSha256": "bd974dbfb775d8884d121f75b589073dd93c4c6b2de689b957673b8d6e67fb4c"
+    "sourceTreeSha256": "54dd5822b651854338359eaaa811617f27ccc751a24ba406281bf5875cd84935"
   },
   {
     "slug": "swiftlet",
     "module": "swiftlet",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Swiftlet",
     "repository": "https://github.com/Rahulchaube1/blyx-swiftlet",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "9d0b45babdb517de6b02dfed84c39d06b5cf7ffb4ac323080f8be39fc046d8e6",
     "name": "blyx-swiftlet",
     "description": "Dispatch a method and request path against a table of literal and parameterized routes. Return a matched template and the methods a client can use.",
     "previous": {
@@ -3135,32 +3033,31 @@
       "version": "0.1.0",
       "sha256": "4e851e79f013f7ef4fa588b522e2cc5046e3f116e5a2e85e58f19de4117fbab9"
     },
-    "nestSourceTreeSha256": "83ef849a52b042d996fc157a0e089de614a2945ec10e90e22c47ae0b3bf4128a"
+    "sourceTreeSha256": "d796e745391c7bd787483d4ce5c60ea0531e587527bc3507ebd4ce16672c8754"
   },
   {
     "slug": "take_punch",
     "module": "take_punch",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Take Punch",
     "repository": "https://github.com/Rahulchaube1/blyx-take-punch",
     "license": "MIT",
-    "sourceTreeSha256": "bd1bcfed8d208f3ee720974b5b1a83de465470c6f868f93d9d423ec92e9adb8b",
     "name": "blyx-take-punch",
     "description": "Punch a recording in and out on a monotonic sample clock and retain the captured duration.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-take-punch-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "d11c365c6a8c5c32f3b4543191dc93d48f56e96484218e08390d1b2156b66c89"
-    }
+    },
+    "sourceTreeSha256": "6e0b60855222e054ec7737f0dcded6a9a4cd6b83ea5ffc5746d7dae85ecbcd9c"
   },
   {
     "slug": "tanager",
     "module": "tanager",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Tanager",
     "repository": "https://github.com/Rahulchaube1/blyx-tanager",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "47612c14b8b855f63abaf8068471614962915e3c1a9c3ae8644bd2ad5b4d2e66",
     "name": "blyx-tanager",
     "description": "Audit a directed edge list before interpreting a vertex's degree.",
     "previous": {
@@ -3168,48 +3065,47 @@
       "version": "0.1.0",
       "sha256": "98356284186857daf9afc2cccd52ed743cdf4ab23c6678367f0ff47c83f8f0e7"
     },
-    "nestSourceTreeSha256": "9e5edecbb8442566d3cec8a2ee6b016bb60248d772fa941191666377955a65ec"
+    "sourceTreeSha256": "b0d8aa010d36f54c9c1c9ff4e157178e8fc0bf4923e09ca6cafddecd57d58872"
   },
   {
     "slug": "tank_replenish",
     "module": "tank_replenish",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Tank Replenish",
     "repository": "https://github.com/Rahulchaube1/blyx-tank-replenish",
     "license": "MIT",
-    "sourceTreeSha256": "8f731ea62a1787d4499d1738d23e8df62a423c31fe310848d9756e5d1af415a2",
     "name": "blyx-tank-replenish",
     "description": "Request a refill below a low-water mark and close the order only after level recovery.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-tank-replenish-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "d5f1cf74141aab76d4935e9b5bceac68d0401da7acca75dabd8832d6acd20fd3"
-    }
+    },
+    "sourceTreeSha256": "ec33fa4d4b4c70486f55a53714cfacc354388cb53469875ef4d026d3ab5103cd"
   },
   {
     "slug": "tile_pyramid",
     "module": "tile_pyramid",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Tile Pyramid",
     "repository": "https://github.com/Rahulchaube1/blyx-tile-pyramid",
     "license": "MIT",
-    "sourceTreeSha256": "2f6bb0f75cf24c8ec296ab56bfab8c0427f2fc609afa7090de0d532dbf1818e2",
     "name": "blyx-tile-pyramid",
     "description": "Publish pyramid levels in descending zoom order and close only after zoom zero is complete.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-tile-pyramid-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "d91d369a014a2bb1fe0d8c0a8607e1954fe672e31c11937b82f5475c34c54b5a"
-    }
+    },
+    "sourceTreeSha256": "cfbe34cfac5a87e5a97319954abde4262a6a08035dde550c8f105579702aea38"
   },
   {
     "slug": "towhee",
     "module": "towhee",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Towhee",
     "repository": "https://github.com/Rahulchaube1/blyx-towhee",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "d1ca767d4f1652f88304844b252e53cf03a7b2ce587bc11195152d66feda1f2d",
     "name": "blyx-towhee",
     "description": "Combine indentation and line-width diagnostics for a measured source file.",
     "previous": {
@@ -3217,32 +3113,31 @@
       "version": "0.1.0",
       "sha256": "ae33ca9d28200eaaeea095edc52f8d5893f87de6f4c319ce48ce8c25f7ffc9cb"
     },
-    "nestSourceTreeSha256": "d37379737b6afa7077a883905d076316411faa5167c8055b065fcec986453f17"
+    "sourceTreeSha256": "06c5abf999c647f634306d737de587c2087e7790f120adbd8ee848865e0eb813"
   },
   {
     "slug": "translation_memory",
     "module": "translation_memory",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Translation Memory",
     "repository": "https://github.com/Rahulchaube1/blyx-translation-memory",
     "license": "MIT",
-    "sourceTreeSha256": "d9bfe104fa12b1cfbf5700a7c72af0bf688c5d2bc285c38e3989cb5ca18cee27",
     "name": "blyx-translation-memory",
     "description": "Associate one segment revision with a translation candidate and reject stale approval after source edits.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-translation-memory-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "1ce81c3ac0114d4333e8b6867f55994cb984d822fcd71c14fb4360a8d1886cff"
-    }
+    },
+    "sourceTreeSha256": "97ca0f2c630d44dd3b6f83bc3be3e29e34af5cefc6679010c51e5a99858b578c"
   },
   {
     "slug": "turnstone",
     "module": "turnstone",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Turnstone",
     "repository": "https://github.com/Rahulchaube1/blyx-turnstone",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "2c983df076f9baa79a7cf49822d0a4603e4fdd8405e25ba2664a66ac4e6d0b9d",
     "name": "blyx-turnstone",
     "description": "Resume a chunked file job from acknowledged checkpoints.",
     "previous": {
@@ -3250,48 +3145,47 @@
       "version": "0.1.0",
       "sha256": "eb094a34aa7c6174c0c61ea41cbca3d796a44a6c85f9800ddfb5eacd6b5016c7"
     },
-    "nestSourceTreeSha256": "da5d0b8b23f940aa72f19fb601f5006f025815d69a504ecc6657bd1dee3f6975"
+    "sourceTreeSha256": "fc72bff9fd1206ee8dc1dd7c890e67d978032508446314dad9866a2d4504aaab"
   },
   {
     "slug": "undo_cursor",
     "module": "undo_cursor",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Undo Cursor",
     "repository": "https://github.com/Rahulchaube1/blyx-undo-cursor",
     "license": "MIT",
-    "sourceTreeSha256": "0f1ca1bce8b6e1a989b19c72bd2e42ab2b2d7b97e6613671ce2a8df969b2af7a",
     "name": "blyx-undo-cursor",
     "description": "Bound undo traversal by the number of applied edits and clear history at a committed savepoint.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-undo-cursor-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "e413a543ab372424e7ccd0fa076a3805275064063aa2ba1f8747467e97756d9b"
-    }
+    },
+    "sourceTreeSha256": "49d461d29a1c7986bd120d176015630c178d86c0de4d30bb85f42092faabb27b"
   },
   {
     "slug": "video_keycut",
     "module": "video_keycut",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "title": "Video Keycut",
     "repository": "https://github.com/Rahulchaube1/blyx-video-keycut",
     "license": "MIT",
-    "sourceTreeSha256": "3bec847526080a8ca5e138d3d1fc5e2d2cc3690dd3430d27f18bc31d70521aea",
     "name": "blyx-video-keycut",
     "description": "Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary.",
     "previous": {
       "file": "website/public/workbench/downloads/blyx-video-keycut-0.1.2.vsix",
       "version": "0.1.2",
       "sha256": "af2125fc05dea90b58377dfc121af264f2404b7f7376d10a8fcf6cc466da276e"
-    }
+    },
+    "sourceTreeSha256": "3e04fd184ec7ce40f1c1ee680f99d5606b7f227b3cd9ec4f7d5ec5428257b17b"
   },
   {
     "slug": "warbler",
     "module": "warbler",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "title": "Warbler",
     "repository": "https://github.com/Rahulchaube1/blyx-warbler",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "f334cb3e626d87b0c8f04cc008e5a686e7942df61c2509d5e2f737d37e98deb8",
     "name": "blyx-warbler",
     "description": "Flag sustained clipping while reporting the energy of an audio frame.",
     "previous": {
@@ -3299,16 +3193,15 @@
       "version": "0.1.0",
       "sha256": "e881fbf2bce60fed32e0768f7cdc245fc15dc3c62b0addfec769d95957aff79a"
     },
-    "nestSourceTreeSha256": "49a3bb28de866f0f44582da162a3444e8d49d1ea35cdea309dba2b2896e2131b"
+    "sourceTreeSha256": "c2316dae93e4f028369fe80aa2de2c1b85b1ef25d36030419db1cd8a06398307"
   },
   {
     "slug": "waxwing",
     "module": "waxwing",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Waxwing",
     "repository": "https://github.com/Rahulchaube1/blyx-waxwing",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "4d955059ba955d3a871e22197f62011baa2827b19dd1523f549b156ace45a520",
     "name": "blyx-waxwing",
     "description": "Check the depth and weighted resolver cost of an expanded GraphQL field plan.",
     "previous": {
@@ -3316,16 +3209,15 @@
       "version": "0.1.0",
       "sha256": "1e12f20bc79a6ba9ebaeb3c87dd8029682410e4e26080afb346b00996b8ce720"
     },
-    "nestSourceTreeSha256": "04fff91786ec8d522b85f2842a5b91594deff73636af240dce9284166d787c45"
+    "sourceTreeSha256": "ab6f4083c3330919e2c12472b6b4edb110e6c6ba344bc85155182fab1aa02f3a"
   },
   {
     "slug": "weaver",
     "module": "weaver",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Weaver",
     "repository": "https://github.com/Rahulchaube1/blyx-weaver",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "fd967bba9ce8edbae01017e32643fb06c537f1846c5a3d7dd609b3fd35833f64",
     "name": "blyx-weaver",
     "description": "Lay out equal-width tiles on small or large viewports, distribute leftover pixels and map pointer coordinates back to an item.",
     "previous": {
@@ -3333,16 +3225,15 @@
       "version": "0.1.0",
       "sha256": "2d6890dde8c3243b5bf829d39428e4bcf8a20b7f782bef61848503315f63d49a"
     },
-    "nestSourceTreeSha256": "93b5a1e3fd0529f72a082455c74364d38435c83a1a11751e4c020fda8660bb8d"
+    "sourceTreeSha256": "0fe3b8e1b0e3b1bef3731e7c214cef94ac33e2472dcd7f10f1ab7d3a35fef4f8"
   },
   {
     "slug": "wren",
     "module": "wren",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "title": "Wren",
     "repository": "https://github.com/Rahulchaube1/blyx-wren",
     "license": "MIT OR Apache-2.0",
-    "sourceTreeSha256": "a7e107f10078f1da3f834a8b663782edbaff18c51c6da9420b2ba0c3de0126c0",
     "name": "blyx-wren",
     "description": "Run named checks and skips, compare floating-point measurements, and report a TAP 13 stream and a process exit status for CI.",
     "previous": {
@@ -3350,6 +3241,6 @@
       "version": "0.1.0",
       "sha256": "91d84246245d62e52e01f12296ee9a85816274ba434341777b9be0f49a2d53e0"
     },
-    "nestSourceTreeSha256": "9170ba9a49471d52d77806c0373b0e4d62521f9dee9f925d395ac87e242c8b65"
+    "sourceTreeSha256": "bda956f5d7d9aa9f0c2d269ad5fb91cd8b407e8a7ab182e3c33820789bb0a63a"
   }
 ]

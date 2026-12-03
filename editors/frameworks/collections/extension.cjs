@@ -30,6 +30,26 @@ exports.activate = context => {
     await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(uri));
   }
 
+  async function explore(entry) {
+    const options = ["Open batch example", "Open expected output", "Run installed framework example"];
+    const action = await vscode.window.showQuickPick(options, { title: entry.title });
+    if (!action) return;
+    if (action === options[0]) return open(entry.batchExample);
+    if (action === options[1]) return open(entry.expectedOutput);
+    const language = "RahulChaube.blyx-language";
+    const hasFramework = vscode.extensions.getExtension(entry.editorId);
+    const tool = vscode.extensions.getExtension(language);
+    if (hasFramework && tool) {
+      await tool.activate();
+      if ((await vscode.commands.getCommands(true)).includes("blyx.runFrameworkExample")) {
+        return vscode.commands.executeCommand("blyx.runFrameworkExample", entry.editorId);
+      }
+    }
+    const missing = hasFramework ? language : entry.editorId;
+    const selected = await vscode.window.showInformationMessage("Install or update " + missing + " to run this example.", "Find editor");
+    if (selected) return vscode.commands.executeCommand("workbench.extensions.search", "@id:" + missing);
+  }
+
   context.subscriptions.push(
     vscode.commands.registerCommand(command + ".browse", async () => {
       const entry = await choose();
@@ -50,6 +70,10 @@ exports.activate = context => {
     vscode.commands.registerCommand(command + ".copyVerification", async () => {
       const entry = await choose(true);
       if (entry) await copy(entry, true);
+    }),
+    vscode.commands.registerCommand(command + ".examples", async () => {
+      const entry = await choose(true);
+      if (entry) await explore(entry);
     })
   );
 };

@@ -10,15 +10,17 @@ async function main() {
   const flightdeck = manifest.name === "blyx-flightdeck";
   const prefix = flightdeck ? "blyxFlightdeck" : "blyxWorkbench";
   const commands = new Map();
-  let selection, copied, opened;
+  let selection, copied, opened, action, installed = true, executed;
   const api = {
-    commands: { registerCommand: (id, fn) => commands.set(id, fn) },
+    commands: { registerCommand: (id, fn) => commands.set(id, fn),
+      getCommands: () => ["blyx.runFrameworkExample"], executeCommand: (...args) => { executed = args; } },
+    extensions: { getExtension: () => installed ? { activate: async () => {} } : undefined },
     Uri: { joinPath: (base, ...parts) => path.join(base, ...parts) },
     env: { clipboard: { writeText: text => { copied = text; } } },
     window: {
-      showQuickPick: items => typeof items[0] === "string" ? items[0] : items.find(item => item.entry === selection),
+      showQuickPick: items => typeof items[0] === "string" ? action || items[0] : items.find(item => item.entry === selection),
       showTextDocument: file => { opened = file; },
-      showInformationMessage: () => {}
+      showInformationMessage: (text, option) => option
     },
     workspace: { openTextDocument: file => { assert.ok(fs.existsSync(file)); return file; } }
   };
@@ -38,6 +40,21 @@ async function main() {
     copied = undefined;
     await commands.get(prefix + ".copyVerification")();
     assert.equal(copied, entry.kind === "framework" ? "blyxc native-run vendor/" + entry.nestSlug + "/verify_install.blyx" : undefined);
+    if (entry.kind === "framework") {
+      for (const [label, file] of [["Open batch example",entry.batchExample],["Open expected output",entry.expectedOutput]]) {
+        action = label;
+        await commands.get(prefix + ".examples")();
+        assert.equal(opened,path.join(folder,...file.split("/")));
+      }
+      action = "Run installed framework example";
+      await commands.get(prefix + ".examples")();
+      assert.deepEqual(executed,["blyx.runFrameworkExample",entry.editorId]);
+      installed = false;
+      await commands.get(prefix + ".examples")();
+      assert.deepEqual(executed,["workbench.extensions.search","@id:"+entry.editorId]);
+      installed = true;
+      action = undefined;
+    }
   }
   selection = undefined;
   copied = undefined;

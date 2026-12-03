@@ -96,7 +96,8 @@ def package_sources(row, directory):
     if tree_hash(files) not in expected:
         raise ValueError(f"Installed package differs from the release catalog: {slug}@{version}")
     prefix = f"vendor/{slug}/"
-    if not all(prefix+x in files for x in ("verify_install.blyx", "verification.blyx", row["module"] + ".blyx")):
+    if not all(prefix+x in files for x in ("verify_install.blyx", "verification.blyx", row["module"] + ".blyx",
+                                            "batch_example.blyx", "batch_example.expected.txt")):
         raise ValueError(f"Incomplete package: {slug}")
     if "main.blyx" not in files or "expected.txt" not in files:
         raise ValueError(f"Missing runnable project or expected output for {slug}")
@@ -111,6 +112,7 @@ def check_tasks(row):
         (f"Blyx: Verify bundled {display}", f"{extension}/starter/vendor/{slug}/verify_install.blyx"),
         (f"Blyx: Verify installed {display} (vendor)", f"{workspace}/vendor/{slug}/verify_install.blyx"),
         (f"Blyx: Verify installed {display} (src/vendor)", f"{workspace}/src/vendor/{slug}/verify_install.blyx"),
+        (f"Blyx: Run bundled {display} batch example", f"{extension}/starter/vendor/{slug}/batch_example.blyx"),
     ]
     tasks = [{"label": label, "type": "process", "command": "blyxc", "args": ["native-run", source],
               "options": {"cwd": workspace}, "problemMatcher": []} for label, source in entries]
@@ -134,12 +136,22 @@ def task_snippets(row, tasks):
             "prefix": prefix + "-task", "description": f"Insert one {name} task into an existing tasks array",
             "body": snippet_lines(json.dumps(tasks["tasks"][0], indent=2)),
         },
+        f"Run bundled {name} batch example (one task)": {
+            "prefix": prefix + "-batch", "description": f"Insert a process task for the {name} batch example",
+            "body": snippet_lines(json.dumps(tasks["tasks"][-1], indent=2)),
+        },
     }
 
 
 def readme(row):
     name, slug, version = row["title"], row["slug"], row["version"]
-    return f"""## Check {name} {version} in VS Code
+    return f"""## Run {name} {version} examples
+
+In a trusted workspace, choose **Blyx: Run Installed Framework Example** with Blyx Language 1.5.0 or later. Select **{name}**, then the starter or batch example. The general Blyx CLI executes a temporary copy and compares stdout with the shipped expected output. A mismatch identifies the first differing line and column. [Language editor](https://github.com/Rahulchaube1/blyxxxx/releases/tag/editor-v1.5.0)
+
+The task snippet **Run bundled {name} batch example (one task)** also runs `vendor/{slug}/batch_example.blyx`. Compare its terminal output against `batch_example.expected.txt` in the same directory.
+
+## Check {name} in VS Code
 
 This editor includes the exact Blyx framework source and its installation checks. Open a trusted desktop workspace with the general Blyx CLI, its native toolchain and a host linker available. The command below uses the general CLI's `native-run` command. [CLI installation](https://www.blyx-lang.space/download)
 
@@ -172,6 +184,7 @@ def assemble(row, cache, directory):
         if "Apache" in row["license"]:
             files["LICENSE-APACHE"] = (ROOT / "LICENSE-APACHE").read_bytes()
     package["version"] = row["version"]
+    package["blyxFramework"] = {"slug": row["slug"], "examples": ["starter", "batch"]}
     contributions = package.setdefault("contributes", {})
     contributions.setdefault("snippets", []).append({"language": "jsonc", "path": "./checks/tasks-snippets.json"})
     tasks = check_tasks(row)

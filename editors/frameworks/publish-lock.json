@@ -3,8 +3,20 @@
     "sha256sums": "1b60b99d348c32dfaf069f7b054043fd929d281550145ef63713e91e51cc4c15",
     "packages": 2
   },
+  "direct-v0.4.0": {
+    "sha256sums": "26969329c90e1b9ce5a3cec3325fa1c03a9d4949046ebb2dd36895859654299e",
+    "packages": 2
+  },
+  "editor-v1.5.0": {
+    "sha256sums": "426c4e51af64448d91bfd4c51b5f95070eaf193ec1ad3a76c3c423a014279736",
+    "packages": 1
+  },
   "framework-editors-2026.12": {
     "sha256sums": "cc3b034a920fe801142b45c98776cf577bf53606f223a94979a216b46ed624e5",
+    "packages": 217
+  },
+  "framework-editors-2026.12.03": {
+    "sha256sums": "3e04143d2bb605e9859da9a9a29559b2cbc62830d816c420b7269fec40319ea7",
     "packages": 217
   }
 }
