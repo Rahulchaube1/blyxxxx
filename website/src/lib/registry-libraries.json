@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "netstring_stream",
+    "title": "Netstring Stream",
+    "description": "Read length-prefixed binary messages across arbitrary input boundaries with a caller-supplied payload limit.",
+    "version": "0.1.0",
+    "repository": "https://github.com/Rahulchaube1/blyx-netstring-stream",
+    "commit": "2dfff82a38c59b753b9e2d57e7c8732e8769847b"
+  },
+  {
+    "slug": "utf8_stream",
+    "title": "UTF-8 Stream",
+    "description": "Validate UTF-8 incrementally across input buffers and detect truncated sequences at end of input.",
+    "version": "0.1.0",
+    "repository": "https://github.com/Rahulchaube1/blyx-utf8-stream",
+    "commit": "6431d2ac067f560a2c2249dca1c2bcf7d2d70e98"
+  }
+]

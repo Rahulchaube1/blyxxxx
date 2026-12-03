@@ -19,6 +19,7 @@ export default function PackageDirectory({ category }: { category: PackageCatego
                     {category === "framework" && <a href="/frameworks/flightdeck">50 Flightdeck GPU training workflows</a>}
                     {category === "framework" && <a href="/frameworks/editors">Framework editor downloads and store versions</a>}
                     {category === "framework" && <a href="/articles/packed-readings#frameworks">Verify an installed framework</a>}
+                    {category === "framework" && <a href="/articles/matching-status#batches">Try the new batch interfaces</a>}
                     <a href="/articles/workbench">Workbench examples and installation</a>
                     <a href="/packages#install">Package manager installation</a>
                     <a href={directory.href + "/logos"}>Browse {category} logos</a>

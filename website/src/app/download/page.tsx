@@ -23,12 +23,13 @@ export default function Download() {
             </header>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>
-                <p>Build native programs with a compiler written in Blyx. This release adds binary, octal and hexadecimal integer literals, bit masks and checked shifts. The download includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
+                <p>Build native programs with a compiler written in Blyx. Direct 0.4.0 adds typed <code>match</code> expressions for integers, booleans and strings, and speeds up name lookup in large functions. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
                 <div className="actions">
                     <a className="button" href={directAssets + "blyxc-direct-windows-x86_64.zip"}>Windows x64 ZIP</a>
                     <a className="button" href={directAssets + "blyxc-direct-linux-x86_64.tar.gz"}>Linux x64 tar.gz</a>
                     <a href={directAssets + "SHA256SUMS"}>SHA-256 checksums</a>
                     <a href={guideLink("native-builds")}>Build your first executable</a>
+                    <a href="/articles/matching-status">Build a retry policy and inspect the compiler timings</a>
                     <a href="/articles/packed-readings">Decode a packed sensor reading</a>
                     <a href={directRelease}>Release on GitHub</a>
                 </div>
@@ -36,7 +37,7 @@ export default function Download() {
                 <p>On Linux x64, install from the Blyx Homebrew tap. On Windows x64, add the Blyx Scoop bucket and install the Direct package. Both managers expose the command <code>blyxc-direct</code> so the numerical CLI can be installed alongside it.</p>
                 <pre>{"# Linux x64\nbrew install rahulchaube1/blyx/blyx-direct\n\n# Windows x64 · PowerShell\nscoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx-direct"}</pre>
                 <p>Check the installed version with <code>blyxc-direct --version</code>. <a href="https://nest.blyx-lang.space/tools/blyxc_direct.html">Blyx Direct on Nest →</a></p>
-                <p>The Windows package passed an isolated WinGet installation test. <a href="https://github.com/microsoft/winget-pkgs/pull/494837">Check Microsoft’s catalog review for 0.3.0 →</a></p>
+                <p>The Windows package passed a <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47176671204">WinGet installation test</a> that ran the bundled examples. <a href="https://github.com/microsoft/winget-pkgs/pull/496326">Track Microsoft’s catalog review for 0.4.0 →</a></p>
             </section>
             <h2>Numerical toolchain 0.2.3</h2>
             <div className="grid">

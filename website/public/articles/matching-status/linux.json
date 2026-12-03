@@ -1,0 +1,180 @@
+{
+  "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "warmups_per_binary": 2,
+  "timed_runs_per_binary": 9,
+  "order": "alternate which binary runs first in each pair",
+  "metric": "wall-clock milliseconds for a fresh build process (source file to new executable)",
+  "binaries": {
+    "baseline": {
+      "sha256": "e41dbf66554d0e07d44005cc265e73c418b1cd9eb2cf00e13ffbae51e012910f",
+      "file_bytes": 53357,
+      "code_bytes": 49261,
+      "version": "blyxc direct 0.3.0"
+    },
+    "candidate": {
+      "sha256": "319adb97d7ed54867d5c260c7822f9199bf278f677005a1a9b15be71b477545d",
+      "file_bytes": 56709,
+      "code_bytes": 52613,
+      "version": "blyxc direct 0.4.0"
+    }
+  },
+  "workloads": {
+    "batch_counts": {
+      "source_bytes": 454,
+      "source_sha256": "5bc72c00c96a69567b1922e06e1c2026e0669f3ecb93e4fd8c6aaf69fb8ddca4",
+      "expected_stdout": "0\n1\n2\n4611686018427387904\n-1\n",
+      "baseline": {
+        "sha256": "65a623935329e82d1032bc963bbbbb224cfa9d91c9529b2b018ba670a9835626",
+        "file_bytes": 5537,
+        "code_bytes": 1441,
+        "samples_ms": [
+          20.182,
+          22.014,
+          20.853,
+          20.394,
+          21.284,
+          19.773,
+          22.182,
+          20.122,
+          18.809
+        ],
+        "median_ms": 20.394
+      },
+      "candidate": {
+        "sha256": "65a623935329e82d1032bc963bbbbb224cfa9d91c9529b2b018ba670a9835626",
+        "file_bytes": 5537,
+        "code_bytes": 1441,
+        "samples_ms": [
+          24.931,
+          22.025,
+          20.811,
+          23.425,
+          20.114,
+          20.456,
+          20.532,
+          19.614,
+          19.779
+        ],
+        "median_ms": 20.532
+      }
+    },
+    "compiler_source": {
+      "source_bytes": 39510,
+      "source_sha256": "e9436412196033b25529cfedfdc5df0c040726dbf089c3681106fde67f87db82",
+      "expected_stdout": "blyxc direct 0.3.0\n",
+      "baseline": {
+        "sha256": "e41dbf66554d0e07d44005cc265e73c418b1cd9eb2cf00e13ffbae51e012910f",
+        "file_bytes": 53357,
+        "code_bytes": 49261,
+        "samples_ms": [
+          53.826,
+          50.775,
+          51.46,
+          50.79,
+          91.648,
+          51.692,
+          50.913,
+          54.915,
+          51.499
+        ],
+        "median_ms": 51.499
+      },
+      "candidate": {
+        "sha256": "e41dbf66554d0e07d44005cc265e73c418b1cd9eb2cf00e13ffbae51e012910f",
+        "file_bytes": 53357,
+        "code_bytes": 49261,
+        "samples_ms": [
+          54.381,
+          54.516,
+          50.776,
+          51.937,
+          57.234,
+          52.604,
+          50.651,
+          53.131,
+          82.921
+        ],
+        "median_ms": 53.131
+      }
+    },
+    "scoring_rules_768": {
+      "source_bytes": 68848,
+      "source_sha256": "4ffb68f82b9bb27ae67bb583746e80d557a7c711b0784823e0da633f9b330f1c",
+      "expected_stdout": "302208\n",
+      "baseline": {
+        "sha256": "7024acfd761d2d4c1f2946610b540f86fad6573111a00e85b1fdefa2fe5bbf91",
+        "file_bytes": 59620,
+        "code_bytes": 55524,
+        "samples_ms": [
+          47.706,
+          46.875,
+          47.239,
+          46.693,
+          47.068,
+          46.185,
+          49.199,
+          48.719,
+          47.722
+        ],
+        "median_ms": 47.239
+      },
+      "candidate": {
+        "sha256": "7024acfd761d2d4c1f2946610b540f86fad6573111a00e85b1fdefa2fe5bbf91",
+        "file_bytes": 59620,
+        "code_bytes": 55524,
+        "samples_ms": [
+          49.624,
+          47.897,
+          47.778,
+          45.55,
+          44.636,
+          46.529,
+          44.486,
+          47.568,
+          46.852
+        ],
+        "median_ms": 46.852
+      }
+    },
+    "named_fields_384": {
+      "source_bytes": 61224,
+      "source_sha256": "9e2c3425bf6d1a16e940d2b7fe21bae1843132956d67707931dbab3296559723",
+      "expected_stdout": "295680\n",
+      "baseline": {
+        "sha256": "f9346fe8d566b4fb73398853da77d9687a23f7476e1d3ff0ada37c0ee764e01a",
+        "file_bytes": 60154,
+        "code_bytes": 56058,
+        "samples_ms": [
+          228.44,
+          509.601,
+          629.067,
+          336.266,
+          302.268,
+          256.397,
+          192.265,
+          228.622,
+          178.723
+        ],
+        "median_ms": 256.397
+      },
+      "candidate": {
+        "sha256": "f9346fe8d566b4fb73398853da77d9687a23f7476e1d3ff0ada37c0ee764e01a",
+        "file_bytes": 60154,
+        "code_bytes": 56058,
+        "samples_ms": [
+          83.246,
+          82.386,
+          92.192,
+          87.746,
+          86.776,
+          84.892,
+          52.552,
+          80.915,
+          46.387
+        ],
+        "median_ms": 83.246
+      }
+    }
+  }
+}

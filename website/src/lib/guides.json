@@ -21,6 +21,16 @@
             {
                 "heading": "Let the computer calculate",
                 "text": "Add println!(6 * 7); on a new line inside the braces. Blyx evaluates the multiplication before printing 42. Put double quotes around 6 * 7 and you will see the characters instead. The difference between a value and text describing a value will recur throughout the course."
+            },
+            {
+                "heading": "Share a program you edited",
+                "text": "Open an example on the playground, change its source and choose Share program. The URL carries up to 12 KiB of source in its fragment. A recipient can inspect the code and press Run program to execute it in the browser. Anyone you give the link to can read its contents.",
+                "links": [
+                    {
+                        "text": "Try the retry-budget example",
+                        "href": "https://www.blyx-lang.space/play?example=retry-budget"
+                    }
+                ]
             }
         ],
         "exercise": {
@@ -828,7 +838,7 @@
             {
                 "heading": "Add a package to a native project",
                 "text": "With Blyx 0.2.3, Rust and a host linker installed, clone the tagged release next to your entry file. The training and monitoring packages include their pinned Blyx dependencies. Save the imported program as main.blyx and run blyxc native-run main.blyx. The package catalog has the exact import, function reference, runnable example and source for every package.",
-                "command": "git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-linearfit.git vendor/linearfit\n\n# First line of main.blyx\nuse vendor::linearfit::linearfit;"
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-linearfit.git vendor/linearfit\n\n# First line of main.blyx\nuse vendor::linearfit::linearfit;"
             },
             {
                 "heading": "Run all three stages in one project",
@@ -1135,15 +1145,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "Pass PATCH and /books/42?preview=yes to the dispatcher. It selects /books/:id and extracts 42. Try the same method on /books/new, an explicitly read-only resource. The CGI example also serves a health check through an existing web server. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-swiftlet.git\ncd blyx-swiftlet\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swiftlet.git\ncd blyx-swiftlet\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-swiftlet/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-swiftlet/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-swiftlet/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-swiftlet/releases/tag/v0.2.0"
                     }
                 ]
             },
@@ -1220,15 +1230,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "A literal-word search and a paraphrase search return different article IDs. The example prints the first three fused results. Article 21 wins because both rankers put it near the top. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-shrike.git\ncd blyx-shrike\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-shrike.git\ncd blyx-shrike\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-shrike/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-shrike/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-shrike/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-shrike/releases/tag/v0.2.0"
                     }
                 ]
             },
@@ -1301,15 +1311,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "Group eight first-reply waits at 5, 10 and 20 minutes. The resulting HTML page opens offline and exposes intervals, counts and shares as a table. Every observation contributes to one row. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bunting.git\ncd blyx-bunting\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bunting.git\ncd blyx-bunting\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-bunting/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-bunting/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-bunting/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-bunting/releases/tag/v0.2.0"
                     },
                     {
                         "text": "Open the generated example",
@@ -1386,15 +1396,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "The suite checks a decimal invoice total and a whole-box count, then records an offline printer as a skip. Change the expected box count to see the process exit with status 1. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-wren.git\ncd blyx-wren\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-wren.git\ncd blyx-wren\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-wren/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-wren/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-wren/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-wren/releases/tag/v0.2.0"
                     }
                 ]
             },
@@ -1471,15 +1481,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "The example draws five file tiles in three columns. The final row has two items. Use the same geometry for touch or mouse hit testing when embedding the layout in a UI host. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-weaver.git\ncd blyx-weaver\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-weaver.git\ncd blyx-weaver\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-weaver/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-weaver/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-weaver/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-weaver/releases/tag/v0.2.0"
                     },
                     {
                         "text": "Open the generated example",
@@ -1556,15 +1566,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "The importer preserves a literal quote in the first note and an embedded newline in the second. Give it a UTF-8 CSV file to check its width before reading the note column. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-dipper.git\ncd blyx-dipper\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dipper.git\ncd blyx-dipper\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-dipper/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-dipper/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-dipper/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-dipper/releases/tag/v0.2.0"
                     }
                 ]
             },
@@ -1641,15 +1651,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "Feed the same five frame times into a fixed-step ball simulation. One 100 ms stall exceeds the catch-up limit. The replay reports positions and the number of milliseconds discarded. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-kestrel.git\ncd blyx-kestrel\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-kestrel.git\ncd blyx-kestrel\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-kestrel/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-kestrel/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-kestrel/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-kestrel/releases/tag/v0.2.0"
                     }
                 ]
             },
@@ -1722,15 +1732,15 @@
             {
                 "heading": "Run the project locally",
                 "text": "Replay sequence and local receipt-time pairs. The bundled trace contains a duplicate, a two-ID gap and one out-of-order delivery. You can feed your own two-column headerless trace into the same program. Install Blyx 0.2.3, Rust and a host linker, then run these commands.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-heron.git\ncd blyx-heron\nblyxc native-run project.blyx",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-heron.git\ncd blyx-heron\nblyxc native-run project.blyx",
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-heron/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-heron/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Tagged source and downloads",
-                        "href": "https://github.com/Rahulchaube1/blyx-heron/releases/tag/v0.1.0"
+                        "href": "https://github.com/Rahulchaube1/blyx-heron/releases/tag/v0.2.0"
                     }
                 ]
             },
@@ -1802,11 +1812,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-oriole.git\ncd blyx-oriole\nblyxc native-run project.blyx -- 12 10 20 \"4,4,8\" 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-oriole.git\ncd blyx-oriole\nblyxc native-run project.blyx -- 12 10 20 \"4,4,8\" 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-oriole/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-oriole/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -1898,11 +1908,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-avocet.git\ncd blyx-avocet\nblyxc native-run project.blyx -- 10 \"3,4\" 8 4",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-avocet.git\ncd blyx-avocet\nblyxc native-run project.blyx -- 10 \"3,4\" 8 4",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-avocet/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-avocet/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2002,11 +2012,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-ibis.git\ncd blyx-ibis\nblyxc native-run project.blyx -- \"2,1\" \"125,50\" \"200,125\"",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-ibis.git\ncd blyx-ibis\nblyxc native-run project.blyx -- \"2,1\" \"125,50\" \"200,125\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-ibis/blob/v0.1.1/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-ibis/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2098,11 +2108,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pipit.git\ncd blyx-pipit\nblyxc native-run project.blyx -- \"0,3,0\" 8 2 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pipit.git\ncd blyx-pipit\nblyxc native-run project.blyx -- \"0,3,0\" 8 2 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-pipit/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-pipit/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2194,11 +2204,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-nuthatch.git\ncd blyx-nuthatch\nblyxc native-run project.blyx -- \"4,4,4,4\" 6 99 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nuthatch.git\ncd blyx-nuthatch\nblyxc native-run project.blyx -- \"4,4,4,4\" 6 99 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-nuthatch/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-nuthatch/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2298,11 +2308,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-turnstone.git\ncd blyx-turnstone\nblyxc native-run project.blyx -- 10 4 \"0,0,1\"",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-turnstone.git\ncd blyx-turnstone\nblyxc native-run project.blyx -- 10 4 \"0,0,1\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-turnstone/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-turnstone/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2386,11 +2396,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-osprey.git\ncd blyx-osprey\nblyxc native-run project.blyx -- \"-2,0,2,2\" \"0,0,4,2\" 4 4 0.5",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-osprey.git\ncd blyx-osprey\nblyxc native-run project.blyx -- \"-2,0,2,2\" \"0,0,4,2\" 4 4 0.5",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-osprey/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-osprey/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2490,11 +2500,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-warbler.git\ncd blyx-warbler\nblyxc native-run project.blyx -- \"1,-1,0,0\" 1 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-warbler.git\ncd blyx-warbler\nblyxc native-run project.blyx -- \"1,-1,0,0\" 1 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-warbler/blob/v0.1.1/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-warbler/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2578,11 +2588,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-linnet.git\ncd blyx-linnet\nblyxc native-run project.blyx -- \"0,3,0,3,0,0,3\" 1 1 10",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-linnet.git\ncd blyx-linnet\nblyxc native-run project.blyx -- \"0,3,0,3,0,0,3\" 1 1 10",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-linnet/blob/v0.1.1/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-linnet/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2674,11 +2684,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-curlew.git\ncd blyx-curlew\nblyxc native-run project.blyx -- \"-1,4\" \"1,3\" 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-curlew.git\ncd blyx-curlew\nblyxc native-run project.blyx -- \"-1,4\" \"1,3\" 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-curlew/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-curlew/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2770,11 +2780,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-egret.git\ncd blyx-egret\nblyxc native-run project.blyx -- \"2,0,2\"",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-egret.git\ncd blyx-egret\nblyxc native-run project.blyx -- \"2,0,2\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-egret/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-egret/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2850,11 +2860,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-tanager.git\ncd blyx-tanager\nblyxc native-run project.blyx -- \"1,1,2\" \"2,2,2\" 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-tanager.git\ncd blyx-tanager\nblyxc native-run project.blyx -- \"1,1,2\" \"2,2,2\" 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-tanager/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-tanager/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -2946,11 +2956,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-merganser.git\ncd blyx-merganser\nblyxc native-run project.blyx -- \"100,80,75,100\" 0.25 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-merganser.git\ncd blyx-merganser\nblyxc native-run project.blyx -- \"100,80,75,100\" 0.25 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-merganser/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-merganser/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3038,11 +3048,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pintail.git\ncd blyx-pintail\nblyxc native-run project.blyx -- \"0.75,0.25\" \"0.5,0.5\" 0.125",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pintail.git\ncd blyx-pintail\nblyxc native-run project.blyx -- \"0.75,0.25\" \"0.5,0.5\" 0.125",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-pintail/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-pintail/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3134,11 +3144,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-siskin.git\ncd blyx-siskin\nblyxc native-run project.blyx -- 20 \"-15,-10,30\" 10",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-siskin.git\ncd blyx-siskin\nblyxc native-run project.blyx -- 20 \"-15,-10,30\" 10",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-siskin/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-siskin/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3226,11 +3236,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-sandpiper.git\ncd blyx-sandpiper\nblyxc native-run project.blyx -- 10 8 19 2 16 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sandpiper.git\ncd blyx-sandpiper\nblyxc native-run project.blyx -- 10 8 19 2 16 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-sandpiper/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-sandpiper/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3326,11 +3336,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-petrel.git\ncd blyx-petrel\nblyxc native-run project.blyx -- 2 10 2 1 8 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-petrel.git\ncd blyx-petrel\nblyxc native-run project.blyx -- 2 10 2 1 8 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-petrel/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-petrel/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3430,11 +3440,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-fulmar.git\ncd blyx-fulmar\nblyxc native-run project.blyx -- \"4,6,5,6\" \"4,6\" 4",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fulmar.git\ncd blyx-fulmar\nblyxc native-run project.blyx -- \"4,6,5,6\" \"4,6\" 4",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-fulmar/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-fulmar/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3526,11 +3536,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-waxwing.git\ncd blyx-waxwing\nblyxc native-run project.blyx -- \"1,2,2\" \"1,3,2\" \"1,4,2\" 3 15",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-waxwing.git\ncd blyx-waxwing\nblyxc native-run project.blyx -- \"1,2,2\" \"1,3,2\" \"1,4,2\" 3 15",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-waxwing/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-waxwing/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3638,11 +3648,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-martin.git\ncd blyx-martin\nblyxc native-run project.blyx -- 100 \"20,30\" 10 35 14 1 1 3",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-martin.git\ncd blyx-martin\nblyxc native-run project.blyx -- 100 \"20,30\" 10 35 14 1 1 3",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-martin/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-martin/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3758,11 +3768,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-kinglet.git\ncd blyx-kinglet\nblyxc native-run project.blyx -- 100 1 90 200",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-kinglet.git\ncd blyx-kinglet\nblyxc native-run project.blyx -- 100 1 90 200",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-kinglet/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-kinglet/blob/v0.3.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3877,11 +3887,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-barnowl.git\ncd blyx-barnowl\nblyxc native-run project.blyx -- \"40,42,42\" \"10,14,12\"",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-barnowl.git\ncd blyx-barnowl\nblyxc native-run project.blyx -- \"40,42,42\" \"10,14,12\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-barnowl/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-barnowl/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -3965,11 +3975,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-harrier.git\ncd blyx-harrier\nblyxc native-run project.blyx -- 100 90 110 0 2 2 92 10",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-harrier.git\ncd blyx-harrier\nblyxc native-run project.blyx -- 100 90 110 0 2 2 92 10",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-harrier/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-harrier/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4077,11 +4087,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-plover.git\ncd blyx-plover\nblyxc native-run project.blyx -- 2 10 10 100 0.05 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-plover.git\ncd blyx-plover\nblyxc native-run project.blyx -- 2 10 10 100 0.05 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-plover/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-plover/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4177,11 +4187,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-jacana.git\ncd blyx-jacana\nblyxc native-run project.blyx -- \"0,6\" \"2,6\" \"1,1\"",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-jacana.git\ncd blyx-jacana\nblyxc native-run project.blyx -- \"0,6\" \"2,6\" \"1,1\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-jacana/blob/v0.1.1/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-jacana/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4273,11 +4283,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-redstart.git\ncd blyx-redstart\nblyxc native-run project.blyx -- 1 1 1 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-redstart.git\ncd blyx-redstart\nblyxc native-run project.blyx -- 1 1 1 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-redstart/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-redstart/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4369,11 +4379,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-quail.git\ncd blyx-quail\nblyxc native-run project.blyx -- \"1,0\" \"1,2\" 2 6",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-quail.git\ncd blyx-quail\nblyxc native-run project.blyx -- \"1,0\" \"1,2\" 2 6",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-quail/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-quail/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4469,11 +4479,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-skimmer.git\ncd blyx-skimmer\nblyxc native-run project.blyx -- \"4,0,0,4\" 1 0.1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-skimmer.git\ncd blyx-skimmer\nblyxc native-run project.blyx -- \"4,0,0,4\" 1 0.1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-skimmer/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-skimmer/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4557,11 +4567,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-magpie.git\ncd blyx-magpie\nblyxc native-run project.blyx -- \"0,1,4\" \"2,2,2\" 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-magpie.git\ncd blyx-magpie\nblyxc native-run project.blyx -- \"0,1,4\" \"2,2,2\" 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-magpie/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-magpie/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4649,11 +4659,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-flamingo.git\ncd blyx-flamingo\nblyxc native-run project.blyx -- \"3,11\" 1 4",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-flamingo.git\ncd blyx-flamingo\nblyxc native-run project.blyx -- \"3,11\" 1 4",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-flamingo/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-flamingo/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4745,11 +4755,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bittern.git\ncd blyx-bittern\nblyxc native-run project.blyx -- \"1,2,5\" \"1,2\" \"10,20\" \"10,20\" 0",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bittern.git\ncd blyx-bittern\nblyxc native-run project.blyx -- \"1,2,5\" \"1,2\" \"10,20\" \"10,20\" 0",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-bittern/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-bittern/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4853,11 +4863,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-grebe.git\ncd blyx-grebe\nblyxc native-run project.blyx -- \"10,20,30,40\" 15 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-grebe.git\ncd blyx-grebe\nblyxc native-run project.blyx -- \"10,20,30,40\" 15 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-grebe/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-grebe/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -4945,11 +4955,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-dunlin.git\ncd blyx-dunlin\nblyxc native-run project.blyx -- \"1,1,3\" \"1,2,2\"",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dunlin.git\ncd blyx-dunlin\nblyxc native-run project.blyx -- \"1,1,3\" \"1,2,2\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-dunlin/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-dunlin/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5033,11 +5043,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-sanderling.git\ncd blyx-sanderling\nblyxc native-run project.blyx -- 8 100 105 10 6 0",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sanderling.git\ncd blyx-sanderling\nblyxc native-run project.blyx -- 8 100 105 10 6 0",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-sanderling/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-sanderling/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5133,11 +5143,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-cormorant.git\ncd blyx-cormorant\nblyxc native-run project.blyx -- \"0,16\" \"100,148\" 0",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-cormorant.git\ncd blyx-cormorant\nblyxc native-run project.blyx -- \"0,16\" \"100,148\" 0",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-cormorant/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-cormorant/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5225,11 +5235,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bulbul.git\ncd blyx-bulbul\nblyxc native-run project.blyx -- \"1,9\" \"1,2\" \"1,2\" 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bulbul.git\ncd blyx-bulbul\nblyxc native-run project.blyx -- \"1,9\" \"1,2\" \"1,2\" 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-bulbul/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-bulbul/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5325,11 +5335,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-fantail.git\ncd blyx-fantail\nblyxc native-run project.blyx -- \"2,15,0\" \"1,1,0\" 5 0 10",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fantail.git\ncd blyx-fantail\nblyxc native-run project.blyx -- \"2,15,0\" \"1,1,0\" 5 0 10",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-fantail/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-fantail/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5425,11 +5435,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-swallow.git\ncd blyx-swallow\nblyxc native-run project.blyx -- \"1,1\" \"65,66\" 1 12976260",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swallow.git\ncd blyx-swallow\nblyxc native-run project.blyx -- \"1,1\" \"65,66\" 1 12976260",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-swallow/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-swallow/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5529,11 +5539,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-lapwing.git\ncd blyx-lapwing\nblyxc native-run project.blyx -- \"4,6,3\" 120 10 10 10",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-lapwing.git\ncd blyx-lapwing\nblyxc native-run project.blyx -- \"4,6,3\" 120 10 10 10",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-lapwing/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-lapwing/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5637,11 +5647,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-hoopoe.git\ncd blyx-hoopoe\nblyxc native-run project.blyx -- 400 200 100 100 3 4 14000",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-hoopoe.git\ncd blyx-hoopoe\nblyxc native-run project.blyx -- 400 200 100 100 3 4 14000",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-hoopoe/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-hoopoe/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5757,11 +5767,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-spoonbill.git\ncd blyx-spoonbill\nblyxc native-run project.blyx -- \"0,20\" \"30,60\" 1 30 0",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-spoonbill.git\ncd blyx-spoonbill\nblyxc native-run project.blyx -- \"0,20\" \"30,60\" 1 30 0",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-spoonbill/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-spoonbill/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5853,11 +5863,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-raven.git\ncd blyx-raven\nblyxc native-run project.blyx -- \"9,17,9,21,21\" 17 2",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-raven.git\ncd blyx-raven\nblyxc native-run project.blyx -- \"9,17,9,21,21\" 17 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-raven/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-raven/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -5941,11 +5951,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-robin.git\ncd blyx-robin\nblyxc native-run project.blyx -- 1970 1 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-robin.git\ncd blyx-robin\nblyxc native-run project.blyx -- 1970 1 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-robin/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-robin/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6029,11 +6039,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-starling.git\ncd blyx-starling\nblyxc native-run project.blyx -- \"0,2,4\" \"4,5,7\" 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-starling.git\ncd blyx-starling\nblyxc native-run project.blyx -- \"0,2,4\" \"4,5,7\" 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-starling/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-starling/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6121,11 +6131,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-blackbird.git\ncd blyx-blackbird\nblyxc native-run project.blyx -- 11000 10000 3600 0 1",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-blackbird.git\ncd blyx-blackbird\nblyxc native-run project.blyx -- 11000 10000 3600 0 1",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-blackbird/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-blackbird/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6217,11 +6227,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-towhee.git\ncd blyx-towhee\nblyxc native-run project.blyx -- \"0,4,12\" \"60,88,70\" 4 80",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-towhee.git\ncd blyx-towhee\nblyxc native-run project.blyx -- \"0,4,12\" \"60,88,70\" 4 80",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-towhee/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-towhee/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6313,11 +6323,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bowerbird.git\ncd blyx-bowerbird\nblyxc native-run project.blyx -- \"1,2,9\" \"1,10,0\" \"1,0,0\" \"2,0,0\"",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bowerbird.git\ncd blyx-bowerbird\nblyxc native-run project.blyx -- \"1,2,9\" \"1,10,0\" \"1,0,0\" \"2,0,0\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-bowerbird/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-bowerbird/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6405,11 +6415,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-albatross.git\ncd blyx-albatross\nblyxc native-run project.blyx -- \"-1,0,0,2\" \"1,3,2,5\" 2",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-albatross.git\ncd blyx-albatross\nblyxc native-run project.blyx -- \"-1,0,0,2\" \"1,3,2,5\" 2",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-albatross/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-albatross/blob/v0.3.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6520,11 +6530,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-chaffinch.git\ncd blyx-chaffinch\nblyxc native-run project.blyx -- \"1,1,2,4\" \"2,2,3,4\"",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-chaffinch.git\ncd blyx-chaffinch\nblyxc native-run project.blyx -- \"1,1,2,4\" \"2,2,3,4\"",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-chaffinch/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-chaffinch/blob/v0.3.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6627,11 +6637,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pelican.git\ncd blyx-pelican\nblyxc native-run project.blyx -- \"0,5,20\" \"4,3,2\" 1 8",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pelican.git\ncd blyx-pelican\nblyxc native-run project.blyx -- \"0,5,20\" \"4,3,2\" 1 8",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-pelican/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-pelican/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6731,11 +6741,11 @@
             {
                 "heading": "Run the framework with your own input",
                 "text": "Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.",
-                "command": "git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-nightingale.git\ncd blyx-nightingale\nblyxc native-run project.blyx -- \"2,6\" \"0,10,30\" 0.5 20",
+                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nightingale.git\ncd blyx-nightingale\nblyxc native-run project.blyx -- \"2,6\" \"0,10,30\" 0.5 20",
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Rahulchaube1/blyx-nightingale/blob/v0.1.0/project.blyx"
+                        "href": "https://github.com/Rahulchaube1/blyx-nightingale/blob/v0.2.0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
@@ -6892,7 +6902,7 @@
             },
             {
                 "heading": "Install the compiler written in Blyx",
-                "text": "On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.3.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.",
+                "text": "On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.4.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.",
                 "links": [
                     {
                         "text": "Download Blyx Direct",
@@ -6948,7 +6958,7 @@
         "sections": [
             {
                 "heading": "Start a native Direct project",
-                "text": "The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.3.0 download.",
+                "text": "The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.4.0 download.",
                 "command": "./blyxc check main.blyx labels.blyx\n./blyxc build main.blyx labels.blyx -o readings",
                 "links": [
                     {
@@ -6983,7 +6993,7 @@
             {
                 "heading": "Verify a framework dependency",
                 "text": "Run Nest in your project directory to install the exact version. The second command runs the installed framework’s own Blyx checks with the numerical CLI. A successful run prints “linearfit: installation checks passed” and exits with status zero. Use the same command in a continuous integration job.",
-                "command": "nest add linearfit@0.2.2\nblyxc native-run vendor/linearfit/verify_install.blyx",
+                "command": "nest add linearfit@0.3.0\nblyxc native-run vendor/linearfit/verify_install.blyx",
                 "links": [
                     {
                         "text": "LinearFit source and checksum",
@@ -6992,6 +7002,17 @@
                     {
                         "text": "Framework editor versions",
                         "href": "https://www.blyx-lang.space/frameworks/editors"
+                    }
+                ]
+            },
+            {
+                "heading": "Run a framework’s batch example",
+                "text": "Each current framework on Nest includes a batch example and a file with the expected output. Install a pinned version in an empty directory, run its example with the numerical CLI and compare the output. BlyxTorch reports weighted binary cross-entropy and the derivative for a common shift to both logits.",
+                "command": "nest add blyxtorch@0.6.0\nblyxc native-run vendor/blyxtorch/batch_example.blyx",
+                "links": [
+                    {
+                        "text": "BlyxTorch batch example source and output",
+                        "href": "https://nest.blyx-lang.space/packages/blyxtorch.html#batch"
                     }
                 ]
             }
@@ -7011,7 +7032,7 @@
         "sections": [
             {
                 "heading": "Use the self-hosted native compiler",
-                "text": "Install the Blyx Direct 0.3.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
+                "text": "Install the Blyx Direct 0.4.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
                 "links": [
                     {
                         "text": "Download the native editor",
@@ -7037,11 +7058,21 @@
             },
             {
                 "heading": "Check a saved file with Direct",
-                "text": "Install Blyx Language 1.4.2 and the Blyx Direct 0.3.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.",
+                "text": "Install Blyx Language 1.5.0 and the Blyx Direct 0.4.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.",
                 "links": [
                     {
                         "text": "Language and native editor downloads",
                         "href": "https://www.blyx-lang.space/vscode"
+                    }
+                ]
+            },
+            {
+                "heading": "Run an installed framework example",
+                "text": "Install the numerical Blyx CLI, Blyx Language 1.5.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example. Pick the package and example. The command runs a temporary copy and compares its output line by line with the expected text from the extension.",
+                "links": [
+                    {
+                        "text": "Browse individually downloadable framework editors",
+                        "href": "https://www.blyx-lang.space/frameworks/editors"
                     }
                 ]
             }
@@ -7123,12 +7154,12 @@
         "slug": "native-builds",
         "title": "Build a native executable",
         "group": "Local toolchain",
-        "summary": "Build a multi-file program, read bit fields and reproduce Blyx Direct 0.3.0 on Windows x64 or Linux x64.",
+        "summary": "Build a multi-file program, match response codes, read bit fields and reproduce Blyx Direct 0.4.0 on Windows x64 or Linux x64.",
         "example": null,
         "sections": [
             {
                 "heading": "Start with the native Blyx compiler",
-                "text": "Download the Direct 0.3.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\\blyxc.exe --version.",
+                "text": "Download the Direct 0.4.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\\blyxc.exe --version.",
                 "command": "./blyxc --version\n# blyxc direct 0.3.0",
                 "links": [
                     {
@@ -7169,21 +7200,21 @@
                 "links": [
                     {
                         "text": "Language coverage and Windows build commands",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.3.0/compiler/blyxc/bootstrap"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.4.0/compiler/blyxc/bootstrap"
                     },
                     {
                         "text": "Release article and compiler benchmarks",
-                        "href": "https://www.blyx-lang.space/articles/packed-readings"
+                        "href": "https://www.blyx-lang.space/articles/matching-status"
                     },
                     {
                         "text": "Evidence from an offline Linux rebuild with only a Blyx seed and source",
-                        "href": "https://www.blyx-lang.space/articles/packed-readings/empty-root.json"
+                        "href": "https://www.blyx-lang.space/articles/matching-status/empty-root.json"
                     }
                 ]
             },
             {
                 "heading": "Choose a toolchain for numerical code",
-                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.3.0 supports integers, booleans, strings and explicitly named source files."
+                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.4.0 supports integers, booleans, strings and explicitly named source files."
             },
             {
                 "heading": "Build with the 0.2.3 toolchain",
@@ -7208,6 +7239,17 @@
                 "heading": "Build a program with imports",
                 "text": "Native builds resolve local use paths and built-in host modules. The native runner builds the program and runs it in one step. Put program arguments after --. Use a normal build to keep an executable for repeated runs.",
                 "command": "blyxc native-run src/main.blyx"
+            },
+            {
+                "heading": "Build a retry policy with match",
+                "text": "Direct evaluates the status once. Return a string for each pattern and use a final wildcard for unknown status codes. Compile the status-policy.blyx file from the release archive, then run the new executable. With the four supplied calls it prints accept, retry, investigate and retry budget exhausted on separate lines.",
+                "command": "./blyxc check examples/status-policy.blyx\n./blyxc build examples/status-policy.blyx -o retry-policy\n./retry-policy",
+                "links": [
+                    {
+                        "text": "Build the retry example and reproduce the timings",
+                        "href": "https://www.blyx-lang.space/articles/matching-status"
+                    }
+                ]
             }
         ],
         "exercise": {
@@ -7356,6 +7398,17 @@
                     {
                         "text": "Build the full sensor example",
                         "href": "https://www.blyx-lang.space/articles/packed-readings"
+                    }
+                ]
+            },
+            {
+                "heading": "Match a typed value in Direct",
+                "text": "Blyx Direct 0.4.0 accepts a signed integer, boolean or UTF-8 string subject. It evaluates the subject once and takes the first matching arm. A boolean match can list both true and false. Supply a wildcard for the remaining integer or string values. Results must have the same type. Match expressions can be nested.",
+                "command": "fn response(status: i64, retries: i64) -> str {\n    match status {\n        200 => \"accept\",\n        429 => match retries > 0 {\n            true => \"retry\",\n            false => \"retry budget exhausted\",\n        },\n        _ => \"investigate\",\n    }\n}\n\nfn main() {\n    println!(response(200, 2));\n    println!(response(429, 2));\n    println!(response(500, 2));\n    println!(response(429, 0));\n}",
+                "links": [
+                    {
+                        "text": "Build the retry example and reproduce the timings",
+                        "href": "https://www.blyx-lang.space/articles/matching-status"
                     }
                 ]
             }

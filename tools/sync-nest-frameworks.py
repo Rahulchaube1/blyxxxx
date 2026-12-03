@@ -29,6 +29,10 @@ def snapshot(registry):
             check = f"vendor/{slug}/verify_install.blyx"
             if check in files.namelist():
                 release["installCheck"] = check
+            batch = f"vendor/{slug}/batch_example.blyx"
+            expected = f"vendor/{slug}/batch_example.expected.txt"
+            if batch in files.namelist() and expected in files.namelist():
+                release["batchExample"] = {"source":batch, "expected":expected}
         releases[slug] = release
     packages = json.loads((LIB / "packages.json").read_bytes())["packages"]
     workbench = json.loads((LIB / "workbench.json").read_bytes())
@@ -50,3 +54,15 @@ if __name__ == "__main__":
     output = LIB / "nest-frameworks.json"
     output.write_text(json.dumps(releases, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Exported {len(releases)} checksum-verified Nest framework records.")
+    libraries = []
+    covered = {p['slug'] for p in json.loads((LIB/'packages.json').read_bytes())['packages']}
+    covered.update(p['slug'] for p in json.loads((LIB/'workbench.json').read_bytes()))
+    for folder in sorted((args.registry/'entries').iterdir()):
+        if folder.name in covered or folder.name in releases:
+            continue
+        latest = max(folder.glob('*.json'), key=lambda file: tuple(map(int, file.stem.split('.'))))
+        record = json.loads(latest.read_bytes())
+        if record['kind'] != 'library':
+            raise ValueError('Unrecognized package category: ' + folder.name)
+        libraries.append({key:record[key] for key in ('slug','title','description','version','repository','commit')})
+    (LIB/'registry-libraries.json').write_text(json.dumps(libraries, indent=2, ensure_ascii=False)+'\n', encoding='utf8', newline='\n')

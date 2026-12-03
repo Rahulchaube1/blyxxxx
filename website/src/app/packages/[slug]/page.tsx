@@ -74,6 +74,12 @@ export default async function Package({ params }: Props) {
                 </div>
             </header>
             <article className="prose">
+                {framework?.batchExample && <section id="batch">
+                    <h2>Run the batch example</h2>
+                    <p>Install {p.title} in a project, then run its batch example with the numerical Blyx CLI. The package includes its expected output in <code>{framework.batchExample.expected}</code>.</p>
+                    <pre>{`nest add ${slug}@${version}\nblyxc native-run ${framework.batchExample.source}`}</pre>
+                    <a href={nestRegistry + "/packages/" + slug + ".html#batch"}>Read the source and expected output on Nest</a>
+                </section>}
                 {framework?.installCheck && <section id="verify">
                     <h2>Verify your installation</h2>
                     <p>Run these commands from your project directory with Nest and the Blyx numerical CLI installed. The second command exercises the copy of {p.title} in your project and returns exit code zero when its checks pass.</p>

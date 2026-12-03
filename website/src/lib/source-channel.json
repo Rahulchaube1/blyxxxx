@@ -1,11 +1,17 @@
 {
-  "release": "2026.12.02",
+  "release": "2026.12.03",
   "packages": {
+    "absolute_error_mean": {
+      "name": "blyx-absolute-error-mean",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "33ef51c4bdca1dbc943a5efcd7613a2602884cdc"
+    },
     "accessible_images": {
       "name": "blyx-accessible-images",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "644ee0d0af37e474558afe2cf09b955916f7a24e"
+      "commit": "29747c0d7147dfb87b9915468c7ab98c0ae4565a"
     },
     "ackprefix": {
       "name": "blyx-ackprefix",
@@ -27,15 +33,15 @@
     },
     "albatross": {
       "name": "blyx-albatross",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "build": "0",
-      "commit": "b396883f68aed77bb6cb146188ce41221840460e"
+      "commit": "92726d18a1afef21129c68ca671784e81eec51be"
     },
     "alias_cutover": {
       "name": "blyx-alias-cutover",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f21f95305bc1e0b5d911d02c4b103bfd2b191dd7"
+      "commit": "9adc36fa61ca6da4826a9a9c0c12e9937d4a83cc"
     },
     "allowfields": {
       "name": "blyx-allowfields",
@@ -43,35 +49,47 @@
       "build": "0",
       "commit": "889759d62073a50be5df34e929b2ed16cca54e7d"
     },
+    "alpha_over_gray": {
+      "name": "blyx-alpha-over-gray",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "8e5b7b9add368f44c1692d9efa44d7f2153c1717"
+    },
     "animation_scrub": {
       "name": "blyx-animation-scrub",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "1f7daaa45602968df1c53bdf5f2ca0ea6922f14c"
+      "commit": "0ee1b1e950fdf364fff0e296216df8cdb1e9b90a"
     },
     "annotation_budget": {
       "name": "blyx-annotation-budget",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "2f46b72974a8c132e7107041da7653bf117f7dc6"
+      "commit": "686f1d18c3a0379ae62b83b95195f84557f85db8"
     },
     "archive_verify": {
       "name": "blyx-archive-verify",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "8b224d040ebdb0be3fa57893bff0f8a2a9e5bffb"
+      "commit": "9773f563b9485ce414131782adc7d7280081ceef"
     },
     "artifact_promote": {
       "name": "blyx-artifact-promote",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "dc59acd9f5c5f999a594c0df7b4fe91eb1830cc5"
+      "commit": "976ca94432936700fbee94c5143cb951d6573c1a"
     },
     "aspectfit": {
       "name": "blyx-aspectfit",
       "version": "0.1.0",
       "build": "0",
       "commit": "2ec8d55a8e8bed44e05a1a77b16679c968ededb4"
+    },
+    "assert_close_count": {
+      "name": "blyx-assert-close-count",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "76c5d0fb32564969d2ec895a250cf4c61b5d8c28"
     },
     "assurancelevel": {
       "name": "blyx-assurancelevel",
@@ -81,15 +99,15 @@
     },
     "auction_close": {
       "name": "blyx-auction-close",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "99f52ebafe1922344ebb1b9a13948838e8657b7c"
+      "commit": "a8845424b2df50d9933f61c5f0d4cae358d8d52a"
     },
     "audio_preroll": {
       "name": "blyx-audio-preroll",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "7d7836a168a4a9dca459cacbd8626f50b673c968"
+      "commit": "aa4f741710be03c433c7736edc299662e93aa855"
     },
     "auditgaps": {
       "name": "blyx-auditgaps",
@@ -99,9 +117,9 @@
     },
     "avocet": {
       "name": "blyx-avocet",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "cadf34991c085f4a82b73045133908239bd451da"
+      "commit": "a8b19d6fcf258fbbafb01b48f7f03d62dbbefbf2"
     },
     "axisrange": {
       "name": "blyx-axisrange",
@@ -111,27 +129,45 @@
     },
     "backorder_fill": {
       "name": "blyx-backorder-fill",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "d7c044abe35fae10f5cc118652b0109cbd26a81f"
+      "commit": "07be0f9e7c048623392e8aceaf95e20339906591"
     },
     "backtest": {
       "name": "blyx-backtest",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "462c1b283c816fd2bdaa9c078a48e071118790d2"
+      "commit": "76ec2f6031f8c2dc5ffda8e1f154b820d9af2a1f"
     },
     "backup_chain": {
       "name": "blyx-backup-chain",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "0744d2574e1e763f75bd42c373b90058cbdea4f6"
+      "commit": "034bc54de767c9a6d87b35451c8e8b16fcddde48"
+    },
+    "balance_index": {
+      "name": "blyx-balance-index",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "d45e1a61d24ef71db8c8f8c3a07933ffc2d48a43"
+    },
+    "balanced_fold_start": {
+      "name": "blyx-balanced-fold-start",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "8cdc9d013aadbd530b7645ab6590a2f7de3a3ffe"
     },
     "barnowl": {
       "name": "blyx-barnowl",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "284520989e1164966f68b12f517a7454d7f2cfb4"
+    },
+    "base64_size": {
+      "name": "blyx-base64-size",
       "version": "0.1.1",
       "build": "0",
-      "commit": "b5da174e2ec46e13a214b2e9ce9c4dfb935a6278"
+      "commit": "0300812d42c890bc193ebb0ed444680073c8cf0d"
     },
     "batchquota": {
       "name": "blyx-batchquota",
@@ -151,6 +187,12 @@
       "build": "0",
       "commit": "a0ed98a55c4f227d775f9aaab60113adec6addd8"
     },
+    "bin_first_fit": {
+      "name": "blyx-bin-first-fit",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "34c777c1279941e0a3114c0b7f1eff19fe0148dd"
+    },
     "bitparity": {
       "name": "blyx-bitparity",
       "version": "0.1.0",
@@ -159,15 +201,15 @@
     },
     "bittern": {
       "name": "blyx-bittern",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "1685345e8a98a3b890eae5138b29b16bf59519d8"
+      "commit": "2bb8439b52f03c758c7cfd87894fca24aabe9e12"
     },
     "blackbird": {
       "name": "blyx-blackbird",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "b640ff67012f00e05701e0d4dddb0ad9e34df935"
+      "commit": "85b1c2688b11ffc6265ffabd2af34bf33db9a115"
     },
     "blockspan": {
       "name": "blyx-blockspan",
@@ -177,15 +219,15 @@
     },
     "blyxtorch": {
       "name": "blyxtorch",
-      "version": "0.5.2",
+      "version": "0.6.0",
       "build": "0",
-      "commit": "4717a28e4192b3bdfed7895f39952e8b7f0426de"
+      "commit": "5cb6bb3a17f51c94459f6c67e6d874611086d2a9"
     },
     "bowerbird": {
       "name": "blyx-bowerbird",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f588a8eb3282b53044484b3ff04e652b04067f47"
+      "commit": "760934c5238777a4295888fbf47f75a60f574d22"
     },
     "boxclip": {
       "name": "blyx-boxclip",
@@ -199,11 +241,29 @@
       "build": "0",
       "commit": "8f968a367ab84f6ccc917a313a574ddeef929968"
     },
+    "bracket_depth": {
+      "name": "blyx-bracket-depth",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "de43954290c77c350c33c468d0e578d224a67c24"
+    },
+    "break_even_units": {
+      "name": "blyx-break-even-units",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "fedf69f378d852038c078ddd9db2bec48dc76e63"
+    },
     "breaker_probe": {
       "name": "blyx-breaker-probe",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "840e2231524f2137927259cf545f4e89ea8f3952"
+      "commit": "1512020e9f4d2c46e7482b63938442aca47f56b5"
+    },
+    "buddy_order": {
+      "name": "blyx-buddy-order",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "3b34f360b4119078123525f753da76722b8bad32"
     },
     "budgetleft": {
       "name": "blyx-budgetleft",
@@ -213,21 +273,39 @@
     },
     "bulbul": {
       "name": "blyx-bulbul",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "2245d8825ec87f0c4c998d8757622ad45c0362a1"
+      "commit": "776d9be16147ee67e4216ae576eed8ba66452f82"
     },
     "bunting": {
       "name": "blyx-bunting",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "496db880a95ce896fc1391efce378ce7e8fa89b3"
+    },
+    "burst_backlog": {
+      "name": "blyx-burst-backlog",
       "version": "0.1.1",
       "build": "0",
-      "commit": "fdd3e6b5f49e11e87aad42ea703c5b63963d79a9"
+      "commit": "aae0aead127dc70b7309b6e7ab0ec44325c0568b"
+    },
+    "byte_order_u32": {
+      "name": "blyx-byte-order-u32",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "870f8996a6564fe78e62e8620a2d6d62420931a2"
     },
     "byterange": {
       "name": "blyx-byterange",
       "version": "0.1.0",
       "build": "0",
       "commit": "7714f56956cb552d46b1e4b9cef595e22f5da508"
+    },
+    "cache_reuse_distance": {
+      "name": "blyx-cache-reuse-distance",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "e2012ab3ec65ce7c70e589e60356fabe71d63717"
     },
     "calibration": {
       "name": "blyx-calibration",
@@ -237,21 +315,33 @@
     },
     "canary_traffic": {
       "name": "blyx-canary-traffic",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "042111d08c7e2d5c7a647b32cff05ac90418ac71"
+      "commit": "765f08492537eed4cee12637c0f5055bf9a6613c"
     },
     "caption_review": {
       "name": "blyx-caption-review",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "5d2ca326f6764b7121811872ba91e1eb7d71b368"
+      "commit": "8e49336cf46bec3742800a91decac58aaca52d5b"
+    },
+    "cart_discount": {
+      "name": "blyx-cart-discount",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "60f1286469567101faf6c0bb9ab7f903ff1f9314"
     },
     "cart_reserve": {
       "name": "blyx-cart-reserve",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f790403b402435228ff44cce318e80ee199dc82d"
+      "commit": "205373904380d777d2cd6481d74be8aed8cfe058"
+    },
+    "cash_rounding": {
+      "name": "blyx-cash-rounding",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "f589bb38f5a1dcb80868eea8eec0073971b65b0d"
     },
     "cashladder": {
       "name": "blyx-cashladder",
@@ -265,29 +355,35 @@
       "build": "0",
       "commit": "64f8c0ab67c2a8786a89f530214db7517dc59b0d"
     },
+    "central_slope": {
+      "name": "blyx-central-slope",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "19b867c4138f188f99e1cbebd3611c30aa238ed1"
+    },
     "chaffinch": {
       "name": "blyx-chaffinch",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "build": "0",
-      "commit": "155ce038c42fbf98300ab28ad9a613788c35478a"
+      "commit": "9abfd981efba0e17e1244961101145e2a21bc2e0"
     },
     "chapter_lock": {
       "name": "blyx-chapter-lock",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "1a6a6a2c0b14a9f0d8252d9dfee419bd64a12403"
+      "commit": "56e5a582068b1f5cbed82377e2d470642a7e0b63"
     },
     "charge_session": {
       "name": "blyx-charge-session",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "fd10efdcc380c3d18288a832fb176b8456b9d5fb"
+      "commit": "2570c2465cb502cca54daf3a92c4a02549f369e1"
     },
     "checkpoint_elect": {
       "name": "blyx-checkpoint-elect",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6fc8bc0f119a5ed004aaf508fb75c3b02aca8dcf"
+      "commit": "16e61c99fed06ed3368e37b5dbfd8fdacbc0c15a"
     },
     "chunkspan": {
       "name": "blyx-chunkspan",
@@ -319,6 +415,12 @@
       "build": "0",
       "commit": "83f3aac7999937c5635c56f8d7b9cb4808f83b8e"
     },
+    "clock_unwrap": {
+      "name": "blyx-clock-unwrap",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "902e705f97b449211aec18748604f06bd132501d"
+    },
     "clockfold": {
       "name": "blyx-clockfold",
       "version": "0.1.0",
@@ -333,39 +435,51 @@
     },
     "comment_appeals": {
       "name": "blyx-comment-appeals",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "a6c7b32b2593d79a406cb9d5fc750a08adcccb7f"
+      "commit": "79de90d1fde09c8cf7dad20ac4c394a632b6b53e"
+    },
+    "common_prefix_len": {
+      "name": "blyx-common-prefix-len",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "dc060031353cdff351744c3ac6353651016e1090"
     },
     "compaction_swap": {
       "name": "blyx-compaction-swap",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "deeaf336ff3b08e5a7dd53f308f0b35fbd2d0140"
+      "commit": "a0e9f5b5cf049579d70b7bf489bee66b1cb7f889"
     },
     "conformal": {
       "name": "blyx-conformal",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ec43a6b277cf99a45aa9e3882a3da46c06331c81"
+      "commit": "23d06ed3af3b4dc21424a3e1d47f589d67591796"
     },
     "cormorant": {
       "name": "blyx-cormorant",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ab0475019997d464eeb372ce9da181183954466f"
+      "commit": "2c305af35b969a2aac8a5d8aaab8d75b6f5ce63b"
     },
     "coupon_pool": {
       "name": "blyx-coupon-pool",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f1d20b842deafdcbe0bb9af0bf47c148ab153e34"
+      "commit": "8474a129d71df135aa4bfe0b17feda722e9520fc"
+    },
+    "coverage_minutes": {
+      "name": "blyx-coverage-minutes",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "748751f1d48c0d315b45134be9c3b857bb4c5323"
     },
     "crs_handoff": {
       "name": "blyx-crs-handoff",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "d1a4cc78fa0b7611ca009e87c3b21cfc1941e9ba"
+      "commit": "99d27a7e9d7d1b4c7c77951c498c9252ab0be11a"
     },
     "cueoverlap": {
       "name": "blyx-cueoverlap",
@@ -375,9 +489,9 @@
     },
     "curlew": {
       "name": "blyx-curlew",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6330c02a7b9a53bb0bac3531a149e0bfc1fa005a"
+      "commit": "337efebf58ee5f1a4e4287f86fff25b8b4833f48"
     },
     "cusum": {
       "name": "blyx-cusum",
@@ -387,9 +501,9 @@
     },
     "cycle_count": {
       "name": "blyx-cycle-count",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f94cf423d78fb06670c0db4f27c47c55704ebfb4"
+      "commit": "921e62d942008149a9521b4920109fbd6a604a7b"
     },
     "dagorder": {
       "name": "blyx-dagorder",
@@ -399,15 +513,21 @@
     },
     "dark_frame_stack": {
       "name": "blyx-dark-frame-stack",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "7935bd7aeb8aa994738e9e6f64fb0df62e94d590"
+      "commit": "b6cb8d3a7453936dff7c63ea4f0ae0e15766a10c"
     },
     "deadletter_replay": {
       "name": "blyx-deadletter-replay",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "2295b6f5621ad4e283597bf2d8418f4bab49cc6a"
+      "commit": "bbd1a9f1369e2b6c095478a2da425a18920c1fc2"
+    },
+    "deadline_miss_count": {
+      "name": "blyx-deadline-miss-count",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "e85e6138722e56f9a240b0cf74b2a8f5a0c2ee95"
     },
     "deadlinepath": {
       "name": "blyx-deadlinepath",
@@ -417,33 +537,33 @@
     },
     "device_pairing": {
       "name": "blyx-device-pairing",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "436bb9f828a68653634b4e63e885f574a74db825"
+      "commit": "177db31a359810ee655289734b4dada90c9e8168"
     },
     "dipper": {
       "name": "blyx-dipper",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "0c3719e60bf1222b47a7ce7f2d747f13b3f22f24"
+      "commit": "7328a749a5f4f65cf8336f8a184281de994739c4"
     },
     "dispatch_manifest": {
       "name": "blyx-dispatch-manifest",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "474953121c3666bde8f8c1675526505e2232912d"
+      "commit": "69993fcae5f8d34ea099ef0749af1a449251ddcf"
     },
     "distill_cache": {
       "name": "blyx-distill-cache",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "84d20e16177d75b43da04ae97134055ffea6f3ed"
+      "commit": "01d3a3f269e772558e0c008c197bbfd0bda9c68d"
     },
     "dock_appointments": {
       "name": "blyx-dock-appointments",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ee208f9850b739c18e28709f73bcc52d05aec73c"
+      "commit": "6151ddadcd6db0fc1dd58d5df3e3f1abd4a20008"
     },
     "dominance": {
       "name": "blyx-dominance",
@@ -451,17 +571,23 @@
       "build": "0",
       "commit": "c3e8c3531e06d84d5154182703a8fc15359ec619"
     },
+    "dot_kahan": {
+      "name": "blyx-dot-kahan",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "3fa9517a2d635364545fd25961192bbcc9a63948"
+    },
     "drag_capture": {
       "name": "blyx-drag-capture",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "86701f83bd90515403629a462c34eeaf4da6d73d"
+      "commit": "f0829817f6d6bb3e6ccdf471711b21b332ebfdd8"
     },
     "drain_workers": {
       "name": "blyx-drain-workers",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "c61c25adb15c1581c170b548986016c6a6b21ddb"
+      "commit": "834471299120d3171f13313c5e87a0990e23a6c4"
     },
     "drawdepth": {
       "name": "blyx-drawdepth",
@@ -471,15 +597,21 @@
     },
     "dunlin": {
       "name": "blyx-dunlin",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "05201f5735217ae479d2d861b973bbd3bc007491"
+    },
+    "ean13_digit": {
+      "name": "blyx-ean13-digit",
       "version": "0.1.1",
       "build": "0",
-      "commit": "0a573340108a3c1d9f878c90b9c451c18e82a35b"
+      "commit": "3768cd51883a2cac42b7ffdc5b112e15437ce682"
     },
     "early_plateau": {
       "name": "blyx-early-plateau",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9ada1f2e7f1307d6df949c2f003f1dc4692270fd"
+      "commit": "0f5d90ce7fbcdb82903bd55d7d5b6322a4f4e030"
     },
     "edgeaudit": {
       "name": "blyx-edgeaudit",
@@ -489,33 +621,39 @@
     },
     "edit_lease": {
       "name": "blyx-edit-lease",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "03a9c5a6e5cf5fb5cd7caccb234f0bb657a7a9ca"
+      "commit": "1bda51c20c5560440eb0bc649df1dbff21108079"
     },
     "edition_review": {
       "name": "blyx-edition-review",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "c5f90657d137fbb11c42c308ce39ad397cb35295"
+      "commit": "9174a1d8164a1282559e951ff3256ecdea74f80e"
     },
     "egret": {
       "name": "blyx-egret",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "0600fd27f94c8ceae8a3aeff5ac9f9403307cc0e"
+      "commit": "3e7c15d2797967b60349798ac52c723d5f52f18b"
     },
     "embargo_clock": {
       "name": "blyx-embargo-clock",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "432398ebf1183e3f939be6af3ebe7da8f9a23d64"
+      "commit": "29950e34b47b6396b130b805e514354f82675166"
     },
     "embedding_reindex": {
       "name": "blyx-embedding-reindex",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "5178bfb3e619555ab0e51490f8cbbf5648dd443d"
+      "commit": "27f77f9abd66ee3327ea20c6d10493a4ee33209d"
+    },
+    "euclid_gcd": {
+      "name": "blyx-euclid-gcd",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "d3a03794c9c9c844aa3dbd9f04888462013ea639"
     },
     "eventlevels": {
       "name": "blyx-eventlevels",
@@ -531,9 +669,9 @@
     },
     "exchange_stock": {
       "name": "blyx-exchange-stock",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "35a19357afb523c7178a62d004c985d9a63ec343"
+      "commit": "736519798f453bb9b483171d63e8ee741ec18961"
     },
     "exitpolicy": {
       "name": "blyx-exitpolicy",
@@ -543,315 +681,315 @@
     },
     "fantail": {
       "name": "blyx-fantail",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "5b88693ab89e8716a22481d58b0e059f6c5c4ed5"
+      "commit": "73c92d0529aac441fd9561581b2eb51cb4d80431"
     },
     "fd_adadelta_step": {
       "name": "blyx-fd-adadelta-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_adagrad_step": {
       "name": "blyx-fd-adagrad-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_adamw_step": {
       "name": "blyx-fd-adamw-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_adaptive_clip": {
       "name": "blyx-fd-adaptive-clip",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_affine_quantize": {
       "name": "blyx-fd-affine-quantize",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_amsgrad_step": {
       "name": "blyx-fd-amsgrad-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_brier_fit": {
       "name": "blyx-fd-brier-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_cauchy_fit": {
       "name": "blyx-fd-cauchy-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_centralize_grad": {
       "name": "blyx-fd-centralize-grad",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_clip_row_grad": {
       "name": "blyx-fd-clip-row-grad",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_cosine_fit": {
       "name": "blyx-fd-cosine-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_dice_fit": {
       "name": "blyx-fd-dice-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_error_feedback": {
       "name": "blyx-fd-error-feedback",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_geglu_backward": {
       "name": "blyx-fd-geglu-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_glu_backward": {
       "name": "blyx-fd-glu-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_gradient_conflict": {
       "name": "blyx-fd-gradient-conflict",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_guidance_mix": {
       "name": "blyx-fd-guidance-mix",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_huber_fit": {
       "name": "blyx-fd-huber-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_int8_roundtrip": {
       "name": "blyx-fd-int8-roundtrip",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_lars_step": {
       "name": "blyx-fd-lars-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_layernorm_backward": {
       "name": "blyx-fd-layernorm-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_lion_step": {
       "name": "blyx-fd-lion-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_listwise_fit": {
       "name": "blyx-fd-listwise-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_log_cosh": {
       "name": "blyx-fd-log-cosh",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_logistic_loss": {
       "name": "blyx-fd-logistic-loss",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_logit_ensemble": {
       "name": "blyx-fd-logit-ensemble",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_logsoftmax_backward": {
       "name": "blyx-fd-logsoftmax-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_lookahead_sync": {
       "name": "blyx-fd-lookahead-sync",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_masked_attention": {
       "name": "blyx-fd-masked-attention",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_momentum_step": {
       "name": "blyx-fd-momentum-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_nesterov_step": {
       "name": "blyx-fd-nesterov-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_pairwise_rank": {
       "name": "blyx-fd-pairwise-rank",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_poisson_fit": {
       "name": "blyx-fd-poisson-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_policy_ratio": {
       "name": "blyx-fd-policy-ratio",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_preference_dpo": {
       "name": "blyx-fd-preference-dpo",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_pseudo_huber": {
       "name": "blyx-fd-pseudo-huber",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_quantile_fit": {
       "name": "blyx-fd-quantile-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_reglu_backward": {
       "name": "blyx-fd-reglu-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_residual_rms": {
       "name": "blyx-fd-residual-rms",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_rmsnorm_backward": {
       "name": "blyx-fd-rmsnorm-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_rmsprop_step": {
       "name": "blyx-fd-rmsprop-step",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_rope_pairs": {
       "name": "blyx-fd-rope-pairs",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_softmax_backward": {
       "name": "blyx-fd-softmax-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_squared_hinge": {
       "name": "blyx-fd-squared-hinge",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_swiglu_backward": {
       "name": "blyx-fd-swiglu-backward",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_teacher_ema": {
       "name": "blyx-fd-teacher-ema",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_teacher_fit": {
       "name": "blyx-fd-teacher-fit",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_ternary_compress": {
       "name": "blyx-fd-ternary-compress",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_unit_embeddings": {
       "name": "blyx-fd-unit-embeddings",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "fd_weighted_accumulation": {
       "name": "blyx-fd-weighted-accumulation",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c352cb1c0a61af9c67921414a30142fca08f8db"
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5"
     },
     "feature_freeze": {
       "name": "blyx-feature-freeze",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ad7b6087a36e960fe5d05e054f9a99e20d77447b"
+      "commit": "15a2ad74182173e3216cc6ef8b93eb00995666a5"
     },
     "fieldcost": {
       "name": "blyx-fieldcost",
@@ -859,11 +997,35 @@
       "build": "0",
       "commit": "e87b0cb35c57c2c12007a7a8cac880ad4c33550c"
     },
-    "flamingo": {
-      "name": "blyx-flamingo",
+    "fir_point": {
+      "name": "blyx-fir-point",
       "version": "0.1.1",
       "build": "0",
-      "commit": "75e96478c1f210c379e929fae33bd2f9d2a83c50"
+      "commit": "e5b2df49b4dffc66216840f49b8a8d6cef5f5868"
+    },
+    "first_free_gap": {
+      "name": "blyx-first-free-gap",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "6de32f5b7469be1fecdcc26a0b1e383654612748"
+    },
+    "first_inversion": {
+      "name": "blyx-first-inversion",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "76784db0777fb4505303bafb31b652065e5c5a50"
+    },
+    "flamingo": {
+      "name": "blyx-flamingo",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "638f3b687581b8e0b648f0ea8ad4cc0c8e09d959"
+    },
+    "fletcher16_bytes": {
+      "name": "blyx-fletcher16-bytes",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "a6ecac47a956ccb83d9df67bb650a7d1728acca4"
     },
     "floorbreach": {
       "name": "blyx-floorbreach",
@@ -871,23 +1033,29 @@
       "build": "0",
       "commit": "c53a904a68690b904c165f2f087e86c176545794"
     },
+    "focus_next_enabled": {
+      "name": "blyx-focus-next-enabled",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "e37f000b3a94d2426617f692462eb0dc59ee7ca2"
+    },
     "focus_trap": {
       "name": "blyx-focus-trap",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "30215134232433c56aca1d6d66ed7c7741587348"
+      "commit": "ea92772cd00e9daa7105c80edc00fc2a46df9d62"
     },
     "fold_holdout": {
       "name": "blyx-fold-holdout",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "7662f9dea366ba4fbefe0ae7955f6b0d8787b28e"
+      "commit": "de8a050be8cdc3e0caf38abc635f3673b01e0715"
     },
     "footnote_bind": {
       "name": "blyx-footnote-bind",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "34abd54397cc6142234ad1ac778c729cee5b4ca5"
+      "commit": "094e7bc6009cb95305328bba96f5db499ef81b6b"
     },
     "foreignmiss": {
       "name": "blyx-foreignmiss",
@@ -897,9 +1065,9 @@
     },
     "frame_reorder": {
       "name": "blyx-frame-reorder",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "e53ecbc200af7f141411d910acd8b1d224d1ed7c"
+      "commit": "93a49d9df32c209bb89a56c891226b28d1ebe3d7"
     },
     "framesignal": {
       "name": "blyx-framesignal",
@@ -915,15 +1083,15 @@
     },
     "fulmar": {
       "name": "blyx-fulmar",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "02d2451375fc421d09bc8e7021762b5d8ca88316"
+      "commit": "a1c51ac4c98f520463de376ae14d2249e61f6472"
     },
     "game_rounds": {
       "name": "blyx-game-rounds",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "a02b90d37122395e9356aebb7b60adf61fe925ab"
+      "commit": "531f587802b0339209b0b539f09b78f993d56b6d"
     },
     "gaphold": {
       "name": "blyx-gaphold",
@@ -933,9 +1101,9 @@
     },
     "gauge_hysteresis": {
       "name": "blyx-gauge-hysteresis",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "c1ea72ff761232a4e15ce299eb2dbb3f341ceeea"
+      "commit": "ea977306132d73133259cb983b0b5b38d8270d63"
     },
     "geobounds": {
       "name": "blyx-geobounds",
@@ -945,21 +1113,27 @@
     },
     "gesture_hold": {
       "name": "blyx-gesture-hold",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "088471720ed08ef57388f428c79431e801d682cb"
+      "commit": "d4a2ca3c293fc52a38caabf4c3398aebc8837267"
     },
     "gift_balance": {
       "name": "blyx-gift-balance",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "7eea0e6007e88f000a3e23b39e2c345b794ba5a8"
+      "commit": "3fff1721350fb8718a51ded6caba403552d6ffd2"
+    },
+    "gini_impurity": {
+      "name": "blyx-gini-impurity",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "2712bc1b83e58eeb33481350417fa00dbd531a98"
     },
     "gradient_barrier": {
       "name": "blyx-gradient-barrier",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "884e1a4da0a1fdc69f36585e25117a967b3d66dd"
+      "commit": "ec15e8de93c6fd814d95f2e0fa7fe90f1f980eb3"
     },
     "graphdegree": {
       "name": "blyx-graphdegree",
@@ -969,9 +1143,9 @@
     },
     "grebe": {
       "name": "blyx-grebe",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6e4514764cbc24528d850c2bd92680d7eb22c91b"
+      "commit": "28f35d003bb2c4ba199b5365d060969d4f291acb"
     },
     "gregorianday": {
       "name": "blyx-gregorianday",
@@ -979,11 +1153,17 @@
       "build": "0",
       "commit": "ff2663da662bd0a545d04336e660e404ab568348"
     },
+    "grid_cell_index": {
+      "name": "blyx-grid-cell-index",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "693fa8294873c7d5366e54f046916ada52181acb"
+    },
     "grid_resample": {
       "name": "blyx-grid-resample",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "1e533a368b3858261ed82ba7cad62de0af20ea39"
+      "commit": "0bd117bb1f5980820edd6e0ecbe00c8ceb58b4ee"
     },
     "gridcover": {
       "name": "blyx-gridcover",
@@ -999,15 +1179,21 @@
     },
     "harrier": {
       "name": "blyx-harrier",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "144d8fbed974a1a780b3a060ebf8e7ee83a782f3"
+    },
+    "heldout_group": {
+      "name": "blyx-heldout-group",
       "version": "0.1.1",
       "build": "0",
-      "commit": "3a993a475779e8167ea4399543450fb649bac7f6"
+      "commit": "7c25477a3630afd68762415dff7e586964e292b2"
     },
     "heron": {
       "name": "blyx-heron",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "37d346409b570829a4cc4ebfd853aaf019fa971f"
+      "commit": "ec3a43e6a1c7eb5425b32fe973f22463eaead348"
     },
     "histquantile": {
       "name": "blyx-histquantile",
@@ -1017,21 +1203,27 @@
     },
     "hoopoe": {
       "name": "blyx-hoopoe",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "973a0488335ef73c548a77a6aefe665c7c2c223c"
+    },
+    "horner_eval": {
+      "name": "blyx-horner-eval",
       "version": "0.1.1",
       "build": "0",
-      "commit": "41ebcd9d6d28cc27494988476b96fe43658c5d5d"
+      "commit": "d8e8ebe647c9c1d127b5238c8fa5b3ab91e14464"
     },
     "ibis": {
       "name": "blyx-ibis",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "254540b319a191f5e82f4a4cbdd2a925270d7cd5"
+      "commit": "d1e87745b423ed842ce3217e34ce6e94656981e8"
     },
     "incident_silence": {
       "name": "blyx-incident-silence",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6019d1f026784e8de5aeaed6c097403089ae7ef4"
+      "commit": "c3b1ba9357adafe070e6cb61c96617df39a8311b"
     },
     "indentsteps": {
       "name": "blyx-indentsteps",
@@ -1041,21 +1233,33 @@
     },
     "inference_batch": {
       "name": "blyx-inference-batch",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "64a924204a821ae7fa2cd1f9976c4f17eb336780"
+      "commit": "ef3bbd8a173bc385d5d7ca8e9de61a50e77cc07d"
     },
     "inspection_lot": {
       "name": "blyx-inspection-lot",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "663b47891d861859a519a956752f55b6f17dbf5d"
+      "commit": "6ad7a9ce9125345a68a20713dcd88184a174e7a9"
+    },
+    "installment_piece": {
+      "name": "blyx-installment-piece",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "e6196d72ddac2f825630aff4ae625ade6cb27a1c"
     },
     "instrument_zero": {
       "name": "blyx-instrument-zero",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "e11fa030e13ab40a6224f4a883b99b5c09cdf3c6"
+      "commit": "f1ba3e0c98efb5179117fb54eb8c24cbe5299a5c"
+    },
+    "integer_sqrt": {
+      "name": "blyx-integer-sqrt",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "03dfc6ec17a65cddfa415367ab50aa25764985f0"
     },
     "intervalunion": {
       "name": "blyx-intervalunion",
@@ -1063,11 +1267,29 @@
       "build": "0",
       "commit": "a3607ec8595ed90551a68166d3c9d199ce3be1d9"
     },
+    "inventory_days": {
+      "name": "blyx-inventory-days",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "d0708c5e7009e9ea9faa2abbb4325564de44ddf3"
+    },
+    "isbn10_check": {
+      "name": "blyx-isbn10-check",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "bf727028a56ae3434a7816e3e0372c91e62183a7"
+    },
+    "isotonic_breaks": {
+      "name": "blyx-isotonic-breaks",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "fc6938ba2afd466473dcd8442063bca6b51374f3"
+    },
     "jacana": {
       "name": "blyx-jacana",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "4afa239e0c530a458a43aec6b72a85aff384c308"
+      "commit": "9a134e990d3dfbe798c5fd33c2fdf799ea74bcb9"
     },
     "jittermean": {
       "name": "blyx-jittermean",
@@ -1077,9 +1299,9 @@
     },
     "kestrel": {
       "name": "blyx-kestrel",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "1cd6f3e230fda890661233edb58c9adbe757b379"
+      "commit": "7a3ab24a10bab7d9b4b4610acf45a410a9940835"
     },
     "keyduplicates": {
       "name": "blyx-keyduplicates",
@@ -1095,27 +1317,33 @@
     },
     "kinglet": {
       "name": "blyx-kinglet",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "build": "0",
-      "commit": "5a1750563559a0616b9f4b36417a947c21037795"
+      "commit": "01c3882a386653cb3e40c806e57202baaf4be5d9"
     },
     "kit_assembly": {
       "name": "blyx-kit-assembly",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "39bbd2b39c599d6fa94178fdc9b21a024a1ac5e1"
+      "commit": "e33043346bfa56b3d9d23e7acec25d6f1039a67c"
     },
     "label_consensus": {
       "name": "blyx-label-consensus",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "95e156584cd72a54a29de652ca207bd83a873600"
+      "commit": "ce842c3419e2eb377c4e0ad511100bee89a73563"
+    },
+    "lag_product": {
+      "name": "blyx-lag-product",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "74c7562f3e0c3a8bb7e85b2b914cab2f875931cc"
     },
     "lapwing": {
       "name": "blyx-lapwing",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "5ad8e4c4122c61564786c3675c59a560158bb106"
+      "commit": "8dd76a074d4ea1392877a3a6b2a4679435ca6738"
     },
     "leaseclock": {
       "name": "blyx-leaseclock",
@@ -1125,9 +1353,9 @@
     },
     "level_checkpoint": {
       "name": "blyx-level-checkpoint",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "c7df9de757fdebe195f8b4d8646a7459eb2eb7ff"
+      "commit": "693ecd6a31c1adcd77d6fe837ecd3da63a39b5eb"
     },
     "lineamount": {
       "name": "blyx-lineamount",
@@ -1137,9 +1365,9 @@
     },
     "linearfit": {
       "name": "blyx-linearfit",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "build": "0",
-      "commit": "6676ce568027cbb4b0914bfe0f222b508c16c6e1"
+      "commit": "db6f9307d8e1b3c461e3b89b72e24a02b5f49077"
     },
     "linefit": {
       "name": "blyx-linefit",
@@ -1155,15 +1383,21 @@
     },
     "linnet": {
       "name": "blyx-linnet",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "c915b4b06e12c946cb8d441c0d3870be18c60538"
+      "commit": "48e98bafe643428872fa04cefd54324b437eb5dc"
     },
     "locale_bundle": {
       "name": "blyx-locale-bundle",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6d854b10932e9350e46fda033988a1f52fc0375b"
+      "commit": "4e3336188feec1f6a7a2d60d7b6f4c604c595890"
+    },
+    "longitude_delta": {
+      "name": "blyx-longitude-delta",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "7fb04ad5462e267b961bdeec1bcbec783ae0cc7a"
     },
     "lotround": {
       "name": "blyx-lotround",
@@ -1173,45 +1407,87 @@
     },
     "loudness_pass": {
       "name": "blyx-loudness-pass",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f3d8a4d310f99b7263a65c82922b2ea6e17273dd"
+      "commit": "5ba0c041ca61dca8bccaa777c86800c06bc62b85"
+    },
+    "lower_bound_pos": {
+      "name": "blyx-lower-bound-pos",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "d04c26d2b9a02be8f5f9bbd1dd8a193bed9c201f"
+    },
+    "luhn_digits": {
+      "name": "blyx-luhn-digits",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "af9aadfa2767cf9e42a7d5502fbb40e1379f9b2a"
     },
     "magpie": {
       "name": "blyx-magpie",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "5fdba6a98cb1aa9d1fc03edf86914cc408548f57"
+      "commit": "d3c35a234c713abed7ada8e372b17ca846069501"
     },
     "mail_merge_batch": {
       "name": "blyx-mail-merge-batch",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ad5defa1daab844af832b982837e8e404d33c0cc"
+      "commit": "a98a2734eb190c2d71bb35cd8cc07817b92cb8ce"
     },
     "maintenance_slot": {
       "name": "blyx-maintenance-slot",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6d09ad3f52b6577c487995744075b7e9f9597d5b"
+      "commit": "50b32201adf19071a9fd6d0f5acb4b31b8195270"
+    },
+    "majority_index": {
+      "name": "blyx-majority-index",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "c3a034d3815a0985d4cc81ce3b8e3175f43043a7"
     },
     "martin": {
       "name": "blyx-martin",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "860451e83e323b4c0ee330bd0a9e58fd66da7d69"
+    },
+    "matrix_diag_sum": {
+      "name": "blyx-matrix-diag-sum",
       "version": "0.1.1",
       "build": "0",
-      "commit": "7fbd0c168e8408f6daba7274b3f52f5bb775f374"
+      "commit": "a35aa8fccdabf607cfc074d23b28facd17a19555"
+    },
+    "max_slice_sum": {
+      "name": "blyx-max-slice-sum",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "746b6df844f67ef98e057f8dd73ee2a7c0f0fd88"
+    },
+    "mean_abs_step": {
+      "name": "blyx-mean-abs-step",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "384da00a82962a287a4f358f63c11bc1c2683474"
     },
     "media_rights": {
       "name": "blyx-media-rights",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "995c9e8090b2821f7c8938e86912814ebcbd2c08"
+      "commit": "bd1494071f4c587021a8f58b240f70fc6bd54f01"
+    },
+    "median_three": {
+      "name": "blyx-median-three",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "1092acdb00441b6d7d04719ec24bc05719b7c2d6"
     },
     "merganser": {
       "name": "blyx-merganser",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "406b6aae5b8f715686211a01eaff4ed5ed671005"
+      "commit": "47e49b48140c7b0f2b079362da9b165a03c24963"
     },
     "mergecounts": {
       "name": "blyx-mergecounts",
@@ -1219,29 +1495,41 @@
       "build": "0",
       "commit": "3bf25828b0c78889340a4172f4056b15c1756b8c"
     },
+    "meter_consumption": {
+      "name": "blyx-meter-consumption",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "e669580829642114d82c6ea68ecaa86a1043596d"
+    },
     "meter_rollover": {
       "name": "blyx-meter-rollover",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "bbbd3bec78af35d79ff3345a041f2c1f700d0a7d"
+      "commit": "92754b34d3e190aaf475557300acf9d193a7e0ce"
     },
     "microbatch_seal": {
       "name": "blyx-microbatch-seal",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "b539f43bc8376f97f8207d9eddebcc024652bd8e"
+      "commit": "100f243d5abb29b98d9fedcd8c54ba010bab9f3f"
     },
     "mirror_repair": {
       "name": "blyx-mirror-repair",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "e382aed97620a24b1fc84542fcf96734c15389b3"
+      "commit": "03998a27615dc7d65c815b96a3c42c3b1a43d83e"
+    },
+    "missing_sequence": {
+      "name": "blyx-missing-sequence",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "49a0a57cd7c1ca6764f6604a8ec444b5dba135c0"
     },
     "modelgate": {
       "name": "blyx-modelgate",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6aef3c4f12359e73ca859e5b369e5d7048a628d3"
+      "commit": "e6decc8d23eab6453121bf7e29abf8594061a9d9"
     },
     "moments": {
       "name": "blyx-moments",
@@ -1249,35 +1537,65 @@
       "build": "0",
       "commit": "15ab010ca2aa4573ca685055108c7eb9cad29d9c"
     },
+    "month_span_days": {
+      "name": "blyx-month-span-days",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "5d1c20618508db197ac476b265e55a20f43fdb21"
+    },
+    "nearest_site": {
+      "name": "blyx-nearest-site",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "40df1d4cb2b6d2039615817c1db2055dbfa814d2"
+    },
+    "netstring_stream": {
+      "name": "blyx-netstring-stream",
+      "version": "0.1.0",
+      "build": "0",
+      "commit": "2dfff82a38c59b753b9e2d57e7c8732e8769847b"
+    },
     "newsletter_proof": {
       "name": "blyx-newsletter-proof",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "e67cf8ec74d2506c44376da0b49c0ec5eefc002f"
+      "commit": "550e87acc643e9a0d46150da4071870312cb99bc"
+    },
+    "newton_step": {
+      "name": "blyx-newton-step",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "0c0a380759a5f68e9fc689ce13496f47a3a757b2"
+    },
+    "next_cadence": {
+      "name": "blyx-next-cadence",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "e52f29a0bc7e2ba87bd2145a471233266f392541"
     },
     "nightingale": {
       "name": "blyx-nightingale",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "7240cc73033db111ae99238df992793fca456603"
+      "commit": "d9d0edb7fa6583fc4f87fcd90c0d9914c255e228"
     },
     "nuthatch": {
       "name": "blyx-nuthatch",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "61a3be3bf85ee96bcfa5ffdc62d93d802ea811a1"
+      "commit": "a44516eff2bb3871d9441423ae91e67f372bd276"
     },
     "ocr_review": {
       "name": "blyx-ocr-review",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "b2a647d6716d3bdab3cb5f8542c0face0907a8c8"
+      "commit": "0b4b73203b058286aa0c6c659c20eb3fd62d0d96"
     },
     "offline_drafts": {
       "name": "blyx-offline-drafts",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "66f9ae80ef6c9cec6cf90d6fa4d4986c1182d5b2"
+      "commit": "b32aba6647f5e34ee513d20d0bba2a55ddcd8d53"
     },
     "offsetgap": {
       "name": "blyx-offsetgap",
@@ -1291,29 +1609,41 @@
       "build": "0",
       "commit": "716932ac5f74d70bca93655bce8ab0feac19c300"
     },
-    "oriole": {
-      "name": "blyx-oriole",
+    "ordered_subsequence": {
+      "name": "blyx-ordered-subsequence",
       "version": "0.1.1",
       "build": "0",
-      "commit": "34850409ffda54c3748eb48699af7b76bf90c14f"
+      "commit": "bd9d64e8ebb144041d8a7702aa8dd11771cf9aba"
+    },
+    "oriole": {
+      "name": "blyx-oriole",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "125da8fdf6d0cc51c988fba3fb87c2ddfa25233c"
     },
     "osprey": {
       "name": "blyx-osprey",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f1531d6287303259dd65880e6b5a273abe7eb444"
+      "commit": "4cc612822ec4fde53455ee8d79a6d146b3c7883d"
     },
     "outbox_delivery": {
       "name": "blyx-outbox-delivery",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "dfe3b42387ba4d2ac2b374c45e3f802b6f6a2d90"
+      "commit": "0902b15577f4ffbadaf612abea5798321850be20"
     },
     "outline_depth": {
       "name": "blyx-outline-depth",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "bef21a2cfbbb5c1bf606d896a61b429ec7eaacfe"
+      "commit": "5b420c3cb32032e1e69c044bcdf1374c5e850c25"
+    },
+    "packbits_extent": {
+      "name": "blyx-packbits-extent",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "461d86203281187a75da8d68c1876af7d7351030"
     },
     "pagebreaks": {
       "name": "blyx-pagebreaks",
@@ -1327,29 +1657,47 @@
       "build": "0",
       "commit": "dddc7e3e5c60cb0179c77a23fa1166995c66ea63"
     },
+    "pair_concordance": {
+      "name": "blyx-pair-concordance",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "4f039bf6855fcb05c93431fbe961edd5aecfa500"
+    },
     "pallet_break": {
       "name": "blyx-pallet-break",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "92ba92faf0f20e8e2b665a9adb9f8e05478462bc"
+      "commit": "720fe6cf6edeeeb0ff6b226569bf1683edaad7cc"
     },
     "panorama_stitch": {
       "name": "blyx-panorama-stitch",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "862db8211cd44944db05fdf83543d5d7441ba5af"
+      "commit": "384614ffc1356560048362ea1aeda4ffcc10fd6b"
     },
     "parcel_claim": {
       "name": "blyx-parcel-claim",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "bc01db2a3de793e4a98554fdc41ca03a4b7d5e84"
+      "commit": "6d37f823998c05f6befece4b51db3670b9ed63a7"
+    },
+    "pcm_sign_extend": {
+      "name": "blyx-pcm-sign-extend",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "a47cad7f8901c4fc6e4adabc93609e3a9688b354"
     },
     "pdf_signature_set": {
       "name": "blyx-pdf-signature-set",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "fb50473dc82ae1c7163b5147a06c490bb648c3b6"
+      "commit": "27dadbbbdb309ff93ecbd9e749b6854d3a0e3f54"
+    },
+    "peak_sample_index": {
+      "name": "blyx-peak-sample-index",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "9b5c1a4db6ccb4cf099f1e88fd953c1a216bd7ba"
     },
     "peakslots": {
       "name": "blyx-peakslots",
@@ -1359,57 +1707,117 @@
     },
     "pelican": {
       "name": "blyx-pelican",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "96a384de6b63b1b290e187976dd8e54839e5b6d5"
+    },
+    "periodic_index": {
+      "name": "blyx-periodic-index",
       "version": "0.1.1",
       "build": "0",
-      "commit": "9c43b79b9d60693295612ee22d58b1651990e2f1"
+      "commit": "be1e684a0178538e3b4a63ec4bac69f75d7f3f82"
+    },
+    "periodic_overlap": {
+      "name": "blyx-periodic-overlap",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "6b09b6f602399b531f3b69dcbd1431c6099e6176"
     },
     "petrel": {
       "name": "blyx-petrel",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "10930860d386acca6d26bcd5e382f200bf15a5b3"
+    },
+    "piecewise_interp": {
+      "name": "blyx-piecewise-interp",
       "version": "0.1.1",
       "build": "0",
-      "commit": "7b0f2bfae3c5e8113e38ca4f1bdf675f0bb184d0"
+      "commit": "cb4733e1c403c995bea0163b51c4a8da1c9d7b65"
     },
     "pintail": {
       "name": "blyx-pintail",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "88703399ce4fedbd2c2f8db99d4ac3749d01c489"
+      "commit": "0bff40f619b527714432b78c38f42b44de557096"
     },
     "pipit": {
       "name": "blyx-pipit",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "05b5512d0f2fdb7e69c561609dc42e7143da838c"
+    },
+    "pixel_luma": {
+      "name": "blyx-pixel-luma",
       "version": "0.1.1",
       "build": "0",
-      "commit": "61faac1bdb34cfb2c2b93d3beef993bcc4608d9d"
+      "commit": "cd9e543e677f2a20cff62ca5fe791ca53e896cee"
     },
     "plover": {
       "name": "blyx-plover",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "8d4a4b3b6b031a9d92999e9e67665e793abe9089"
+    },
+    "point_in_ring": {
+      "name": "blyx-point-in-ring",
       "version": "0.1.1",
       "build": "0",
-      "commit": "607d00c32ddc5fd7dde17f437139bfbfb947ab5b"
+      "commit": "4ac333bc363e7ac53180ec15d8b0fd1a75d09cfe"
+    },
+    "polygon_double_area": {
+      "name": "blyx-polygon-double-area",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "f25a62b7755432a81006afbe1d398c24c2820a47"
+    },
+    "polyline_taxicab": {
+      "name": "blyx-polyline-taxicab",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "4c4a846173e17d5fa0f49fb22e62bf0fa8c54c87"
+    },
+    "positive_rank_auc": {
+      "name": "blyx-positive-rank-auc",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "5d97eed7b5c8e70f047b50de2b25bf128890d133"
     },
     "print_imposition": {
       "name": "blyx-print-imposition",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "5bd0193d5e343c895271f10a6d45412d783bfc1f"
+      "commit": "bf7745289e56fbff08e954caf05fbf208a6553f1"
     },
     "proxy_encode": {
       "name": "blyx-proxy-encode",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "56f74b0f68f03a606011a7e2c529193c324d4ab5"
+      "commit": "06169da60e935236dcf27190dac1063bd2431d1e"
     },
     "quail": {
       "name": "blyx-quail",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "35b97e13b3c969bf996063721ca92224dcb16fa8"
+    },
+    "quarter_index": {
+      "name": "blyx-quarter-index",
       "version": "0.1.1",
       "build": "0",
-      "commit": "19acbf15cf7cdf1580087d8c5159cca317a7bbf1"
+      "commit": "4b6f1f6d28c10c7a55c0cd8a6bc7740aee98a4fc"
     },
     "querydepth": {
       "name": "blyx-querydepth",
       "version": "0.1.0",
       "build": "0",
       "commit": "2caf0cebba85bc62c674d793ff903574940bd0fd"
+    },
+    "quorum_overlap": {
+      "name": "blyx-quorum-overlap",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "440944b927c81af23f3ef02f0aeaf47e3444dea0"
     },
     "rankband": {
       "name": "blyx-rankband",
@@ -1425,9 +1833,9 @@
     },
     "raven": {
       "name": "blyx-raven",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "96660b041f158f72ebb4d77b8e5d70081627f28f"
+      "commit": "bd9aa2f890d78ffeb0be4a4a562bb540fb6417d0"
     },
     "readoutfreq": {
       "name": "blyx-readoutfreq",
@@ -1443,9 +1851,9 @@
     },
     "reboot_ring": {
       "name": "blyx-reboot-ring",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "b344d02a46fad05bd367f998072165894639e1a1"
+      "commit": "f9c377c529444245c8c7defd788868b3a10d0a3f"
     },
     "recordspan": {
       "name": "blyx-recordspan",
@@ -1455,9 +1863,9 @@
     },
     "redstart": {
       "name": "blyx-redstart",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ea4fbd54ef7e4acced5dbec108b1bb17ed1d25f3"
+      "commit": "a3e7c10b6f4b9bc1dc39d372bafa5e12da9e96e3"
     },
     "releasewindow": {
       "name": "blyx-releasewindow",
@@ -1465,17 +1873,23 @@
       "build": "0",
       "commit": "a16228bfc5774e5d89a3f2b8e6385fe7267a0259"
     },
+    "rendezvous_winner": {
+      "name": "blyx-rendezvous-winner",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "0a0bac804c84557b0e496a68e1cf1697f8078c43"
+    },
     "rental_turnaround": {
       "name": "blyx-rental-turnaround",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "4fb9bebb5e7511f6ca8a82cc6ac0d9e50e1aa614"
+      "commit": "ef711ea95d33c1fe4d6d6fcd78d672ad55a79ba7"
     },
     "replica_promote": {
       "name": "blyx-replica-promote",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "6f4fba304de366f58886999062782562234a822c"
+      "commit": "1288984f162890d62dd5f585ffad0bb6564a915f"
     },
     "requiredset": {
       "name": "blyx-requiredset",
@@ -1483,17 +1897,23 @@
       "build": "0",
       "commit": "18e56d72874d671ae95ddf0b23f8e39caed05da8"
     },
-    "residualwatch": {
-      "name": "blyx-residualwatch",
+    "residual_bias": {
+      "name": "blyx-residual-bias",
       "version": "0.1.1",
       "build": "0",
-      "commit": "1a34ed616c2da87d1519ce1a33b873b7e9f1b5ff"
+      "commit": "b864c1b9ac3e6724c8362735f32cc51c188845e7"
+    },
+    "residualwatch": {
+      "name": "blyx-residualwatch",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "25015e2b495e8bd0d41d71175c8ac4d3626293a6"
     },
     "restore_drill": {
       "name": "blyx-restore-drill",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "c222961024535ceea56dfbb7e1af10590984ad01"
+      "commit": "eadcfdfb5cd29ed46bf518fe4655f59b8c80abb9"
     },
     "resumeindex": {
       "name": "blyx-resumeindex",
@@ -1515,9 +1935,9 @@
     },
     "return_triage": {
       "name": "blyx-return-triage",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9b9d53466ea69a78e987cfe2b0996a9f5fd1302f"
+      "commit": "7ee502e5fdb3cc5b04a26d88494842757f0b2108"
     },
     "reviewquorum": {
       "name": "blyx-reviewquorum",
@@ -1531,11 +1951,35 @@
       "build": "0",
       "commit": "f1d16767e465aae63c40342c3eaa3ef4c998628b"
     },
-    "robin": {
-      "name": "blyx-robin",
+    "ring_occupancy": {
+      "name": "blyx-ring-occupancy",
       "version": "0.1.1",
       "build": "0",
-      "commit": "aa41df8d446a7f244c70c9d0b04a001c2947b239"
+      "commit": "f417ec28b850404f30a33a7546cd52d3cc7c6e55"
+    },
+    "rle_encoded_pairs": {
+      "name": "blyx-rle-encoded-pairs",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "cd4ffc69e773cfe69f4aba6cff4c101294a87c96"
+    },
+    "robin": {
+      "name": "blyx-robin",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "b169ee3098ffd1e930692e29a91c7118fe774f9a"
+    },
+    "row_stride_align": {
+      "name": "blyx-row-stride-align",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "13c6500db3f156dc2d52832960a3a7843a25c93a"
+    },
+    "run_mode": {
+      "name": "blyx-run-mode",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "4d1b989ddafeb9d3f30e84feb4756143475677ad"
     },
     "runduration": {
       "name": "blyx-runduration",
@@ -1545,9 +1989,9 @@
     },
     "sample_custody": {
       "name": "blyx-sample-custody",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "488b2b1f892b2150cfc57e23479cb9b65c9d8e2b"
+      "commit": "fd27fc4f8b37ad50a3f82f97fc2d46871fff3b23"
     },
     "samplequota": {
       "name": "blyx-samplequota",
@@ -1557,33 +2001,33 @@
     },
     "sanderling": {
       "name": "blyx-sanderling",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "55835eae67420d5dbc0208b91669685afb3015b5"
+      "commit": "6fb57006b5e9c31e708196718fcc11720f424367"
     },
     "sandpiper": {
       "name": "blyx-sandpiper",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "8da9c5419e50bc61ce69ce6324cc4715e3544274"
+      "commit": "a752b0a43d4261ae7953b831634fa49113a7dfc3"
     },
     "savepoint_batch": {
       "name": "blyx-savepoint-batch",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "604f55842a1e7705534e49f22ba18715588d37ca"
+      "commit": "6e606a8200fac1a9b41ab91872c97138a992843b"
     },
     "scene_stream": {
       "name": "blyx-scene-stream",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "4a1683a65de6c16b42ed6a6c42bd36739ab1272a"
+      "commit": "35db8cb1d864e6e5fc7eb23d0d641434bea464ca"
     },
     "schema_shadow": {
       "name": "blyx-schema-shadow",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "5ac35115d8a203775f9b589517f59936cd49bafc"
+      "commit": "f1ac419e11549f385df306aa3f3e157710283362"
     },
     "schemaguard": {
       "name": "blyx-schemaguard",
@@ -1591,11 +2035,17 @@
       "build": "0",
       "commit": "4699238fb863311cd07259818e54fb00361c9fbc"
     },
+    "segment_distance_sq": {
+      "name": "blyx-segment-distance-sq",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "a39d1c7d9dfd0e1db49364bd6b3d88c80d75a994"
+    },
     "segment_roll": {
       "name": "blyx-segment-roll",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ec07298cba29ed9451eeecf0faae4997e28212b4"
+      "commit": "89422e71ab1f2761b27c8d068343599c98abeb85"
     },
     "semvercore": {
       "name": "blyx-semvercore",
@@ -1605,15 +2055,39 @@
     },
     "sensor_warmup": {
       "name": "blyx-sensor-warmup",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "380c517635cee3890b4dd5779b1b3d152c4decee"
+      "commit": "10dea5d977bb933c71abbec720f64f5f44c15483"
+    },
+    "sequence_edit_distance": {
+      "name": "blyx-sequence-edit-distance",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "17dd900c0ef52dd785f9feb48a8e9df8b55672f5"
+    },
+    "serial_newer": {
+      "name": "blyx-serial-newer",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "887d6081ce5b2b86b0b1aa99baf77fc6e72c40fa"
+    },
+    "session_count": {
+      "name": "blyx-session-count",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "1bd26b83480a4c5c11a84eaabfea90295569b173"
     },
     "sheet_recalc": {
       "name": "blyx-sheet-recalc",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "8e28a9b3a836c8ae488723f75c40e7df97e4229a"
+      "commit": "5837e62e11607b6b842ff3125e9ea25f2a541335"
+    },
+    "shelf_life_pick": {
+      "name": "blyx-shelf-life-pick",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "39cde3817576c33739e76445a5fb7794049a3409"
     },
     "shotmargins": {
       "name": "blyx-shotmargins",
@@ -1623,27 +2097,39 @@
     },
     "shrike": {
       "name": "blyx-shrike",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "ecbb12a0febef383676da480ba8d9fb0facc8a1a"
+    },
+    "signal_energy": {
+      "name": "blyx-signal-energy",
       "version": "0.1.1",
       "build": "0",
-      "commit": "a97789aa676d0efdc73a1f7d1e1aa2d591d66581"
+      "commit": "86d4834cffbc566784ad85278578c754da2c3718"
     },
     "silence_gate": {
       "name": "blyx-silence-gate",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "d86125f9312d1c4730a02106a3ef3efed7849884"
+      "commit": "6cfce467e62645b6f196ed35d67a4bbe1b3910c7"
+    },
+    "simpson_uniform": {
+      "name": "blyx-simpson-uniform",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "1787cad2a2a09d4877b2276a25bd0d37b93f2c81"
     },
     "siskin": {
       "name": "blyx-siskin",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "53a49ad54cba44cd40967ba10c87027b86ed7fb7"
+      "commit": "4bfb2e5a7eeca32686bfee2b3871b49e99174664"
     },
     "skimmer": {
       "name": "blyx-skimmer",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "bdf167469cf4ae5722004d45555f261ba73faf39"
+      "commit": "6a53e5536a2f9f0f92895853a08d021a8021b098"
     },
     "sloburn": {
       "name": "blyx-sloburn",
@@ -1651,11 +2137,23 @@
       "build": "0",
       "commit": "7d73e76345fd2ce650f585e93e65a8c1cf1e1e19"
     },
+    "slot_conflict_count": {
+      "name": "blyx-slot-conflict-count",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "53580216f7358250b0c8842571d48f6fb79afe5b"
+    },
     "snapshot_fence": {
       "name": "blyx-snapshot-fence",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "90d7a5212df72725da8bc36b91aac97ddec350b8"
+      "commit": "5d7e2bb57b1fb7d19006ca18e7d7759e702f79bf"
+    },
+    "sorted_overlap_count": {
+      "name": "blyx-sorted-overlap-count",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "ad6dcddd00bcd4494ada7fc4a06e82ae71377624"
     },
     "sortruns": {
       "name": "blyx-sortruns",
@@ -1665,21 +2163,27 @@
     },
     "split_tender": {
       "name": "blyx-split-tender",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "c317f2bcc33f5d48176e52dc72c0dddce0e67c38"
+      "commit": "e3389ba91af7a09c79c2bbca11a4bddb362f5378"
     },
     "spoonbill": {
       "name": "blyx-spoonbill",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "9c5e8ead6df67874338a12e32703962f0ab9c9d8"
+      "commit": "7adfa41f9268bb8d76c29e708b62ac4e6a22b7f5"
     },
     "sprite_sheet": {
       "name": "blyx-sprite-sheet",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "137769134531a4ea610ea09f17684b2a3c6266f9"
+      "commit": "e2d2e8277bd05cbb96963bfcc63d8402a77b853a"
+    },
+    "stable_rank": {
+      "name": "blyx-stable-rank",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "4833e7c116a0069ee00963db72264f724f6da69a"
     },
     "stalewindow": {
       "name": "blyx-stalewindow",
@@ -1689,9 +2193,9 @@
     },
     "starling": {
       "name": "blyx-starling",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "80b063bf245e5d1fe9f7bb96c204cdeb2f23012c"
+      "commit": "2a38bc7035d686f6ee77b196822ccc6310a0ac13"
     },
     "statusretry": {
       "name": "blyx-statusretry",
@@ -1719,21 +2223,27 @@
     },
     "stream_watermark": {
       "name": "blyx-stream-watermark",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "2e2fc98bc9747c4916b5c4fcb1410494ebbdf78b"
+      "commit": "a6f88277eb5e992f5f7a16a90536e0f2dd367c3d"
+    },
+    "striped_owner": {
+      "name": "blyx-striped-owner",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "875fe30e15a7cfc73bdbb8ce7157f982fba41b3a"
     },
     "subscription_grace": {
       "name": "blyx-subscription-grace",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "642ff13ce25eb353b5783b94f045fdc63fa019d2"
+      "commit": "319d39d4a2d0bc40c81c327201b15590e1ba6897"
     },
     "subtitle_clock": {
       "name": "blyx-subtitle-clock",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "06ba6c9882273a25a301c0c6866f5a247a78a213"
+      "commit": "77297f7627b08dc01b3a086f76d719d2efd79291"
     },
     "suffixrange": {
       "name": "blyx-suffixrange",
@@ -1743,45 +2253,69 @@
     },
     "survey_closure": {
       "name": "blyx-survey-closure",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "12845710291155cc1ce88d1cd705ffafd72b423c"
+      "commit": "0296bf66c615e3cf52a774e9250ed4e06c18e974"
     },
     "survey_transect": {
       "name": "blyx-survey-transect",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "4014c20d20f2fa2aff8075dc5e4657c4b0672dd2"
+      "commit": "85093a74dc639fb546bfda020320459789297184"
     },
     "swallow": {
       "name": "blyx-swallow",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "af4316b410f61980c74825922a347c600800b89c"
+      "commit": "5f724c4ad194c4a5392981cedcbdad4d0c347b1b"
     },
     "swiftlet": {
       "name": "blyx-swiftlet",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "77504339e58e232c6779911a97aa2711137eaef4"
+    },
+    "symmetric_ape": {
+      "name": "blyx-symmetric-ape",
       "version": "0.1.1",
       "build": "0",
-      "commit": "f018a2631d101d72a23f960637d260b4d8fc5564"
+      "commit": "364c33dd28a5b0743745e4a135f39d8f0ca7973a"
+    },
+    "tab_column": {
+      "name": "blyx-tab-column",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "841681e6761a23d3789545a4b68dccca5a3e1516"
     },
     "take_punch": {
       "name": "blyx-take-punch",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "40bfea9a88c4ba1788c0d60933b6efd7cea55bfc"
+      "commit": "35a4d760bca2bd50930500b96c3173d5c443b32b"
     },
     "tanager": {
       "name": "blyx-tanager",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "d664192b2390fcf791676c91c3ba4ec08ddd52d6"
+      "commit": "40baed195a7093e5f22db807d6f38a4865af3222"
     },
     "tank_replenish": {
       "name": "blyx-tank-replenish",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "ca59fa0f1b3d0a06072c1742f6ce15fe7bb9c7f1"
+      "commit": "7135e186592597ab681a154cf7a22ea6b1821066"
+    },
+    "test_flips": {
+      "name": "blyx-test-flips",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "7e999fbda923eaa0260c63223020b2cbb94a5b79"
+    },
+    "test_streak": {
+      "name": "blyx-test-streak",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "1feaac277d8d6488b410ed97127dc4467249af92"
     },
     "tickstep": {
       "name": "blyx-tickstep",
@@ -1789,11 +2323,23 @@
       "build": "0",
       "commit": "5e0c78e89b7dcd330c213ae54dc40b0939edc0f9"
     },
+    "tier_units": {
+      "name": "blyx-tier-units",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "9c4b50dfee66d5b6bab531a157cf61daba03b3e6"
+    },
+    "tile_parent_id": {
+      "name": "blyx-tile-parent-id",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "24ade8340106a753be55fe2bdc58d0f810ae774a"
+    },
     "tile_pyramid": {
       "name": "blyx-tile-pyramid",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "015cefe9f1c2c01aa864834c66b384f9de0fa14f"
+      "commit": "6e80b40638494f8c1ee4a4a9513f470f779747a1"
     },
     "timebase": {
       "name": "blyx-timebase",
@@ -1809,9 +2355,9 @@
     },
     "towhee": {
       "name": "blyx-towhee",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "159e06c3dc897359b3761d60e999a41b72098a84"
+      "commit": "40ca3faef6141fe4059202178d1118d675236590"
     },
     "transitspan": {
       "name": "blyx-transitspan",
@@ -1821,15 +2367,21 @@
     },
     "translation_memory": {
       "name": "blyx-translation-memory",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "8fa8bacc6ea60b4221cc17871f80ce3cb8bfdac1"
+      "commit": "25baf5ae83c9b5ca978945536222826bb05b973d"
     },
     "trapezoid": {
       "name": "blyx-trapezoid",
       "version": "0.1.0",
       "build": "0",
       "commit": "c2f33639f90d218e5127b6952879a252e844f97d"
+    },
+    "turn_orientation": {
+      "name": "blyx-turn-orientation",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "83ac2e34f95c531795954e5b5bf97f0c5954d979"
     },
     "turnover": {
       "name": "blyx-turnover",
@@ -1839,9 +2391,15 @@
     },
     "turnstone": {
       "name": "blyx-turnstone",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "1c6242cd84c4ac5fe79ad87cdfd27fe3b380bc29"
+    },
+    "uleb_width": {
+      "name": "blyx-uleb-width",
       "version": "0.1.1",
       "build": "0",
-      "commit": "f6c02c531b41d08a995a525967805223fb3315a2"
+      "commit": "3971fbdcd2c695f65dbd240ba604ba6867379598"
     },
     "underwater": {
       "name": "blyx-underwater",
@@ -1851,9 +2409,33 @@
     },
     "undo_cursor": {
       "name": "blyx-undo-cursor",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "8187e6fdc3b30271576084a3ee962608cd531cd1"
+      "commit": "03a5a8abca6e61de6125a362038f3d987d84c3aa"
+    },
+    "unit_pack_waste": {
+      "name": "blyx-unit-pack-waste",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "32c291a082c50af06920592808757e0f55902e2e"
+    },
+    "utf16_units": {
+      "name": "blyx-utf16-units",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "e8f44052227ecf68c6570b37090129ff696eb68a"
+    },
+    "utf8_stream": {
+      "name": "blyx-utf8-stream",
+      "version": "0.1.0",
+      "build": "0",
+      "commit": "6431d2ac067f560a2c2249dca1c2bcf7d2d70e98"
+    },
+    "utf8_width": {
+      "name": "blyx-utf8-width",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "c1a859ce0621ca9e826d797f3e4e11128d7e466f"
     },
     "valuebounds": {
       "name": "blyx-valuebounds",
@@ -1875,9 +2457,9 @@
     },
     "video_keycut": {
       "name": "blyx-video-keycut",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "af060d6adc195c169c42cba37b2bfb5a240da0ff"
+      "commit": "7236bbd298db77accbcfe2c80e62554a9c4db422"
     },
     "viewportion": {
       "name": "blyx-viewportion",
@@ -1893,27 +2475,45 @@
     },
     "warbler": {
       "name": "blyx-warbler",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "f4ab52a1a57933467cc353e53fe5f08a123b5f1d"
+      "commit": "d892e8d9d061edaa8c3fd7b58e1a916d41116941"
     },
     "waxwing": {
       "name": "blyx-waxwing",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "bde5b20d27254f384772170a9f00acae3ff6fdc4"
+      "commit": "b1849cb0be408974fa8f28e12b1c00b64e28ee09"
     },
     "weaver": {
       "name": "blyx-weaver",
+      "version": "0.2.0",
+      "build": "0",
+      "commit": "4014d8326366cc4b5fe3a3f258f7c05cc15b481a"
+    },
+    "weekday_mask_count": {
+      "name": "blyx-weekday-mask-count",
       "version": "0.1.1",
       "build": "0",
-      "commit": "22a12719000740c315e3d4dc45450ff320cf6310"
+      "commit": "0c3e94178504ac6d6954a7a9b368273a7c30e7e6"
     },
     "weightdrift": {
       "name": "blyx-weightdrift",
       "version": "0.1.0",
       "build": "0",
       "commit": "8ab90355b4b0ef3e49c4e9216aa7fd61b5445cce"
+    },
+    "weighted_median_pos": {
+      "name": "blyx-weighted-median-pos",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "3d483f95aebf6368ff1e08f15f756ee709808a15"
+    },
+    "widow_split": {
+      "name": "blyx-widow-split",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "c8462120f44c22b0db265467c39419970f168c72"
     },
     "wordrows": {
       "name": "blyx-wordrows",
@@ -1923,15 +2523,27 @@
     },
     "wren": {
       "name": "blyx-wren",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "build": "0",
-      "commit": "2496cd58bef9dfa16fc7b44c469899bc83f5b957"
+      "commit": "33f6ff347f1e4596dce7680ce9802b7c65498404"
     },
     "yearorigin": {
       "name": "blyx-yearorigin",
       "version": "0.1.0",
       "build": "0",
       "commit": "7ebf5895863b1977e5001b6046edb457e6ec69e4"
+    },
+    "zero_cross_count": {
+      "name": "blyx-zero-cross-count",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "b2bf2e8d074098b6f2d6bdaa22f989c9727e24f4"
+    },
+    "zigzag_encode": {
+      "name": "blyx-zigzag-encode",
+      "version": "0.1.1",
+      "build": "0",
+      "commit": "02928b5d6d53b12778344ae4f84e59dc9c588129"
     }
   }
 }

@@ -1,0 +1,3522 @@
+{
+  "checkedAtUTC": "2026-12-03T19:03:41.774216+00:00",
+  "inputs": {
+    "nestSource": "https://github.com/Rahulchaube1/blyx-nest/releases/download/v0.1.0/nest-0.1.0-windows-amd64.zip",
+    "nestSHA256": "54d058fc08f2424c5a18b0e5d59bfb9045a30ee772d096fa545538b9b75cb174",
+    "compilerSHA256": "8fb631047e236ea20c6a22aeb541b7febb788d6ef81db6df570226c0ccb2f9c5",
+    "registryCommit": "341f7d9f26a117dd5c225bc3f66743081f62ba34",
+    "registry": "generated release on loopback HTTP",
+    "nativeToolchain": "Blyx general native CLI 0.2.3",
+    "host": "Windows x64"
+  },
+  "packages": 215,
+  "passed": 215,
+  "nativeTSV": 7,
+  "articleCases": [
+    "accessible_images",
+    "blyxtorch",
+    "fd_adamw_step"
+  ],
+  "results": [
+    {
+      "slug": "accessible_images",
+      "version": "0.2.0",
+      "sourceCommit": "29747c0d7147dfb87b9915468c7ab98c0ae4565a",
+      "archiveSHA256": "4d96fd4c37f89c42dd8862e92b386961423658b050df17ef4f473342b88d8d53",
+      "commands": [
+        "nest add accessible_images@0.2.0",
+        "blyxc native-run vendor/accessible_images/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/accessible_images/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_alt_review\nrelease_document\n",
+      "stdoutSHA256": "fc676f2f84271a233b4d087cda50cbe6e4b3b33d4fc9d84455994e6fd1e8fac8",
+      "idempotentAddVerified": true,
+      "articleCase": "Accepted prefix, recovered checkpoint and release command",
+      "passed": true
+    },
+    {
+      "slug": "blyxtorch",
+      "version": "0.6.0",
+      "sourceCommit": "5cb6bb3a17f51c94459f6c67e6d874611086d2a9",
+      "archiveSHA256": "7687d7019a550e12a9932e098f43c3ea51be65bc21e7e5b6b5f5cbfc5df07d22",
+      "commands": [
+        "nest add blyxtorch@0.6.0",
+        "blyxc native-run vendor/blyxtorch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/blyxtorch/batch_example.blyx",
+      "stdout": "logits\tlabels\tweights\n[0.0, 0.6931471805599451, -0.25]\n[0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "23c46eeb75b62c1ef79dc41b7433cdb66e1197f96dd33874bb9773bb84ee1316",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/blyxtorch/batch_sample.tsv",
+        "sampleSHA256": "51559fc2a4563caabfe07bb0fa4c07c7637fb83f5846a255e644bedb618b6289",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-windows-x64.zip",
+        "binaryArchiveSHA256": "cfc4967e3005aa4183e2147b88fc14180ed23e43abff65a366e0df789035b26e",
+        "stdout": "2\t0\t0.6931471805599451\t-0.25\n3\t0\t0\t0\n",
+        "stdoutSHA256": "b797dcf74a0db08e10ec69a061ed77b639d018dadef526655a88a7eb129c87ed"
+      },
+      "articleCase": "Weighted logit mean loss and shared-shift derivative",
+      "passed": true
+    },
+    {
+      "slug": "fd_adamw_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "afb4fb624218d6776b2b3b135abb9dca71d93fde3a4f5fe7390651dc827ff1b3",
+      "commands": [
+        "nest add fd_adamw_step@0.2.0",
+        "blyxc native-run vendor/fd_adamw_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_adamw_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "articleCase": "Two distinct named AdamW entry points in first-request order",
+      "moduleSHA256": "ac76fc20f71aab883966ad258a20d1e0f13dfe0518fdad59427ca748d887c9ec",
+      "passed": true
+    },
+    {
+      "slug": "albatross",
+      "version": "0.3.0",
+      "sourceCommit": "92726d18a1afef21129c68ca671784e81eec51be",
+      "archiveSHA256": "501a7135d8ef2174f287ee1040d9c93ad88033daaf7e266c78a7ab60b3cc4e16",
+      "commands": [
+        "nest add albatross@0.3.0",
+        "blyxc native-run vendor/albatross/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/albatross/batch_example.blyx",
+      "stdout": "parents\tdurations\tworkers\n[0.0, 8.0, 11.0, 8.0, 3.0]\n[0.0, 5.0, 15.0, 15.0, 1.0]\n",
+      "stdoutSHA256": "875df1349fc50bc41f47bf7c9d6a7dab8b2b0ee3d02e2fb6838d46a3a6dd0fbe",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/albatross/batch_sample.tsv",
+        "sampleSHA256": "e1df812c56982c60d2a67972388305a09c172c2bfc298a12ea6554f344818a3f",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyx-albatross/releases/download/v0.3.0/albatross-windows-x64.zip",
+        "binaryArchiveSHA256": "5791ffa44d118ecffafcd08ebf4f9a30a7032de591580169103df8865126b96b",
+        "stdout": "2\t0\t8\t11\t8\t3\n3\t0\t5\t15\t15\t1\n",
+        "stdoutSHA256": "60765ba915e6cd9bb057ca8d178e54d6754af7c6976d64dbeca3d398cf381441"
+      },
+      "passed": true
+    },
+    {
+      "slug": "chaffinch",
+      "version": "0.3.0",
+      "sourceCommit": "9abfd981efba0e17e1244961101145e2a21bc2e0",
+      "archiveSHA256": "da9f53302ac66d76a6729f4190d9851a8f1ef297b24207b0100cde72754ab4eb",
+      "commands": [
+        "nest add chaffinch@0.3.0",
+        "blyxc native-run vendor/chaffinch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/chaffinch/batch_example.blyx",
+      "stdout": "old\tfresh\n[0.0, 1.0, 1.0, 2.0, 1.0]\n[0.0, 1.0, 0.0, 0.0, 1.0]\n",
+      "stdoutSHA256": "0960b2605e75262763ea9c9f2f72f9a879cc9a42986a282e92d9bb191ce0b688",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/chaffinch/batch_sample.tsv",
+        "sampleSHA256": "5f5ce9819dc9a14b0bbd697b89eb2c2938eb6e1af73317d2448d425dddb2f25c",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.3.0/chaffinch-windows-x64.zip",
+        "binaryArchiveSHA256": "0f2e36d3ab67a270109c4f2b88d74e2788bd3085a5c66fac483d3f404f0fd560",
+        "stdout": "2\t0\t1\t1\t2\t1\n3\t0\t1\t0\t0\t1\n",
+        "stdoutSHA256": "9122ee6a8857e7070299ede80def3628ab29c5cf91b7f553f74e285c502cdee0"
+      },
+      "passed": true
+    },
+    {
+      "slug": "kinglet",
+      "version": "0.3.0",
+      "sourceCommit": "01c3882a386653cb3e40c806e57202baaf4be5d9",
+      "archiveSHA256": "2304b5d8bb9cb86feb96fba1674b66bf52aca5abb7caf7f73bc338f878f4894b",
+      "commands": [
+        "nest add kinglet@0.3.0",
+        "blyxc native-run vendor/kinglet/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/kinglet/batch_example.blyx",
+      "stdout": "size\tmode\tfirst\tlast\n[0.0, 206.0, 90.0, 10.0, 100.0]\n[0.0, 206.0, 88.0, 12.0, 100.0]\n",
+      "stdoutSHA256": "be002d11e2979ce453ac54baa720e5fc51008d0000236b747daef287125984d9",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/kinglet/batch_sample.tsv",
+        "sampleSHA256": "a7d1b8c441cf817c637ae359c7d3b43cb8198acd34185c9a8c9bd4a22dbf6b26",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.3.0/kinglet-windows-x64.zip",
+        "binaryArchiveSHA256": "c83d21255ff9ef48d600245c6c1d68b457db45ff2483cb152881e75ef28e9822",
+        "stdout": "2\t0\t206\t90\t10\t100\n3\t0\t206\t88\t12\t100\n",
+        "stdoutSHA256": "246c25034c5955a2ed2a701805aac57198bce74c32e2aa5d758d2de500d475f9"
+      },
+      "passed": true
+    },
+    {
+      "slug": "linearfit",
+      "version": "0.3.0",
+      "sourceCommit": "db6f9307d8e1b3c461e3b89b72e24a02b5f49077",
+      "archiveSHA256": "4c17f69309b8ed47546071215018e9607e8e6e0f3151e4167523a5cfbbcd20ed",
+      "commands": [
+        "nest add linearfit@0.3.0",
+        "blyxc native-run vendor/linearfit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/linearfit/batch_example.blyx",
+      "stdout": "x\ty\tpenalty\n[0.0, 2.5, 6.0, 2.0]\n[0.0, 2.5, 6.0, 1.0]\n",
+      "stdoutSHA256": "c60087bc0fbb575b8001a60268c49ddd7571b32f814282fae9610d4181cdd515",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/linearfit/batch_sample.tsv",
+        "sampleSHA256": "4478cdeb65d68c1ccf118e5c70377feca0e5fe5cfad13cf6b7a20d83059c8dfa",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.3.0/linearfit-windows-x64.zip",
+        "binaryArchiveSHA256": "fd2acc2b268faa61a7d9ec397d1e33843a4fb07118cfb706ac31a0b2140d1373",
+        "stdout": "2\t0\t2.5\t6\t2\n3\t0\t2.5\t6\t1\n",
+        "stdoutSHA256": "13520a917c4845aeadbb1b137ef97539540e73cc7f9aaa8435856e51a2d9b2b3"
+      },
+      "passed": true
+    },
+    {
+      "slug": "modelgate",
+      "version": "0.2.0",
+      "sourceCommit": "e6decc8d23eab6453121bf7e29abf8594061a9d9",
+      "archiveSHA256": "55120029626a4d5e020f2c49413b99034903e42a9c8abe63c3bb4a87d5f25c79",
+      "commands": [
+        "nest add modelgate@0.2.0",
+        "blyxc native-run vendor/modelgate/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/modelgate/batch_example.blyx",
+      "stdout": "baseline_brier\tcandidate_brier\tbaseline_cost\tcandidate_cost\tbrier_tolerance\n[0.0, 1.0]\n[0.0, 0.0]\n",
+      "stdoutSHA256": "5be7ca9dee45256cdbbdeaf8cc48e9370916e1343fd67a80a591dc20ff02d221",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/modelgate/batch_sample.tsv",
+        "sampleSHA256": "ba5fbac5ac64a36864c7ea78db23812942284df96852e4520ed54e0d423262cd",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyx-modelgate/releases/download/v0.2.0/modelgate-windows-x64.zip",
+        "binaryArchiveSHA256": "2fc7b2d2885dc211d9ff1d750ae8837d5b94f5c417f56cd41bec8655708c5848",
+        "stdout": "2\t0\t1\n3\t0\t0\n",
+        "stdoutSHA256": "0ee1f38240209c54af0c382d0060ac3212ac952a9188a07ea7fba5738cd82a0b"
+      },
+      "passed": true
+    },
+    {
+      "slug": "residualwatch",
+      "version": "0.2.0",
+      "sourceCommit": "25015e2b495e8bd0d41d71175c8ac4d3626293a6",
+      "archiveSHA256": "b792c7370ec3543aa25520201155d96cd9a8e003ff0b974fda673a6a87509d33",
+      "commands": [
+        "nest add residualwatch@0.2.0",
+        "blyxc native-run vendor/residualwatch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/residualwatch/batch_example.blyx",
+      "stdout": "actual\tpredicted\tmin_scale\n[0.0, 3.0, 0.0, 1.0]\n[0.0, 2.0, 0.0, 0.25]\n",
+      "stdoutSHA256": "8633a29edf3e83d10a4649653c98dcdb78f3df056f39a08588652e0fd3225925",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/residualwatch/batch_sample.tsv",
+        "sampleSHA256": "b37a56e6a740ca90f9acb1868651cbd19fa920691b5c16176b4ee55256e06750",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyx-residualwatch/releases/download/v0.2.0/residualwatch-windows-x64.zip",
+        "binaryArchiveSHA256": "88a5add27b123f61d1f775606bdec9983b2ed51ca25dc4ab37efd67fb65cfc4e",
+        "stdout": "2\t0\t3\t0\t1\n3\t0\t2\t0\t0.25\n",
+        "stdoutSHA256": "8cd798cef93d1aa73f5c26940d4118cf6566e5cf67f723ff71e003ff0cc382e2"
+      },
+      "passed": true
+    },
+    {
+      "slug": "alias_cutover",
+      "version": "0.2.0",
+      "sourceCommit": "9adc36fa61ca6da4826a9a9c0c12e9937d4a83cc",
+      "archiveSHA256": "a4223fb990279caa0508293bd19c5e2445fbec2dac36b5cde20173cd6c7179c1",
+      "commands": [
+        "nest add alias_cutover@0.2.0",
+        "blyxc native-run vendor/alias_cutover/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/alias_cutover/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nprobe_target\nrestore_canonical\n",
+      "stdoutSHA256": "1cde6b81e3de4354e554dbe9de8753f5954ceec236adb3f5a57d3fe1b5c53b1c",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "animation_scrub",
+      "version": "0.2.0",
+      "sourceCommit": "0ee1b1e950fdf364fff0e296216df8cdb1e9b90a",
+      "archiveSHA256": "a34ff6a29dcca141379969893d09f6026bc004425c2b3b328f7addd62472d233",
+      "commands": [
+        "nest add animation_scrub@0.2.0",
+        "blyxc native-run vendor/animation_scrub/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/animation_scrub/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_frame\nfreeze_frame\n",
+      "stdoutSHA256": "7c46a7dc727c02035d366aedfd06a26398c8e0c4d8259758ddbcfc9219e72917",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "annotation_budget",
+      "version": "0.2.0",
+      "sourceCommit": "686f1d18c3a0379ae62b83b95195f84557f85db8",
+      "archiveSHA256": "73266dfde469781734ef7b993569f7e855e751d49573bf31474acc88cd1d9fca",
+      "commands": [
+        "nest add annotation_budget@0.2.0",
+        "blyxc native-run vendor/annotation_budget/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/annotation_budget/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_budget\nreturn_unused\n",
+      "stdoutSHA256": "4662291cc1998398cc1ce51a61ea122df1596257248e39627329de5bff885a02",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "archive_verify",
+      "version": "0.2.0",
+      "sourceCommit": "9773f563b9485ce414131782adc7d7280081ceef",
+      "archiveSHA256": "ea088c24a9b9dee0af5d01420eb4561f6ba95eb346b81e51e78fe4b7c005945c",
+      "commands": [
+        "nest add archive_verify@0.2.0",
+        "blyxc native-run vendor/archive_verify/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/archive_verify/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nopen_archive\naccept_archive\n",
+      "stdoutSHA256": "a2d3fd5ee7e3d706a9204fbfd328f7642f807e8fb89f056726964e694a3f86d0",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "artifact_promote",
+      "version": "0.2.0",
+      "sourceCommit": "976ca94432936700fbee94c5143cb951d6573c1a",
+      "archiveSHA256": "4d770c8485a364b5b6bd26dcd45e951bbe32e72ecfeecfe04bab71ff6689d2e8",
+      "commands": [
+        "nest add artifact_promote@0.2.0",
+        "blyxc native-run vendor/artifact_promote/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/artifact_promote/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ndeploy_staging\ndeploy_production\n",
+      "stdoutSHA256": "8a08e9951d0b8e07aafbc2e9fc6004960beae56fbf87354cdbbdaf6ed72a7158",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "auction_close",
+      "version": "0.2.0",
+      "sourceCommit": "a8845424b2df50d9933f61c5f0d4cae358d8d52a",
+      "archiveSHA256": "a93053622fd0b1d5faf539dfc5c2841f278fc0fc2402a5a2d24dd758c68d70f9",
+      "commands": [
+        "nest add auction_close@0.2.0",
+        "blyxc native-run vendor/auction_close/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/auction_close/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_reserve\nrelease_item\n",
+      "stdoutSHA256": "dba98f1090ad6432c58e9b1def51aa6504b6f15e465ceb20980200ff96306504",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "audio_preroll",
+      "version": "0.2.0",
+      "sourceCommit": "aa4f741710be03c433c7736edc299662e93aa855",
+      "archiveSHA256": "e0b2b24b4a9cc0e01ef9b8d4a4e0f20562e3cb2498396bfb529d6c5c00b98148",
+      "commands": [
+        "nest add audio_preroll@0.2.0",
+        "blyxc native-run vendor/audio_preroll/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/audio_preroll/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_frames\nrelease_device\n",
+      "stdoutSHA256": "b0f774b87e5d0f2fbf63420d8ed8522f177d8eee800b985158d57eac88e07a8d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "avocet",
+      "version": "0.2.0",
+      "sourceCommit": "a8b19d6fcf258fbbafb01b48f7f03d62dbbefbf2",
+      "archiveSHA256": "daa1afcce9689871e747a065938d00f49cf7c21ed98bc08f35d67842ec57bf35",
+      "commands": [
+        "nest add avocet@0.2.0",
+        "blyxc native-run vendor/avocet/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/avocet/batch_example.blyx",
+      "stdout": "onhand\tholds\ttarget\tlot\n[0.0, 3.0, 0.0, 8.0, 11.0]\n[0.0, 0.0, 3.0, 9.0, 6.0]\n",
+      "stdoutSHA256": "800d9fbbb32b1955ba9de8d9ee18ff9ed6ebfc7470577237ef3edbcfd2dcb0db",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "backorder_fill",
+      "version": "0.2.0",
+      "sourceCommit": "07be0f9e7c048623392e8aceaf95e20339906591",
+      "archiveSHA256": "df34381338ede3b6767f8f2c2d88180de301afd8537e6105e61405b8701491b7",
+      "commands": [
+        "nest add backorder_fill@0.2.0",
+        "blyxc native-run vendor/backorder_fill/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/backorder_fill/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nnotify_wait\ndispatch\n",
+      "stdoutSHA256": "b0e24f1d8d53b1b074b937464bed57e9724adbe9a9562ac4246738ef1e40f03f",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "backtest",
+      "version": "0.2.0",
+      "sourceCommit": "76ec2f6031f8c2dc5ffda8e1f154b820d9af2a1f",
+      "archiveSHA256": "8644584f9a151e69abd0c5d11af9f7b4f002af5849a25d3c74cdc602308355fb",
+      "commands": [
+        "nest add backtest@0.2.0",
+        "blyxc native-run vendor/backtest/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/backtest/batch_example.blyx",
+      "stdout": "n\tinitial\thorizon\tgap\twindow\tfold\n[0.0, 1.0, 3.0, 4.0, 6.0]\n[0.0, 3.0, 5.0, 6.0, 8.0]\n",
+      "stdoutSHA256": "075aaf1a42a4cb070b5b59a3c20f99af2288fbc9f33eeb11c2f2cd88306e18ad",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "backup_chain",
+      "version": "0.2.0",
+      "sourceCommit": "034bc54de767c9a6d87b35451c8e8b16fcddde48",
+      "archiveSHA256": "a1c392710b4c1ccd518a1b3558da462392124ee3590cbe59d885815d4d073393",
+      "commands": [
+        "nest add backup_chain@0.2.0",
+        "blyxc native-run vendor/backup_chain/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/backup_chain/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ncopy_base\npublish_manifest\n",
+      "stdoutSHA256": "dcdb07d7e3c8ce97c86777d18aa45088eb4c5f2ef8680ead30d37368696ebc87",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "barnowl",
+      "version": "0.2.0",
+      "sourceCommit": "284520989e1164966f68b12f517a7454d7f2cfb4",
+      "archiveSHA256": "71f219844e4dd93360be6a098670a861acebe2b1cc3538dbfc3d058805fc9cd5",
+      "commands": [
+        "nest add barnowl@0.2.0",
+        "blyxc native-run vendor/barnowl/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/barnowl/batch_example.blyx",
+      "stdout": "ids\ttimes\n[0.0, 1.0, 1.0, 1.0, 2.0, 0.0]\n[0.0, 0.0, 0.0, 0.0, -1.0, 1.0]\n",
+      "stdoutSHA256": "f23d165c37877ca868f0cce1f93894a4544176dc5cc500b7d44485fe31fccb6b",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "bittern",
+      "version": "0.2.0",
+      "sourceCommit": "2bb8439b52f03c758c7cfd87894fca24aabe9e12",
+      "archiveSHA256": "705e223227f841089f6a8d3d332476930ef56162e71e124873c858c0d4ad3b81",
+      "commands": [
+        "nest add bittern@0.2.0",
+        "blyxc native-run vendor/bittern/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/bittern/batch_example.blyx",
+      "stdout": "available\tapplied\texpected\tactual\tdirty\n[0.0, 1.0, 5.0, 1.0, 0.0]\n[0.0, 0.0, 2.0, 1.0, 1.0]\n",
+      "stdoutSHA256": "dba06a91f641558d010e20775a94e3e8f9886b49bc101dd021f99236241e5a58",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "blackbird",
+      "version": "0.2.0",
+      "sourceCommit": "85b1c2688b11ffc6265ffabd2af34bf33db9a115",
+      "archiveSHA256": "ec6a661e07a7bb5628947eca1a494486ad6ae997314675ea45c2b6dec08082e0",
+      "commands": [
+        "nest add blackbird@0.2.0",
+        "blyxc native-run vendor/blackbird/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/blackbird/batch_example.blyx",
+      "stdout": "local\ttransition\tbefore\tafter\tfold\n[0.0, 2.0, 11000.0, 0.0]\n[0.0, 2.0, 7400.0, 3600.0]\n",
+      "stdoutSHA256": "4ee8a59ff311772ebbd2adedfdb965843badce136fc2ea54915371a5a524a15a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "bowerbird",
+      "version": "0.2.0",
+      "sourceCommit": "760934c5238777a4295888fbf47f75a60f574d22",
+      "archiveSHA256": "4b17ca7966825d21500a0a21727679ee8b21f8dff99c98ee56dfe85042b2288c",
+      "commands": [
+        "nest add bowerbird@0.2.0",
+        "blyxc native-run vendor/bowerbird/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/bowerbird/batch_example.blyx",
+      "stdout": "installed\tcandidate\tlower\tupper\n[0.0, 1.0, 1.0, 1.0, 1.0]\n[0.0, 0.0, -1.0, 1.0, 1.0]\n",
+      "stdoutSHA256": "a2486b2d581050f46baa3199c5426fdfa08d5b35e05a309b89059c4449db91d2",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "breaker_probe",
+      "version": "0.2.0",
+      "sourceCommit": "1512020e9f4d2c46e7482b63938442aca47f56b5",
+      "archiveSHA256": "59d254fbbebfd699317466686566768c7c9ec64385a953ed69788eff4518415b",
+      "commands": [
+        "nest add breaker_probe@0.2.0",
+        "blyxc native-run vendor/breaker_probe/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/breaker_probe/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrecord_limit\nclose_breaker\n",
+      "stdoutSHA256": "4025b476147f67151498e43cc24faeffe1a3d9b905bd84b42d15f0a5d47d47bb",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "bulbul",
+      "version": "0.2.0",
+      "sourceCommit": "776d9be16147ee67e4216ae576eed8ba66452f82",
+      "archiveSHA256": "674b59fbca01f222c2ade3b3aa58788034de0ee481345c6b4fd81fad41d2c98d",
+      "commands": [
+        "nest add bulbul@0.2.0",
+        "blyxc native-run vendor/bulbul/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/bulbul/batch_example.blyx",
+      "stdout": "present\tallowed\trequired\tclosed\n[0.0, 0.0, 1.0, 1.0, 2.0]\n[0.0, 1.0, 0.0, 1.0, -1.0]\n",
+      "stdoutSHA256": "93216a9877c848eac67b431ec8cdf224fdc26de9e3bc375f7507b3a2ef345438",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "bunting",
+      "version": "0.2.0",
+      "sourceCommit": "496db880a95ce896fc1391efce378ce7e8fa89b3",
+      "archiveSHA256": "ff64f7cc5cf4ed7a026e8d557265b2ea9696143b0479bc0035b27d88b43faa56",
+      "commands": [
+        "nest add bunting@0.2.0",
+        "blyxc native-run vendor/bunting/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/bunting/batch_example.blyx",
+      "stdout": "edges\tx\n[0.0, 1.0]\n[0.0, 2.0]\n",
+      "stdoutSHA256": "2f8534a70bae835955c3ec34d02c59635815f2473a5a2846491760c153da6f0a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "canary_traffic",
+      "version": "0.2.0",
+      "sourceCommit": "765f08492537eed4cee12637c0f5055bf9a6613c",
+      "archiveSHA256": "71e846c5b613593a7f2f93710130b5da260b0ed829989d6f073a41fe6e72ecca",
+      "commands": [
+        "nest add canary_traffic@0.2.0",
+        "blyxc native-run vendor/canary_traffic/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/canary_traffic/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\napply_weight\nretire_baseline\n",
+      "stdoutSHA256": "d9ebd6c2879b4f3b3fffaa5d93862481f0a07e06675d3b8ebdd303b8454f34b8",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "caption_review",
+      "version": "0.2.0",
+      "sourceCommit": "8e49336cf46bec3742800a91decac58aaca52d5b",
+      "archiveSHA256": "3021327f486cbedc2d4ddda28fe308ff406608769c2af3be0ec0b94e9b610310",
+      "commands": [
+        "nest add caption_review@0.2.0",
+        "blyxc native-run vendor/caption_review/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/caption_review/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nqueue_fixes\ndeliver_track\n",
+      "stdoutSHA256": "b6eeb5de858cd497015ac6e91080b1175401413ba4b62d584fa3f7b743a08174",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "cart_reserve",
+      "version": "0.2.0",
+      "sourceCommit": "205373904380d777d2cd6481d74be8aed8cfe058",
+      "archiveSHA256": "579ea19923c3a5564057d67bfe70e1e34e2727ef307449c7515d83985b559f70",
+      "commands": [
+        "nest add cart_reserve@0.2.0",
+        "blyxc native-run vendor/cart_reserve/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/cart_reserve/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nhold_stock\ncommit_units\n",
+      "stdoutSHA256": "920f23ee61522be068c1f685d119350f6327f19c0c7fb57662620d83a5afa14d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "chapter_lock",
+      "version": "0.2.0",
+      "sourceCommit": "56e5a582068b1f5cbed82377e2d470642a7e0b63",
+      "archiveSHA256": "65ccd97c6886af94275a4db50a7ea80abf1f534b43c37a73c5af93e776658429",
+      "commands": [
+        "nest add chapter_lock@0.2.0",
+        "blyxc native-run vendor/chapter_lock/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/chapter_lock/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrecord_revision\nindex_edition\n",
+      "stdoutSHA256": "f6fe0b8a64b57d847282b8f13e603adcf2762a40937cd325af9598c2000e3001",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "charge_session",
+      "version": "0.2.0",
+      "sourceCommit": "2570c2465cb502cca54daf3a92c4a02549f369e1",
+      "archiveSHA256": "74fff90f8a5eb2561a5f4138588e36b558ca730b6bb2b18adfaa589ca6de98ad",
+      "commands": [
+        "nest add charge_session@0.2.0",
+        "blyxc native-run vendor/charge_session/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/charge_session/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nenable_charger\ndisable_charger\n",
+      "stdoutSHA256": "49fded5e2ced320efb32df495b1b1bedf7c2c520c6523093bfe6ac46d9b2bdca",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "checkpoint_elect",
+      "version": "0.2.0",
+      "sourceCommit": "16e61c99fed06ed3368e37b5dbfd8fdacbc0c15a",
+      "archiveSHA256": "c3c6498a51bd86fa18820235700ae0a72cad82ed1f72d4be8cac3a293bff826b",
+      "commands": [
+        "nest add checkpoint_elect@0.2.0",
+        "blyxc native-run vendor/checkpoint_elect/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/checkpoint_elect/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nsave_best\nfinalize_fit\n",
+      "stdoutSHA256": "01f313f3fdaed4d8cca3880b69c41db9ee964f13c9ea7c1ca90bd8d9f1cbc12e",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "comment_appeals",
+      "version": "0.2.0",
+      "sourceCommit": "79de90d1fde09c8cf7dad20ac4c394a632b6b53e",
+      "archiveSHA256": "2e060b1fdeb006e625722c043e2484a3dcee7870a20dc57650c670324558037f",
+      "commands": [
+        "nest add comment_appeals@0.2.0",
+        "blyxc native-run vendor/comment_appeals/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/comment_appeals/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nopen_case\nrestore\n",
+      "stdoutSHA256": "5baac7edf2848cbe1a9568fe84a463541e1a88a117a5bc2aa9ee68e70483b52e",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "compaction_swap",
+      "version": "0.2.0",
+      "sourceCommit": "a0e9f5b5cf049579d70b7bf489bee66b1cb7f889",
+      "archiveSHA256": "b05208effa4141e2e50d626dc5f8cc98a854141f47c18207c50a6e81d5a09b15",
+      "commands": [
+        "nest add compaction_swap@0.2.0",
+        "blyxc native-run vendor/compaction_swap/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/compaction_swap/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nwrite_segment\nunlink_old\n",
+      "stdoutSHA256": "44b8b5ad76eac81dc962e3b360d37bfb306aefc8e02e8fb9da2dd15eb7e7784a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "conformal",
+      "version": "0.2.0",
+      "sourceCommit": "23d06ed3af3b4dc21424a3e1d47f589d67591796",
+      "archiveSHA256": "03015f2f85059d6212271a982bca908a4930af295700dab9e4e1e0d334083d21",
+      "commands": [
+        "nest add conformal@0.2.0",
+        "blyxc native-run vendor/conformal/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/conformal/batch_example.blyx",
+      "stdout": "prediction\tradius\n[0.0, 18.0, 22.0]\n[0.0, -1.5, -0.5]\n",
+      "stdoutSHA256": "e020ef6f41eceb1452e40f69dcb4dda6f7bc45c04ed47acb6142eb2a7260c494",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "cormorant",
+      "version": "0.2.0",
+      "sourceCommit": "2c305af35b969a2aac8a5d8aaab8d75b6f5ce63b",
+      "archiveSHA256": "f5a5cb7070d42c338bbc0f5a8b38a75797728fc9c2bb714fdfb8493d61727058",
+      "commands": [
+        "nest add cormorant@0.2.0",
+        "blyxc native-run vendor/cormorant/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/cormorant/batch_example.blyx",
+      "stdout": "sent\tarrived\tinitial\n[0.0, 32.0, 2.0, 1.0]\n[0.0, 0.0, 0.0, 1.0]\n",
+      "stdoutSHA256": "09d9645b3083a2936da0194ecb9f0a6670bbf3029dc867d3f0b83b6ef782bec1",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "coupon_pool",
+      "version": "0.2.0",
+      "sourceCommit": "8474a129d71df135aa4bfe0b17feda722e9520fc",
+      "archiveSHA256": "a74f25b5934288cdb55bb23bce6566a071cad2d673bfedb3dab1bb31aaa2220a",
+      "commands": [
+        "nest add coupon_pool@0.2.0",
+        "blyxc native-run vendor/coupon_pool/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/coupon_pool/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\npublish_offer\npublish_offer\n",
+      "stdoutSHA256": "f0ea4e40aa39abe45d2f8436cac7d7df157c22b97fdd68e0093a4bd2fa398fd9",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "crs_handoff",
+      "version": "0.2.0",
+      "sourceCommit": "99d27a7e9d7d1b4c7c77951c498c9252ab0be11a",
+      "archiveSHA256": "af46bc64705b1387abbc97de874a85fbfd4bc207a78c087d7eb92d62568786fe",
+      "commands": [
+        "nest add crs_handoff@0.2.0",
+        "blyxc native-run vendor/crs_handoff/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/crs_handoff/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrecord_target_crs\nmerge_layer\n",
+      "stdoutSHA256": "f859808c8ccc8f5f56fae90b485c6b88ae7e2614d8827f1abcad11319045d23b",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "curlew",
+      "version": "0.2.0",
+      "sourceCommit": "337efebf58ee5f1a4e4287f86fff25b8b4833f48",
+      "archiveSHA256": "3e697f0b1b98d07de818f28183c43373b37c0e8803cba335ce0f9d1c34424599",
+      "commands": [
+        "nest add curlew@0.2.0",
+        "blyxc native-run vendor/curlew/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/curlew/batch_example.blyx",
+      "stdout": "east\tnorth\tcell\n[0.0, -1.0, 0.0, 2.0, 1.0, 8.0]\n[0.0, 0.0, 0.0, 0.0, 0.0, 1.0]\n",
+      "stdoutSHA256": "be806da928d60abe3af48a97e2e6a1b067574e68ceab6193164f8c6a84fe8021",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "cycle_count",
+      "version": "0.2.0",
+      "sourceCommit": "921e62d942008149a9521b4920109fbd6a604a7b",
+      "archiveSHA256": "0211483b87548ed4a18dbf4c11434bab292b0cf0841c1be0fc5dd607c445cf08",
+      "commands": [
+        "nest add cycle_count@0.2.0",
+        "blyxc native-run vendor/cycle_count/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/cycle_count/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstore_book_qty\nunfreeze_bin\n",
+      "stdoutSHA256": "b6e810b683c338e52aaaf066e22ddd5e500157dc5d41397d1cc3d4f4663b25fd",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "dark_frame_stack",
+      "version": "0.2.0",
+      "sourceCommit": "b6cb8d3a7453936dff7c63ea4f0ae0e15766a10c",
+      "archiveSHA256": "355039aca55f4fd6c99b5693b3896c433847be3e5e016ba299c3fc29c420f47d",
+      "commands": [
+        "nest add dark_frame_stack@0.2.0",
+        "blyxc native-run vendor/dark_frame_stack/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/dark_frame_stack/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ncollect_darks\npublish_master\n",
+      "stdoutSHA256": "4cf51f6a4979e54500443a34f9498eb4d099ecab31e3938121a0181828258400",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "deadletter_replay",
+      "version": "0.2.0",
+      "sourceCommit": "bbd1a9f1369e2b6c095478a2da425a18920c1fc2",
+      "archiveSHA256": "33e49f01d40d9ce6328c8df1e3a4f0cd7717a59faeb8a5d146676cd228e2864d",
+      "commands": [
+        "nest add deadletter_replay@0.2.0",
+        "blyxc native-run vendor/deadletter_replay/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/deadletter_replay/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nreserve_attempts\nrequire_operator\n",
+      "stdoutSHA256": "bd0aa67cc68536aa55b0d1e93a1f030d438a11d4adedc9696ce40e247d282c22",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "device_pairing",
+      "version": "0.2.0",
+      "sourceCommit": "177db31a359810ee655289734b4dada90c9e8168",
+      "archiveSHA256": "daa64ab9ff9d741890430ba5b22c8b0517294749acf7074784d27cede6349519",
+      "commands": [
+        "nest add device_pairing@0.2.0",
+        "blyxc native-run vendor/device_pairing/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/device_pairing/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ndisplay_device\nenable_device\n",
+      "stdoutSHA256": "c5d491f51a405d6fdf18300382448fe34061c5817010e2c7604dd6d0527af75e",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "dipper",
+      "version": "0.2.0",
+      "sourceCommit": "7328a749a5f4f65cf8336f8a184281de994739c4",
+      "archiveSHA256": "151cf6226d049080899ab7a39e5fe769d4b080e01ad2cd871906eb2aba0f998d",
+      "commands": [
+        "nest add dipper@0.2.0",
+        "blyxc native-run vendor/dipper/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/dipper/batch_example.blyx",
+      "stdout": "tokens\n[0.0, 0.0, 0.0]\n[0.0, 1.0, 2.0]\n",
+      "stdoutSHA256": "01efd3d846408632026f60df4f06d10cdf1eee28e539632a2bc8ca1c8905161d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "dispatch_manifest",
+      "version": "0.2.0",
+      "sourceCommit": "69993fcae5f8d34ea099ef0749af1a449251ddcf",
+      "archiveSHA256": "4850df701666ecd31d9be80bb202001a362219535ac9078710dc01bf47cbee52",
+      "commands": [
+        "nest add dispatch_manifest@0.2.0",
+        "blyxc native-run vendor/dispatch_manifest/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/dispatch_manifest/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nopen_manifest\nclose_route\n",
+      "stdoutSHA256": "d06221c5a19a82d0e466a0d8722a7b80088c7db364a1903ce41a3f3d8870efa0",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "distill_cache",
+      "version": "0.2.0",
+      "sourceCommit": "01d3a3f269e772558e0c008c197bbfd0bda9c68d",
+      "archiveSHA256": "c38df39685f7ef8cce798e91f102ab7ba7128825c511f87e3db5995eb01d54f2",
+      "commands": [
+        "nest add distill_cache@0.2.0",
+        "blyxc native-run vendor/distill_cache/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/distill_cache/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ngenerate_targets\nsave_student\n",
+      "stdoutSHA256": "2bee4fd518b0577ed4cbd30c7438cade4dc119f12c28c463feac54eb57d763a8",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "dock_appointments",
+      "version": "0.2.0",
+      "sourceCommit": "6151ddadcd6db0fc1dd58d5df3e3f1abd4a20008",
+      "archiveSHA256": "05b1047118439f2253372c166854a194b098ead3ad2131c7fd07bda721a791b1",
+      "commands": [
+        "nest add dock_appointments@0.2.0",
+        "blyxc native-run vendor/dock_appointments/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/dock_appointments/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nreserve_dock\nfree_dock\n",
+      "stdoutSHA256": "2efc3dd66ca612ba86bc251afdde14495a61a58675a9d783a9db677dfd0ec512",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "drag_capture",
+      "version": "0.2.0",
+      "sourceCommit": "f0829817f6d6bb3e6ccdf471711b21b332ebfdd8",
+      "archiveSHA256": "6d0a097b0b79f8e19c24190a549d8b0845a0b0a523ce46222a4ec2290fa93a2e",
+      "commands": [
+        "nest add drag_capture@0.2.0",
+        "blyxc native-run vendor/drag_capture/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/drag_capture/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ncapture_pointer\ncommit_drop\n",
+      "stdoutSHA256": "d38bd6b2d6e9ea010bc77b6c6c319505718f14314feb46e45111184eb80f67c8",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "drain_workers",
+      "version": "0.2.0",
+      "sourceCommit": "834471299120d3171f13313c5e87a0990e23a6c4",
+      "archiveSHA256": "6c473fd701e7b6282cf32b5861b2c93cea7435eb0cdc4d2142e622ceaafbe52d",
+      "commands": [
+        "nest add drain_workers@0.2.0",
+        "blyxc native-run vendor/drain_workers/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/drain_workers/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ndisable_admission\nterminate\n",
+      "stdoutSHA256": "7178c48cab4e67ef4b285732509d85a95f094fd7eace0d477db38a5bf89be5e2",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "dunlin",
+      "version": "0.2.0",
+      "sourceCommit": "05201f5735217ae479d2d861b973bbd3bc007491",
+      "archiveSHA256": "1a1b0d97b162dd8a31b24a20b1c99a4768c6d12ec1d5931700cc078fda84e730",
+      "commands": [
+        "nest add dunlin@0.2.0",
+        "blyxc native-run vendor/dunlin/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/dunlin/batch_example.blyx",
+      "stdout": "parents\tchildren\n[0.0, 0.0, 1.0, 2.0, 1.0]\n[0.0, 1.0, 0.0, 0.0, -1.0]\n",
+      "stdoutSHA256": "ba61e37a78068f782486d2948c1ef03b89f0969e0323690ab32ea614144c84d0",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "early_plateau",
+      "version": "0.2.0",
+      "sourceCommit": "0f5d90ce7fbcdb82903bd55d7d5b6322a4f4e030",
+      "archiveSHA256": "415d364e8f05f7d3431f68be4a87838cb8d4bc7264e3eaecb32d73f566aa2c25",
+      "commands": [
+        "nest add early_plateau@0.2.0",
+        "blyxc native-run vendor/early_plateau/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/early_plateau/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstart_monitor\nstop_training\n",
+      "stdoutSHA256": "6751b03ac4fb7ea37a35810f90485c4d7ed8a20b95081a0f68aa272bea9c1e4d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "edit_lease",
+      "version": "0.2.0",
+      "sourceCommit": "1bda51c20c5560440eb0bc649df1dbff21108079",
+      "archiveSHA256": "a1e4109c8d20ba75f5aa7709da3a5f2ec7cbc7daae94f099557cf324caecc018",
+      "commands": [
+        "nest add edit_lease@0.2.0",
+        "blyxc native-run vendor/edit_lease/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/edit_lease/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ngrant_until\nexpire\n",
+      "stdoutSHA256": "7d56b16481207a89b864b4f7edb1cc20cd958d41d496828de2b6e32c0ba7e378",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "edition_review",
+      "version": "0.2.0",
+      "sourceCommit": "9174a1d8164a1282559e951ff3256ecdea74f80e",
+      "archiveSHA256": "c8a734dd6ff6d9d6c7d46a8a15768df40207c3dbc53d825adc4829062df323a2",
+      "commands": [
+        "nest add edition_review@0.2.0",
+        "blyxc native-run vendor/edition_review/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/edition_review/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_review\nannounce\n",
+      "stdoutSHA256": "dafc8076311e1f77ed956c0257d00c4873084fb86bb38f45b5c23711830476b0",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "egret",
+      "version": "0.2.0",
+      "sourceCommit": "3e7c15d2797967b60349798ac52c723d5f52f18b",
+      "archiveSHA256": "76e321fb743449e21f844004cad3390391aff3e0b932dd013089853a5dbb3d79",
+      "commands": [
+        "nest add egret@0.2.0",
+        "blyxc native-run vendor/egret/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/egret/batch_example.blyx",
+      "stdout": "counts\n[0.0, 4.0, 2.0, 0.0, 0.5, 2.0]\n[0.0, 1.0, 1.0, 1.0, 1.0, 1.0]\n",
+      "stdoutSHA256": "75ddcc12e2a58ce849663a18e0ace2f72b2288ed278d78c2fa2e00a6139a865b",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "embargo_clock",
+      "version": "0.2.0",
+      "sourceCommit": "29950e34b47b6396b130b805e514354f82675166",
+      "archiveSHA256": "0c9701c9cb63b4d195614c744d8baa749cc16f56cb942bf302a8dca00fb1f057",
+      "commands": [
+        "nest add embargo_clock@0.2.0",
+        "blyxc native-run vendor/embargo_clock/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/embargo_clock/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstore_deadline\nrelease\n",
+      "stdoutSHA256": "2d34bf61bef74f60a330706ff206f44d0aae3a76f9c1ab0b629ef332dcae8a7b",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "embedding_reindex",
+      "version": "0.2.0",
+      "sourceCommit": "27f77f9abd66ee3327ea20c6d10493a4ee33209d",
+      "archiveSHA256": "409a654bf8973463cddc942fe5a41626855bb12cbae489d4bddb92f17d297896",
+      "commands": [
+        "nest add embedding_reindex@0.2.0",
+        "blyxc native-run vendor/embedding_reindex/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/embedding_reindex/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nbuild_index\nswap_alias\n",
+      "stdoutSHA256": "56d7372f70f2fb87a9ee4478de1217f4294c35e0d00e6109938c8b9d6149e330",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "exchange_stock",
+      "version": "0.2.0",
+      "sourceCommit": "736519798f453bb9b483171d63e8ee741ec18961",
+      "archiveSHA256": "6e8ac00b642c4c5fc0f8eb141b24b61b8b6da3038d1a660de04919e44aa1388c",
+      "commands": [
+        "nest add exchange_stock@0.2.0",
+        "blyxc native-run vendor/exchange_stock/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/exchange_stock/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nfind_replacement\nclose_exchange\n",
+      "stdoutSHA256": "c284a5c255bd625da94df11229b182c02067632fc91e777f429501cd9e725360",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fantail",
+      "version": "0.2.0",
+      "sourceCommit": "73c92d0529aac441fd9561581b2eb51cb4d80431",
+      "archiveSHA256": "06104ca28780111306778a045a67c6db4d902c5b0a9d8e19f0c45e1e2e60764a",
+      "commands": [
+        "nest add fantail@0.2.0",
+        "blyxc native-run vendor/fantail/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fantail/batch_example.blyx",
+      "stdout": "values\tpresent\tfallback\tminimum\tmaximum\n[0.0, 0.0, 15.0, 1.0, 5.0]\n[0.0, 1.0, 0.0, 1.0, 0.0]\n",
+      "stdoutSHA256": "51ee95ffccf3985d14df3f3328ffd6246eb016c92087f9efaa0798d9b931b70a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_adadelta_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "c5499c976895fcec7b61ac2e1bac4f130e47cb19385923e32741a284849ef526",
+      "commands": [
+        "nest add fd_adadelta_step@0.2.0",
+        "blyxc native-run vendor/fd_adadelta_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_adadelta_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_adagrad_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "db4ff146bb98341c48fcd0ee6c3620ec7514ae5caa76f7e375979d6e1baebd61",
+      "commands": [
+        "nest add fd_adagrad_step@0.2.0",
+        "blyxc native-run vendor/fd_adagrad_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_adagrad_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_adaptive_clip",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5fe5aad24747408d4856f0241e99baa2645f9ecc357aae65bf972b4331998203",
+      "commands": [
+        "nest add fd_adaptive_clip@0.2.0",
+        "blyxc native-run vendor/fd_adaptive_clip/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_adaptive_clip/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_affine_quantize",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "a5224c8e9cdf6c30fafa8e7807f4fd920c6a53a5dda5ac8275ea19ad1f7b2883",
+      "commands": [
+        "nest add fd_affine_quantize@0.2.0",
+        "blyxc native-run vendor/fd_affine_quantize/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_affine_quantize/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_amsgrad_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5983292f213a25e4112c96f7ac1be0849799920e06e91aa6a921ad3d71b0a266",
+      "commands": [
+        "nest add fd_amsgrad_step@0.2.0",
+        "blyxc native-run vendor/fd_amsgrad_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_amsgrad_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_brier_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "78cfcc144adeffa650ae04c1f1e73cf1b6d754499e176ccb453dbc17c39e0998",
+      "commands": [
+        "nest add fd_brier_fit@0.2.0",
+        "blyxc native-run vendor/fd_brier_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_brier_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_cauchy_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "db1984bc1e903d36beb6af2ed99e487a802c1a99c52eee9c47045f1d968fe8d7",
+      "commands": [
+        "nest add fd_cauchy_fit@0.2.0",
+        "blyxc native-run vendor/fd_cauchy_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_cauchy_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_centralize_grad",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "7f5fdd5d5d17c33613e8b11308ac23af2d3dcb4926de5b3fe671276c600a10b0",
+      "commands": [
+        "nest add fd_centralize_grad@0.2.0",
+        "blyxc native-run vendor/fd_centralize_grad/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_centralize_grad/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_clip_row_grad",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "51d10e8cd2dfced14865c7e93ba8be945b628ea661dd3368915d546fb3c9e73b",
+      "commands": [
+        "nest add fd_clip_row_grad@0.2.0",
+        "blyxc native-run vendor/fd_clip_row_grad/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_clip_row_grad/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_cosine_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "bd43686ffcf6d200eef48a607a00dce39c8a242b57ee7fa33c4e56ca2c70dc15",
+      "commands": [
+        "nest add fd_cosine_fit@0.2.0",
+        "blyxc native-run vendor/fd_cosine_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_cosine_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_dice_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "54f680bbc3938b9ae38a5a7dbfb6d60d01cf547f1f2c85b12efc3522287681de",
+      "commands": [
+        "nest add fd_dice_fit@0.2.0",
+        "blyxc native-run vendor/fd_dice_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_dice_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_error_feedback",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "18446c77a6742bee0a0fc67157396bce38c9e187d9afec159b59dcb2329d1bad",
+      "commands": [
+        "nest add fd_error_feedback@0.2.0",
+        "blyxc native-run vendor/fd_error_feedback/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_error_feedback/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_geglu_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "625142a3cbfad4d20462b1e71fc4769a9e34b1c451ec1d1d3e1bf4648a39a0e3",
+      "commands": [
+        "nest add fd_geglu_backward@0.2.0",
+        "blyxc native-run vendor/fd_geglu_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_geglu_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_glu_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "605fe494d3f7581f4c334ae93454fbe92b8e9839865c75bddab14d8568e9d1e2",
+      "commands": [
+        "nest add fd_glu_backward@0.2.0",
+        "blyxc native-run vendor/fd_glu_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_glu_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_gradient_conflict",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "9b6a87b90ce087b91ca7a20c077f51d3817a8a12d63ae4393adcd17f1e67af4b",
+      "commands": [
+        "nest add fd_gradient_conflict@0.2.0",
+        "blyxc native-run vendor/fd_gradient_conflict/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_gradient_conflict/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_guidance_mix",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5f496f116b1044a548a0d854eba58d114b80b0e057e750af65d1ba08ad709ad6",
+      "commands": [
+        "nest add fd_guidance_mix@0.2.0",
+        "blyxc native-run vendor/fd_guidance_mix/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_guidance_mix/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_huber_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "0c75b270460784a7e0d12a65935376b61e4a45da3748cba934e9b3d693593273",
+      "commands": [
+        "nest add fd_huber_fit@0.2.0",
+        "blyxc native-run vendor/fd_huber_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_huber_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_int8_roundtrip",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "fe0ac6536b530d88f5484da9d5cc7b5920759d6827e37659fdf96c5f52c966be",
+      "commands": [
+        "nest add fd_int8_roundtrip@0.2.0",
+        "blyxc native-run vendor/fd_int8_roundtrip/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_int8_roundtrip/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_lars_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "3fd7ae4b1faecc035173294bfbc5b80d839f8f54898217fbdc56af62bc3267e7",
+      "commands": [
+        "nest add fd_lars_step@0.2.0",
+        "blyxc native-run vendor/fd_lars_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_lars_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_layernorm_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "62d87bebd5ae49cebada90ba1b13641dfd4ee1ee65b4ad9ba0a6fc777425ade2",
+      "commands": [
+        "nest add fd_layernorm_backward@0.2.0",
+        "blyxc native-run vendor/fd_layernorm_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_layernorm_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_lion_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "c60cc443f7e9a63a9b57400fb3576f3093cb01931ed94b6471a71ce8220144a3",
+      "commands": [
+        "nest add fd_lion_step@0.2.0",
+        "blyxc native-run vendor/fd_lion_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_lion_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_listwise_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "b8186e5c8761eff20b98c09e01549a30182841b429271731547b690847c0ab2a",
+      "commands": [
+        "nest add fd_listwise_fit@0.2.0",
+        "blyxc native-run vendor/fd_listwise_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_listwise_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_log_cosh",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "a106cc6a3851501c1f390ec92f29e4e34cc64d8f869010bbb5cf2f3b31773921",
+      "commands": [
+        "nest add fd_log_cosh@0.2.0",
+        "blyxc native-run vendor/fd_log_cosh/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_log_cosh/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_logistic_loss",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "76858d8b4d1418609ac36e4834d826114ab36834b83a9a4e06f1db963b325018",
+      "commands": [
+        "nest add fd_logistic_loss@0.2.0",
+        "blyxc native-run vendor/fd_logistic_loss/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_logistic_loss/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_logit_ensemble",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "c6d79203901b7c170a914ca20f3931c910bf60307ca302b5641c56ae9eeea6a4",
+      "commands": [
+        "nest add fd_logit_ensemble@0.2.0",
+        "blyxc native-run vendor/fd_logit_ensemble/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_logit_ensemble/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_logsoftmax_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "4344ac8bce7cb98d50ad12bf14130aef038904ff18b22bc39bc99ec8cdd84f08",
+      "commands": [
+        "nest add fd_logsoftmax_backward@0.2.0",
+        "blyxc native-run vendor/fd_logsoftmax_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_logsoftmax_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_lookahead_sync",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "6e638b07a91ec082476d524e1853c1617824487d888092c7c1d4cff36b8d8aba",
+      "commands": [
+        "nest add fd_lookahead_sync@0.2.0",
+        "blyxc native-run vendor/fd_lookahead_sync/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_lookahead_sync/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_masked_attention",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5c98dfda154fccd77f1e7d565bd889bff5696ddb60091e89536cd81417de83f9",
+      "commands": [
+        "nest add fd_masked_attention@0.2.0",
+        "blyxc native-run vendor/fd_masked_attention/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_masked_attention/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_momentum_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5c4447ffaf279ba3bc323a5bad15a045099e923446e6c170e13c5a3bcf6811cb",
+      "commands": [
+        "nest add fd_momentum_step@0.2.0",
+        "blyxc native-run vendor/fd_momentum_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_momentum_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_nesterov_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "605c5631acdec013c74887ec3b7f717bf060e8b7e35fad1804c1ddbd402ca425",
+      "commands": [
+        "nest add fd_nesterov_step@0.2.0",
+        "blyxc native-run vendor/fd_nesterov_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_nesterov_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_pairwise_rank",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "f2270dee47cb3f89676ec93123dbb6e6be13e70fecd23f4767e000104af587b8",
+      "commands": [
+        "nest add fd_pairwise_rank@0.2.0",
+        "blyxc native-run vendor/fd_pairwise_rank/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_pairwise_rank/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_poisson_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "bb5d558a2bdb2fdf6c143744009fb3908ff54d90c690427a0cdb9c8e5ad414ae",
+      "commands": [
+        "nest add fd_poisson_fit@0.2.0",
+        "blyxc native-run vendor/fd_poisson_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_poisson_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_policy_ratio",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5188de169bb6a2343d60ac2f9b646d954fc7c564378d1e889f3d6abc2a31f176",
+      "commands": [
+        "nest add fd_policy_ratio@0.2.0",
+        "blyxc native-run vendor/fd_policy_ratio/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_policy_ratio/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_preference_dpo",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5c154fe29f0e68ce449592a9eb7b1576f29053dbaef3a6c20d0c98b19070acfc",
+      "commands": [
+        "nest add fd_preference_dpo@0.2.0",
+        "blyxc native-run vendor/fd_preference_dpo/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_preference_dpo/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_pseudo_huber",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "752bd27aa25d59498fe5ef457316cf7c4be6a6fed5e101a8ee063f120358eb76",
+      "commands": [
+        "nest add fd_pseudo_huber@0.2.0",
+        "blyxc native-run vendor/fd_pseudo_huber/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_pseudo_huber/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_quantile_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "10800a69ba30aad1fb1d39405556ef11321b1e86b2395b858ccfe49f45e4496e",
+      "commands": [
+        "nest add fd_quantile_fit@0.2.0",
+        "blyxc native-run vendor/fd_quantile_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_quantile_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_reglu_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "43a39e3ef79487f3b2536bc68fb8547174b16eed6dcb450478b3b7b1343f7ca8",
+      "commands": [
+        "nest add fd_reglu_backward@0.2.0",
+        "blyxc native-run vendor/fd_reglu_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_reglu_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_residual_rms",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "79d62d2da1bcd213129955ad7b1262bc9bc61f70e08d9900ab333f2a4f3db73f",
+      "commands": [
+        "nest add fd_residual_rms@0.2.0",
+        "blyxc native-run vendor/fd_residual_rms/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_residual_rms/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_rmsnorm_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "54e006cc124cc3d905b526b79416a586807ae920957ddd1b26a6e02117da8c04",
+      "commands": [
+        "nest add fd_rmsnorm_backward@0.2.0",
+        "blyxc native-run vendor/fd_rmsnorm_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_rmsnorm_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_rmsprop_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "c4606d46590a11fa2d225d568fb5237c23ace5f6935de339664ed2beb9ab1797",
+      "commands": [
+        "nest add fd_rmsprop_step@0.2.0",
+        "blyxc native-run vendor/fd_rmsprop_step/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_rmsprop_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_rope_pairs",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "7abf0eea2c0ae86242b922bc9fc3ed755a41af72d57cda1d009ea97412a3568f",
+      "commands": [
+        "nest add fd_rope_pairs@0.2.0",
+        "blyxc native-run vendor/fd_rope_pairs/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_rope_pairs/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_softmax_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "6f2036df8ea61cac0666a4d033e02fb512a7cdc8fb2c169a97b0c667b283c9fc",
+      "commands": [
+        "nest add fd_softmax_backward@0.2.0",
+        "blyxc native-run vendor/fd_softmax_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_softmax_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_squared_hinge",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "5cdbb81c96741fd5d63dd4398583a5474437e16ea719ad8e2992fdb48db23daf",
+      "commands": [
+        "nest add fd_squared_hinge@0.2.0",
+        "blyxc native-run vendor/fd_squared_hinge/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_squared_hinge/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_swiglu_backward",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "41ce3b8d10af036d53252336f31848864f6767dd19522284374f3c719bb37cfe",
+      "commands": [
+        "nest add fd_swiglu_backward@0.2.0",
+        "blyxc native-run vendor/fd_swiglu_backward/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_swiglu_backward/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_teacher_ema",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "bec07542101e56777423a2f9c8f5a25c6ae3ddd34468bb3aae2dc098ab3677a7",
+      "commands": [
+        "nest add fd_teacher_ema@0.2.0",
+        "blyxc native-run vendor/fd_teacher_ema/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_teacher_ema/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_teacher_fit",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "7fbe0c4d1f30193eab0e8f4025863fbc3a74b5791e08023c18ee5dcd467324e7",
+      "commands": [
+        "nest add fd_teacher_fit@0.2.0",
+        "blyxc native-run vendor/fd_teacher_fit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_teacher_fit/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_ternary_compress",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "eacc0be734fa98df9d375bc6082b97ccb163a0efe028c6e7b81240ef2985c271",
+      "commands": [
+        "nest add fd_ternary_compress@0.2.0",
+        "blyxc native-run vendor/fd_ternary_compress/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_ternary_compress/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_unit_embeddings",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "0a213cad49af268b258e31cf3dc765b635463f2aa72501a84d436797cc854c5c",
+      "commands": [
+        "nest add fd_unit_embeddings@0.2.0",
+        "blyxc native-run vendor/fd_unit_embeddings/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_unit_embeddings/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fd_weighted_accumulation",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "05f1bf197636c6bae46955c737816776487dac032d4ec0efd9c77be078a20295",
+      "commands": [
+        "nest add fd_weighted_accumulation@0.2.0",
+        "blyxc native-run vendor/fd_weighted_accumulation/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_weighted_accumulation/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "feature_freeze",
+      "version": "0.2.0",
+      "sourceCommit": "15a2ad74182173e3216cc6ef8b93eb00995666a5",
+      "archiveSHA256": "64370ab5e6915c361844e243a7f788d5b3ade3f169d60922a79c13d1db159db3",
+      "commands": [
+        "nest add feature_freeze@0.2.0",
+        "blyxc native-run vendor/feature_freeze/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/feature_freeze/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nfreeze_columns\nload_model\n",
+      "stdoutSHA256": "7805dd9a39bc74cfd68307f7aec8c4fbc385744711772e3b90664dca3844a2ac",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "flamingo",
+      "version": "0.2.0",
+      "sourceCommit": "638f3b687581b8e0b648f0ea8ad4cc0c8e09d959",
+      "archiveSHA256": "5a4479aa0631aaddd80abe4bfb2e07d05060e6cfbe74d9aee17a4a0337861169",
+      "commands": [
+        "nest add flamingo@0.2.0",
+        "blyxc native-run vendor/flamingo/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/flamingo/batch_example.blyx",
+      "stdout": "samples\tinclude_zero\tintervals\n[0.0, 0.0, 15.0, 5.0, 4.0]\n[0.0, -0.5, 0.5, 0.5, 3.0]\n",
+      "stdoutSHA256": "7df4c29202b9d6d2adae7a43d6e73c42c2f40f64db0412497d96b6aa4ddab199",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "focus_trap",
+      "version": "0.2.0",
+      "sourceCommit": "ea92772cd00e9daa7105c80edc00fc2a46df9d62",
+      "archiveSHA256": "f2a71a4a9181306d66a4f80067f9a8f9a1a0d010038c4ae0c2e9ce153944fc56",
+      "commands": [
+        "nest add focus_trap@0.2.0",
+        "blyxc native-run vendor/focus_trap/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/focus_trap/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstore_focus_count\nrestore_origin\n",
+      "stdoutSHA256": "76af3d4513f1780bca04a301304f7ff273952f03ef821fb237f800744ffc360f",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fold_holdout",
+      "version": "0.2.0",
+      "sourceCommit": "de8a050be8cdc3e0caf38abc635f3673b01e0715",
+      "archiveSHA256": "f0ffd4638ff572da29df6321bf45e062620f79bc1797c57d8a99abc345b107fe",
+      "commands": [
+        "nest add fold_holdout@0.2.0",
+        "blyxc native-run vendor/fold_holdout/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fold_holdout/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ntrain_partition\ntrain_partition\n",
+      "stdoutSHA256": "c1b677b11f39b894d894753b9f5770e20395e53d232cea9618af32d4e408af54",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "footnote_bind",
+      "version": "0.2.0",
+      "sourceCommit": "094e7bc6009cb95305328bba96f5db499ef81b6b",
+      "archiveSHA256": "2bddc6c41d50ee630fa64654c1aea44c1e8ff743f654dd552c75f7c7cb3331a4",
+      "commands": [
+        "nest add footnote_bind@0.2.0",
+        "blyxc native-run vendor/footnote_bind/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/footnote_bind/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nbegin_layout\nrender_proof\n",
+      "stdoutSHA256": "f6dfd6e23821839d8234289ad7b95e486da2c30fa106ae585d7d6cdd5a96dd21",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "frame_reorder",
+      "version": "0.2.0",
+      "sourceCommit": "93a49d9df32c209bb89a56c891226b28d1ebe3d7",
+      "archiveSHA256": "f82be74e23318675affba64bffb49e5aca9da41c9f3fb00df351f8c3df3c14c2",
+      "commands": [
+        "nest add frame_reorder@0.2.0",
+        "blyxc native-run vendor/frame_reorder/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/frame_reorder/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_expected\ndiscard_old\n",
+      "stdoutSHA256": "92213833df108076652cf8882a7d8841459a08cc524ca5e12833c933359e6cc4",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "fulmar",
+      "version": "0.2.0",
+      "sourceCommit": "a1c51ac4c98f520463de376ae14d2249e61f6472",
+      "archiveSHA256": "c63de9c1489c7b41afe98b38e476c0356ee5d9d5e6db91453fa56f534b036c38",
+      "commands": [
+        "nest add fulmar@0.2.0",
+        "blyxc native-run vendor/fulmar/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fulmar/batch_example.blyx",
+      "stdout": "delivered\tacked\tstart\n[0.0, 5.0, 1.0, 2.0, 7.0]\n[0.0, 4.0, 0.0, 0.0, 4.0]\n",
+      "stdoutSHA256": "c602f74b4fd8bd410731535d5c84b11c7bfa6eb98377f7710271b5587a6e3573",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "game_rounds",
+      "version": "0.2.0",
+      "sourceCommit": "531f587802b0339209b0b539f09b78f993d56b6d",
+      "archiveSHA256": "fc343c0f22610c497e4511cab2760e99437cb2eba695faa87adda0529dbfa5e9",
+      "commands": [
+        "nest add game_rounds@0.2.0",
+        "blyxc native-run vendor/game_rounds/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/game_rounds/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstart_round\nclose_series\n",
+      "stdoutSHA256": "b00b26ba8156803dd4f823b5a986c1385f17faf8d647a729d453839f809decd0",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "gauge_hysteresis",
+      "version": "0.2.0",
+      "sourceCommit": "ea977306132d73133259cb983b0b5b38d8270d63",
+      "archiveSHA256": "e34f3ba422778f631511add200741300fb18d16bcc703a725eb3783b46f137be",
+      "commands": [
+        "nest add gauge_hysteresis@0.2.0",
+        "blyxc native-run vendor/gauge_hysteresis/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/gauge_hysteresis/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_rise_level\nannounce_clear\n",
+      "stdoutSHA256": "fe4dd1630227809bfb0df543367f03ad4273ff20bf693600ac404e1d4678612f",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "gesture_hold",
+      "version": "0.2.0",
+      "sourceCommit": "d4a2ca3c293fc52a38caabf4c3398aebc8837267",
+      "archiveSHA256": "36379e5e620eca6462166ac478bb28fd4b77ab667438ecefe0f92dba9e307e4c",
+      "commands": [
+        "nest add gesture_hold@0.2.0",
+        "blyxc native-run vendor/gesture_hold/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/gesture_hold/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstore_deadline\nrelease_hold\n",
+      "stdoutSHA256": "e5db5ebecc7fd908eb7d5795beba58a66ef69ab6da5068ffc285b14fc3f216c5",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "gift_balance",
+      "version": "0.2.0",
+      "sourceCommit": "3fff1721350fb8718a51ded6caba403552d6ffd2",
+      "archiveSHA256": "aa6f07886487364a953b185572abde12df7cbee9a935d5c0f515ca74893d7c0a",
+      "commands": [
+        "nest add gift_balance@0.2.0",
+        "blyxc native-run vendor/gift_balance/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/gift_balance/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nload_credit\ndrain\n",
+      "stdoutSHA256": "3a2f7251287988ff1be113718a5243a90c9802cb643466fe52c2cb96a8c639fc",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "gradient_barrier",
+      "version": "0.2.0",
+      "sourceCommit": "ec15e8de93c6fd814d95f2e0fa7fe90f1f980eb3",
+      "archiveSHA256": "d128ebf34e356f97f7dacce07e2e8710b402948931cc93122685fa13b655230e",
+      "commands": [
+        "nest add gradient_barrier@0.2.0",
+        "blyxc native-run vendor/gradient_barrier/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/gradient_barrier/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstart_round\napply_optimizer\n",
+      "stdoutSHA256": "fe98bb2d766c36c56154a6dec15d552c1612fa65db16ecbfec25030153bbe3ed",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "grebe",
+      "version": "0.2.0",
+      "sourceCommit": "28f35d003bb2c4ba199b5365d060969d4f291acb",
+      "archiveSHA256": "4da8ac7b2ca1b08039b80620ea21e4971cbdeabb5c1a9fd8b4b7973b95956862",
+      "commands": [
+        "nest add grebe@0.2.0",
+        "blyxc native-run vendor/grebe/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/grebe/batch_example.blyx",
+      "stdout": "keys\tcursor\tsize\n[0.0, 1.0, 3.0, 30.0, 1.0]\n[0.0, 2.0, 2.0, 3.0, 0.0]\n",
+      "stdoutSHA256": "5c32ea3e6bba197a4aab75f2badb6a91e3f6854c230b5dc771ac674683cd659a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "grid_resample",
+      "version": "0.2.0",
+      "sourceCommit": "0bd117bb1f5980820edd6e0ecbe00c8ceb58b4ee",
+      "archiveSHA256": "4810a387a258bca72f447245c0c7a135f54116e724c4232e0f3187dfa9f144e0",
+      "commands": [
+        "nest add grid_resample@0.2.0",
+        "blyxc native-run vendor/grid_resample/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/grid_resample/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nallocate_destination\nfinalize_raster\n",
+      "stdoutSHA256": "4c799d18f41d52e69a9df1725bb126a1d2c1255e0af9e0c8dfbb69427145c79a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "harrier",
+      "version": "0.2.0",
+      "sourceCommit": "144d8fbed974a1a780b3a060ebf8e7ee83a782f3",
+      "archiveSHA256": "d3d7bdab20b2e731edb94ad61f73b1a56cba7888fc1e2e8d67e4191e7c451c2b",
+      "commands": [
+        "nest add harrier@0.2.0",
+        "blyxc native-run vendor/harrier/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/harrier/batch_example.blyx",
+      "stdout": "now\tbegins\texpires\tskew\tobserved\trequired\tauth_time\tmax_age\n[0.0, 1.0, 1.0, 1.0, 8.0]\n[0.0, 0.0, 0.0, 1.0, 5.0]\n",
+      "stdoutSHA256": "c9c89d0ec667ad552ff4065a22e1fbd5499fe14183506d369d229b1c653e336f",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "heron",
+      "version": "0.2.0",
+      "sourceCommit": "ec3a43e6a1c7eb5425b32fe973f22463eaead348",
+      "archiveSHA256": "ee89f99d0ba3aa48e66d9fbba401cda125a18aa5a1435d3761d193eedf2b377e",
+      "commands": [
+        "nest add heron@0.2.0",
+        "blyxc native-run vendor/heron/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/heron/batch_example.blyx",
+      "stdout": "state\tnow\n[0.0, 5.0]\n[0.0, 0.0]\n",
+      "stdoutSHA256": "c534817f54ec4ab93604e0b1b82fe6b76827b48ae971eed5f69b2225bd136d73",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "hoopoe",
+      "version": "0.2.0",
+      "sourceCommit": "973a0488335ef73c548a77a6aefe665c7c2c223c",
+      "archiveSHA256": "230d4e6435e839e6ddb849e871b0f183f8d1893635da0d76f3b9f9c2a2cec840",
+      "commands": [
+        "nest add hoopoe@0.2.0",
+        "blyxc native-run vendor/hoopoe/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/hoopoe/batch_example.blyx",
+      "stdout": "width\theight\tbox_w\tbox_h\tchannels\talign\tmemory\n[0.0, 100.0, 50.0, 300.0, 15000.0, 0.0]\n[0.0, 3.0, 2.0, 12.0, 24.0, 1.0]\n",
+      "stdoutSHA256": "81ed18ce6aecf0db31f0be188a2020ca2e02b74a2246d68156a8d70166415288",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "ibis",
+      "version": "0.2.0",
+      "sourceCommit": "d1e87745b423ed842ce3217e34ce6e94656981e8",
+      "archiveSHA256": "cc997c59bbeb5d7191a1801b33795be6c968da101c4f02986292692d5ffea593",
+      "commands": [
+        "nest add ibis@0.2.0",
+        "blyxc native-run vendor/ibis/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/ibis/batch_example.blyx",
+      "stdout": "units\tprices\tpayments\n[0.0, 300.0, 300.0, 0.0, 25.0]\n[0.0, 20.0, 4.0, 16.0, 0.0]\n",
+      "stdoutSHA256": "ce5edf87066d459c2c4fbf89fcaa86eb31e1ae050235bcecf029a6b198216ac3",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "incident_silence",
+      "version": "0.2.0",
+      "sourceCommit": "c3b1ba9357adafe070e6cb61c96617df39a8311b",
+      "archiveSHA256": "5aa3b7d63da3dc0275de93c9ff453e71ad1785f1b504315d665863c9ba4e0bb4",
+      "commands": [
+        "nest add incident_silence@0.2.0",
+        "blyxc native-run vendor/incident_silence/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/incident_silence/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nmute_until\nclose_incident\n",
+      "stdoutSHA256": "f00df02e4961f239a058f47de9d1f005120bdef1c036487cb1c5e114f81810f7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "inference_batch",
+      "version": "0.2.0",
+      "sourceCommit": "ef3bbd8a173bc385d5d7ca8e9de61a50e77cc07d",
+      "archiveSHA256": "a1ce8c1b79a09b76a4fcced31fd7ae21bacb743efaed468478573aeba437daa2",
+      "commands": [
+        "nest add inference_batch@0.2.0",
+        "blyxc native-run vendor/inference_batch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/inference_batch/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstart_batch\nsplit_request\n",
+      "stdoutSHA256": "925b4cbc52f19bed19b1cb5d45acde4599c12b00b4bc1b2d5ce29b0a42875f9d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "inspection_lot",
+      "version": "0.2.0",
+      "sourceCommit": "6ad7a9ce9125345a68a20713dcd88184a174e7a9",
+      "archiveSHA256": "25bc574b5060179eba11a86f87b5fbdbd9cab9b6b400b8d4e363eb0c04db2920",
+      "commands": [
+        "nest add inspection_lot@0.2.0",
+        "blyxc native-run vendor/inspection_lot/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/inspection_lot/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ninspect_lot\nrelease_lot\n",
+      "stdoutSHA256": "d2650ee0b0778ccf1f8f0a5b6e90b2e28f55cb8728ec9a1456ab20a79ad26160",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "instrument_zero",
+      "version": "0.2.0",
+      "sourceCommit": "f1ba3e0c98efb5179117fb54eb8c24cbe5299a5c",
+      "archiveSHA256": "751a18b042d4f49a70d6694a4aeaf6cab852acab2be51fe981bbb2c45e64c16c",
+      "commands": [
+        "nest add instrument_zero@0.2.0",
+        "blyxc native-run vendor/instrument_zero/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/instrument_zero/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ncapture_reference\napply_offset\n",
+      "stdoutSHA256": "fef684bdda710c897b123cc41bb21ea902bae3ac3a24562b3631ae17f49c5200",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "jacana",
+      "version": "0.2.0",
+      "sourceCommit": "9a134e990d3dfbe798c5fd33c2fdf799ea74bcb9",
+      "archiveSHA256": "a204544c91eb9caca3457f26cfaf823c0ed4937cce47db5f610349510114bbb5",
+      "commands": [
+        "nest add jacana@0.2.0",
+        "blyxc native-run vendor/jacana/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/jacana/batch_example.blyx",
+      "stdout": "events\ttrials\tweights\n[0.0, 0.75, 0.5, -0.25, 8.0]\n[0.0, 0.5, 0.5, 0.0, 4.0]\n",
+      "stdoutSHA256": "c1c7922eb94b114e25db9bfb148e5c51511817840f76739ac208be95f2f4a7fb",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "kestrel",
+      "version": "0.2.0",
+      "sourceCommit": "7a3ab24a10bab7d9b4b4610acf45a410a9940835",
+      "archiveSHA256": "5f3bd3fe32c828d87bad30a03c625020fa6e5ea2d6b018474408467d22240b1e",
+      "commands": [
+        "nest add kestrel@0.2.0",
+        "blyxc native-run vendor/kestrel/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/kestrel/batch_example.blyx",
+      "stdout": "previous\tcurrent\talpha\n[0.0, 5.0]\n[0.0, 2.5]\n",
+      "stdoutSHA256": "150b8d5980e8addc19842dcbe40df38b08e2fd0ece31953bcf6e2c73e8843d5d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "kit_assembly",
+      "version": "0.2.0",
+      "sourceCommit": "e33043346bfa56b3d9d23e7acec25d6f1039a67c",
+      "archiveSHA256": "4a0d5877d47bfc2db7f5e07073238190826608a8f47d47b10ee4b338e997a4a0",
+      "commands": [
+        "nest add kit_assembly@0.2.0",
+        "blyxc native-run vendor/kit_assembly/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/kit_assembly/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstage_components\npack_kit\n",
+      "stdoutSHA256": "783d307da8bc7b1e72c4c891bcbc4716e74e2bc881a3d29d0542f50c4318d39b",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "label_consensus",
+      "version": "0.2.0",
+      "sourceCommit": "ce842c3419e2eb377c4e0ad511100bee89a73563",
+      "archiveSHA256": "5a20262d9f10474854d5762ce0b9aef3f606ba8ca6cb375359e6873d52f9d100",
+      "commands": [
+        "nest add label_consensus@0.2.0",
+        "blyxc native-run vendor/label_consensus/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/label_consensus/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_blind_vote\nerase_consensus\n",
+      "stdoutSHA256": "967e800adc41f71276ca023454e8b0d6d12c5182f606bc7810fd68028e88963d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "lapwing",
+      "version": "0.2.0",
+      "sourceCommit": "8dd76a074d4ea1392877a3a6b2a4679435ca6738",
+      "archiveSHA256": "14b9b4732a4a99b252dc162e30948eb19b9de109aa6a1b1d371060d4e5f94f7a",
+      "commands": [
+        "nest add lapwing@0.2.0",
+        "blyxc native-run vendor/lapwing/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/lapwing/batch_example.blyx",
+      "stdout": "blocks\tpaper\ttop\tbottom\tline\n[0.0, 2.0, 3.0, 7.0, 10.0]\n[0.0, 0.0, 0.0, 0.0, 4.0]\n",
+      "stdoutSHA256": "cd15b4271c4a22c2f9a27e3c4e9273f2453336f6c130d31cb54a2cbf59712b42",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "level_checkpoint",
+      "version": "0.2.0",
+      "sourceCommit": "693ecd6a31c1adcd77d6fe837ecd3da63a39b5eb",
+      "archiveSHA256": "e027c5bfe859562d039c31f2e1e221278156ccb783e17ef7cd035baef28c22c1",
+      "commands": [
+        "nest add level_checkpoint@0.2.0",
+        "blyxc native-run vendor/level_checkpoint/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/level_checkpoint/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_checkpoint\nfinish_level\n",
+      "stdoutSHA256": "104e220f68bbb664d3103d958b1b2c7009b25975bf35452b9abb0ec81d7f2b18",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "linnet",
+      "version": "0.2.0",
+      "sourceCommit": "48e98bafe643428872fa04cefd54324b437eb5dc",
+      "archiveSHA256": "00c0c6072da427e10e4f8b62d72955f780aa6ce904b351815bafcd6cfe6b1178",
+      "commands": [
+        "nest add linnet@0.2.0",
+        "blyxc native-run vendor/linnet/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/linnet/batch_example.blyx",
+      "stdout": "levels\tthreshold\tgap\tframe_ms\n[0.0, 10.0, 70.0, 2.0, 40.0]\n[0.0, -1.0, -1.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "e6a26968d39bcca03137ea9db9db5b83753103e4630bddc52341e9a3e47e467e",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "locale_bundle",
+      "version": "0.2.0",
+      "sourceCommit": "4e3336188feec1f6a7a2d60d7b6f4c604c595890",
+      "archiveSHA256": "25a7aca4238757b976be7e217bad61117516ed391b7f9b09031a81ca0c60187d",
+      "commands": [
+        "nest add locale_bundle@0.2.0",
+        "blyxc native-run vendor/locale_bundle/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/locale_bundle/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_segments\nexpose_bundle\n",
+      "stdoutSHA256": "c28c22da016b9786780d026f1ed78c6174e7a6af4401c841fa420c1491ef257c",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "loudness_pass",
+      "version": "0.2.0",
+      "sourceCommit": "5ba0c041ca61dca8bccaa777c86800c06bc62b85",
+      "archiveSHA256": "f0719526ff7128509a36a252b6356b659641ad3570628237495c1485fcd6817d",
+      "commands": [
+        "nest add loudness_pass@0.2.0",
+        "blyxc native-run vendor/loudness_pass/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/loudness_pass/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nanalyze_peaks\nwrite_master\n",
+      "stdoutSHA256": "fe8e240e55e98eb6ee44c049418a778ad58f259299e364bdafecbcc1688619a1",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "magpie",
+      "version": "0.2.0",
+      "sourceCommit": "d3c35a234c713abed7ada8e372b17ca846069501",
+      "archiveSHA256": "6f2f400ae609fc3bffccbd45fd51b1d045c81f1563bf70e8756a62240f3ffe21",
+      "commands": [
+        "nest add magpie@0.2.0",
+        "blyxc native-run vendor/magpie/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/magpie/batch_example.blyx",
+      "stdout": "x\ty\tmax_gap\n[0.0, 8.0, 2.0, 3.0, 1.0]\n[0.0, 2.0, 1.0, 2.0, 0.0]\n",
+      "stdoutSHA256": "80f09c84802ecb85faaa1cd80a9ec5306e92cab24a59b3e9a888fafc6cfbd2c5",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "mail_merge_batch",
+      "version": "0.2.0",
+      "sourceCommit": "a98a2734eb190c2d71bb35cd8cc07817b92cb8ce",
+      "archiveSHA256": "d0560f560c96591cfac45a8efd7f9f7450b8ba555f8ef83ae1d5d274b26e8172",
+      "commands": [
+        "nest add mail_merge_batch@0.2.0",
+        "blyxc native-run vendor/mail_merge_batch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/mail_merge_batch/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nload_template\ndeliver_batch\n",
+      "stdoutSHA256": "e12cb520eaab30ffdf3cda2bd0c4e03dd682a6d1e91753729f2ae2651d15695e",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "maintenance_slot",
+      "version": "0.2.0",
+      "sourceCommit": "50b32201adf19071a9fd6d0f5acb4b31b8195270",
+      "archiveSHA256": "cf9d6e0279ef97d9ddcb9ff8e2657a64e0e3c01186d9be63768a59cc6aa8b046",
+      "commands": [
+        "nest add maintenance_slot@0.2.0",
+        "blyxc native-run vendor/maintenance_slot/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/maintenance_slot/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstore_end\nrecord_overrun\n",
+      "stdoutSHA256": "bebbe358077896c308672c57192c300d7610eceb6759fab24460b3be5697d059",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "martin",
+      "version": "0.2.0",
+      "sourceCommit": "860451e83e323b4c0ee330bd0a9e58fd66da7d69",
+      "archiveSHA256": "c64731f0a75c43c7424cbd76b6b32bdc19c80017c598684464c5105f638360a5",
+      "commands": [
+        "nest add martin@0.2.0",
+        "blyxc native-run vendor/martin/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/martin/batch_example.blyx",
+      "stdout": "budget\tstages\twait\tminimum\tstatus\tidempotent\tattempts\tlimit\n[0.0, 1.0, 40.0, 2.0]\n[0.0, 0.0, 2.0, 2.0]\n",
+      "stdoutSHA256": "6b85f32ecb7d8d018db64f04ecbac231dbc85bbd277e9a7c0a930180ff1c52d3",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "media_rights",
+      "version": "0.2.0",
+      "sourceCommit": "bd1494071f4c587021a8f58b240f70fc6bd54f01",
+      "archiveSHA256": "205e73cb52868fef5d6b373bb719dac0c51b0674a692e5f2830fad3fd09fd356",
+      "commands": [
+        "nest add media_rights@0.2.0",
+        "blyxc native-run vendor/media_rights/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/media_rights/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrecord_expiry\nrecord_expiry\n",
+      "stdoutSHA256": "0e2fb45370803efa76abc05effa6f3960d31fadaf6ab8550c4ab0deb6a1f9100",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "merganser",
+      "version": "0.2.0",
+      "sourceCommit": "47e49b48140c7b0f2b079362da9b165a03c24963",
+      "archiveSHA256": "388d2d72bea30b63a0fea27c40b2264a4ab20516cbbeee35a46b98453b1599f9",
+      "commands": [
+        "nest add merganser@0.2.0",
+        "blyxc native-run vendor/merganser/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/merganser/batch_example.blyx",
+      "stdout": "equity\tdepth_limit\tduration_limit\n[0.0, 0.25, 0.0, 2.0, 2.0, 1.0]\n[0.0, 0.5, 0.0, 1.0, 1.0, 0.0]\n",
+      "stdoutSHA256": "4c207aec233adb25d2296c0bb9a27dc642f9e7d5ccf7d52857b47cf077c78337",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "meter_rollover",
+      "version": "0.2.0",
+      "sourceCommit": "92754b34d3e190aaf475557300acf9d193a7e0ce",
+      "archiveSHA256": "a9a8cebb8768323a5a9454fd24301285d41dfd70e51e57e24e6fa349b1a1c453",
+      "commands": [
+        "nest add meter_rollover@0.2.0",
+        "blyxc native-run vendor/meter_rollover/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/meter_rollover/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nseed_reading\nadvance_meter\n",
+      "stdoutSHA256": "39bc5c1a35c0206f0e5b43aa290ab1cbc075a8f5a361c99ec272df46bfabc648",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "microbatch_seal",
+      "version": "0.2.0",
+      "sourceCommit": "100f243d5abb29b98d9fedcd8c54ba010bab9f3f",
+      "archiveSHA256": "6a458a5958c936730fcd6845d854d45347fe2bd26f10d906dbc63667d86648ca",
+      "commands": [
+        "nest add microbatch_seal@0.2.0",
+        "blyxc native-run vendor/microbatch_seal/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/microbatch_seal/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_capacity\ncommit_batch\n",
+      "stdoutSHA256": "a30c2598d2d783796f5ea004ef7b3cc0a7985e13b41c8b080a11c205e020f011",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "mirror_repair",
+      "version": "0.2.0",
+      "sourceCommit": "03998a27615dc7d65c815b96a3c42c3b1a43d83e",
+      "archiveSHA256": "7993e5891e97a7ebfe825dd585d9cfaedd18e0ee4954e5f583f6c2aecc394966",
+      "commands": [
+        "nest add mirror_repair@0.2.0",
+        "blyxc native-run vendor/mirror_repair/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/mirror_repair/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nenqueue_blocks\nenable_reads\n",
+      "stdoutSHA256": "207a8bb2076b724d5a12c9e029a0b5bcdb02af67a2114e5a58a20ee8c3b3d0d3",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "newsletter_proof",
+      "version": "0.2.0",
+      "sourceCommit": "550e87acc643e9a0d46150da4071870312cb99bc",
+      "archiveSHA256": "0f97c3e067980cbb0e41294a7c8c410219a9c36dcd15901b7882573d288c4a65",
+      "commands": [
+        "nest add newsletter_proof@0.2.0",
+        "blyxc native-run vendor/newsletter_proof/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/newsletter_proof/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nsend_test\nsend_issue\n",
+      "stdoutSHA256": "b86d23d2e035a6f12d0f231101ecac27ba12375ae395964024255576962185ad",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "nightingale",
+      "version": "0.2.0",
+      "sourceCommit": "d9d0edb7fa6583fc4f87fcd90c0d9914c255e228",
+      "archiveSHA256": "86a13be5199b8a1e08babf9f2cb0f3d946a5153f79339250f4bc6ec7cc2da76b",
+      "commands": [
+        "nest add nightingale@0.2.0",
+        "blyxc native-run vendor/nightingale/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/nightingale/batch_example.blyx",
+      "stdout": "counts\tedges\tprobability\tthreshold\n[0.0, 10.0, 30.0, 4.0, 0.0]\n[0.0, 0.0, 10.0, 2.0, -1.0]\n",
+      "stdoutSHA256": "c12db59d66ac1483d355eae63a35b66b415dab32749856fa084ef470a84dbcc7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "nuthatch",
+      "version": "0.2.0",
+      "sourceCommit": "a44516eff2bb3871d9441423ae91e67f372bd276",
+      "archiveSHA256": "b7897e73ae58ac927dd0df97a920a26df179c677f53f4967facf328b24a34882",
+      "commands": [
+        "nest add nuthatch@0.2.0",
+        "blyxc native-run vendor/nuthatch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/nuthatch/batch_example.blyx",
+      "stdout": "widths\tcolumns\tstart\theight\n[0.0, 4.0, 2.0, 4.0, 4.0]\n[0.0, 0.0, 0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "1a02c724a86197276c68e8245e729dcf066645094dc381b3aa9dff27d4f7b7cb",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "ocr_review",
+      "version": "0.2.0",
+      "sourceCommit": "0b4b73203b058286aa0c6c659c20eb3fd62d0d96",
+      "archiveSHA256": "b89699a6c05cec1a767af348e3a64ef7abef46bc21b1e6e47b52b929591bf07e",
+      "commands": [
+        "nest add ocr_review@0.2.0",
+        "blyxc native-run vendor/ocr_review/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/ocr_review/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_confidence\nindex_text\n",
+      "stdoutSHA256": "903651935cb8fc0c292bf432e780bc4dbe8cc063666ff9b5ed8262e611cc4e31",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "offline_drafts",
+      "version": "0.2.0",
+      "sourceCommit": "b32aba6647f5e34ee513d20d0bba2a55ddcd8d53",
+      "archiveSHA256": "f70c0e535cee505701b2d717ded7bac45935851fa00a92e23160e9ef5195e518",
+      "commands": [
+        "nest add offline_drafts@0.2.0",
+        "blyxc native-run vendor/offline_drafts/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/offline_drafts/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ncache_revision\nmark_synced\n",
+      "stdoutSHA256": "17454dc84f8344adfea10c223372bad22b04f25fc0c7d576a1199fd3dc275fcd",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "oriole",
+      "version": "0.2.0",
+      "sourceCommit": "125da8fdf6d0cc51c988fba3fb87c2ddfa25233c",
+      "archiveSHA256": "d66f96e68916a341a1ca09859ed816aed306d473590ab3766aff478aacccc7a4",
+      "commands": [
+        "nest add oriole@0.2.0",
+        "blyxc native-run vendor/oriole/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/oriole/batch_example.blyx",
+      "stdout": "now\topens\tcloses\treviewers\trequired\n[0.0, 1.0, 1.0, 0.0, 8.0]\n[0.0, 0.0, 1.0, 1.0, 8.0]\n",
+      "stdoutSHA256": "24c2481e013437c532a1418679d46bd1b396efe24eb5befbc8781ac6e02a2886",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "osprey",
+      "version": "0.2.0",
+      "sourceCommit": "4cc612822ec4fde53455ee8d79a6d146b3c7883d",
+      "archiveSHA256": "3b1e986161593fd538c08a17ae2d291d3e90a85070aca67bd422ff8785a64e6e",
+      "commands": [
+        "nest add osprey@0.2.0",
+        "blyxc native-run vendor/osprey/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/osprey/batch_example.blyx",
+      "stdout": "pred\ttruth\twidth\theight\tthreshold\n[0.0, 0.5, 1.0, 4.0]\n[0.0, 0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "59e862ba784622b702af78c95839ceda848df949fff32e646e6133ab60854475",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "outbox_delivery",
+      "version": "0.2.0",
+      "sourceCommit": "0902b15577f4ffbadaf612abea5798321850be20",
+      "archiveSHA256": "499d22746c2dbbd08ba043f910a77fd9b01a2e155fb994c2123cdb467fb2ca3d",
+      "commands": [
+        "nest add outbox_delivery@0.2.0",
+        "blyxc native-run vendor/outbox_delivery/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/outbox_delivery/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\npersist_message\nmark_delivered\n",
+      "stdoutSHA256": "74c7d7732b3bfb92136438df991e00b5cd0c5f5d54834d7c77e37d997182e87c",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "outline_depth",
+      "version": "0.2.0",
+      "sourceCommit": "5b420c3cb32032e1e69c044bcdf1374c5e850c25",
+      "archiveSHA256": "9a3fa9efbb621d310858735cf04c50dd776fab373740192ea4829012bfaf8962",
+      "commands": [
+        "nest add outline_depth@0.2.0",
+        "blyxc native-run vendor/outline_depth/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/outline_depth/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nappend_heading\nexport_outline\n",
+      "stdoutSHA256": "f1f15ae86fa5a3c374778f997314388cd7f58a08f465f58ed40d31c96d7ad3b9",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "pallet_break",
+      "version": "0.2.0",
+      "sourceCommit": "720fe6cf6edeeeb0ff6b226569bf1683edaad7cc",
+      "archiveSHA256": "41930fc55d3d198aa77df860d56cbbc50f44fc3272d8fd7204e3563e7713912b",
+      "commands": [
+        "nest add pallet_break@0.2.0",
+        "blyxc native-run vendor/pallet_break/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/pallet_break/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ncount_units\nclose_pallet\n",
+      "stdoutSHA256": "a4c8029462b037c329c0e3814b48f0edb9ebbca3e183a4e4ded413fa5e7b9f9a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "panorama_stitch",
+      "version": "0.2.0",
+      "sourceCommit": "384614ffc1356560048362ea1aeda4ffcc10fd6b",
+      "archiveSHA256": "7016650128a38cc8a467ad812bd5e6a6fd2a74f091441dbaca8557b9c0f2e84e",
+      "commands": [
+        "nest add panorama_stitch@0.2.0",
+        "blyxc native-run vendor/panorama_stitch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/panorama_stitch/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nmatch_pairs\npublish_panorama\n",
+      "stdoutSHA256": "27e2a2f21be3bad6887336107824874312e0f469d14abdf2d9b23d861a94062f",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "parcel_claim",
+      "version": "0.2.0",
+      "sourceCommit": "6d37f823998c05f6befece4b51db3670b9ed63a7",
+      "archiveSHA256": "0d74d437af41e3384f2faec61efbb33978b388f6bd65a08350bf79ebdd16a3b1",
+      "commands": [
+        "nest add parcel_claim@0.2.0",
+        "blyxc native-run vendor/parcel_claim/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/parcel_claim/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ntrace_parcel\ncancel_claim\n",
+      "stdoutSHA256": "cf8d39d6702a3dcbc03bc4aa13ff801f7054052d945262fe448042a48197ff20",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "pdf_signature_set",
+      "version": "0.2.0",
+      "sourceCommit": "27dadbbbdb309ff93ecbd9e749b6854d3a0e3f54",
+      "archiveSHA256": "2fda9daa9c121d6d4aabe8668ae91e97d18b25efda10ef0458f4b6733b4a0077",
+      "commands": [
+        "nest add pdf_signature_set@0.2.0",
+        "blyxc native-run vendor/pdf_signature_set/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/pdf_signature_set/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_fields\nexport_pdf\n",
+      "stdoutSHA256": "4fe51dfb8fdf33c3b311e488a09e8e4e3c7460cc637e09c6285791b1008cb3f1",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "pelican",
+      "version": "0.2.0",
+      "sourceCommit": "96a384de6b63b1b290e187976dd8e54839e5b6d5",
+      "archiveSHA256": "650a2f40362809afceddd091b3cd0b196efa53eeca3570914a7d9f67bf31670c",
+      "commands": [
+        "nest add pelican@0.2.0",
+        "blyxc native-run vendor/pelican/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/pelican/batch_example.blyx",
+      "stdout": "starts\tlengths\tgap\tblock\n[0.0, 24.0, 2.0, 10.0, 1.0]\n[0.0, 0.0, 0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "5c5c1bc5b560ae48ac8d49bcfd5ddb6bd10748859c4d9ab83d3a616975d4e92e",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "petrel",
+      "version": "0.2.0",
+      "sourceCommit": "10930860d386acca6d26bcd5e382f200bf15a5b3",
+      "archiveSHA256": "2e17810fe78e66ff262a22f701a6c3ac8310bae212a23bf429e45c6cf6b7c2ce",
+      "commands": [
+        "nest add petrel@0.2.0",
+        "blyxc native-run vendor/petrel/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/petrel/batch_example.blyx",
+      "stdout": "tokens\tcapacity\trate\telapsed\tcost\tdeadline\n[0.0, 0.0, 4.0, 1.0, 2.0]\n[0.0, 1.0, 2.0, 1.0, 0.0]\n",
+      "stdoutSHA256": "1afd2a116ec89f63932a2ba99ce8e62a93f945435e09255caec598baffacc749",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "pintail",
+      "version": "0.2.0",
+      "sourceCommit": "0bff40f619b527714432b78c38f42b44de557096",
+      "archiveSHA256": "c61358dc9b575577ea7a6992b92c4bc2e14b4d179fc0f48d772a53674925eb45",
+      "commands": [
+        "nest add pintail@0.2.0",
+        "blyxc native-run vendor/pintail/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/pintail/batch_example.blyx",
+      "stdout": "current\ttarget\tturnover_cap\n[0.0, 0.0, 0.25, 0.25, 0.125]\n[0.0, 0.0, 0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "35d37c457408707c045940ce446a5d5053887e5a42af650af2750a8030b40147",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "pipit",
+      "version": "0.2.0",
+      "sourceCommit": "05b5512d0f2fdb7e69c561609dc42e7143da838c",
+      "archiveSHA256": "53455a6d3d637aa01ab0528a9b546b9c58d477962e3a2ebfe1bb01c73acf9d13",
+      "commands": [
+        "nest add pipit@0.2.0",
+        "blyxc native-run vendor/pipit/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/pipit/batch_example.blyx",
+      "stdout": "codes\ttotal\tbatch\ttolerance\n[0.0, 3.0, 2.0, 1.0, 3.0]\n[0.0, 2.0, 0.0, 1.0, 3.0]\n",
+      "stdoutSHA256": "39a8c6f538747aa77a040f61a2723906da6711730e6f437fc32d8d1733c15d43",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "plover",
+      "version": "0.2.0",
+      "sourceCommit": "8d4a4b3b6b031a9d92999e9e67665e793abe9089",
+      "archiveSHA256": "23c10a7b2134cf140bb208e0b70c312521c9d2bf822589c730bc2f1d1732ea0f",
+      "commands": [
+        "nest add plover@0.2.0",
+        "blyxc native-run vendor/plover/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/plover/batch_example.blyx",
+      "stdout": "fast_bad\tfast_total\tslow_bad\tslow_total\tallowed\ttrigger\n[0.0, 1.0, 4.0, 2.0, 5.0]\n[0.0, 0.0, 4.0, 1.0, 0.0]\n",
+      "stdoutSHA256": "ef8bd530f1f81e51a958a74e8b8109faaf0ec8ff98d7780404f554ce4f700031",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "print_imposition",
+      "version": "0.2.0",
+      "sourceCommit": "bf7745289e56fbff08e954caf05fbf208a6553f1",
+      "archiveSHA256": "d84772dae510f4c807fa637f8a476c6601a0e4ec5c39c34aff016bc830d43e5e",
+      "commands": [
+        "nest add print_imposition@0.2.0",
+        "blyxc native-run vendor/print_imposition/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/print_imposition/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nfeed_sheet\neject_job\n",
+      "stdoutSHA256": "e27d133953a659a34f212a89f2d39cba6118ef25d8c08a908d8d4dab4ee1b8f6",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "proxy_encode",
+      "version": "0.2.0",
+      "sourceCommit": "06169da60e935236dcf27190dac1063bd2431d1e",
+      "archiveSHA256": "7df59c1dc46bf266f2bca2f41a2bbb873fc2bfa9ac290e099704a626e2df8426",
+      "commands": [
+        "nest add proxy_encode@0.2.0",
+        "blyxc native-run vendor/proxy_encode/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/proxy_encode/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nstart_proxy\nattach_proxy\n",
+      "stdoutSHA256": "e2cf9f9d076423a8501489843e7e258136d378bc713af0e0600afe57f8f52829",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "quail",
+      "version": "0.2.0",
+      "sourceCommit": "35b97e13b3c969bf996063721ca92224dcb16fa8",
+      "archiveSHA256": "730785c364f0edc5ba9e277007c4e934a394537b5888302ae06b7a10c5f7fbed",
+      "commands": [
+        "nest add quail@0.2.0",
+        "blyxc native-run vendor/quail/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/quail/batch_example.blyx",
+      "stdout": "state\tgates\tzero\tone\n[0.0, 1.0, 0.75, 0.25]\n[0.0, 0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "4f0b077d457141cd785537fbcbac0b45691db75836f1711a8bf6bfad9e91e2ae",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "raven",
+      "version": "0.2.0",
+      "sourceCommit": "bd9aa2f890d78ffeb0be4a4a562bb540fb6417d0",
+      "archiveSHA256": "fcfd2367747cd9391d56980fe5949d661d7864627667d68507645b945057faf4",
+      "commands": [
+        "nest add raven@0.2.0",
+        "blyxc native-run vendor/raven/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/raven/batch_example.blyx",
+      "stdout": "severity\tthreshold\tcapacity\n[0.0, 2.0, 0.0, 3.0, 1.0]\n[0.0, 1.0, 1.0, 1.0, 0.0]\n",
+      "stdoutSHA256": "5dbf5e7e27157402c51d7e9f0e0ad812b32a8191bd85d86eb034823d754016ce",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "reboot_ring",
+      "version": "0.2.0",
+      "sourceCommit": "f9c377c529444245c8c7defd788868b3a10d0a3f",
+      "archiveSHA256": "ad3201a21693dde45f45eb7fa45f510febb90d6567645d7d6f6e55964a3792b1",
+      "commands": [
+        "nest add reboot_ring@0.2.0",
+        "blyxc native-run vendor/reboot_ring/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/reboot_ring/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_node_count\nring_complete\n",
+      "stdoutSHA256": "df76f2ef69cc1a44b6b6baf923c03b926680228c0136cd76d2a2bea05bb44894",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "redstart",
+      "version": "0.2.0",
+      "sourceCommit": "a3e7c10b6f4b9bc1dc39d372bafa5e12da9e96e3",
+      "archiveSHA256": "ce26bb17997831c170ed39f7600b8caec2df361548743cd1a7b69767cfbee9a8",
+      "commands": [
+        "nest add redstart@0.2.0",
+        "blyxc native-run vendor/redstart/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/redstart/batch_example.blyx",
+      "stdout": "alpha\tbeta\tpositive\tnegative\n[0.0, 0.5, 0.05, 2.0, 2.0]\n[0.0, 0.5, 0.08333333333333333, 1.0, 1.0]\n",
+      "stdoutSHA256": "0004a8f3fd2abdbabf1c284ca646f17e027dfc857c0669c72d1d600729da9b86",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "rental_turnaround",
+      "version": "0.2.0",
+      "sourceCommit": "ef711ea95d33c1fe4d6d6fcd78d672ad55a79ba7",
+      "archiveSHA256": "ab96805803de5b2d51eadb6e16249c07aca4b83592aa0115fee729c901c5d9dc",
+      "commands": [
+        "nest add rental_turnaround@0.2.0",
+        "blyxc native-run vendor/rental_turnaround/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/rental_turnaround/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nmark_rented\nmark_available\n",
+      "stdoutSHA256": "86cde529576771f7d8c12be2b3494ab061a4e60dab2d90862c37717ddd3d5b99",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "replica_promote",
+      "version": "0.2.0",
+      "sourceCommit": "1288984f162890d62dd5f585ffad0bb6564a915f",
+      "archiveSHA256": "30e3a428a064dee5689af734f7acc94a4cf9df520dfdab485a4b527b74fd3d47",
+      "commands": [
+        "nest add replica_promote@0.2.0",
+        "blyxc native-run vendor/replica_promote/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/replica_promote/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\npoll_replica\nupdate_routes\n",
+      "stdoutSHA256": "313a29a009d41dd65ec5cb0e12a49479546ab61f86144eac249c0b85b0e24fbd",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "restore_drill",
+      "version": "0.2.0",
+      "sourceCommit": "eadcfdfb5cd29ed46bf518fe4655f59b8c80abb9",
+      "archiveSHA256": "47f8fef563a4cb399da43ab624c2ea00ec52fc17ef63389fabc66ccf87e7e036",
+      "commands": [
+        "nest add restore_drill@0.2.0",
+        "blyxc native-run vendor/restore_drill/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/restore_drill/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nload_snapshot\nrecord_recovery\n",
+      "stdoutSHA256": "4eaa2b6073d5573c9d8233c6a9b91322acb9df1397096f640f85fb961aa26685",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "return_triage",
+      "version": "0.2.0",
+      "sourceCommit": "7ee502e5fdb3cc5b04a26d88494842757f0b2108",
+      "archiveSHA256": "cd03b09c30f6591481b6a08ccfa5a151c2ea2c64a6a09495d992b92afdb27b3c",
+      "commands": [
+        "nest add return_triage@0.2.0",
+        "blyxc native-run vendor/return_triage/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/return_triage/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nsend_label\nrestock\n",
+      "stdoutSHA256": "70e7c5167c92109a88ec71b08ddcffae10b704f3f23429abf59422420e6212de",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "robin",
+      "version": "0.2.0",
+      "sourceCommit": "b169ee3098ffd1e930692e29a91c7118fe774f9a",
+      "archiveSHA256": "ab9847a489c84f21db515da92888f0156702185a095ffc8ad6ec4d8dda101661",
+      "commands": [
+        "nest add robin@0.2.0",
+        "blyxc native-run vendor/robin/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/robin/batch_example.blyx",
+      "stdout": "year\tmonth\tday\n[0.0, 719163.0, 3.0, 1.0, 31.0]\n[0.0, 1.0, 0.0, 1.0, 31.0]\n",
+      "stdoutSHA256": "773c5866f986bc2157640e29b8de7b905c76fc99e814bded8f91a6d5cc09805a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "sample_custody",
+      "version": "0.2.0",
+      "sourceCommit": "fd27fc4f8b37ad50a3f82f97fc2d46871fff3b23",
+      "archiveSHA256": "24420ab36186248cd61db9da03e6a10ad43ebeee8ebd653d029db4c4ce1b90e1",
+      "commands": [
+        "nest add sample_custody@0.2.0",
+        "blyxc native-run vendor/sample_custody/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/sample_custody/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nprint_seal\narchive_record\n",
+      "stdoutSHA256": "b4cc6303329e93d2c560a836d64e226f2c102b9328a36c3588a91d809660542a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "sanderling",
+      "version": "0.2.0",
+      "sourceCommit": "6fb57006b5e9c31e708196718fcc11720f424367",
+      "archiveSHA256": "452cafb4158bb1f93b09a8c1f69735e23a0a2c2ac4749bdedf95f1cea3286d26",
+      "commands": [
+        "nest add sanderling@0.2.0",
+        "blyxc native-run vendor/sanderling/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/sanderling/batch_example.blyx",
+      "stdout": "age_at_store\tstored\tnow\tlifetime\tgrace\tmandatory\n[0.0, 1.0, 13.0, 3.0]\n[0.0, 2.0, 13.0, 0.0]\n",
+      "stdoutSHA256": "57e8bfcc7d6fb0d39c6a12fd63e9a1143bde8ae8579d98b60fcb659c1864a965",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "sandpiper",
+      "version": "0.2.0",
+      "sourceCommit": "a752b0a43d4261ae7953b831634fa49113a7dfc3",
+      "archiveSHA256": "992f580bf28dddf69f852e1c3bfd9e1f4f5530d408653237403469023024e670",
+      "commands": [
+        "nest add sandpiper@0.2.0",
+        "blyxc native-run vendor/sandpiper/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/sandpiper/batch_example.blyx",
+      "stdout": "issued\tttl\tnow\tbase\tceiling\tattempt\n[0.0, 0.0, 3.0, 4.0]\n[0.0, 1.0, 0.0, 4.0]\n",
+      "stdoutSHA256": "adc48cfcb740a015dee90c3bdfe4e38dc8d461d977457f6789eba4a4459210c8",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "savepoint_batch",
+      "version": "0.2.0",
+      "sourceCommit": "6e606a8200fac1a9b41ab91872c97138a992843b",
+      "archiveSHA256": "2648e4e1b05f27aca2f37761d1e1728778ba8787ef8db2a17fa695c90923c8e8",
+      "commands": [
+        "nest add savepoint_batch@0.2.0",
+        "blyxc native-run vendor/savepoint_batch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/savepoint_batch/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nopen_transaction\ncommit_transaction\n",
+      "stdoutSHA256": "e94ee4522cbec03af294d1b1447cddcff0bee5a8895cb2d51bc10f56b95982ac",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "scene_stream",
+      "version": "0.2.0",
+      "sourceCommit": "35db8cb1d864e6e5fc7eb23d0d641434bea464ca",
+      "archiveSHA256": "71e6c1516f109b6b9d29e9db9867a80c38202f61009ec39294f1f253ad5cfdc3",
+      "commands": [
+        "nest add scene_stream@0.2.0",
+        "blyxc native-run vendor/scene_stream/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/scene_stream/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nload_scene\ndetach_previous\n",
+      "stdoutSHA256": "3c274279b00dfdf1751c517243dd1f8668f3b18be177279faf12d5256f3ca08f",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "schema_shadow",
+      "version": "0.2.0",
+      "sourceCommit": "f1ac419e11549f385df306aa3f3e157710283362",
+      "archiveSHA256": "3e4e690abd145c4b08eeb3523c222a8c9807c79e8058a8b8f83232e27f4a5873",
+      "commands": [
+        "nest add schema_shadow@0.2.0",
+        "blyxc native-run vendor/schema_shadow/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/schema_shadow/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ncreate_shadow\nrename_tables\n",
+      "stdoutSHA256": "1363db7eb408be856f93015e6c34f7f78e9ba82066964c2684cc1575f05aa5cf",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "segment_roll",
+      "version": "0.2.0",
+      "sourceCommit": "89422e71ab1f2761b27c8d068343599c98abeb85",
+      "archiveSHA256": "0e34d606386e4e5d7b74bb3ba1f208e976e2885fcb38e14b392a48357ed39c2a",
+      "commands": [
+        "nest add segment_roll@0.2.0",
+        "blyxc native-run vendor/segment_roll/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/segment_roll/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nreserve_bytes\nsync_and_close\n",
+      "stdoutSHA256": "268172638490406c100c5246774a4a8f3287da5041ab7fe6ce34cf4d3690b5cd",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "sensor_warmup",
+      "version": "0.2.0",
+      "sourceCommit": "10dea5d977bb933c71abbec720f64f5f44c15483",
+      "archiveSHA256": "28028af581283f486c9e57b102c5e70ef5960dc392ef9b0b42fdc8f1facfc103",
+      "commands": [
+        "nest add sensor_warmup@0.2.0",
+        "blyxc native-run vendor/sensor_warmup/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/sensor_warmup/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\ndiscard_initial\nstore_sample\n",
+      "stdoutSHA256": "2342b89eaa54b5686eb018c1987c3012a34eb2e95f2bd362beedd51930289c8b",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "sheet_recalc",
+      "version": "0.2.0",
+      "sourceCommit": "5837e62e11607b6b842ff3125e9ea25f2a541335",
+      "archiveSHA256": "cb29351c17b1b748bf1b152b5f20f3319b1fe3ea7fb07365b1eca77f689c26a3",
+      "commands": [
+        "nest add sheet_recalc@0.2.0",
+        "blyxc native-run vendor/sheet_recalc/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/sheet_recalc/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nmark_dirty\npublish_values\n",
+      "stdoutSHA256": "a1900cb7d9a14724473607d00ee288b08fb44276e94c923c0d55f1d9748e2d32",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "shrike",
+      "version": "0.2.0",
+      "sourceCommit": "ecbb12a0febef383676da480ba8d9fb0facc8a1a",
+      "archiveSHA256": "b0b4166941ab78f74404246e185ca887ab1de58d0f0c7e295553d711840858f1",
+      "commands": [
+        "nest add shrike@0.2.0",
+        "blyxc native-run vendor/shrike/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/shrike/batch_example.blyx",
+      "stdout": "left\tright\toffset\tprevious\n[0.0, 2.0]\n[0.0, 8.0]\n",
+      "stdoutSHA256": "c6bf3594290714cf1d4a7fe8c02e85993c26d7d05bfd2b3425ac62bcbd084b51",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "silence_gate",
+      "version": "0.2.0",
+      "sourceCommit": "6cfce467e62645b6f196ed35d67a4bbe1b3910c7",
+      "archiveSHA256": "10b2ff51eb6b014ef80b4f0c99c0b999db49a8a4d530c105f66e7e7fe18bada6",
+      "commands": [
+        "nest add silence_gate@0.2.0",
+        "blyxc native-run vendor/silence_gate/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/silence_gate/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_open_level\nclose_gate\n",
+      "stdoutSHA256": "48ca7ddd1310a814a3085f130aa8cb3cec409088fa13a89e8100bd6004aa8bd5",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "siskin",
+      "version": "0.2.0",
+      "sourceCommit": "4bfb2e5a7eeca32686bfee2b3871b49e99174664",
+      "archiveSHA256": "6ded949e950ceb6ebe29a331ce809fee40ab65f37f1d36d3d70c188b46fafdf7",
+      "commands": [
+        "nest add siskin@0.2.0",
+        "blyxc native-run vendor/siskin/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/siskin/batch_example.blyx",
+      "stdout": "opening\tflows\treserve\n[0.0, 25.0, -5.0, 0.0, 2.0, 15.0]\n[0.0, 10.0, 10.0, -1.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "c5396a1775e2735ff68501ad5466b99b8bba5dd9f155316b9abe3e44a62e8630",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "skimmer",
+      "version": "0.2.0",
+      "sourceCommit": "6a53e5536a2f9f0f92895853a08d021a8021b098",
+      "archiveSHA256": "99f592ee2787b1734800a668be991cd1fe0e098fabbc05df453e046e555c5a31",
+      "commands": [
+        "nest add skimmer@0.2.0",
+        "blyxc native-run vendor/skimmer/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/skimmer/batch_example.blyx",
+      "stdout": "counts\texpected_even\ttolerance\n[0.0, 1.0, 0.5, 0.5, 1.0]\n[0.0, 0.0, 0.5, 0.5, 0.0]\n",
+      "stdoutSHA256": "54c865a035c0eaedb738a90bfe2bbc6a1be59bda321d489478a8d3abd542c1e7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "snapshot_fence",
+      "version": "0.2.0",
+      "sourceCommit": "5d7e2bb57b1fb7d19006ca18e7d7759e702f79bf",
+      "archiveSHA256": "b20a94089eb654b61f4dd7ae9e446a73190f9dc030c319d0b5bd4bd8a3be94fc",
+      "commands": [
+        "nest add snapshot_fence@0.2.0",
+        "blyxc native-run vendor/snapshot_fence/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/snapshot_fence/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrecord_fence\nresume_tail\n",
+      "stdoutSHA256": "b2945d2a538daed3969673372ffb3f885103428dcc8c6c9ebb58b2ba8e4a0d9d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "split_tender",
+      "version": "0.2.0",
+      "sourceCommit": "e3389ba91af7a09c79c2bbca11a4bddb362f5378",
+      "archiveSHA256": "edc0b69c65290abc4cb4ae5705ba04213ad6451ce8dff44baedd7c6e2096347a",
+      "commands": [
+        "nest add split_tender@0.2.0",
+        "blyxc native-run vendor/split_tender/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/split_tender/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_payment\nclose_invoice\n",
+      "stdoutSHA256": "b54b8773dbfc91254ecc0600cc8864ad75041aad03e58264519c9b2fe1d5bef4",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "spoonbill",
+      "version": "0.2.0",
+      "sourceCommit": "7adfa41f9268bb8d76c29e708b62ac4e6a22b7f5",
+      "archiveSHA256": "784c408883854638b26780055bb5b9a4241a6c38ef904820fce0645f3e9b96b5",
+      "commands": [
+        "nest add spoonbill@0.2.0",
+        "blyxc native-run vendor/spoonbill/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/spoonbill/batch_example.blyx",
+      "stdout": "starts\tends\tnumerator\tdenominator\tallow_overlap\n[0.0, 0.0, 1.0, 1.0, 2.0]\n[0.0, 1.0, 1.0, 1.0, 2.0]\n",
+      "stdoutSHA256": "5c3b06078c3d24b8890d5e1b439a7b4cc4956137ce2818f083955a9f3f01c0c9",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "sprite_sheet",
+      "version": "0.2.0",
+      "sourceCommit": "e2d2e8277bd05cbb96963bfcc63d8402a77b853a",
+      "archiveSHA256": "17d2db09db666213e7d69707f7fef86092e8342127c597bbd237739ede4c39cc",
+      "commands": [
+        "nest add sprite_sheet@0.2.0",
+        "blyxc native-run vendor/sprite_sheet/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/sprite_sheet/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nreserve_cells\nwrite_texture\n",
+      "stdoutSHA256": "22866670df9ac3da00dd8b4b0d978ccf80f5ba0c51c882fdb3a679c8208fd74c",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "starling",
+      "version": "0.2.0",
+      "sourceCommit": "2a38bc7035d686f6ee77b196822ccc6310a0ac13",
+      "archiveSHA256": "899c89c6efc44a0906fd3d7b3578e84790889ce18d8afa7c8b30df18f8d04a6b",
+      "commands": [
+        "nest add starling@0.2.0",
+        "blyxc native-run vendor/starling/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/starling/batch_example.blyx",
+      "stdout": "starts\tends\tcapacity\n[0.0, 7.0, 2.0, 2.0, 1.0]\n[0.0, 4.0, 1.0, 1.0, 0.0]\n",
+      "stdoutSHA256": "55dfbc6f01fcf8c6571e6fc8c959d50df909d4d0c315c84650178ec6aa240948",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "stream_watermark",
+      "version": "0.2.0",
+      "sourceCommit": "a6f88277eb5e992f5f7a16a90536e0f2dd367c3d",
+      "archiveSHA256": "7d2240f2b791103087a61b4506b2f19d4a4b23d2f4bfa8eac076d24a1e1af853",
+      "commands": [
+        "nest add stream_watermark@0.2.0",
+        "blyxc native-run vendor/stream_watermark/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/stream_watermark/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nseed_watermark\nflush_windows\n",
+      "stdoutSHA256": "072b8441e88db8396300100ec5655f1d4a16493d6dfa5ba11b496835771569f7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "subscription_grace",
+      "version": "0.2.0",
+      "sourceCommit": "319d39d4a2d0bc40c81c327201b15590e1ba6897",
+      "archiveSHA256": "b5ac3de2e08883cf762849460b9bce734486300926d12cf79150b3735915e920",
+      "commands": [
+        "nest add subscription_grace@0.2.0",
+        "blyxc native-run vendor/subscription_grace/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/subscription_grace/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nopen_term\nrestore_service\n",
+      "stdoutSHA256": "b19314c780d4a58584f8aba7daf1da4aa01f2b3cb747eaa5be23b152fe6afb33",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "subtitle_clock",
+      "version": "0.2.0",
+      "sourceCommit": "77297f7627b08dc01b3a086f76d719d2efd79291",
+      "archiveSHA256": "41292f79da5f1db779321fb884757bf4b5e9181064ba45973f67db0c67c1295f",
+      "commands": [
+        "nest add subtitle_clock@0.2.0",
+        "blyxc native-run vendor/subtitle_clock/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/subtitle_clock/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nwrite_start\nseal_track\n",
+      "stdoutSHA256": "f634c80c01d76b58bc015f81b3112d24924a2fac12b0ec0a26ac5c38067344d8",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "survey_closure",
+      "version": "0.2.0",
+      "sourceCommit": "0296bf66c615e3cf52a774e9250ed4e06c18e974",
+      "archiveSHA256": "7dadb55a3ecdd08e6b137294874c2c1602f7d8d5e291e5ec5f920a9295ff77f0",
+      "commands": [
+        "nest add survey_closure@0.2.0",
+        "blyxc native-run vendor/survey_closure/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/survey_closure/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_tolerance\narchive_survey\n",
+      "stdoutSHA256": "3e576621c04c82100aec8e18af40e4ec0a25c15c4ee9d0af8137328da6fb14c0",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "survey_transect",
+      "version": "0.2.0",
+      "sourceCommit": "85093a74dc639fb546bfda020320459789297184",
+      "archiveSHA256": "2901ac07bbf4775f63325a4969485b46301c781ce28e81b899f34f7fe519be58",
+      "commands": [
+        "nest add survey_transect@0.2.0",
+        "blyxc native-run vendor/survey_transect/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/survey_transect/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_first_station\nseal_survey\n",
+      "stdoutSHA256": "3d0247033629279f9e9291816a03cef2b5fe9a9bad0107b6fdf6acf7504046d2",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "swallow",
+      "version": "0.2.0",
+      "sourceCommit": "5f724c4ad194c4a5392981cedcbdad4d0c347b1b",
+      "archiveSHA256": "f91d1d218b74df8034b0c6b891d17210f9964418887eeaf24de1c0061bf9eebf",
+      "commands": [
+        "nest add swallow@0.2.0",
+        "blyxc native-run vendor/swallow/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/swallow/batch_example.blyx",
+      "stdout": "lengths\tpayload\toffset\tchecksum\n[0.0, 1.0, 12976260.0, 1.0, 0.0]\n[0.0, 0.0, 65537.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "facb379d72a6b87f7d54c90191aaad04f46bb59fc15d1cab2e0d9372c37bcf70",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "swiftlet",
+      "version": "0.2.0",
+      "sourceCommit": "77504339e58e232c6779911a97aa2711137eaef4",
+      "archiveSHA256": "644a026588735489793c551c5c6ccef20969c39fad19c4b72dc1cb6157418a2f",
+      "commands": [
+        "nest add swiftlet@0.2.0",
+        "blyxc native-run vendor/swiftlet/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/swiftlet/batch_example.blyx",
+      "stdout": "found\tmask\tmethod\n[0.0, 200.0]\n[0.0, 404.0]\n",
+      "stdoutSHA256": "f01cf8600ee54011ec9a51aee4e47fe2dcb38df2e3e4166ec49e947622802f32",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "take_punch",
+      "version": "0.2.0",
+      "sourceCommit": "35a4d760bca2bd50930500b96c3173d5c443b32b",
+      "archiveSHA256": "d852d22aa15f506436e9fe5af35010dd3965daf40946eae6cb7f049d55ba2e28",
+      "commands": [
+        "nest add take_punch@0.2.0",
+        "blyxc native-run vendor/take_punch/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/take_punch/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nremember_marker\ncatalog_take\n",
+      "stdoutSHA256": "43acf938c8736138c16cc22d4a9e8d82b95c9d6303157f6803aabb4ddc37036a",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "tanager",
+      "version": "0.2.0",
+      "sourceCommit": "40baed195a7093e5f22db807d6f38a4865af3222",
+      "archiveSHA256": "5b3a34b868274344bae0fba3276154b25bdd14a59c592bc84fbce5f5ab7aeb38",
+      "commands": [
+        "nest add tanager@0.2.0",
+        "blyxc native-run vendor/tanager/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/tanager/batch_example.blyx",
+      "stdout": "starts\tends\tnode\n[0.0, 3.0, 1.0, 1.0, 1.0, 0.0]\n[0.0, 1.0, 1.0, 0.0, 0.0, 1.0]\n",
+      "stdoutSHA256": "92fa77b94a405132a39980535b029bbf6abe24d77c3bc2e6adce9dd44328d800",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "tank_replenish",
+      "version": "0.2.0",
+      "sourceCommit": "7135e186592597ab681a154cf7a22ea6b1821066",
+      "archiveSHA256": "86fd567787c86462f149b9518034235c9d1deb8dc5dfb7cf5b41c47fd724c654",
+      "commands": [
+        "nest add tank_replenish@0.2.0",
+        "blyxc native-run vendor/tank_replenish/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/tank_replenish/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nset_low_mark\nclose_refill\n",
+      "stdoutSHA256": "628cf20ac253f2fc87c280168a22e1591d2602e47b1fe01c54b13f4ad33a39bc",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "tile_pyramid",
+      "version": "0.2.0",
+      "sourceCommit": "6e80b40638494f8c1ee4a4a9513f470f779747a1",
+      "archiveSHA256": "1f1cb9856a3821699cdb693c3e6989f728f85c13477eb3b4e6285f1da7795a7a",
+      "commands": [
+        "nest add tile_pyramid@0.2.0",
+        "blyxc native-run vendor/tile_pyramid/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/tile_pyramid/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrender_level\nexpose_tiles\n",
+      "stdoutSHA256": "1fbd577b45711390309c182220cd79284e4023c6e615a66716c8214941d0a3bb",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "towhee",
+      "version": "0.2.0",
+      "sourceCommit": "40ca3faef6141fe4059202178d1118d675236590",
+      "archiveSHA256": "1c0c3dc633d31e20ba4a72a68c1c2feb115daff3720066b6948b20f8de543921",
+      "commands": [
+        "nest add towhee@0.2.0",
+        "blyxc native-run vendor/towhee/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/towhee/batch_example.blyx",
+      "stdout": "indent\twidths\tstep\tlimit\n[0.0, 0.0, 1.0, 1.0, 1.0]\n[0.0, 1.0, 0.0, 0.0, -1.0]\n",
+      "stdoutSHA256": "a1343b0516aef994d583506dd45d9031c59f26d29ede29fb7f55edeb1a516167",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "translation_memory",
+      "version": "0.2.0",
+      "sourceCommit": "25baf5ae83c9b5ca978945536222826bb05b973d",
+      "archiveSHA256": "4b83c75feb0136a3f952540e714515ee0b1015fd40cdbfe722d27c947c872f06",
+      "commands": [
+        "nest add translation_memory@0.2.0",
+        "blyxc native-run vendor/translation_memory/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/translation_memory/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nfind_match\nstore_translation\n",
+      "stdoutSHA256": "b4eb2adeafb45f5a5f3d0fe5e26756a32196621694a3810b57d5634b87507c46",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "turnstone",
+      "version": "0.2.0",
+      "sourceCommit": "1c6242cd84c4ac5fe79ad87cdfd27fe3b380bc29",
+      "archiveSHA256": "56766b5a5aa548c78b59b5a1425e555916f4368906c412ae193b89f4000dd245",
+      "commands": [
+        "nest add turnstone@0.2.0",
+        "blyxc native-run vendor/turnstone/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/turnstone/batch_example.blyx",
+      "stdout": "size\twidth\tcheckpoints\n[0.0, 8.0, 2.0, 1.0, 1.0]\n[0.0, 10.0, 0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "f7a2be8b5b0566b5438c848203c0c40e5ebd45f67c24f48fac1557d437eebc3d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "undo_cursor",
+      "version": "0.2.0",
+      "sourceCommit": "03a5a8abca6e61de6125a362038f3d987d84c3aa",
+      "archiveSHA256": "24c283b21b9faa81b596463d9ea77b7ecdc335e545e9706fb4242a5a783976f4",
+      "commands": [
+        "nest add undo_cursor@0.2.0",
+        "blyxc native-run vendor/undo_cursor/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/undo_cursor/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nload_history\nclose_clean\n",
+      "stdoutSHA256": "93761452c86f18c3543f5dc602b1f8a02082aa91109122b5c8d5eced6e33f7d7",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "video_keycut",
+      "version": "0.2.0",
+      "sourceCommit": "7236bbd298db77accbcfe2c80e62554a9c4db422",
+      "archiveSHA256": "af410f2dafd2013e8e51ff69fa00a103254cfbf185f83bc193c489805c45b466",
+      "commands": [
+        "nest add video_keycut@0.2.0",
+        "blyxc native-run vendor/video_keycut/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/video_keycut/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_keyframe\nindex_clip\n",
+      "stdoutSHA256": "988098c52aa46a7dc9cc374085953ec862ed6b48902e897f00d4a6bcdc9074a5",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "warbler",
+      "version": "0.2.0",
+      "sourceCommit": "d892e8d9d061edaa8c3fd7b58e1a916d41116941",
+      "archiveSHA256": "817d683afd5890b7db9f1d8f7136b836136a4c2bbf61aadb50c8cb5de8df3d16",
+      "commands": [
+        "nest add warbler@0.2.0",
+        "blyxc native-run vendor/warbler/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/warbler/batch_example.blyx",
+      "stdout": "samples\tceiling\tallowed\n[0.0, 1.0, 0.5, 2.0, 1.0]\n[0.0, 1.0, 0.5, 1.0, 0.0]\n",
+      "stdoutSHA256": "4bd57fdd2f433fca3ec0d01e959a52bfaea295a96a32fa8eb1396905a72981ef",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "waxwing",
+      "version": "0.2.0",
+      "sourceCommit": "b1849cb0be408974fa8f28e12b1c00b64e28ee09",
+      "archiveSHA256": "e9df31d1f128643b00ad2d99f11ecd067b875682e9f64921011818fb788dc46e",
+      "commands": [
+        "nest add waxwing@0.2.0",
+        "blyxc native-run vendor/waxwing/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/waxwing/batch_example.blyx",
+      "stdout": "depths\tunits\tvisits\tmax_depth\tbudget\n[0.0, 0.0, 2.0, 17.0, 1.0]\n[0.0, 1.0, 2.0, 8.0, 1.0]\n",
+      "stdoutSHA256": "256213f091154512bbfe34582a28ae7ef876ae51c69bc70fa248df2fbda4048d",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "weaver",
+      "version": "0.2.0",
+      "sourceCommit": "4014d8326366cc4b5fe3a3f258f7c05cc15b481a",
+      "archiveSHA256": "35f7aee9501e15a427050bcc6267ba70744f4a0e311b43c8c3101adb8bc45551",
+      "commands": [
+        "nest add weaver@0.2.0",
+        "blyxc native-run vendor/weaver/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/weaver/batch_example.blyx",
+      "stdout": "width\tinset\tgap\tcols\trow_height\tindex\n[0.0, 0.0, 0.0, 4.0, 4.0]\n[0.0, 10.0, 0.0, 3.0, 4.0]\n",
+      "stdoutSHA256": "5245999347389fb98b92a3c360621771536cc5025b81d175cbb20ef1c7873440",
+      "idempotentAddVerified": true,
+      "passed": true
+    },
+    {
+      "slug": "wren",
+      "version": "0.2.0",
+      "sourceCommit": "33f6ff347f1e4596dce7680ce9802b7c65498404",
+      "archiveSHA256": "24cfc4677fa2b57fa4e8a435b690055958316c2d4cc11ca258cd002a2297872f",
+      "commands": [
+        "nest add wren@0.2.0",
+        "blyxc native-run vendor/wren/batch_example.blyx"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/wren/batch_example.blyx",
+      "stdout": "actual\texpected\tabsolute\trelative\n[0.0, 1.0]\n[0.0, 0.0]\n",
+      "stdoutSHA256": "97fb53389d76caffcc15808c165ef95f45a7cd8b3d96ccc77b8060e0d23812d5",
+      "idempotentAddVerified": true,
+      "passed": true
+    }
+  ]
+}

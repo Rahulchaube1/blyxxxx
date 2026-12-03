@@ -11,6 +11,13 @@ export default function Articles() {
             <p>Experiments from the people building Blyx, with the code and data behind each result.</p>
         </header>
         <article className={styles.feature}>
+            <div><p className={styles.byline}><time dateTime="2026-12-03">3 December 2026</time> · Blyx Direct 0.4.0</p>
+                <h2><a href="/articles/matching-status">When should a Blyx program retry?</a></h2>
+                <p>Compile a retry policy, compare the cost of looking up 384 fields, and run new batch examples in Workbench, Flightdeck and BlyxTorch.</p>
+                <a href="/articles/matching-status">Read the release study →</a>
+            </div><img src="/articles/matching-status/build-times.png" alt="Compiler timings on Windows and Linux for four programs" />
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}><time dateTime="2026-12-02">2 December 2026</time> · Blyx Direct 0.3.0</p>
                 <h2><a href="/articles/packed-readings">Reading a sensor word with Blyx</a></h2>
                 <p>Decode three fields from two bytes. Follow the same program through a native build, inspect six compiler timings and check a framework after installing it from Nest.</p>

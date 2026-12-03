@@ -55,7 +55,7 @@ export default function PackageCatalog({ items, category }: { items: DirectoryEn
                                             <a href={nestRegistry + "/files/" + p.slug + "/" + p.version + ".zip"}>Download project {p.version}</a>
                                             {p.category === "library" && <a href={"/workbench/downloads/blyx-" + p.slug.replaceAll("_", "-") + "-" + p.downloadVersion + ".vsix"} download>Editor VSIX {p.downloadVersion}</a>}
                                         </>}
-                                        {p.workbench ? <a href={p.repository}>GitHub repository</a> : p.flightdeck ? <a href={"https://nest.blyx-lang.space/packages/" + p.slug + ".html"}>Install from Nest</a> : <a href={playLink(p.example)}>Run example</a>}
+                                        {p.flightdeck ? <a href={nestRegistry + "/packages/" + p.slug + ".html"}>Install from Nest</a> : p.example ? <a href={playLink(p.example)}>Run example</a> : <a href={p.repository}>GitHub repository</a>}
                                         {p.category === "framework" && <a href={"/frameworks/editors#" + p.slug}>Install in editor</a>}
                                         {p.category === "framework" && !p.workbench && !p.flightdeck && <a href={guideLink(p.guide)}>Handbook</a>}
                                     </div>

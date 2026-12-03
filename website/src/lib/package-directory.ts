@@ -1,6 +1,8 @@
 import flightdeck from "./flightdeck.json";
 import workbench from "./workbench.json";
 import catalog from "./packages.json";
+import registryLibraries from "./registry-libraries.json";
+import { nestRegistry } from "./site";
 import type { PackageCategory } from "./package-categories";
 import { flightdeckPackageId, flightdeckRelease, frameworkReleases } from "./framework-release";
 
@@ -32,7 +34,13 @@ export function packageDirectory(category?: PackageCategory) {
         flightdeck: false, workbench: true, guide: "", example: "",
         search: [p.slug, p.title, p.kind, p.group, p.description, p.bird ?? "", "workbench"].join(" ").toLowerCase(),
     }));
-    if (category === "library") return [...packages, ...additions];
+    const libraries = category === "framework" ? [] : registryLibraries.map(p => ({
+        ...p, kind: "Library", category: "library", group: "Nest libraries", logo: nestRegistry + "/blyx.png",
+        documentation: nestRegistry + "/packages/" + p.slug + ".html",
+        flightdeck:false, workbench:false, guide:"", example:"", downloadVersion:"",
+        search:[p.slug, p.title, p.description].join(" ").toLowerCase(),
+    }));
+    if (category === "library") return [...packages, ...additions, ...libraries];
     const workflows = flightdeck.map((tool) => ({
         slug: flightdeckPackageId(tool.slug),
         title: tool.slug, category: "framework", kind: "Flightdeck workflow",
@@ -42,7 +50,7 @@ export function packageDirectory(category?: PackageCategory) {
         flightdeck: true, workbench: false, repository: "", downloadVersion: "", guide: "", example: "",
         search: [tool.slug, "fd_" + tool.slug.replaceAll("-", "_"), tool.description, tool.group, ...tool.inputs, ...tool.outputs, "Flightdeck GPU Vulkan CPU"].join(" ").toLowerCase(),
     }));
-    return [...packages, ...workflows, ...additions];
+    return [...packages, ...workflows, ...additions, ...libraries];
 }
 
 export type DirectoryEntry = ReturnType<typeof packageDirectory>[number];

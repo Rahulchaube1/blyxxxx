@@ -135,6 +135,7 @@ export default async function Home() {
                 </section>
                 <section className="prose block">
                     <h2>Engineering articles</h2>
+                    <p><a href="/articles/matching-status">Write a retry policy with Blyx Direct 0.4.0 and compare build times</a></p>
                     <p><a href="/articles/packed-readings">Read a packed sensor word with Blyx Direct 0.3.0</a></p>
                     <p><a href="/articles/direct-compiler-02">Blyx Direct 0.2.0 compiles its next generation</a></p>
                     <p><a href="/articles/vector-distance">Finding the nearest center in one pass</a></p>

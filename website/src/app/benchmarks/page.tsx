@@ -19,6 +19,11 @@ export default function Benchmarks() {
                     Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
                 </p>
             </header>
+            <section className="prose" id="direct-040">
+                <h2>Compiling a function with 384 local fields</h2>
+                <p>Across nine timed builds, Direct 0.4.0 took a median of 286.815 ms on Windows and 83.246 ms on Linux under WSL2. Direct 0.3.0 took 435.483 and 256.397 ms respectively. Both compilers produced identical executables on each platform. The 768-rule Windows control took 5.1% longer with 0.4.0.</p>
+                <a href="/articles/matching-status#timings">Compare all four workloads, download the samples and reproduce the builds →</a>
+            </section>
             <section className="prose block">
                 <h2>Native compiler build times</h2>
                 <p>Compare Blyx Direct 0.1.0 and 0.2.0 on the same three source files. Each sample starts a fresh compiler process and writes a new executable. <a href="/articles/direct-compiler-02">Measurements, output sizes and reproduction commands →</a></p>

@@ -1,6 +1,6 @@
 # The Blyx handbook
 
-Blyx Direct 0.3.0 · Numerical toolchain binaries 0.2.3
+Blyx Direct 0.4.0 · Numerical toolchain binaries 0.2.3
 
 Use the native Blyx Direct compiler on Windows x64 or Linux x64. Run blyxc check FILE, then blyxc build FILE -o NEW_EXECUTABLE. You can list multiple source files. The compiler builds from Blyx alone. The separate numerical CLI and browser interpreter support additional language features. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).
 
@@ -29,6 +29,12 @@ Replace World inside the quoted greeting with your name. Leave the quotes, paren
 #### Let the computer calculate
 
 Add println!(6 * 7); on a new line inside the braces. Blyx evaluates the multiplication before printing 42. Put double quotes around 6 * 7 and you will see the characters instead. The difference between a value and text describing a value will recur throughout the course.
+
+#### Share a program you edited
+
+Open an example on the playground, change its source and choose Share program. The URL carries up to 12 KiB of source in its fragment. A recipient can inspect the code and press Run program to execute it in the browser. Anyone you give the link to can read its contents.
+
+[Try the retry-budget example](https://www.blyx-lang.space/play?example=retry-budget)
 
 #### Worked program
 
@@ -1570,7 +1576,7 @@ Keep the JSON report from each run. Exit code 0 means the monitor finished witho
 With Blyx 0.2.3, Rust and a host linker installed, clone the tagged release next to your entry file. The training and monitoring packages include their pinned Blyx dependencies. Save the imported program as main.blyx and run blyxc native-run main.blyx. The package catalog has the exact import, function reference, runnable example and source for every package.
 
 ```
-git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-linearfit.git vendor/linearfit
+git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-linearfit.git vendor/linearfit
 
 # First line of main.blyx
 use vendor::linearfit::linearfit;
@@ -2111,12 +2117,12 @@ A method error and a missing route mean different things to an HTTP client. If t
 Pass PATCH and /books/42?preview=yes to the dispatcher. It selects /books/:id and extracts 42. Try the same method on /books/new, an explicitly read-only resource. The CGI example also serves a health check through an existing web server. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-swiftlet.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swiftlet.git
 cd blyx-swiftlet
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-swiftlet/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-swiftlet/releases/tag/v0.1.0)
+[Full project source](https://github.com/Rahulchaube1/blyx-swiftlet/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-swiftlet/releases/tag/v0.2.0)
 
 #### Use the API
 
@@ -2233,12 +2239,12 @@ A keyword ranker and an embedding ranker return scores on different scales. Reci
 A literal-word search and a paraphrase search return different article IDs. The example prints the first three fused results. Article 21 wins because both rankers put it near the top. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-shrike.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-shrike.git
 cd blyx-shrike
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-shrike/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-shrike/releases/tag/v0.1.0)
+[Full project source](https://github.com/Rahulchaube1/blyx-shrike/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-shrike/releases/tag/v0.2.0)
 
 #### Use the API
 
@@ -2377,12 +2383,12 @@ A colored chart alone can hide values from people navigating with assistive tech
 Group eight first-reply waits at 5, 10 and 20 minutes. The resulting HTML page opens offline and exposes intervals, counts and shares as a table. Every observation contributes to one row. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bunting.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bunting.git
 cd blyx-bunting
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-bunting/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-bunting/releases/tag/v0.1.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/report.html)
+[Full project source](https://github.com/Rahulchaube1/blyx-bunting/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-bunting/releases/tag/v0.2.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/report.html)
 
 #### Use the API
 
@@ -2542,12 +2548,12 @@ A test that only prints an error can leave a build green. TAP defines a machine-
 The suite checks a decimal invoice total and a whole-box count, then records an offline printer as a skip. Change the expected box count to see the process exit with status 1. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-wren.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-wren.git
 cd blyx-wren
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-wren/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-wren/releases/tag/v0.1.0)
+[Full project source](https://github.com/Rahulchaube1/blyx-wren/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-wren/releases/tag/v0.2.0)
 
 #### Use the API
 
@@ -2679,12 +2685,12 @@ A grid can draw a tile in one place and dispatch a click to its neighbor if pain
 The example draws five file tiles in three columns. The final row has two items. Use the same geometry for touch or mouse hit testing when embedding the layout in a UI host. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-weaver.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-weaver.git
 cd blyx-weaver
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-weaver/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-weaver/releases/tag/v0.1.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/chooser.svg)
+[Full project source](https://github.com/Rahulchaube1/blyx-weaver/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-weaver/releases/tag/v0.2.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/chooser.svg)
 
 #### Use the API
 
@@ -2820,12 +2826,12 @@ Splitting each line on commas changes both field contents and record counts when
 The importer preserves a literal quote in the first note and an embedded newline in the second. Give it a UTF-8 CSV file to check its width before reading the note column. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-dipper.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dipper.git
 cd blyx-dipper
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-dipper/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-dipper/releases/tag/v0.1.0)
+[Full project source](https://github.com/Rahulchaube1/blyx-dipper/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-dipper/releases/tag/v0.2.0)
 
 #### Use the API
 
@@ -2960,12 +2966,12 @@ Rendering at a changing frame rate can change simulation speed. A long pause can
 Feed the same five frame times into a fixed-step ball simulation. One 100 ms stall exceeds the catch-up limit. The replay reports positions and the number of milliseconds discarded. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-kestrel.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-kestrel.git
 cd blyx-kestrel
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-kestrel/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-kestrel/releases/tag/v0.1.0)
+[Full project source](https://github.com/Rahulchaube1/blyx-kestrel/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-kestrel/releases/tag/v0.2.0)
 
 #### Use the API
 
@@ -3093,12 +3099,12 @@ A replayed packet can make an idle sensor appear healthy if every arrival resets
 Replay sequence and local receipt-time pairs. The bundled trace contains a duplicate, a two-ID gap and one out-of-order delivery. You can feed your own two-column headerless trace into the same program. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-heron.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-heron.git
 cd blyx-heron
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-heron/blob/v0.1.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-heron/releases/tag/v0.1.0)
+[Full project source](https://github.com/Rahulchaube1/blyx-heron/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-heron/releases/tag/v0.2.0)
 
 #### Use the API
 
@@ -3222,12 +3228,12 @@ A scheduled revision can reach its start time while a second approval is still m
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-oriole.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-oriole.git
 cd blyx-oriole
 blyxc native-run project.blyx -- 12 10 20 "4,4,8" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-oriole/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-oriole/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -3469,12 +3475,12 @@ Reservations can exhaust a shelf before a reorder calculation runs. Lot-size rou
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-avocet.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-avocet.git
 cd blyx-avocet
 blyxc native-run project.blyx -- 10 "3,4" 8 4
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-avocet/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-avocet/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -3751,12 +3757,12 @@ Partial payments and overpayments must remain distinguishable when an invoice is
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-ibis.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-ibis.git
 cd blyx-ibis
 blyxc native-run project.blyx -- "2,1" "125,50" "200,125"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-ibis/blob/v0.1.1/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-ibis/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -4034,12 +4040,12 @@ A batch script can erase an earlier error when the last child exits successfully
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pipit.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pipit.git
 cd blyx-pipit
 blyxc native-run project.blyx -- "0,3,0" 8 2 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-pipit/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-pipit/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -4290,12 +4296,12 @@ After a terminal becomes wider, the old scroll offset can leave an otherwise val
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-nuthatch.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nuthatch.git
 cd blyx-nuthatch
 blyxc native-run project.blyx -- "4,4,4,4" 6 99 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-nuthatch/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-nuthatch/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -4573,12 +4579,12 @@ A resumed batch can skip the final partial chunk when it treats a repeated ackno
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-turnstone.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-turnstone.git
 cd blyx-turnstone
 blyxc native-run project.blyx -- 10 4 "0,0,1"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-turnstone/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-turnstone/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -4821,12 +4827,12 @@ An out-of-frame detection can change IoU even when the visible pixels agree. Cli
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-osprey.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-osprey.git
 cd blyx-osprey
 blyxc native-run project.blyx -- "-2,0,2,2" "0,0,4,2" 4 4 0.5
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-osprey/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-osprey/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -5094,12 +5100,12 @@ Identical peak readings can represent a single transient or a sustained overload
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-warbler.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-warbler.git
 cd blyx-warbler
 blyxc native-run project.blyx -- "1,-1,0,0" 1 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-warbler/blob/v0.1.1/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-warbler/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -5335,12 +5341,12 @@ A brief pause inside an utterance can split a segment. Accept a caller-selected 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-linnet.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-linnet.git
 cd blyx-linnet
 blyxc native-run project.blyx -- "0,3,0,3,0,0,3" 1 1 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-linnet/blob/v0.1.1/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-linnet/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -5608,12 +5614,12 @@ Truncating a negative coordinate toward zero puts a survey point in the wrong ti
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-curlew.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-curlew.git
 cd blyx-curlew
 blyxc native-run project.blyx -- "-1,4" "1,3" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-curlew/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-curlew/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -5883,12 +5889,12 @@ Two surveys can have the same species count and very different abundance pattern
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-egret.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-egret.git
 cd blyx-egret
 blyxc native-run project.blyx -- "2,0,2"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-egret/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-egret/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -6132,12 +6138,12 @@ Duplicated edge rows and loops change degree in a multigraph. Surface those coun
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-tanager.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-tanager.git
 cd blyx-tanager
 blyxc native-run project.blyx -- "1,1,2" "2,2,2" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-tanager/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-tanager/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -6422,12 +6428,12 @@ A recovered account can finish near its starting value while hiding a long under
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-merganser.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-merganser.git
 cd blyx-merganser
 blyxc native-run project.blyx -- "100,80,75,100" 0.25 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-merganser/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-merganser/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -6704,12 +6710,12 @@ Netting buys against sells can hide turnover in an allocation comparison. Keep g
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pintail.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pintail.git
 cd blyx-pintail
 blyxc native-run project.blyx -- "0.75,0.25" "0.5,0.5" 0.125
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-pintail/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-pintail/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -6998,12 +7004,12 @@ A positive closing balance can conceal a mid-period reserve breach. Replay the s
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-siskin.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-siskin.git
 cd blyx-siskin
 blyxc native-run project.blyx -- 20 "-15,-10,30" 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-siskin/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-siskin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -7288,12 +7294,12 @@ Redelivery before a worker's lease expires can duplicate work. Make retry time d
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-sandpiper.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sandpiper.git
 cd blyx-sandpiper
 blyxc native-run project.blyx -- 10 8 19 2 16 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-sandpiper/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-sandpiper/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -7518,12 +7524,12 @@ Charging a delayed request immediately can remove capacity from unrelated work. 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-petrel.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-petrel.git
 cd blyx-petrel
 blyxc native-run project.blyx -- 2 10 2 1 8 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-petrel/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-petrel/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -7770,12 +7776,12 @@ Committing the largest acknowledged offset can skip a message that is still in f
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-fulmar.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fulmar.git
 cd blyx-fulmar
 blyxc native-run project.blyx -- "4,6,5,6" "4,6" 4
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-fulmar/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-fulmar/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -8071,12 +8077,12 @@ A flat query can cost more than a deep one when list fields fan out. Evaluate ex
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-waxwing.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-waxwing.git
 cd blyx-waxwing
 blyxc native-run project.blyx -- "1,2,2" "1,3,2" "1,4,2" 3 15
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-waxwing/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-waxwing/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -8400,12 +8406,12 @@ Resetting a timeout at each hop lets a retry outlive its caller. Subtract alread
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-martin.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-martin.git
 cd blyx-martin
 blyxc native-run project.blyx -- 100 "20,30" 10 35 14 1 1 3
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-martin/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-martin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -8687,12 +8693,12 @@ An inclusive last byte becomes a read length with a plus one. Handle suffixes, e
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-kinglet.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-kinglet.git
 cd blyx-kinglet
 blyxc native-run project.blyx -- 100 1 90 200
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-kinglet/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-kinglet/blob/v0.3.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -8946,12 +8952,12 @@ Sorting an export by timestamp can conceal a clock rollback. Audit receipt order
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-barnowl.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-barnowl.git
 cd blyx-barnowl
 blyxc native-run project.blyx -- "40,42,42" "10,14,12"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-barnowl/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-barnowl/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -9233,12 +9239,12 @@ A still-valid token can represent an old or insufficiently verified session. App
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-harrier.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-harrier.git
 cd blyx-harrier
 blyxc native-run project.blyx -- 100 90 110 0 2 2 92 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-harrier/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-harrier/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -9475,12 +9481,12 @@ A brief burst or stale long-window average can trigger a noisy alert on its own.
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-plover.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-plover.git
 cd blyx-plover
 blyxc native-run project.blyx -- 2 10 10 100 0.05 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-plover/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-plover/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -9697,12 +9703,12 @@ A change in the mix of observed groups can move the pooled rate. Recalculate rat
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-jacana.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-jacana.git
 cd blyx-jacana
 blyxc native-run project.blyx -- "0,6" "2,6" "1,1"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-jacana/blob/v0.1.1/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-jacana/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -10002,12 +10008,12 @@ A point estimate alone hides the difference between two observations and two tho
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-redstart.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-redstart.git
 cd blyx-redstart
 blyxc native-run project.blyx -- 1 1 1 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-redstart/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-redstart/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -10208,12 +10214,12 @@ Shot frequencies can differ from circuit predictions. Keep amplitudes through th
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-quail.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-quail.git
 cd blyx-quail
 blyxc native-run project.blyx -- "1,0" "1,2" 2 6
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-quail/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-quail/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -10471,12 +10477,12 @@ Balanced single-bit frequencies can mask different joint outcomes. Inspect parit
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-skimmer.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-skimmer.git
 cd blyx-skimmer
 blyxc native-run project.blyx -- "4,0,0,4" 1 0.1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-skimmer/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-skimmer/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -10716,12 +10722,12 @@ An arithmetic average ignores the spacing between measurements. Integrate on the
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-magpie.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-magpie.git
 cd blyx-magpie
 blyxc native-run project.blyx -- "0,1,4" "2,2,2" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-magpie/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-magpie/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -10954,12 +10960,12 @@ A constant series collapses a chart axis; raw decimal steps make labels hard to 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-flamingo.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-flamingo.git
 cd blyx-flamingo
 blyxc native-run project.blyx -- "3,11" 1 4
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-flamingo/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-flamingo/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -11250,12 +11256,12 @@ A version number can match even when a previous migration changed. Check the app
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bittern.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bittern.git
 cd blyx-bittern
 blyxc native-run project.blyx -- "1,2,5" "1,2" "10,20" "10,20" 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-bittern/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-bittern/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -11551,12 +11557,12 @@ Offset pagination on changing data can repeat records. Validate the ordered key 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-grebe.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-grebe.git
 cd blyx-grebe
 blyxc native-run project.blyx -- "10,20,30,40" 15 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-grebe/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-grebe/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -11846,12 +11852,12 @@ A child reference can look valid while the parent key is duplicated. Check uniqu
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-dunlin.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dunlin.git
 cd blyx-dunlin
 blyxc native-run project.blyx -- "1,1,3" "1,2,2"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-dunlin/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-dunlin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -12118,12 +12124,12 @@ Starting freshness at zero on every cache hop can keep stale content alive. Carr
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-sanderling.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sanderling.git
 cd blyx-sanderling
 blyxc native-run project.blyx -- 8 100 105 10 6 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-sanderling/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-sanderling/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -12336,12 +12342,12 @@ Absolute one-way delay depends on clock alignment. Changes in transit can still 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-cormorant.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-cormorant.git
 cd blyx-cormorant
 blyxc native-run project.blyx -- "0,16" "100,148" 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-cormorant/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-cormorant/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -12619,12 +12625,12 @@ Rejecting unknown fields and enforcing required fields are independent policy ch
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bulbul.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bulbul.git
 cd blyx-bulbul
 blyxc native-run project.blyx -- "1,9" "1,2" "1,2" 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-bulbul/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-bulbul/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -12931,12 +12937,12 @@ Treating zero as an absent setting silently restores older values. Carry a prese
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-fantail.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fantail.git
 cd blyx-fantail
 blyxc native-run project.blyx -- "2,15,0" "1,1,0" 5 0 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-fantail/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-fantail/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -13209,12 +13215,12 @@ A valid byte offset can point into the wrong serialized record if lengths have d
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-swallow.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swallow.git
 cd blyx-swallow
 blyxc native-run project.blyx -- "1,1" "65,66" 1 12976260
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-swallow/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-swallow/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -13515,12 +13521,12 @@ A report can fit in aggregate yet overflow when a paragraph must stay together. 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-lapwing.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-lapwing.git
 cd blyx-lapwing
 blyxc native-run project.blyx -- "4,6,3" 120 10 10 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-lapwing/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-lapwing/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -13805,12 +13811,12 @@ Encoded file size gives a poor estimate of decoded thumbnail memory. Account for
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-hoopoe.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-hoopoe.git
 cd blyx-hoopoe
 blyxc native-run project.blyx -- 400 200 100 100 3 4 14000
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-hoopoe/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-hoopoe/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -14102,12 +14108,12 @@ Two cues touching at one endpoint are consecutive; two cues occupying the same f
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-spoonbill.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-spoonbill.git
 cd blyx-spoonbill
 blyxc native-run project.blyx -- "0,20" "30,60" 1 30 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-spoonbill/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-spoonbill/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -14365,12 +14371,12 @@ A burst of low-severity messages can consume all available slots. Quantify how m
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-raven.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-raven.git
 cd blyx-raven
 blyxc native-run project.blyx -- "9,17,9,21,21" 17 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-raven/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-raven/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -14622,12 +14628,12 @@ Month lengths and century leap rules affect both date validation and weekday cal
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-robin.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-robin.git
 cd blyx-robin
 blyxc native-run project.blyx -- 1970 1 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-robin/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-robin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -14844,12 +14850,12 @@ Summing all booking durations double-counts overlap. Measure occupied time separ
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-starling.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-starling.git
 cd blyx-starling
 blyxc native-run project.blyx -- "0,2,4" "4,5,7" 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-starling/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-starling/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -15138,12 +15144,12 @@ One wall time can occur twice during a fall-back transition and disappear entire
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-blackbird.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-blackbird.git
 cd blyx-blackbird
 blyxc native-run project.blyx -- 11000 10000 3600 0 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-blackbird/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-blackbird/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -15382,12 +15388,12 @@ A line can have acceptable length but invalid indentation. Preserve both counts 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-towhee.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-towhee.git
 cd blyx-towhee
 blyxc native-run project.blyx -- "0,4,12" "60,88,70" 4 80
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-towhee/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-towhee/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -15681,12 +15687,12 @@ String sorting places 1.10 before 1.2. Check numeric ordering and the consumer's
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-bowerbird.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bowerbird.git
 cd blyx-bowerbird
 blyxc native-run project.blyx -- "1,2,9" "1,10,0" "1,0,0" "2,0,0"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-bowerbird/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-bowerbird/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -15968,12 +15974,12 @@ Adding workers cannot shorten a serial dependency chain. Compare total work with
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-albatross.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-albatross.git
 cd blyx-albatross
 blyxc native-run project.blyx -- "-1,0,0,2" "1,3,2,5" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-albatross/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-albatross/blob/v0.3.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -16345,12 +16351,12 @@ A duplicate row should not look like a newly added key. Compare distinct sets an
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-chaffinch.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-chaffinch.git
 cd blyx-chaffinch
 blyxc native-run project.blyx -- "1,1,2,4" "2,2,3,4"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-chaffinch/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-chaffinch/blob/v0.3.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -16652,12 +16658,12 @@ Merging requests saves seeks but can read unused gap bytes. Report each cost exp
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pelican.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pelican.git
 cd blyx-pelican
 blyxc native-run project.blyx -- "0,5,20" "4,3,2" 1 8
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-pelican/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-pelican/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -16989,12 +16995,12 @@ Histogram counts identify the bucket containing a percentile, not its exact loca
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-nightingale.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nightingale.git
 cd blyx-nightingale
 blyxc native-run project.blyx -- "2,6" "0,10,30" 0.5 20
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-nightingale/blob/v0.1.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Rahulchaube1/blyx-nightingale/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
 
 #### API and return values
 
@@ -17350,7 +17356,7 @@ Every tutorial with an editor can run in the browser. A local installation lets 
 
 #### Install the compiler written in Blyx
 
-On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.3.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.
+On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.4.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.
 
 [Download Blyx Direct](https://www.blyx-lang.space/download#direct) · [Build a two-file program](https://doc.blyx-lang.space/guide/native-builds) · [Blyx Direct packages on Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html)
 
@@ -17410,7 +17416,7 @@ Move a program from the browser into a project, check the file and run it from a
 
 #### Start a native Direct project
 
-The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.3.0 download.
+The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.4.0 download.
 
 ```
 ./blyxc check main.blyx labels.blyx
@@ -17457,11 +17463,22 @@ Clone a tagged Blyx library beside your entry file and import its public functio
 Run Nest in your project directory to install the exact version. The second command runs the installed framework’s own Blyx checks with the numerical CLI. A successful run prints “linearfit: installation checks passed” and exits with status zero. Use the same command in a continuous integration job.
 
 ```
-nest add linearfit@0.2.2
+nest add linearfit@0.3.0
 blyxc native-run vendor/linearfit/verify_install.blyx
 ```
 
 [LinearFit source and checksum](https://nest.blyx-lang.space/packages/linearfit.html) · [Framework editor versions](https://www.blyx-lang.space/frameworks/editors)
+
+#### Run a framework’s batch example
+
+Each current framework on Nest includes a batch example and a file with the expected output. Install a pinned version in an empty directory, run its example with the numerical CLI and compare the output. BlyxTorch reports weighted binary cross-entropy and the derivative for a common shift to both logits.
+
+```
+nest add blyxtorch@0.6.0
+blyxc native-run vendor/blyxtorch/batch_example.blyx
+```
+
+[BlyxTorch batch example source and output](https://nest.blyx-lang.space/packages/blyxtorch.html#batch)
 
 #### Practice
 
@@ -17481,7 +17498,7 @@ Run an unsaved editor buffer, read a parser diagnostic and move the same program
 
 #### Use the self-hosted native compiler
 
-Install the Blyx Direct 0.3.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.
+Install the Blyx Direct 0.4.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.
 
 [Download the native editor](https://www.blyx-lang.space/vscode)
 
@@ -17503,9 +17520,15 @@ For an offline installation, download blyx-language-1.2.3.vsix from the editor r
 
 #### Check a saved file with Direct
 
-Install Blyx Language 1.4.2 and the Blyx Direct 0.3.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
+Install Blyx Language 1.5.0 and the Blyx Direct 0.4.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
 
 [Language and native editor downloads](https://www.blyx-lang.space/vscode)
+
+#### Run an installed framework example
+
+Install the numerical Blyx CLI, Blyx Language 1.5.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example. Pick the package and example. The command runs a temporary copy and compares its output line by line with the expected text from the extension.
+
+[Browse individually downloadable framework editors](https://www.blyx-lang.space/frameworks/editors)
 
 #### Practice
 
@@ -17603,11 +17626,11 @@ false
 
 ### [Build a native executable](https://doc.blyx-lang.space/guide/native-builds)
 
-Build a multi-file program, read bit fields and reproduce Blyx Direct 0.3.0 on Windows x64 or Linux x64.
+Build a multi-file program, match response codes, read bit fields and reproduce Blyx Direct 0.4.0 on Windows x64 or Linux x64.
 
 #### Start with the native Blyx compiler
 
-Download the Direct 0.3.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\blyxc.exe --version.
+Download the Direct 0.4.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\blyxc.exe --version.
 
 ```
 ./blyxc --version
@@ -17662,11 +17685,11 @@ The archive includes compiler.blyx. These Linux commands build two generations a
 cmp blyxc generation2 && cmp generation2 generation3
 ```
 
-[Language coverage and Windows build commands](https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.3.0/compiler/blyxc/bootstrap) · [Release article and compiler benchmarks](https://www.blyx-lang.space/articles/packed-readings) · [Evidence from an offline Linux rebuild with only a Blyx seed and source](https://www.blyx-lang.space/articles/packed-readings/empty-root.json)
+[Language coverage and Windows build commands](https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.4.0/compiler/blyxc/bootstrap) · [Release article and compiler benchmarks](https://www.blyx-lang.space/articles/matching-status) · [Evidence from an offline Linux rebuild with only a Blyx seed and source](https://www.blyx-lang.space/articles/matching-status/empty-root.json)
 
 #### Choose a toolchain for numerical code
 
-The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.3.0 supports integers, booleans, strings and explicitly named source files.
+The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.4.0 supports integers, booleans, strings and explicitly named source files.
 
 #### Build with the 0.2.3 toolchain
 
@@ -17705,6 +17728,18 @@ Native builds resolve local use paths and built-in host modules. The native runn
 ```
 blyxc native-run src/main.blyx
 ```
+
+#### Build a retry policy with match
+
+Direct evaluates the status once. Return a string for each pattern and use a final wildcard for unknown status codes. Compile the status-policy.blyx file from the release archive, then run the new executable. With the four supplied calls it prints accept, retry, investigate and retry budget exhausted on separate lines.
+
+```
+./blyxc check examples/status-policy.blyx
+./blyxc build examples/status-policy.blyx -o retry-policy
+./retry-policy
+```
+
+[Build the retry example and reproduce the timings](https://www.blyx-lang.space/articles/matching-status)
 
 #### Practice
 
@@ -17798,6 +17833,32 @@ fn main() {
 ```
 
 [Build the full sensor example](https://www.blyx-lang.space/articles/packed-readings)
+
+#### Match a typed value in Direct
+
+Blyx Direct 0.4.0 accepts a signed integer, boolean or UTF-8 string subject. It evaluates the subject once and takes the first matching arm. A boolean match can list both true and false. Supply a wildcard for the remaining integer or string values. Results must have the same type. Match expressions can be nested.
+
+```
+fn response(status: i64, retries: i64) -> str {
+    match status {
+        200 => "accept",
+        429 => match retries > 0 {
+            true => "retry",
+            false => "retry budget exhausted",
+        },
+        _ => "investigate",
+    }
+}
+
+fn main() {
+    println!(response(200, 2));
+    println!(response(429, 2));
+    println!(response(500, 2));
+    println!(response(429, 0));
+}
+```
+
+[Build the retry example and reproduce the timings](https://www.blyx-lang.space/articles/matching-status)
 
 #### Worked program
 

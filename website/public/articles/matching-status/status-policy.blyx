@@ -1,0 +1,17 @@
+fn response(status: i64, retries: i64) -> str {
+    match status {
+        200 => "accept",
+        429 => match retries > 0 {
+            true => "retry",
+            false => "retry budget exhausted",
+        },
+        _ => "investigate",
+    }
+}
+
+fn main() {
+    println!(response(200, 2));
+    println!(response(429, 2));
+    println!(response(500, 2));
+    println!(response(429, 0));
+}

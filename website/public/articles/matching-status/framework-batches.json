@@ -1,0 +1,3235 @@
+{
+  "frameworks": 215,
+  "verifiedOn": [
+    "Windows x64",
+    "Linux x64"
+  ],
+  "method": "Run the installed batch example with the numerical Blyx CLI, compare stdout with the packaged reference, and verify the downloaded Nest archive and source commit.",
+  "packages": [
+    {
+      "slug": "accessible_images",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "accessible_images",
+      "github": "https://github.com/Rahulchaube1/blyx-accessible-images/tree/29747c0d7147dfb87b9915468c7ab98c0ae4565a/vendor/accessible_images",
+      "nest": "https://nest.blyx-lang.space/files/accessible_images/0.2.0.zip",
+      "archiveSha256": "4d96fd4c37f89c42dd8862e92b386961423658b050df17ef4f473342b88d8d53",
+      "commit": "29747c0d7147dfb87b9915468c7ab98c0ae4565a",
+      "batch": {
+        "source": "vendor/accessible_images/batch_example.blyx",
+        "expected": "vendor/accessible_images/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "fc676f2f84271a233b4d087cda50cbe6e4b3b33d4fc9d84455994e6fd1e8fac8"
+    },
+    {
+      "slug": "albatross",
+      "version": "0.3.0",
+      "family": "standalone",
+      "module": "albatross",
+      "github": "https://github.com/Rahulchaube1/blyx-albatross/tree/92726d18a1afef21129c68ca671784e81eec51be",
+      "nest": "https://nest.blyx-lang.space/files/albatross/0.3.0.zip",
+      "archiveSha256": "501a7135d8ef2174f287ee1040d9c93ad88033daaf7e266c78a7ab60b3cc4e16",
+      "commit": "92726d18a1afef21129c68ca671784e81eec51be",
+      "batch": {
+        "source": "vendor/albatross/batch_example.blyx",
+        "expected": "vendor/albatross/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "875df1349fc50bc41f47bf7c9d6a7dab8b2b0ee3d02e2fb6838d46a3a6dd0fbe"
+    },
+    {
+      "slug": "alias_cutover",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "alias_cutover",
+      "github": "https://github.com/Rahulchaube1/blyx-alias-cutover/tree/9adc36fa61ca6da4826a9a9c0c12e9937d4a83cc/vendor/alias_cutover",
+      "nest": "https://nest.blyx-lang.space/files/alias_cutover/0.2.0.zip",
+      "archiveSha256": "a4223fb990279caa0508293bd19c5e2445fbec2dac36b5cde20173cd6c7179c1",
+      "commit": "9adc36fa61ca6da4826a9a9c0c12e9937d4a83cc",
+      "batch": {
+        "source": "vendor/alias_cutover/batch_example.blyx",
+        "expected": "vendor/alias_cutover/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "1cde6b81e3de4354e554dbe9de8753f5954ceec236adb3f5a57d3fe1b5c53b1c"
+    },
+    {
+      "slug": "animation_scrub",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "animation_scrub",
+      "github": "https://github.com/Rahulchaube1/blyx-animation-scrub/tree/0ee1b1e950fdf364fff0e296216df8cdb1e9b90a/vendor/animation_scrub",
+      "nest": "https://nest.blyx-lang.space/files/animation_scrub/0.2.0.zip",
+      "archiveSha256": "a34ff6a29dcca141379969893d09f6026bc004425c2b3b328f7addd62472d233",
+      "commit": "0ee1b1e950fdf364fff0e296216df8cdb1e9b90a",
+      "batch": {
+        "source": "vendor/animation_scrub/batch_example.blyx",
+        "expected": "vendor/animation_scrub/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "7c46a7dc727c02035d366aedfd06a26398c8e0c4d8259758ddbcfc9219e72917"
+    },
+    {
+      "slug": "annotation_budget",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "annotation_budget",
+      "github": "https://github.com/Rahulchaube1/blyx-annotation-budget/tree/686f1d18c3a0379ae62b83b95195f84557f85db8/vendor/annotation_budget",
+      "nest": "https://nest.blyx-lang.space/files/annotation_budget/0.2.0.zip",
+      "archiveSha256": "73266dfde469781734ef7b993569f7e855e751d49573bf31474acc88cd1d9fca",
+      "commit": "686f1d18c3a0379ae62b83b95195f84557f85db8",
+      "batch": {
+        "source": "vendor/annotation_budget/batch_example.blyx",
+        "expected": "vendor/annotation_budget/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4662291cc1998398cc1ce51a61ea122df1596257248e39627329de5bff885a02"
+    },
+    {
+      "slug": "archive_verify",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "archive_verify",
+      "github": "https://github.com/Rahulchaube1/blyx-archive-verify/tree/9773f563b9485ce414131782adc7d7280081ceef/vendor/archive_verify",
+      "nest": "https://nest.blyx-lang.space/files/archive_verify/0.2.0.zip",
+      "archiveSha256": "ea088c24a9b9dee0af5d01420eb4561f6ba95eb346b81e51e78fe4b7c005945c",
+      "commit": "9773f563b9485ce414131782adc7d7280081ceef",
+      "batch": {
+        "source": "vendor/archive_verify/batch_example.blyx",
+        "expected": "vendor/archive_verify/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "a2d3fd5ee7e3d706a9204fbfd328f7642f807e8fb89f056726964e694a3f86d0"
+    },
+    {
+      "slug": "artifact_promote",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "artifact_promote",
+      "github": "https://github.com/Rahulchaube1/blyx-artifact-promote/tree/976ca94432936700fbee94c5143cb951d6573c1a/vendor/artifact_promote",
+      "nest": "https://nest.blyx-lang.space/files/artifact_promote/0.2.0.zip",
+      "archiveSha256": "4d770c8485a364b5b6bd26dcd45e951bbe32e72ecfeecfe04bab71ff6689d2e8",
+      "commit": "976ca94432936700fbee94c5143cb951d6573c1a",
+      "batch": {
+        "source": "vendor/artifact_promote/batch_example.blyx",
+        "expected": "vendor/artifact_promote/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "8a08e9951d0b8e07aafbc2e9fc6004960beae56fbf87354cdbbdaf6ed72a7158"
+    },
+    {
+      "slug": "auction_close",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "auction_close",
+      "github": "https://github.com/Rahulchaube1/blyx-auction-close/tree/a8845424b2df50d9933f61c5f0d4cae358d8d52a/vendor/auction_close",
+      "nest": "https://nest.blyx-lang.space/files/auction_close/0.2.0.zip",
+      "archiveSha256": "a93053622fd0b1d5faf539dfc5c2841f278fc0fc2402a5a2d24dd758c68d70f9",
+      "commit": "a8845424b2df50d9933f61c5f0d4cae358d8d52a",
+      "batch": {
+        "source": "vendor/auction_close/batch_example.blyx",
+        "expected": "vendor/auction_close/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "dba98f1090ad6432c58e9b1def51aa6504b6f15e465ceb20980200ff96306504"
+    },
+    {
+      "slug": "audio_preroll",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "audio_preroll",
+      "github": "https://github.com/Rahulchaube1/blyx-audio-preroll/tree/aa4f741710be03c433c7736edc299662e93aa855/vendor/audio_preroll",
+      "nest": "https://nest.blyx-lang.space/files/audio_preroll/0.2.0.zip",
+      "archiveSha256": "e0b2b24b4a9cc0e01ef9b8d4a4e0f20562e3cb2498396bfb529d6c5c00b98148",
+      "commit": "aa4f741710be03c433c7736edc299662e93aa855",
+      "batch": {
+        "source": "vendor/audio_preroll/batch_example.blyx",
+        "expected": "vendor/audio_preroll/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b0f774b87e5d0f2fbf63420d8ed8522f177d8eee800b985158d57eac88e07a8d"
+    },
+    {
+      "slug": "avocet",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "avocet",
+      "github": "https://github.com/Rahulchaube1/blyx-avocet/tree/a8b19d6fcf258fbbafb01b48f7f03d62dbbefbf2",
+      "nest": "https://nest.blyx-lang.space/files/avocet/0.2.0.zip",
+      "archiveSha256": "daa1afcce9689871e747a065938d00f49cf7c21ed98bc08f35d67842ec57bf35",
+      "commit": "a8b19d6fcf258fbbafb01b48f7f03d62dbbefbf2",
+      "batch": {
+        "source": "vendor/avocet/batch_example.blyx",
+        "expected": "vendor/avocet/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "800d9fbbb32b1955ba9de8d9ee18ff9ed6ebfc7470577237ef3edbcfd2dcb0db"
+    },
+    {
+      "slug": "backorder_fill",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "backorder_fill",
+      "github": "https://github.com/Rahulchaube1/blyx-backorder-fill/tree/07be0f9e7c048623392e8aceaf95e20339906591/vendor/backorder_fill",
+      "nest": "https://nest.blyx-lang.space/files/backorder_fill/0.2.0.zip",
+      "archiveSha256": "df34381338ede3b6767f8f2c2d88180de301afd8537e6105e61405b8701491b7",
+      "commit": "07be0f9e7c048623392e8aceaf95e20339906591",
+      "batch": {
+        "source": "vendor/backorder_fill/batch_example.blyx",
+        "expected": "vendor/backorder_fill/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b0e24f1d8d53b1b074b937464bed57e9724adbe9a9562ac4246738ef1e40f03f"
+    },
+    {
+      "slug": "backtest",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "backtest",
+      "github": "https://github.com/Rahulchaube1/blyx-backtest/tree/76ec2f6031f8c2dc5ffda8e1f154b820d9af2a1f",
+      "nest": "https://nest.blyx-lang.space/files/backtest/0.2.0.zip",
+      "archiveSha256": "8644584f9a151e69abd0c5d11af9f7b4f002af5849a25d3c74cdc602308355fb",
+      "commit": "76ec2f6031f8c2dc5ffda8e1f154b820d9af2a1f",
+      "batch": {
+        "source": "vendor/backtest/batch_example.blyx",
+        "expected": "vendor/backtest/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "075aaf1a42a4cb070b5b59a3c20f99af2288fbc9f33eeb11c2f2cd88306e18ad"
+    },
+    {
+      "slug": "backup_chain",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "backup_chain",
+      "github": "https://github.com/Rahulchaube1/blyx-backup-chain/tree/034bc54de767c9a6d87b35451c8e8b16fcddde48/vendor/backup_chain",
+      "nest": "https://nest.blyx-lang.space/files/backup_chain/0.2.0.zip",
+      "archiveSha256": "a1c392710b4c1ccd518a1b3558da462392124ee3590cbe59d885815d4d073393",
+      "commit": "034bc54de767c9a6d87b35451c8e8b16fcddde48",
+      "batch": {
+        "source": "vendor/backup_chain/batch_example.blyx",
+        "expected": "vendor/backup_chain/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "dcdb07d7e3c8ce97c86777d18aa45088eb4c5f2ef8680ead30d37368696ebc87"
+    },
+    {
+      "slug": "barnowl",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "barnowl",
+      "github": "https://github.com/Rahulchaube1/blyx-barnowl/tree/284520989e1164966f68b12f517a7454d7f2cfb4",
+      "nest": "https://nest.blyx-lang.space/files/barnowl/0.2.0.zip",
+      "archiveSha256": "71f219844e4dd93360be6a098670a861acebe2b1cc3538dbfc3d058805fc9cd5",
+      "commit": "284520989e1164966f68b12f517a7454d7f2cfb4",
+      "batch": {
+        "source": "vendor/barnowl/batch_example.blyx",
+        "expected": "vendor/barnowl/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f23d165c37877ca868f0cce1f93894a4544176dc5cc500b7d44485fe31fccb6b"
+    },
+    {
+      "slug": "bittern",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "bittern",
+      "github": "https://github.com/Rahulchaube1/blyx-bittern/tree/2bb8439b52f03c758c7cfd87894fca24aabe9e12",
+      "nest": "https://nest.blyx-lang.space/files/bittern/0.2.0.zip",
+      "archiveSha256": "705e223227f841089f6a8d3d332476930ef56162e71e124873c858c0d4ad3b81",
+      "commit": "2bb8439b52f03c758c7cfd87894fca24aabe9e12",
+      "batch": {
+        "source": "vendor/bittern/batch_example.blyx",
+        "expected": "vendor/bittern/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "dba06a91f641558d010e20775a94e3e8f9886b49bc101dd021f99236241e5a58"
+    },
+    {
+      "slug": "blackbird",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "blackbird",
+      "github": "https://github.com/Rahulchaube1/blyx-blackbird/tree/85b1c2688b11ffc6265ffabd2af34bf33db9a115",
+      "nest": "https://nest.blyx-lang.space/files/blackbird/0.2.0.zip",
+      "archiveSha256": "ec6a661e07a7bb5628947eca1a494486ad6ae997314675ea45c2b6dec08082e0",
+      "commit": "85b1c2688b11ffc6265ffabd2af34bf33db9a115",
+      "batch": {
+        "source": "vendor/blackbird/batch_example.blyx",
+        "expected": "vendor/blackbird/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4ee8a59ff311772ebbd2adedfdb965843badce136fc2ea54915371a5a524a15a"
+    },
+    {
+      "slug": "blyxtorch",
+      "version": "0.6.0",
+      "family": "standalone",
+      "module": "blyxtorch",
+      "github": "https://github.com/Rahulchaube1/blyxtorch/tree/5cb6bb3a17f51c94459f6c67e6d874611086d2a9/editor/starter/vendor/blyxtorch",
+      "nest": "https://nest.blyx-lang.space/files/blyxtorch/0.6.0.zip",
+      "archiveSha256": "7687d7019a550e12a9932e098f43c3ea51be65bc21e7e5b6b5f5cbfc5df07d22",
+      "commit": "5cb6bb3a17f51c94459f6c67e6d874611086d2a9",
+      "batch": {
+        "source": "vendor/blyxtorch/batch_example.blyx",
+        "expected": "vendor/blyxtorch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "23c46eeb75b62c1ef79dc41b7433cdb66e1197f96dd33874bb9773bb84ee1316"
+    },
+    {
+      "slug": "bowerbird",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "bowerbird",
+      "github": "https://github.com/Rahulchaube1/blyx-bowerbird/tree/760934c5238777a4295888fbf47f75a60f574d22",
+      "nest": "https://nest.blyx-lang.space/files/bowerbird/0.2.0.zip",
+      "archiveSha256": "4b17ca7966825d21500a0a21727679ee8b21f8dff99c98ee56dfe85042b2288c",
+      "commit": "760934c5238777a4295888fbf47f75a60f574d22",
+      "batch": {
+        "source": "vendor/bowerbird/batch_example.blyx",
+        "expected": "vendor/bowerbird/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "a2486b2d581050f46baa3199c5426fdfa08d5b35e05a309b89059c4449db91d2"
+    },
+    {
+      "slug": "breaker_probe",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "breaker_probe",
+      "github": "https://github.com/Rahulchaube1/blyx-breaker-probe/tree/1512020e9f4d2c46e7482b63938442aca47f56b5/vendor/breaker_probe",
+      "nest": "https://nest.blyx-lang.space/files/breaker_probe/0.2.0.zip",
+      "archiveSha256": "59d254fbbebfd699317466686566768c7c9ec64385a953ed69788eff4518415b",
+      "commit": "1512020e9f4d2c46e7482b63938442aca47f56b5",
+      "batch": {
+        "source": "vendor/breaker_probe/batch_example.blyx",
+        "expected": "vendor/breaker_probe/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4025b476147f67151498e43cc24faeffe1a3d9b905bd84b42d15f0a5d47d47bb"
+    },
+    {
+      "slug": "bulbul",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "bulbul",
+      "github": "https://github.com/Rahulchaube1/blyx-bulbul/tree/776d9be16147ee67e4216ae576eed8ba66452f82",
+      "nest": "https://nest.blyx-lang.space/files/bulbul/0.2.0.zip",
+      "archiveSha256": "674b59fbca01f222c2ade3b3aa58788034de0ee481345c6b4fd81fad41d2c98d",
+      "commit": "776d9be16147ee67e4216ae576eed8ba66452f82",
+      "batch": {
+        "source": "vendor/bulbul/batch_example.blyx",
+        "expected": "vendor/bulbul/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "93216a9877c848eac67b431ec8cdf224fdc26de9e3bc375f7507b3a2ef345438"
+    },
+    {
+      "slug": "bunting",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "bunting",
+      "github": "https://github.com/Rahulchaube1/blyx-bunting/tree/496db880a95ce896fc1391efce378ce7e8fa89b3",
+      "nest": "https://nest.blyx-lang.space/files/bunting/0.2.0.zip",
+      "archiveSha256": "ff64f7cc5cf4ed7a026e8d557265b2ea9696143b0479bc0035b27d88b43faa56",
+      "commit": "496db880a95ce896fc1391efce378ce7e8fa89b3",
+      "batch": {
+        "source": "vendor/bunting/batch_example.blyx",
+        "expected": "vendor/bunting/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "2f8534a70bae835955c3ec34d02c59635815f2473a5a2846491760c153da6f0a"
+    },
+    {
+      "slug": "canary_traffic",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "canary_traffic",
+      "github": "https://github.com/Rahulchaube1/blyx-canary-traffic/tree/765f08492537eed4cee12637c0f5055bf9a6613c/vendor/canary_traffic",
+      "nest": "https://nest.blyx-lang.space/files/canary_traffic/0.2.0.zip",
+      "archiveSha256": "71e846c5b613593a7f2f93710130b5da260b0ed829989d6f073a41fe6e72ecca",
+      "commit": "765f08492537eed4cee12637c0f5055bf9a6613c",
+      "batch": {
+        "source": "vendor/canary_traffic/batch_example.blyx",
+        "expected": "vendor/canary_traffic/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "d9ebd6c2879b4f3b3fffaa5d93862481f0a07e06675d3b8ebdd303b8454f34b8"
+    },
+    {
+      "slug": "caption_review",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "caption_review",
+      "github": "https://github.com/Rahulchaube1/blyx-caption-review/tree/8e49336cf46bec3742800a91decac58aaca52d5b/vendor/caption_review",
+      "nest": "https://nest.blyx-lang.space/files/caption_review/0.2.0.zip",
+      "archiveSha256": "3021327f486cbedc2d4ddda28fe308ff406608769c2af3be0ec0b94e9b610310",
+      "commit": "8e49336cf46bec3742800a91decac58aaca52d5b",
+      "batch": {
+        "source": "vendor/caption_review/batch_example.blyx",
+        "expected": "vendor/caption_review/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b6eeb5de858cd497015ac6e91080b1175401413ba4b62d584fa3f7b743a08174"
+    },
+    {
+      "slug": "cart_reserve",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "cart_reserve",
+      "github": "https://github.com/Rahulchaube1/blyx-cart-reserve/tree/205373904380d777d2cd6481d74be8aed8cfe058/vendor/cart_reserve",
+      "nest": "https://nest.blyx-lang.space/files/cart_reserve/0.2.0.zip",
+      "archiveSha256": "579ea19923c3a5564057d67bfe70e1e34e2727ef307449c7515d83985b559f70",
+      "commit": "205373904380d777d2cd6481d74be8aed8cfe058",
+      "batch": {
+        "source": "vendor/cart_reserve/batch_example.blyx",
+        "expected": "vendor/cart_reserve/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "920f23ee61522be068c1f685d119350f6327f19c0c7fb57662620d83a5afa14d"
+    },
+    {
+      "slug": "chaffinch",
+      "version": "0.3.0",
+      "family": "standalone",
+      "module": "chaffinch",
+      "github": "https://github.com/Rahulchaube1/blyx-chaffinch/tree/9abfd981efba0e17e1244961101145e2a21bc2e0",
+      "nest": "https://nest.blyx-lang.space/files/chaffinch/0.3.0.zip",
+      "archiveSha256": "da9f53302ac66d76a6729f4190d9851a8f1ef297b24207b0100cde72754ab4eb",
+      "commit": "9abfd981efba0e17e1244961101145e2a21bc2e0",
+      "batch": {
+        "source": "vendor/chaffinch/batch_example.blyx",
+        "expected": "vendor/chaffinch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "0960b2605e75262763ea9c9f2f72f9a879cc9a42986a282e92d9bb191ce0b688"
+    },
+    {
+      "slug": "chapter_lock",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "chapter_lock",
+      "github": "https://github.com/Rahulchaube1/blyx-chapter-lock/tree/56e5a582068b1f5cbed82377e2d470642a7e0b63/vendor/chapter_lock",
+      "nest": "https://nest.blyx-lang.space/files/chapter_lock/0.2.0.zip",
+      "archiveSha256": "65ccd97c6886af94275a4db50a7ea80abf1f534b43c37a73c5af93e776658429",
+      "commit": "56e5a582068b1f5cbed82377e2d470642a7e0b63",
+      "batch": {
+        "source": "vendor/chapter_lock/batch_example.blyx",
+        "expected": "vendor/chapter_lock/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f6fe0b8a64b57d847282b8f13e603adcf2762a40937cd325af9598c2000e3001"
+    },
+    {
+      "slug": "charge_session",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "charge_session",
+      "github": "https://github.com/Rahulchaube1/blyx-charge-session/tree/2570c2465cb502cca54daf3a92c4a02549f369e1/vendor/charge_session",
+      "nest": "https://nest.blyx-lang.space/files/charge_session/0.2.0.zip",
+      "archiveSha256": "74fff90f8a5eb2561a5f4138588e36b558ca730b6bb2b18adfaa589ca6de98ad",
+      "commit": "2570c2465cb502cca54daf3a92c4a02549f369e1",
+      "batch": {
+        "source": "vendor/charge_session/batch_example.blyx",
+        "expected": "vendor/charge_session/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "49fded5e2ced320efb32df495b1b1bedf7c2c520c6523093bfe6ac46d9b2bdca"
+    },
+    {
+      "slug": "checkpoint_elect",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "checkpoint_elect",
+      "github": "https://github.com/Rahulchaube1/blyx-checkpoint-elect/tree/16e61c99fed06ed3368e37b5dbfd8fdacbc0c15a/vendor/checkpoint_elect",
+      "nest": "https://nest.blyx-lang.space/files/checkpoint_elect/0.2.0.zip",
+      "archiveSha256": "c3c6498a51bd86fa18820235700ae0a72cad82ed1f72d4be8cac3a293bff826b",
+      "commit": "16e61c99fed06ed3368e37b5dbfd8fdacbc0c15a",
+      "batch": {
+        "source": "vendor/checkpoint_elect/batch_example.blyx",
+        "expected": "vendor/checkpoint_elect/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "01f313f3fdaed4d8cca3880b69c41db9ee964f13c9ea7c1ca90bd8d9f1cbc12e"
+    },
+    {
+      "slug": "comment_appeals",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "comment_appeals",
+      "github": "https://github.com/Rahulchaube1/blyx-comment-appeals/tree/79de90d1fde09c8cf7dad20ac4c394a632b6b53e/vendor/comment_appeals",
+      "nest": "https://nest.blyx-lang.space/files/comment_appeals/0.2.0.zip",
+      "archiveSha256": "2e060b1fdeb006e625722c043e2484a3dcee7870a20dc57650c670324558037f",
+      "commit": "79de90d1fde09c8cf7dad20ac4c394a632b6b53e",
+      "batch": {
+        "source": "vendor/comment_appeals/batch_example.blyx",
+        "expected": "vendor/comment_appeals/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "5baac7edf2848cbe1a9568fe84a463541e1a88a117a5bc2aa9ee68e70483b52e"
+    },
+    {
+      "slug": "compaction_swap",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "compaction_swap",
+      "github": "https://github.com/Rahulchaube1/blyx-compaction-swap/tree/a0e9f5b5cf049579d70b7bf489bee66b1cb7f889/vendor/compaction_swap",
+      "nest": "https://nest.blyx-lang.space/files/compaction_swap/0.2.0.zip",
+      "archiveSha256": "b05208effa4141e2e50d626dc5f8cc98a854141f47c18207c50a6e81d5a09b15",
+      "commit": "a0e9f5b5cf049579d70b7bf489bee66b1cb7f889",
+      "batch": {
+        "source": "vendor/compaction_swap/batch_example.blyx",
+        "expected": "vendor/compaction_swap/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "44b8b5ad76eac81dc962e3b360d37bfb306aefc8e02e8fb9da2dd15eb7e7784a"
+    },
+    {
+      "slug": "conformal",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "conformal",
+      "github": "https://github.com/Rahulchaube1/blyx-conformal/tree/23d06ed3af3b4dc21424a3e1d47f589d67591796",
+      "nest": "https://nest.blyx-lang.space/files/conformal/0.2.0.zip",
+      "archiveSha256": "03015f2f85059d6212271a982bca908a4930af295700dab9e4e1e0d334083d21",
+      "commit": "23d06ed3af3b4dc21424a3e1d47f589d67591796",
+      "batch": {
+        "source": "vendor/conformal/batch_example.blyx",
+        "expected": "vendor/conformal/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "e020ef6f41eceb1452e40f69dcb4dda6f7bc45c04ed47acb6142eb2a7260c494"
+    },
+    {
+      "slug": "cormorant",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "cormorant",
+      "github": "https://github.com/Rahulchaube1/blyx-cormorant/tree/2c305af35b969a2aac8a5d8aaab8d75b6f5ce63b",
+      "nest": "https://nest.blyx-lang.space/files/cormorant/0.2.0.zip",
+      "archiveSha256": "f5a5cb7070d42c338bbc0f5a8b38a75797728fc9c2bb714fdfb8493d61727058",
+      "commit": "2c305af35b969a2aac8a5d8aaab8d75b6f5ce63b",
+      "batch": {
+        "source": "vendor/cormorant/batch_example.blyx",
+        "expected": "vendor/cormorant/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "09d9645b3083a2936da0194ecb9f0a6670bbf3029dc867d3f0b83b6ef782bec1"
+    },
+    {
+      "slug": "coupon_pool",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "coupon_pool",
+      "github": "https://github.com/Rahulchaube1/blyx-coupon-pool/tree/8474a129d71df135aa4bfe0b17feda722e9520fc/vendor/coupon_pool",
+      "nest": "https://nest.blyx-lang.space/files/coupon_pool/0.2.0.zip",
+      "archiveSha256": "a74f25b5934288cdb55bb23bce6566a071cad2d673bfedb3dab1bb31aaa2220a",
+      "commit": "8474a129d71df135aa4bfe0b17feda722e9520fc",
+      "batch": {
+        "source": "vendor/coupon_pool/batch_example.blyx",
+        "expected": "vendor/coupon_pool/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f0ea4e40aa39abe45d2f8436cac7d7df157c22b97fdd68e0093a4bd2fa398fd9"
+    },
+    {
+      "slug": "crs_handoff",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "crs_handoff",
+      "github": "https://github.com/Rahulchaube1/blyx-crs-handoff/tree/99d27a7e9d7d1b4c7c77951c498c9252ab0be11a/vendor/crs_handoff",
+      "nest": "https://nest.blyx-lang.space/files/crs_handoff/0.2.0.zip",
+      "archiveSha256": "af46bc64705b1387abbc97de874a85fbfd4bc207a78c087d7eb92d62568786fe",
+      "commit": "99d27a7e9d7d1b4c7c77951c498c9252ab0be11a",
+      "batch": {
+        "source": "vendor/crs_handoff/batch_example.blyx",
+        "expected": "vendor/crs_handoff/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f859808c8ccc8f5f56fae90b485c6b88ae7e2614d8827f1abcad11319045d23b"
+    },
+    {
+      "slug": "curlew",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "curlew",
+      "github": "https://github.com/Rahulchaube1/blyx-curlew/tree/337efebf58ee5f1a4e4287f86fff25b8b4833f48",
+      "nest": "https://nest.blyx-lang.space/files/curlew/0.2.0.zip",
+      "archiveSha256": "3e697f0b1b98d07de818f28183c43373b37c0e8803cba335ce0f9d1c34424599",
+      "commit": "337efebf58ee5f1a4e4287f86fff25b8b4833f48",
+      "batch": {
+        "source": "vendor/curlew/batch_example.blyx",
+        "expected": "vendor/curlew/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "be806da928d60abe3af48a97e2e6a1b067574e68ceab6193164f8c6a84fe8021"
+    },
+    {
+      "slug": "cycle_count",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "cycle_count",
+      "github": "https://github.com/Rahulchaube1/blyx-cycle-count/tree/921e62d942008149a9521b4920109fbd6a604a7b/vendor/cycle_count",
+      "nest": "https://nest.blyx-lang.space/files/cycle_count/0.2.0.zip",
+      "archiveSha256": "0211483b87548ed4a18dbf4c11434bab292b0cf0841c1be0fc5dd607c445cf08",
+      "commit": "921e62d942008149a9521b4920109fbd6a604a7b",
+      "batch": {
+        "source": "vendor/cycle_count/batch_example.blyx",
+        "expected": "vendor/cycle_count/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b6e810b683c338e52aaaf066e22ddd5e500157dc5d41397d1cc3d4f4663b25fd"
+    },
+    {
+      "slug": "dark_frame_stack",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "dark_frame_stack",
+      "github": "https://github.com/Rahulchaube1/blyx-dark-frame-stack/tree/b6cb8d3a7453936dff7c63ea4f0ae0e15766a10c/vendor/dark_frame_stack",
+      "nest": "https://nest.blyx-lang.space/files/dark_frame_stack/0.2.0.zip",
+      "archiveSha256": "355039aca55f4fd6c99b5693b3896c433847be3e5e016ba299c3fc29c420f47d",
+      "commit": "b6cb8d3a7453936dff7c63ea4f0ae0e15766a10c",
+      "batch": {
+        "source": "vendor/dark_frame_stack/batch_example.blyx",
+        "expected": "vendor/dark_frame_stack/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4cf51f6a4979e54500443a34f9498eb4d099ecab31e3938121a0181828258400"
+    },
+    {
+      "slug": "deadletter_replay",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "deadletter_replay",
+      "github": "https://github.com/Rahulchaube1/blyx-deadletter-replay/tree/bbd1a9f1369e2b6c095478a2da425a18920c1fc2/vendor/deadletter_replay",
+      "nest": "https://nest.blyx-lang.space/files/deadletter_replay/0.2.0.zip",
+      "archiveSha256": "33e49f01d40d9ce6328c8df1e3a4f0cd7717a59faeb8a5d146676cd228e2864d",
+      "commit": "bbd1a9f1369e2b6c095478a2da425a18920c1fc2",
+      "batch": {
+        "source": "vendor/deadletter_replay/batch_example.blyx",
+        "expected": "vendor/deadletter_replay/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "bd0aa67cc68536aa55b0d1e93a1f030d438a11d4adedc9696ce40e247d282c22"
+    },
+    {
+      "slug": "device_pairing",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "device_pairing",
+      "github": "https://github.com/Rahulchaube1/blyx-device-pairing/tree/177db31a359810ee655289734b4dada90c9e8168/vendor/device_pairing",
+      "nest": "https://nest.blyx-lang.space/files/device_pairing/0.2.0.zip",
+      "archiveSha256": "daa64ab9ff9d741890430ba5b22c8b0517294749acf7074784d27cede6349519",
+      "commit": "177db31a359810ee655289734b4dada90c9e8168",
+      "batch": {
+        "source": "vendor/device_pairing/batch_example.blyx",
+        "expected": "vendor/device_pairing/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c5d491f51a405d6fdf18300382448fe34061c5817010e2c7604dd6d0527af75e"
+    },
+    {
+      "slug": "dipper",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "dipper",
+      "github": "https://github.com/Rahulchaube1/blyx-dipper/tree/7328a749a5f4f65cf8336f8a184281de994739c4",
+      "nest": "https://nest.blyx-lang.space/files/dipper/0.2.0.zip",
+      "archiveSha256": "151cf6226d049080899ab7a39e5fe769d4b080e01ad2cd871906eb2aba0f998d",
+      "commit": "7328a749a5f4f65cf8336f8a184281de994739c4",
+      "batch": {
+        "source": "vendor/dipper/batch_example.blyx",
+        "expected": "vendor/dipper/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "01efd3d846408632026f60df4f06d10cdf1eee28e539632a2bc8ca1c8905161d"
+    },
+    {
+      "slug": "dispatch_manifest",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "dispatch_manifest",
+      "github": "https://github.com/Rahulchaube1/blyx-dispatch-manifest/tree/69993fcae5f8d34ea099ef0749af1a449251ddcf/vendor/dispatch_manifest",
+      "nest": "https://nest.blyx-lang.space/files/dispatch_manifest/0.2.0.zip",
+      "archiveSha256": "4850df701666ecd31d9be80bb202001a362219535ac9078710dc01bf47cbee52",
+      "commit": "69993fcae5f8d34ea099ef0749af1a449251ddcf",
+      "batch": {
+        "source": "vendor/dispatch_manifest/batch_example.blyx",
+        "expected": "vendor/dispatch_manifest/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "d06221c5a19a82d0e466a0d8722a7b80088c7db364a1903ce41a3f3d8870efa0"
+    },
+    {
+      "slug": "distill_cache",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "distill_cache",
+      "github": "https://github.com/Rahulchaube1/blyx-distill-cache/tree/01d3a3f269e772558e0c008c197bbfd0bda9c68d/vendor/distill_cache",
+      "nest": "https://nest.blyx-lang.space/files/distill_cache/0.2.0.zip",
+      "archiveSha256": "c38df39685f7ef8cce798e91f102ab7ba7128825c511f87e3db5995eb01d54f2",
+      "commit": "01d3a3f269e772558e0c008c197bbfd0bda9c68d",
+      "batch": {
+        "source": "vendor/distill_cache/batch_example.blyx",
+        "expected": "vendor/distill_cache/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "2bee4fd518b0577ed4cbd30c7438cade4dc119f12c28c463feac54eb57d763a8"
+    },
+    {
+      "slug": "dock_appointments",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "dock_appointments",
+      "github": "https://github.com/Rahulchaube1/blyx-dock-appointments/tree/6151ddadcd6db0fc1dd58d5df3e3f1abd4a20008/vendor/dock_appointments",
+      "nest": "https://nest.blyx-lang.space/files/dock_appointments/0.2.0.zip",
+      "archiveSha256": "05b1047118439f2253372c166854a194b098ead3ad2131c7fd07bda721a791b1",
+      "commit": "6151ddadcd6db0fc1dd58d5df3e3f1abd4a20008",
+      "batch": {
+        "source": "vendor/dock_appointments/batch_example.blyx",
+        "expected": "vendor/dock_appointments/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "2efc3dd66ca612ba86bc251afdde14495a61a58675a9d783a9db677dfd0ec512"
+    },
+    {
+      "slug": "drag_capture",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "drag_capture",
+      "github": "https://github.com/Rahulchaube1/blyx-drag-capture/tree/f0829817f6d6bb3e6ccdf471711b21b332ebfdd8/vendor/drag_capture",
+      "nest": "https://nest.blyx-lang.space/files/drag_capture/0.2.0.zip",
+      "archiveSha256": "6d0a097b0b79f8e19c24190a549d8b0845a0b0a523ce46222a4ec2290fa93a2e",
+      "commit": "f0829817f6d6bb3e6ccdf471711b21b332ebfdd8",
+      "batch": {
+        "source": "vendor/drag_capture/batch_example.blyx",
+        "expected": "vendor/drag_capture/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "d38bd6b2d6e9ea010bc77b6c6c319505718f14314feb46e45111184eb80f67c8"
+    },
+    {
+      "slug": "drain_workers",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "drain_workers",
+      "github": "https://github.com/Rahulchaube1/blyx-drain-workers/tree/834471299120d3171f13313c5e87a0990e23a6c4/vendor/drain_workers",
+      "nest": "https://nest.blyx-lang.space/files/drain_workers/0.2.0.zip",
+      "archiveSha256": "6c473fd701e7b6282cf32b5861b2c93cea7435eb0cdc4d2142e622ceaafbe52d",
+      "commit": "834471299120d3171f13313c5e87a0990e23a6c4",
+      "batch": {
+        "source": "vendor/drain_workers/batch_example.blyx",
+        "expected": "vendor/drain_workers/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "7178c48cab4e67ef4b285732509d85a95f094fd7eace0d477db38a5bf89be5e2"
+    },
+    {
+      "slug": "dunlin",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "dunlin",
+      "github": "https://github.com/Rahulchaube1/blyx-dunlin/tree/05201f5735217ae479d2d861b973bbd3bc007491",
+      "nest": "https://nest.blyx-lang.space/files/dunlin/0.2.0.zip",
+      "archiveSha256": "1a1b0d97b162dd8a31b24a20b1c99a4768c6d12ec1d5931700cc078fda84e730",
+      "commit": "05201f5735217ae479d2d861b973bbd3bc007491",
+      "batch": {
+        "source": "vendor/dunlin/batch_example.blyx",
+        "expected": "vendor/dunlin/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "ba61e37a78068f782486d2948c1ef03b89f0969e0323690ab32ea614144c84d0"
+    },
+    {
+      "slug": "early_plateau",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "early_plateau",
+      "github": "https://github.com/Rahulchaube1/blyx-early-plateau/tree/0f5d90ce7fbcdb82903bd55d7d5b6322a4f4e030/vendor/early_plateau",
+      "nest": "https://nest.blyx-lang.space/files/early_plateau/0.2.0.zip",
+      "archiveSha256": "415d364e8f05f7d3431f68be4a87838cb8d4bc7264e3eaecb32d73f566aa2c25",
+      "commit": "0f5d90ce7fbcdb82903bd55d7d5b6322a4f4e030",
+      "batch": {
+        "source": "vendor/early_plateau/batch_example.blyx",
+        "expected": "vendor/early_plateau/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "6751b03ac4fb7ea37a35810f90485c4d7ed8a20b95081a0f68aa272bea9c1e4d"
+    },
+    {
+      "slug": "edit_lease",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "edit_lease",
+      "github": "https://github.com/Rahulchaube1/blyx-edit-lease/tree/1bda51c20c5560440eb0bc649df1dbff21108079/vendor/edit_lease",
+      "nest": "https://nest.blyx-lang.space/files/edit_lease/0.2.0.zip",
+      "archiveSha256": "a1e4109c8d20ba75f5aa7709da3a5f2ec7cbc7daae94f099557cf324caecc018",
+      "commit": "1bda51c20c5560440eb0bc649df1dbff21108079",
+      "batch": {
+        "source": "vendor/edit_lease/batch_example.blyx",
+        "expected": "vendor/edit_lease/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "7d56b16481207a89b864b4f7edb1cc20cd958d41d496828de2b6e32c0ba7e378"
+    },
+    {
+      "slug": "edition_review",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "edition_review",
+      "github": "https://github.com/Rahulchaube1/blyx-edition-review/tree/9174a1d8164a1282559e951ff3256ecdea74f80e/vendor/edition_review",
+      "nest": "https://nest.blyx-lang.space/files/edition_review/0.2.0.zip",
+      "archiveSha256": "c8a734dd6ff6d9d6c7d46a8a15768df40207c3dbc53d825adc4829062df323a2",
+      "commit": "9174a1d8164a1282559e951ff3256ecdea74f80e",
+      "batch": {
+        "source": "vendor/edition_review/batch_example.blyx",
+        "expected": "vendor/edition_review/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "dafc8076311e1f77ed956c0257d00c4873084fb86bb38f45b5c23711830476b0"
+    },
+    {
+      "slug": "egret",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "egret",
+      "github": "https://github.com/Rahulchaube1/blyx-egret/tree/3e7c15d2797967b60349798ac52c723d5f52f18b",
+      "nest": "https://nest.blyx-lang.space/files/egret/0.2.0.zip",
+      "archiveSha256": "76e321fb743449e21f844004cad3390391aff3e0b932dd013089853a5dbb3d79",
+      "commit": "3e7c15d2797967b60349798ac52c723d5f52f18b",
+      "batch": {
+        "source": "vendor/egret/batch_example.blyx",
+        "expected": "vendor/egret/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "75ddcc12e2a58ce849663a18e0ace2f72b2288ed278d78c2fa2e00a6139a865b"
+    },
+    {
+      "slug": "embargo_clock",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "embargo_clock",
+      "github": "https://github.com/Rahulchaube1/blyx-embargo-clock/tree/29950e34b47b6396b130b805e514354f82675166/vendor/embargo_clock",
+      "nest": "https://nest.blyx-lang.space/files/embargo_clock/0.2.0.zip",
+      "archiveSha256": "0c9701c9cb63b4d195614c744d8baa749cc16f56cb942bf302a8dca00fb1f057",
+      "commit": "29950e34b47b6396b130b805e514354f82675166",
+      "batch": {
+        "source": "vendor/embargo_clock/batch_example.blyx",
+        "expected": "vendor/embargo_clock/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "2d34bf61bef74f60a330706ff206f44d0aae3a76f9c1ab0b629ef332dcae8a7b"
+    },
+    {
+      "slug": "embedding_reindex",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "embedding_reindex",
+      "github": "https://github.com/Rahulchaube1/blyx-embedding-reindex/tree/27f77f9abd66ee3327ea20c6d10493a4ee33209d/vendor/embedding_reindex",
+      "nest": "https://nest.blyx-lang.space/files/embedding_reindex/0.2.0.zip",
+      "archiveSha256": "409a654bf8973463cddc942fe5a41626855bb12cbae489d4bddb92f17d297896",
+      "commit": "27f77f9abd66ee3327ea20c6d10493a4ee33209d",
+      "batch": {
+        "source": "vendor/embedding_reindex/batch_example.blyx",
+        "expected": "vendor/embedding_reindex/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "56d7372f70f2fb87a9ee4478de1217f4294c35e0d00e6109938c8b9d6149e330"
+    },
+    {
+      "slug": "exchange_stock",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "exchange_stock",
+      "github": "https://github.com/Rahulchaube1/blyx-exchange-stock/tree/736519798f453bb9b483171d63e8ee741ec18961/vendor/exchange_stock",
+      "nest": "https://nest.blyx-lang.space/files/exchange_stock/0.2.0.zip",
+      "archiveSha256": "6e8ac00b642c4c5fc0f8eb141b24b61b8b6da3038d1a660de04919e44aa1388c",
+      "commit": "736519798f453bb9b483171d63e8ee741ec18961",
+      "batch": {
+        "source": "vendor/exchange_stock/batch_example.blyx",
+        "expected": "vendor/exchange_stock/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c284a5c255bd625da94df11229b182c02067632fc91e777f429501cd9e725360"
+    },
+    {
+      "slug": "fantail",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "fantail",
+      "github": "https://github.com/Rahulchaube1/blyx-fantail/tree/73c92d0529aac441fd9561581b2eb51cb4d80431",
+      "nest": "https://nest.blyx-lang.space/files/fantail/0.2.0.zip",
+      "archiveSha256": "06104ca28780111306778a045a67c6db4d902c5b0a9d8e19f0c45e1e2e60764a",
+      "commit": "73c92d0529aac441fd9561581b2eb51cb4d80431",
+      "batch": {
+        "source": "vendor/fantail/batch_example.blyx",
+        "expected": "vendor/fantail/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "51ee95ffccf3985d14df3f3328ffd6246eb016c92087f9efaa0798d9b931b70a"
+    },
+    {
+      "slug": "fd_adadelta_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "adadelta_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_adadelta_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_adadelta_step/0.2.0.zip",
+      "archiveSha256": "c5499c976895fcec7b61ac2e1bac4f130e47cb19385923e32741a284849ef526",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_adadelta_step/batch_example.blyx",
+        "expected": "vendor/fd_adadelta_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_adagrad_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "adagrad_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_adagrad_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_adagrad_step/0.2.0.zip",
+      "archiveSha256": "db4ff146bb98341c48fcd0ee6c3620ec7514ae5caa76f7e375979d6e1baebd61",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_adagrad_step/batch_example.blyx",
+        "expected": "vendor/fd_adagrad_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_adamw_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "adamw_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_adamw_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_adamw_step/0.2.0.zip",
+      "archiveSha256": "afb4fb624218d6776b2b3b135abb9dca71d93fde3a4f5fe7390651dc827ff1b3",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_adamw_step/batch_example.blyx",
+        "expected": "vendor/fd_adamw_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_adaptive_clip",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "adaptive_clip",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_adaptive_clip",
+      "nest": "https://nest.blyx-lang.space/files/fd_adaptive_clip/0.2.0.zip",
+      "archiveSha256": "5fe5aad24747408d4856f0241e99baa2645f9ecc357aae65bf972b4331998203",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_adaptive_clip/batch_example.blyx",
+        "expected": "vendor/fd_adaptive_clip/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_affine_quantize",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "affine_quantize",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_affine_quantize",
+      "nest": "https://nest.blyx-lang.space/files/fd_affine_quantize/0.2.0.zip",
+      "archiveSha256": "a5224c8e9cdf6c30fafa8e7807f4fd920c6a53a5dda5ac8275ea19ad1f7b2883",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_affine_quantize/batch_example.blyx",
+        "expected": "vendor/fd_affine_quantize/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_amsgrad_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "amsgrad_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_amsgrad_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_amsgrad_step/0.2.0.zip",
+      "archiveSha256": "5983292f213a25e4112c96f7ac1be0849799920e06e91aa6a921ad3d71b0a266",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_amsgrad_step/batch_example.blyx",
+        "expected": "vendor/fd_amsgrad_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_brier_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "brier_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_brier_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_brier_fit/0.2.0.zip",
+      "archiveSha256": "78cfcc144adeffa650ae04c1f1e73cf1b6d754499e176ccb453dbc17c39e0998",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_brier_fit/batch_example.blyx",
+        "expected": "vendor/fd_brier_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_cauchy_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "cauchy_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_cauchy_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_cauchy_fit/0.2.0.zip",
+      "archiveSha256": "db1984bc1e903d36beb6af2ed99e487a802c1a99c52eee9c47045f1d968fe8d7",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_cauchy_fit/batch_example.blyx",
+        "expected": "vendor/fd_cauchy_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_centralize_grad",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "centralize_grad",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_centralize_grad",
+      "nest": "https://nest.blyx-lang.space/files/fd_centralize_grad/0.2.0.zip",
+      "archiveSha256": "7f5fdd5d5d17c33613e8b11308ac23af2d3dcb4926de5b3fe671276c600a10b0",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_centralize_grad/batch_example.blyx",
+        "expected": "vendor/fd_centralize_grad/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_clip_row_grad",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "clip_row_grad",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_clip_row_grad",
+      "nest": "https://nest.blyx-lang.space/files/fd_clip_row_grad/0.2.0.zip",
+      "archiveSha256": "51d10e8cd2dfced14865c7e93ba8be945b628ea661dd3368915d546fb3c9e73b",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_clip_row_grad/batch_example.blyx",
+        "expected": "vendor/fd_clip_row_grad/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_cosine_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "cosine_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_cosine_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_cosine_fit/0.2.0.zip",
+      "archiveSha256": "bd43686ffcf6d200eef48a607a00dce39c8a242b57ee7fa33c4e56ca2c70dc15",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_cosine_fit/batch_example.blyx",
+        "expected": "vendor/fd_cosine_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_dice_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "dice_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_dice_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_dice_fit/0.2.0.zip",
+      "archiveSha256": "54f680bbc3938b9ae38a5a7dbfb6d60d01cf547f1f2c85b12efc3522287681de",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_dice_fit/batch_example.blyx",
+        "expected": "vendor/fd_dice_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_error_feedback",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "error_feedback",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_error_feedback",
+      "nest": "https://nest.blyx-lang.space/files/fd_error_feedback/0.2.0.zip",
+      "archiveSha256": "18446c77a6742bee0a0fc67157396bce38c9e187d9afec159b59dcb2329d1bad",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_error_feedback/batch_example.blyx",
+        "expected": "vendor/fd_error_feedback/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_geglu_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "geglu_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_geglu_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_geglu_backward/0.2.0.zip",
+      "archiveSha256": "625142a3cbfad4d20462b1e71fc4769a9e34b1c451ec1d1d3e1bf4648a39a0e3",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_geglu_backward/batch_example.blyx",
+        "expected": "vendor/fd_geglu_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_glu_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "glu_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_glu_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_glu_backward/0.2.0.zip",
+      "archiveSha256": "605fe494d3f7581f4c334ae93454fbe92b8e9839865c75bddab14d8568e9d1e2",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_glu_backward/batch_example.blyx",
+        "expected": "vendor/fd_glu_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_gradient_conflict",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "gradient_conflict",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_gradient_conflict",
+      "nest": "https://nest.blyx-lang.space/files/fd_gradient_conflict/0.2.0.zip",
+      "archiveSha256": "9b6a87b90ce087b91ca7a20c077f51d3817a8a12d63ae4393adcd17f1e67af4b",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_gradient_conflict/batch_example.blyx",
+        "expected": "vendor/fd_gradient_conflict/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_guidance_mix",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "guidance_mix",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_guidance_mix",
+      "nest": "https://nest.blyx-lang.space/files/fd_guidance_mix/0.2.0.zip",
+      "archiveSha256": "5f496f116b1044a548a0d854eba58d114b80b0e057e750af65d1ba08ad709ad6",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_guidance_mix/batch_example.blyx",
+        "expected": "vendor/fd_guidance_mix/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_huber_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "huber_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_huber_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_huber_fit/0.2.0.zip",
+      "archiveSha256": "0c75b270460784a7e0d12a65935376b61e4a45da3748cba934e9b3d693593273",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_huber_fit/batch_example.blyx",
+        "expected": "vendor/fd_huber_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_int8_roundtrip",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "int8_roundtrip",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_int8_roundtrip",
+      "nest": "https://nest.blyx-lang.space/files/fd_int8_roundtrip/0.2.0.zip",
+      "archiveSha256": "fe0ac6536b530d88f5484da9d5cc7b5920759d6827e37659fdf96c5f52c966be",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_int8_roundtrip/batch_example.blyx",
+        "expected": "vendor/fd_int8_roundtrip/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_lars_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "lars_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_lars_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_lars_step/0.2.0.zip",
+      "archiveSha256": "3fd7ae4b1faecc035173294bfbc5b80d839f8f54898217fbdc56af62bc3267e7",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_lars_step/batch_example.blyx",
+        "expected": "vendor/fd_lars_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_layernorm_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "layernorm_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_layernorm_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_layernorm_backward/0.2.0.zip",
+      "archiveSha256": "62d87bebd5ae49cebada90ba1b13641dfd4ee1ee65b4ad9ba0a6fc777425ade2",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_layernorm_backward/batch_example.blyx",
+        "expected": "vendor/fd_layernorm_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_lion_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "lion_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_lion_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_lion_step/0.2.0.zip",
+      "archiveSha256": "c60cc443f7e9a63a9b57400fb3576f3093cb01931ed94b6471a71ce8220144a3",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_lion_step/batch_example.blyx",
+        "expected": "vendor/fd_lion_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_listwise_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "listwise_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_listwise_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_listwise_fit/0.2.0.zip",
+      "archiveSha256": "b8186e5c8761eff20b98c09e01549a30182841b429271731547b690847c0ab2a",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_listwise_fit/batch_example.blyx",
+        "expected": "vendor/fd_listwise_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_log_cosh",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "log_cosh",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_log_cosh",
+      "nest": "https://nest.blyx-lang.space/files/fd_log_cosh/0.2.0.zip",
+      "archiveSha256": "a106cc6a3851501c1f390ec92f29e4e34cc64d8f869010bbb5cf2f3b31773921",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_log_cosh/batch_example.blyx",
+        "expected": "vendor/fd_log_cosh/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_logistic_loss",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "logistic_loss",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_logistic_loss",
+      "nest": "https://nest.blyx-lang.space/files/fd_logistic_loss/0.2.0.zip",
+      "archiveSha256": "76858d8b4d1418609ac36e4834d826114ab36834b83a9a4e06f1db963b325018",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_logistic_loss/batch_example.blyx",
+        "expected": "vendor/fd_logistic_loss/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_logit_ensemble",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "logit_ensemble",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_logit_ensemble",
+      "nest": "https://nest.blyx-lang.space/files/fd_logit_ensemble/0.2.0.zip",
+      "archiveSha256": "c6d79203901b7c170a914ca20f3931c910bf60307ca302b5641c56ae9eeea6a4",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_logit_ensemble/batch_example.blyx",
+        "expected": "vendor/fd_logit_ensemble/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_logsoftmax_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "logsoftmax_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_logsoftmax_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_logsoftmax_backward/0.2.0.zip",
+      "archiveSha256": "4344ac8bce7cb98d50ad12bf14130aef038904ff18b22bc39bc99ec8cdd84f08",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_logsoftmax_backward/batch_example.blyx",
+        "expected": "vendor/fd_logsoftmax_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_lookahead_sync",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "lookahead_sync",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_lookahead_sync",
+      "nest": "https://nest.blyx-lang.space/files/fd_lookahead_sync/0.2.0.zip",
+      "archiveSha256": "6e638b07a91ec082476d524e1853c1617824487d888092c7c1d4cff36b8d8aba",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_lookahead_sync/batch_example.blyx",
+        "expected": "vendor/fd_lookahead_sync/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_masked_attention",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "masked_attention",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_masked_attention",
+      "nest": "https://nest.blyx-lang.space/files/fd_masked_attention/0.2.0.zip",
+      "archiveSha256": "5c98dfda154fccd77f1e7d565bd889bff5696ddb60091e89536cd81417de83f9",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_masked_attention/batch_example.blyx",
+        "expected": "vendor/fd_masked_attention/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_momentum_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "momentum_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_momentum_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_momentum_step/0.2.0.zip",
+      "archiveSha256": "5c4447ffaf279ba3bc323a5bad15a045099e923446e6c170e13c5a3bcf6811cb",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_momentum_step/batch_example.blyx",
+        "expected": "vendor/fd_momentum_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_nesterov_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "nesterov_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_nesterov_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_nesterov_step/0.2.0.zip",
+      "archiveSha256": "605c5631acdec013c74887ec3b7f717bf060e8b7e35fad1804c1ddbd402ca425",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_nesterov_step/batch_example.blyx",
+        "expected": "vendor/fd_nesterov_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_pairwise_rank",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "pairwise_rank",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_pairwise_rank",
+      "nest": "https://nest.blyx-lang.space/files/fd_pairwise_rank/0.2.0.zip",
+      "archiveSha256": "f2270dee47cb3f89676ec93123dbb6e6be13e70fecd23f4767e000104af587b8",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_pairwise_rank/batch_example.blyx",
+        "expected": "vendor/fd_pairwise_rank/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_poisson_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "poisson_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_poisson_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_poisson_fit/0.2.0.zip",
+      "archiveSha256": "bb5d558a2bdb2fdf6c143744009fb3908ff54d90c690427a0cdb9c8e5ad414ae",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_poisson_fit/batch_example.blyx",
+        "expected": "vendor/fd_poisson_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_policy_ratio",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "policy_ratio",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_policy_ratio",
+      "nest": "https://nest.blyx-lang.space/files/fd_policy_ratio/0.2.0.zip",
+      "archiveSha256": "5188de169bb6a2343d60ac2f9b646d954fc7c564378d1e889f3d6abc2a31f176",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_policy_ratio/batch_example.blyx",
+        "expected": "vendor/fd_policy_ratio/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_preference_dpo",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "preference_dpo",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_preference_dpo",
+      "nest": "https://nest.blyx-lang.space/files/fd_preference_dpo/0.2.0.zip",
+      "archiveSha256": "5c154fe29f0e68ce449592a9eb7b1576f29053dbaef3a6c20d0c98b19070acfc",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_preference_dpo/batch_example.blyx",
+        "expected": "vendor/fd_preference_dpo/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_pseudo_huber",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "pseudo_huber",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_pseudo_huber",
+      "nest": "https://nest.blyx-lang.space/files/fd_pseudo_huber/0.2.0.zip",
+      "archiveSha256": "752bd27aa25d59498fe5ef457316cf7c4be6a6fed5e101a8ee063f120358eb76",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_pseudo_huber/batch_example.blyx",
+        "expected": "vendor/fd_pseudo_huber/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_quantile_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "quantile_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_quantile_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_quantile_fit/0.2.0.zip",
+      "archiveSha256": "10800a69ba30aad1fb1d39405556ef11321b1e86b2395b858ccfe49f45e4496e",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_quantile_fit/batch_example.blyx",
+        "expected": "vendor/fd_quantile_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_reglu_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "reglu_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_reglu_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_reglu_backward/0.2.0.zip",
+      "archiveSha256": "43a39e3ef79487f3b2536bc68fb8547174b16eed6dcb450478b3b7b1343f7ca8",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_reglu_backward/batch_example.blyx",
+        "expected": "vendor/fd_reglu_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_residual_rms",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "residual_rms",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_residual_rms",
+      "nest": "https://nest.blyx-lang.space/files/fd_residual_rms/0.2.0.zip",
+      "archiveSha256": "79d62d2da1bcd213129955ad7b1262bc9bc61f70e08d9900ab333f2a4f3db73f",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_residual_rms/batch_example.blyx",
+        "expected": "vendor/fd_residual_rms/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_rmsnorm_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "rmsnorm_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_rmsnorm_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_rmsnorm_backward/0.2.0.zip",
+      "archiveSha256": "54e006cc124cc3d905b526b79416a586807ae920957ddd1b26a6e02117da8c04",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_rmsnorm_backward/batch_example.blyx",
+        "expected": "vendor/fd_rmsnorm_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_rmsprop_step",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "rmsprop_step",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_rmsprop_step",
+      "nest": "https://nest.blyx-lang.space/files/fd_rmsprop_step/0.2.0.zip",
+      "archiveSha256": "c4606d46590a11fa2d225d568fb5237c23ace5f6935de339664ed2beb9ab1797",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_rmsprop_step/batch_example.blyx",
+        "expected": "vendor/fd_rmsprop_step/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_rope_pairs",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "rope_pairs",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_rope_pairs",
+      "nest": "https://nest.blyx-lang.space/files/fd_rope_pairs/0.2.0.zip",
+      "archiveSha256": "7abf0eea2c0ae86242b922bc9fc3ed755a41af72d57cda1d009ea97412a3568f",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_rope_pairs/batch_example.blyx",
+        "expected": "vendor/fd_rope_pairs/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_softmax_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "softmax_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_softmax_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_softmax_backward/0.2.0.zip",
+      "archiveSha256": "6f2036df8ea61cac0666a4d033e02fb512a7cdc8fb2c169a97b0c667b283c9fc",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_softmax_backward/batch_example.blyx",
+        "expected": "vendor/fd_softmax_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_squared_hinge",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "squared_hinge",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_squared_hinge",
+      "nest": "https://nest.blyx-lang.space/files/fd_squared_hinge/0.2.0.zip",
+      "archiveSha256": "5cdbb81c96741fd5d63dd4398583a5474437e16ea719ad8e2992fdb48db23daf",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_squared_hinge/batch_example.blyx",
+        "expected": "vendor/fd_squared_hinge/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_swiglu_backward",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "swiglu_backward",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_swiglu_backward",
+      "nest": "https://nest.blyx-lang.space/files/fd_swiglu_backward/0.2.0.zip",
+      "archiveSha256": "41ce3b8d10af036d53252336f31848864f6767dd19522284374f3c719bb37cfe",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_swiglu_backward/batch_example.blyx",
+        "expected": "vendor/fd_swiglu_backward/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_teacher_ema",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "teacher_ema",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_teacher_ema",
+      "nest": "https://nest.blyx-lang.space/files/fd_teacher_ema/0.2.0.zip",
+      "archiveSha256": "bec07542101e56777423a2f9c8f5a25c6ae3ddd34468bb3aae2dc098ab3677a7",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_teacher_ema/batch_example.blyx",
+        "expected": "vendor/fd_teacher_ema/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_teacher_fit",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "teacher_fit",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_teacher_fit",
+      "nest": "https://nest.blyx-lang.space/files/fd_teacher_fit/0.2.0.zip",
+      "archiveSha256": "7fbe0c4d1f30193eab0e8f4025863fbc3a74b5791e08023c18ee5dcd467324e7",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_teacher_fit/batch_example.blyx",
+        "expected": "vendor/fd_teacher_fit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_ternary_compress",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "ternary_compress",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_ternary_compress",
+      "nest": "https://nest.blyx-lang.space/files/fd_ternary_compress/0.2.0.zip",
+      "archiveSha256": "eacc0be734fa98df9d375bc6082b97ccb163a0efe028c6e7b81240ef2985c271",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_ternary_compress/batch_example.blyx",
+        "expected": "vendor/fd_ternary_compress/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_unit_embeddings",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "unit_embeddings",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_unit_embeddings",
+      "nest": "https://nest.blyx-lang.space/files/fd_unit_embeddings/0.2.0.zip",
+      "archiveSha256": "0a213cad49af268b258e31cf3dc765b635463f2aa72501a84d436797cc854c5c",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_unit_embeddings/batch_example.blyx",
+        "expected": "vendor/fd_unit_embeddings/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "fd_weighted_accumulation",
+      "version": "0.2.0",
+      "family": "flightdeck",
+      "module": "weighted_accumulation",
+      "github": "https://github.com/Rahulchaube1/blyx-flightdeck/tree/9ecb219c20305a20fc18fcad77bf7eeaa83985d5/packages/fd_weighted_accumulation",
+      "nest": "https://nest.blyx-lang.space/files/fd_weighted_accumulation/0.2.0.zip",
+      "archiveSha256": "05f1bf197636c6bae46955c737816776487dac032d4ec0efd9c77be078a20295",
+      "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "batch": {
+        "source": "vendor/fd_weighted_accumulation/batch_example.blyx",
+        "expected": "vendor/fd_weighted_accumulation/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7"
+    },
+    {
+      "slug": "feature_freeze",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "feature_freeze",
+      "github": "https://github.com/Rahulchaube1/blyx-feature-freeze/tree/15a2ad74182173e3216cc6ef8b93eb00995666a5/vendor/feature_freeze",
+      "nest": "https://nest.blyx-lang.space/files/feature_freeze/0.2.0.zip",
+      "archiveSha256": "64370ab5e6915c361844e243a7f788d5b3ade3f169d60922a79c13d1db159db3",
+      "commit": "15a2ad74182173e3216cc6ef8b93eb00995666a5",
+      "batch": {
+        "source": "vendor/feature_freeze/batch_example.blyx",
+        "expected": "vendor/feature_freeze/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "7805dd9a39bc74cfd68307f7aec8c4fbc385744711772e3b90664dca3844a2ac"
+    },
+    {
+      "slug": "flamingo",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "flamingo",
+      "github": "https://github.com/Rahulchaube1/blyx-flamingo/tree/638f3b687581b8e0b648f0ea8ad4cc0c8e09d959",
+      "nest": "https://nest.blyx-lang.space/files/flamingo/0.2.0.zip",
+      "archiveSha256": "5a4479aa0631aaddd80abe4bfb2e07d05060e6cfbe74d9aee17a4a0337861169",
+      "commit": "638f3b687581b8e0b648f0ea8ad4cc0c8e09d959",
+      "batch": {
+        "source": "vendor/flamingo/batch_example.blyx",
+        "expected": "vendor/flamingo/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "7df4c29202b9d6d2adae7a43d6e73c42c2f40f64db0412497d96b6aa4ddab199"
+    },
+    {
+      "slug": "focus_trap",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "focus_trap",
+      "github": "https://github.com/Rahulchaube1/blyx-focus-trap/tree/ea92772cd00e9daa7105c80edc00fc2a46df9d62/vendor/focus_trap",
+      "nest": "https://nest.blyx-lang.space/files/focus_trap/0.2.0.zip",
+      "archiveSha256": "f2a71a4a9181306d66a4f80067f9a8f9a1a0d010038c4ae0c2e9ce153944fc56",
+      "commit": "ea92772cd00e9daa7105c80edc00fc2a46df9d62",
+      "batch": {
+        "source": "vendor/focus_trap/batch_example.blyx",
+        "expected": "vendor/focus_trap/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "76af3d4513f1780bca04a301304f7ff273952f03ef821fb237f800744ffc360f"
+    },
+    {
+      "slug": "fold_holdout",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "fold_holdout",
+      "github": "https://github.com/Rahulchaube1/blyx-fold-holdout/tree/de8a050be8cdc3e0caf38abc635f3673b01e0715/vendor/fold_holdout",
+      "nest": "https://nest.blyx-lang.space/files/fold_holdout/0.2.0.zip",
+      "archiveSha256": "f0ffd4638ff572da29df6321bf45e062620f79bc1797c57d8a99abc345b107fe",
+      "commit": "de8a050be8cdc3e0caf38abc635f3673b01e0715",
+      "batch": {
+        "source": "vendor/fold_holdout/batch_example.blyx",
+        "expected": "vendor/fold_holdout/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c1b677b11f39b894d894753b9f5770e20395e53d232cea9618af32d4e408af54"
+    },
+    {
+      "slug": "footnote_bind",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "footnote_bind",
+      "github": "https://github.com/Rahulchaube1/blyx-footnote-bind/tree/094e7bc6009cb95305328bba96f5db499ef81b6b/vendor/footnote_bind",
+      "nest": "https://nest.blyx-lang.space/files/footnote_bind/0.2.0.zip",
+      "archiveSha256": "2bddc6c41d50ee630fa64654c1aea44c1e8ff743f654dd552c75f7c7cb3331a4",
+      "commit": "094e7bc6009cb95305328bba96f5db499ef81b6b",
+      "batch": {
+        "source": "vendor/footnote_bind/batch_example.blyx",
+        "expected": "vendor/footnote_bind/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f6dfd6e23821839d8234289ad7b95e486da2c30fa106ae585d7d6cdd5a96dd21"
+    },
+    {
+      "slug": "frame_reorder",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "frame_reorder",
+      "github": "https://github.com/Rahulchaube1/blyx-frame-reorder/tree/93a49d9df32c209bb89a56c891226b28d1ebe3d7/vendor/frame_reorder",
+      "nest": "https://nest.blyx-lang.space/files/frame_reorder/0.2.0.zip",
+      "archiveSha256": "f82be74e23318675affba64bffb49e5aca9da41c9f3fb00df351f8c3df3c14c2",
+      "commit": "93a49d9df32c209bb89a56c891226b28d1ebe3d7",
+      "batch": {
+        "source": "vendor/frame_reorder/batch_example.blyx",
+        "expected": "vendor/frame_reorder/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "92213833df108076652cf8882a7d8841459a08cc524ca5e12833c933359e6cc4"
+    },
+    {
+      "slug": "fulmar",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "fulmar",
+      "github": "https://github.com/Rahulchaube1/blyx-fulmar/tree/a1c51ac4c98f520463de376ae14d2249e61f6472",
+      "nest": "https://nest.blyx-lang.space/files/fulmar/0.2.0.zip",
+      "archiveSha256": "c63de9c1489c7b41afe98b38e476c0356ee5d9d5e6db91453fa56f534b036c38",
+      "commit": "a1c51ac4c98f520463de376ae14d2249e61f6472",
+      "batch": {
+        "source": "vendor/fulmar/batch_example.blyx",
+        "expected": "vendor/fulmar/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c602f74b4fd8bd410731535d5c84b11c7bfa6eb98377f7710271b5587a6e3573"
+    },
+    {
+      "slug": "game_rounds",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "game_rounds",
+      "github": "https://github.com/Rahulchaube1/blyx-game-rounds/tree/531f587802b0339209b0b539f09b78f993d56b6d/vendor/game_rounds",
+      "nest": "https://nest.blyx-lang.space/files/game_rounds/0.2.0.zip",
+      "archiveSha256": "fc343c0f22610c497e4511cab2760e99437cb2eba695faa87adda0529dbfa5e9",
+      "commit": "531f587802b0339209b0b539f09b78f993d56b6d",
+      "batch": {
+        "source": "vendor/game_rounds/batch_example.blyx",
+        "expected": "vendor/game_rounds/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b00b26ba8156803dd4f823b5a986c1385f17faf8d647a729d453839f809decd0"
+    },
+    {
+      "slug": "gauge_hysteresis",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "gauge_hysteresis",
+      "github": "https://github.com/Rahulchaube1/blyx-gauge-hysteresis/tree/ea977306132d73133259cb983b0b5b38d8270d63/vendor/gauge_hysteresis",
+      "nest": "https://nest.blyx-lang.space/files/gauge_hysteresis/0.2.0.zip",
+      "archiveSha256": "e34f3ba422778f631511add200741300fb18d16bcc703a725eb3783b46f137be",
+      "commit": "ea977306132d73133259cb983b0b5b38d8270d63",
+      "batch": {
+        "source": "vendor/gauge_hysteresis/batch_example.blyx",
+        "expected": "vendor/gauge_hysteresis/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "fe4dd1630227809bfb0df543367f03ad4273ff20bf693600ac404e1d4678612f"
+    },
+    {
+      "slug": "gesture_hold",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "gesture_hold",
+      "github": "https://github.com/Rahulchaube1/blyx-gesture-hold/tree/d4a2ca3c293fc52a38caabf4c3398aebc8837267/vendor/gesture_hold",
+      "nest": "https://nest.blyx-lang.space/files/gesture_hold/0.2.0.zip",
+      "archiveSha256": "36379e5e620eca6462166ac478bb28fd4b77ab667438ecefe0f92dba9e307e4c",
+      "commit": "d4a2ca3c293fc52a38caabf4c3398aebc8837267",
+      "batch": {
+        "source": "vendor/gesture_hold/batch_example.blyx",
+        "expected": "vendor/gesture_hold/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "e5db5ebecc7fd908eb7d5795beba58a66ef69ab6da5068ffc285b14fc3f216c5"
+    },
+    {
+      "slug": "gift_balance",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "gift_balance",
+      "github": "https://github.com/Rahulchaube1/blyx-gift-balance/tree/3fff1721350fb8718a51ded6caba403552d6ffd2/vendor/gift_balance",
+      "nest": "https://nest.blyx-lang.space/files/gift_balance/0.2.0.zip",
+      "archiveSha256": "aa6f07886487364a953b185572abde12df7cbee9a935d5c0f515ca74893d7c0a",
+      "commit": "3fff1721350fb8718a51ded6caba403552d6ffd2",
+      "batch": {
+        "source": "vendor/gift_balance/batch_example.blyx",
+        "expected": "vendor/gift_balance/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "3a2f7251287988ff1be113718a5243a90c9802cb643466fe52c2cb96a8c639fc"
+    },
+    {
+      "slug": "gradient_barrier",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "gradient_barrier",
+      "github": "https://github.com/Rahulchaube1/blyx-gradient-barrier/tree/ec15e8de93c6fd814d95f2e0fa7fe90f1f980eb3/vendor/gradient_barrier",
+      "nest": "https://nest.blyx-lang.space/files/gradient_barrier/0.2.0.zip",
+      "archiveSha256": "d128ebf34e356f97f7dacce07e2e8710b402948931cc93122685fa13b655230e",
+      "commit": "ec15e8de93c6fd814d95f2e0fa7fe90f1f980eb3",
+      "batch": {
+        "source": "vendor/gradient_barrier/batch_example.blyx",
+        "expected": "vendor/gradient_barrier/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "fe98bb2d766c36c56154a6dec15d552c1612fa65db16ecbfec25030153bbe3ed"
+    },
+    {
+      "slug": "grebe",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "grebe",
+      "github": "https://github.com/Rahulchaube1/blyx-grebe/tree/28f35d003bb2c4ba199b5365d060969d4f291acb",
+      "nest": "https://nest.blyx-lang.space/files/grebe/0.2.0.zip",
+      "archiveSha256": "4da8ac7b2ca1b08039b80620ea21e4971cbdeabb5c1a9fd8b4b7973b95956862",
+      "commit": "28f35d003bb2c4ba199b5365d060969d4f291acb",
+      "batch": {
+        "source": "vendor/grebe/batch_example.blyx",
+        "expected": "vendor/grebe/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "5c32ea3e6bba197a4aab75f2badb6a91e3f6854c230b5dc771ac674683cd659a"
+    },
+    {
+      "slug": "grid_resample",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "grid_resample",
+      "github": "https://github.com/Rahulchaube1/blyx-grid-resample/tree/0bd117bb1f5980820edd6e0ecbe00c8ceb58b4ee/vendor/grid_resample",
+      "nest": "https://nest.blyx-lang.space/files/grid_resample/0.2.0.zip",
+      "archiveSha256": "4810a387a258bca72f447245c0c7a135f54116e724c4232e0f3187dfa9f144e0",
+      "commit": "0bd117bb1f5980820edd6e0ecbe00c8ceb58b4ee",
+      "batch": {
+        "source": "vendor/grid_resample/batch_example.blyx",
+        "expected": "vendor/grid_resample/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4c799d18f41d52e69a9df1725bb126a1d2c1255e0af9e0c8dfbb69427145c79a"
+    },
+    {
+      "slug": "harrier",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "harrier",
+      "github": "https://github.com/Rahulchaube1/blyx-harrier/tree/144d8fbed974a1a780b3a060ebf8e7ee83a782f3",
+      "nest": "https://nest.blyx-lang.space/files/harrier/0.2.0.zip",
+      "archiveSha256": "d3d7bdab20b2e731edb94ad61f73b1a56cba7888fc1e2e8d67e4191e7c451c2b",
+      "commit": "144d8fbed974a1a780b3a060ebf8e7ee83a782f3",
+      "batch": {
+        "source": "vendor/harrier/batch_example.blyx",
+        "expected": "vendor/harrier/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c9c89d0ec667ad552ff4065a22e1fbd5499fe14183506d369d229b1c653e336f"
+    },
+    {
+      "slug": "heron",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "heron",
+      "github": "https://github.com/Rahulchaube1/blyx-heron/tree/ec3a43e6a1c7eb5425b32fe973f22463eaead348",
+      "nest": "https://nest.blyx-lang.space/files/heron/0.2.0.zip",
+      "archiveSha256": "ee89f99d0ba3aa48e66d9fbba401cda125a18aa5a1435d3761d193eedf2b377e",
+      "commit": "ec3a43e6a1c7eb5425b32fe973f22463eaead348",
+      "batch": {
+        "source": "vendor/heron/batch_example.blyx",
+        "expected": "vendor/heron/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c534817f54ec4ab93604e0b1b82fe6b76827b48ae971eed5f69b2225bd136d73"
+    },
+    {
+      "slug": "hoopoe",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "hoopoe",
+      "github": "https://github.com/Rahulchaube1/blyx-hoopoe/tree/973a0488335ef73c548a77a6aefe665c7c2c223c",
+      "nest": "https://nest.blyx-lang.space/files/hoopoe/0.2.0.zip",
+      "archiveSha256": "230d4e6435e839e6ddb849e871b0f183f8d1893635da0d76f3b9f9c2a2cec840",
+      "commit": "973a0488335ef73c548a77a6aefe665c7c2c223c",
+      "batch": {
+        "source": "vendor/hoopoe/batch_example.blyx",
+        "expected": "vendor/hoopoe/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "81ed18ce6aecf0db31f0be188a2020ca2e02b74a2246d68156a8d70166415288"
+    },
+    {
+      "slug": "ibis",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "ibis",
+      "github": "https://github.com/Rahulchaube1/blyx-ibis/tree/d1e87745b423ed842ce3217e34ce6e94656981e8",
+      "nest": "https://nest.blyx-lang.space/files/ibis/0.2.0.zip",
+      "archiveSha256": "cc997c59bbeb5d7191a1801b33795be6c968da101c4f02986292692d5ffea593",
+      "commit": "d1e87745b423ed842ce3217e34ce6e94656981e8",
+      "batch": {
+        "source": "vendor/ibis/batch_example.blyx",
+        "expected": "vendor/ibis/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "ce5edf87066d459c2c4fbf89fcaa86eb31e1ae050235bcecf029a6b198216ac3"
+    },
+    {
+      "slug": "incident_silence",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "incident_silence",
+      "github": "https://github.com/Rahulchaube1/blyx-incident-silence/tree/c3b1ba9357adafe070e6cb61c96617df39a8311b/vendor/incident_silence",
+      "nest": "https://nest.blyx-lang.space/files/incident_silence/0.2.0.zip",
+      "archiveSha256": "5aa3b7d63da3dc0275de93c9ff453e71ad1785f1b504315d665863c9ba4e0bb4",
+      "commit": "c3b1ba9357adafe070e6cb61c96617df39a8311b",
+      "batch": {
+        "source": "vendor/incident_silence/batch_example.blyx",
+        "expected": "vendor/incident_silence/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f00df02e4961f239a058f47de9d1f005120bdef1c036487cb1c5e114f81810f7"
+    },
+    {
+      "slug": "inference_batch",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "inference_batch",
+      "github": "https://github.com/Rahulchaube1/blyx-inference-batch/tree/ef3bbd8a173bc385d5d7ca8e9de61a50e77cc07d/vendor/inference_batch",
+      "nest": "https://nest.blyx-lang.space/files/inference_batch/0.2.0.zip",
+      "archiveSha256": "a1ce8c1b79a09b76a4fcced31fd7ae21bacb743efaed468478573aeba437daa2",
+      "commit": "ef3bbd8a173bc385d5d7ca8e9de61a50e77cc07d",
+      "batch": {
+        "source": "vendor/inference_batch/batch_example.blyx",
+        "expected": "vendor/inference_batch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "925b4cbc52f19bed19b1cb5d45acde4599c12b00b4bc1b2d5ce29b0a42875f9d"
+    },
+    {
+      "slug": "inspection_lot",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "inspection_lot",
+      "github": "https://github.com/Rahulchaube1/blyx-inspection-lot/tree/6ad7a9ce9125345a68a20713dcd88184a174e7a9/vendor/inspection_lot",
+      "nest": "https://nest.blyx-lang.space/files/inspection_lot/0.2.0.zip",
+      "archiveSha256": "25bc574b5060179eba11a86f87b5fbdbd9cab9b6b400b8d4e363eb0c04db2920",
+      "commit": "6ad7a9ce9125345a68a20713dcd88184a174e7a9",
+      "batch": {
+        "source": "vendor/inspection_lot/batch_example.blyx",
+        "expected": "vendor/inspection_lot/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "d2650ee0b0778ccf1f8f0a5b6e90b2e28f55cb8728ec9a1456ab20a79ad26160"
+    },
+    {
+      "slug": "instrument_zero",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "instrument_zero",
+      "github": "https://github.com/Rahulchaube1/blyx-instrument-zero/tree/f1ba3e0c98efb5179117fb54eb8c24cbe5299a5c/vendor/instrument_zero",
+      "nest": "https://nest.blyx-lang.space/files/instrument_zero/0.2.0.zip",
+      "archiveSha256": "751a18b042d4f49a70d6694a4aeaf6cab852acab2be51fe981bbb2c45e64c16c",
+      "commit": "f1ba3e0c98efb5179117fb54eb8c24cbe5299a5c",
+      "batch": {
+        "source": "vendor/instrument_zero/batch_example.blyx",
+        "expected": "vendor/instrument_zero/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "fef684bdda710c897b123cc41bb21ea902bae3ac3a24562b3631ae17f49c5200"
+    },
+    {
+      "slug": "jacana",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "jacana",
+      "github": "https://github.com/Rahulchaube1/blyx-jacana/tree/9a134e990d3dfbe798c5fd33c2fdf799ea74bcb9",
+      "nest": "https://nest.blyx-lang.space/files/jacana/0.2.0.zip",
+      "archiveSha256": "a204544c91eb9caca3457f26cfaf823c0ed4937cce47db5f610349510114bbb5",
+      "commit": "9a134e990d3dfbe798c5fd33c2fdf799ea74bcb9",
+      "batch": {
+        "source": "vendor/jacana/batch_example.blyx",
+        "expected": "vendor/jacana/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c1c7922eb94b114e25db9bfb148e5c51511817840f76739ac208be95f2f4a7fb"
+    },
+    {
+      "slug": "kestrel",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "kestrel",
+      "github": "https://github.com/Rahulchaube1/blyx-kestrel/tree/7a3ab24a10bab7d9b4b4610acf45a410a9940835",
+      "nest": "https://nest.blyx-lang.space/files/kestrel/0.2.0.zip",
+      "archiveSha256": "5f3bd3fe32c828d87bad30a03c625020fa6e5ea2d6b018474408467d22240b1e",
+      "commit": "7a3ab24a10bab7d9b4b4610acf45a410a9940835",
+      "batch": {
+        "source": "vendor/kestrel/batch_example.blyx",
+        "expected": "vendor/kestrel/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "150b8d5980e8addc19842dcbe40df38b08e2fd0ece31953bcf6e2c73e8843d5d"
+    },
+    {
+      "slug": "kinglet",
+      "version": "0.3.0",
+      "family": "standalone",
+      "module": "kinglet",
+      "github": "https://github.com/Rahulchaube1/blyx-kinglet/tree/01c3882a386653cb3e40c806e57202baaf4be5d9",
+      "nest": "https://nest.blyx-lang.space/files/kinglet/0.3.0.zip",
+      "archiveSha256": "2304b5d8bb9cb86feb96fba1674b66bf52aca5abb7caf7f73bc338f878f4894b",
+      "commit": "01c3882a386653cb3e40c806e57202baaf4be5d9",
+      "batch": {
+        "source": "vendor/kinglet/batch_example.blyx",
+        "expected": "vendor/kinglet/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "be002d11e2979ce453ac54baa720e5fc51008d0000236b747daef287125984d9"
+    },
+    {
+      "slug": "kit_assembly",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "kit_assembly",
+      "github": "https://github.com/Rahulchaube1/blyx-kit-assembly/tree/e33043346bfa56b3d9d23e7acec25d6f1039a67c/vendor/kit_assembly",
+      "nest": "https://nest.blyx-lang.space/files/kit_assembly/0.2.0.zip",
+      "archiveSha256": "4a0d5877d47bfc2db7f5e07073238190826608a8f47d47b10ee4b338e997a4a0",
+      "commit": "e33043346bfa56b3d9d23e7acec25d6f1039a67c",
+      "batch": {
+        "source": "vendor/kit_assembly/batch_example.blyx",
+        "expected": "vendor/kit_assembly/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "783d307da8bc7b1e72c4c891bcbc4716e74e2bc881a3d29d0542f50c4318d39b"
+    },
+    {
+      "slug": "label_consensus",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "label_consensus",
+      "github": "https://github.com/Rahulchaube1/blyx-label-consensus/tree/ce842c3419e2eb377c4e0ad511100bee89a73563/vendor/label_consensus",
+      "nest": "https://nest.blyx-lang.space/files/label_consensus/0.2.0.zip",
+      "archiveSha256": "5a20262d9f10474854d5762ce0b9aef3f606ba8ca6cb375359e6873d52f9d100",
+      "commit": "ce842c3419e2eb377c4e0ad511100bee89a73563",
+      "batch": {
+        "source": "vendor/label_consensus/batch_example.blyx",
+        "expected": "vendor/label_consensus/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "967e800adc41f71276ca023454e8b0d6d12c5182f606bc7810fd68028e88963d"
+    },
+    {
+      "slug": "lapwing",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "lapwing",
+      "github": "https://github.com/Rahulchaube1/blyx-lapwing/tree/8dd76a074d4ea1392877a3a6b2a4679435ca6738",
+      "nest": "https://nest.blyx-lang.space/files/lapwing/0.2.0.zip",
+      "archiveSha256": "14b9b4732a4a99b252dc162e30948eb19b9de109aa6a1b1d371060d4e5f94f7a",
+      "commit": "8dd76a074d4ea1392877a3a6b2a4679435ca6738",
+      "batch": {
+        "source": "vendor/lapwing/batch_example.blyx",
+        "expected": "vendor/lapwing/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "cd15b4271c4a22c2f9a27e3c4e9273f2453336f6c130d31cb54a2cbf59712b42"
+    },
+    {
+      "slug": "level_checkpoint",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "level_checkpoint",
+      "github": "https://github.com/Rahulchaube1/blyx-level-checkpoint/tree/693ecd6a31c1adcd77d6fe837ecd3da63a39b5eb/vendor/level_checkpoint",
+      "nest": "https://nest.blyx-lang.space/files/level_checkpoint/0.2.0.zip",
+      "archiveSha256": "e027c5bfe859562d039c31f2e1e221278156ccb783e17ef7cd035baef28c22c1",
+      "commit": "693ecd6a31c1adcd77d6fe837ecd3da63a39b5eb",
+      "batch": {
+        "source": "vendor/level_checkpoint/batch_example.blyx",
+        "expected": "vendor/level_checkpoint/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "104e220f68bbb664d3103d958b1b2c7009b25975bf35452b9abb0ec81d7f2b18"
+    },
+    {
+      "slug": "linearfit",
+      "version": "0.3.0",
+      "family": "standalone",
+      "module": "linearfit",
+      "github": "https://github.com/Rahulchaube1/blyx-linearfit/tree/db6f9307d8e1b3c461e3b89b72e24a02b5f49077",
+      "nest": "https://nest.blyx-lang.space/files/linearfit/0.3.0.zip",
+      "archiveSha256": "4c17f69309b8ed47546071215018e9607e8e6e0f3151e4167523a5cfbbcd20ed",
+      "commit": "db6f9307d8e1b3c461e3b89b72e24a02b5f49077",
+      "batch": {
+        "source": "vendor/linearfit/batch_example.blyx",
+        "expected": "vendor/linearfit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c60087bc0fbb575b8001a60268c49ddd7571b32f814282fae9610d4181cdd515"
+    },
+    {
+      "slug": "linnet",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "linnet",
+      "github": "https://github.com/Rahulchaube1/blyx-linnet/tree/48e98bafe643428872fa04cefd54324b437eb5dc",
+      "nest": "https://nest.blyx-lang.space/files/linnet/0.2.0.zip",
+      "archiveSha256": "00c0c6072da427e10e4f8b62d72955f780aa6ce904b351815bafcd6cfe6b1178",
+      "commit": "48e98bafe643428872fa04cefd54324b437eb5dc",
+      "batch": {
+        "source": "vendor/linnet/batch_example.blyx",
+        "expected": "vendor/linnet/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "e6a26968d39bcca03137ea9db9db5b83753103e4630bddc52341e9a3e47e467e"
+    },
+    {
+      "slug": "locale_bundle",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "locale_bundle",
+      "github": "https://github.com/Rahulchaube1/blyx-locale-bundle/tree/4e3336188feec1f6a7a2d60d7b6f4c604c595890/vendor/locale_bundle",
+      "nest": "https://nest.blyx-lang.space/files/locale_bundle/0.2.0.zip",
+      "archiveSha256": "25a7aca4238757b976be7e217bad61117516ed391b7f9b09031a81ca0c60187d",
+      "commit": "4e3336188feec1f6a7a2d60d7b6f4c604c595890",
+      "batch": {
+        "source": "vendor/locale_bundle/batch_example.blyx",
+        "expected": "vendor/locale_bundle/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c28c22da016b9786780d026f1ed78c6174e7a6af4401c841fa420c1491ef257c"
+    },
+    {
+      "slug": "loudness_pass",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "loudness_pass",
+      "github": "https://github.com/Rahulchaube1/blyx-loudness-pass/tree/5ba0c041ca61dca8bccaa777c86800c06bc62b85/vendor/loudness_pass",
+      "nest": "https://nest.blyx-lang.space/files/loudness_pass/0.2.0.zip",
+      "archiveSha256": "f0719526ff7128509a36a252b6356b659641ad3570628237495c1485fcd6817d",
+      "commit": "5ba0c041ca61dca8bccaa777c86800c06bc62b85",
+      "batch": {
+        "source": "vendor/loudness_pass/batch_example.blyx",
+        "expected": "vendor/loudness_pass/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "fe8e240e55e98eb6ee44c049418a778ad58f259299e364bdafecbcc1688619a1"
+    },
+    {
+      "slug": "magpie",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "magpie",
+      "github": "https://github.com/Rahulchaube1/blyx-magpie/tree/d3c35a234c713abed7ada8e372b17ca846069501",
+      "nest": "https://nest.blyx-lang.space/files/magpie/0.2.0.zip",
+      "archiveSha256": "6f2f400ae609fc3bffccbd45fd51b1d045c81f1563bf70e8756a62240f3ffe21",
+      "commit": "d3c35a234c713abed7ada8e372b17ca846069501",
+      "batch": {
+        "source": "vendor/magpie/batch_example.blyx",
+        "expected": "vendor/magpie/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "80f09c84802ecb85faaa1cd80a9ec5306e92cab24a59b3e9a888fafc6cfbd2c5"
+    },
+    {
+      "slug": "mail_merge_batch",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "mail_merge_batch",
+      "github": "https://github.com/Rahulchaube1/blyx-mail-merge-batch/tree/a98a2734eb190c2d71bb35cd8cc07817b92cb8ce/vendor/mail_merge_batch",
+      "nest": "https://nest.blyx-lang.space/files/mail_merge_batch/0.2.0.zip",
+      "archiveSha256": "d0560f560c96591cfac45a8efd7f9f7450b8ba555f8ef83ae1d5d274b26e8172",
+      "commit": "a98a2734eb190c2d71bb35cd8cc07817b92cb8ce",
+      "batch": {
+        "source": "vendor/mail_merge_batch/batch_example.blyx",
+        "expected": "vendor/mail_merge_batch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "e12cb520eaab30ffdf3cda2bd0c4e03dd682a6d1e91753729f2ae2651d15695e"
+    },
+    {
+      "slug": "maintenance_slot",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "maintenance_slot",
+      "github": "https://github.com/Rahulchaube1/blyx-maintenance-slot/tree/50b32201adf19071a9fd6d0f5acb4b31b8195270/vendor/maintenance_slot",
+      "nest": "https://nest.blyx-lang.space/files/maintenance_slot/0.2.0.zip",
+      "archiveSha256": "cf9d6e0279ef97d9ddcb9ff8e2657a64e0e3c01186d9be63768a59cc6aa8b046",
+      "commit": "50b32201adf19071a9fd6d0f5acb4b31b8195270",
+      "batch": {
+        "source": "vendor/maintenance_slot/batch_example.blyx",
+        "expected": "vendor/maintenance_slot/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "bebbe358077896c308672c57192c300d7610eceb6759fab24460b3be5697d059"
+    },
+    {
+      "slug": "martin",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "martin",
+      "github": "https://github.com/Rahulchaube1/blyx-martin/tree/860451e83e323b4c0ee330bd0a9e58fd66da7d69",
+      "nest": "https://nest.blyx-lang.space/files/martin/0.2.0.zip",
+      "archiveSha256": "c64731f0a75c43c7424cbd76b6b32bdc19c80017c598684464c5105f638360a5",
+      "commit": "860451e83e323b4c0ee330bd0a9e58fd66da7d69",
+      "batch": {
+        "source": "vendor/martin/batch_example.blyx",
+        "expected": "vendor/martin/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "6b85f32ecb7d8d018db64f04ecbac231dbc85bbd277e9a7c0a930180ff1c52d3"
+    },
+    {
+      "slug": "media_rights",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "media_rights",
+      "github": "https://github.com/Rahulchaube1/blyx-media-rights/tree/bd1494071f4c587021a8f58b240f70fc6bd54f01/vendor/media_rights",
+      "nest": "https://nest.blyx-lang.space/files/media_rights/0.2.0.zip",
+      "archiveSha256": "205e73cb52868fef5d6b373bb719dac0c51b0674a692e5f2830fad3fd09fd356",
+      "commit": "bd1494071f4c587021a8f58b240f70fc6bd54f01",
+      "batch": {
+        "source": "vendor/media_rights/batch_example.blyx",
+        "expected": "vendor/media_rights/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "0e2fb45370803efa76abc05effa6f3960d31fadaf6ab8550c4ab0deb6a1f9100"
+    },
+    {
+      "slug": "merganser",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "merganser",
+      "github": "https://github.com/Rahulchaube1/blyx-merganser/tree/47e49b48140c7b0f2b079362da9b165a03c24963",
+      "nest": "https://nest.blyx-lang.space/files/merganser/0.2.0.zip",
+      "archiveSha256": "388d2d72bea30b63a0fea27c40b2264a4ab20516cbbeee35a46b98453b1599f9",
+      "commit": "47e49b48140c7b0f2b079362da9b165a03c24963",
+      "batch": {
+        "source": "vendor/merganser/batch_example.blyx",
+        "expected": "vendor/merganser/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4c207aec233adb25d2296c0bb9a27dc642f9e7d5ccf7d52857b47cf077c78337"
+    },
+    {
+      "slug": "meter_rollover",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "meter_rollover",
+      "github": "https://github.com/Rahulchaube1/blyx-meter-rollover/tree/92754b34d3e190aaf475557300acf9d193a7e0ce/vendor/meter_rollover",
+      "nest": "https://nest.blyx-lang.space/files/meter_rollover/0.2.0.zip",
+      "archiveSha256": "a9a8cebb8768323a5a9454fd24301285d41dfd70e51e57e24e6fa349b1a1c453",
+      "commit": "92754b34d3e190aaf475557300acf9d193a7e0ce",
+      "batch": {
+        "source": "vendor/meter_rollover/batch_example.blyx",
+        "expected": "vendor/meter_rollover/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "39bc5c1a35c0206f0e5b43aa290ab1cbc075a8f5a361c99ec272df46bfabc648"
+    },
+    {
+      "slug": "microbatch_seal",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "microbatch_seal",
+      "github": "https://github.com/Rahulchaube1/blyx-microbatch-seal/tree/100f243d5abb29b98d9fedcd8c54ba010bab9f3f/vendor/microbatch_seal",
+      "nest": "https://nest.blyx-lang.space/files/microbatch_seal/0.2.0.zip",
+      "archiveSha256": "6a458a5958c936730fcd6845d854d45347fe2bd26f10d906dbc63667d86648ca",
+      "commit": "100f243d5abb29b98d9fedcd8c54ba010bab9f3f",
+      "batch": {
+        "source": "vendor/microbatch_seal/batch_example.blyx",
+        "expected": "vendor/microbatch_seal/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "a30c2598d2d783796f5ea004ef7b3cc0a7985e13b41c8b080a11c205e020f011"
+    },
+    {
+      "slug": "mirror_repair",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "mirror_repair",
+      "github": "https://github.com/Rahulchaube1/blyx-mirror-repair/tree/03998a27615dc7d65c815b96a3c42c3b1a43d83e/vendor/mirror_repair",
+      "nest": "https://nest.blyx-lang.space/files/mirror_repair/0.2.0.zip",
+      "archiveSha256": "7993e5891e97a7ebfe825dd585d9cfaedd18e0ee4954e5f583f6c2aecc394966",
+      "commit": "03998a27615dc7d65c815b96a3c42c3b1a43d83e",
+      "batch": {
+        "source": "vendor/mirror_repair/batch_example.blyx",
+        "expected": "vendor/mirror_repair/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "207a8bb2076b724d5a12c9e029a0b5bcdb02af67a2114e5a58a20ee8c3b3d0d3"
+    },
+    {
+      "slug": "modelgate",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "gate",
+      "github": "https://github.com/Rahulchaube1/blyx-modelgate/tree/e6decc8d23eab6453121bf7e29abf8594061a9d9/packages/modelgate",
+      "nest": "https://nest.blyx-lang.space/files/modelgate/0.2.0.zip",
+      "archiveSha256": "55120029626a4d5e020f2c49413b99034903e42a9c8abe63c3bb4a87d5f25c79",
+      "commit": "e6decc8d23eab6453121bf7e29abf8594061a9d9",
+      "batch": {
+        "source": "vendor/modelgate/batch_example.blyx",
+        "expected": "vendor/modelgate/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "5be7ca9dee45256cdbbdeaf8cc48e9370916e1343fd67a80a591dc20ff02d221"
+    },
+    {
+      "slug": "newsletter_proof",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "newsletter_proof",
+      "github": "https://github.com/Rahulchaube1/blyx-newsletter-proof/tree/550e87acc643e9a0d46150da4071870312cb99bc/vendor/newsletter_proof",
+      "nest": "https://nest.blyx-lang.space/files/newsletter_proof/0.2.0.zip",
+      "archiveSha256": "0f97c3e067980cbb0e41294a7c8c410219a9c36dcd15901b7882573d288c4a65",
+      "commit": "550e87acc643e9a0d46150da4071870312cb99bc",
+      "batch": {
+        "source": "vendor/newsletter_proof/batch_example.blyx",
+        "expected": "vendor/newsletter_proof/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b86d23d2e035a6f12d0f231101ecac27ba12375ae395964024255576962185ad"
+    },
+    {
+      "slug": "nightingale",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "nightingale",
+      "github": "https://github.com/Rahulchaube1/blyx-nightingale/tree/d9d0edb7fa6583fc4f87fcd90c0d9914c255e228",
+      "nest": "https://nest.blyx-lang.space/files/nightingale/0.2.0.zip",
+      "archiveSha256": "86a13be5199b8a1e08babf9f2cb0f3d946a5153f79339250f4bc6ec7cc2da76b",
+      "commit": "d9d0edb7fa6583fc4f87fcd90c0d9914c255e228",
+      "batch": {
+        "source": "vendor/nightingale/batch_example.blyx",
+        "expected": "vendor/nightingale/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c12db59d66ac1483d355eae63a35b66b415dab32749856fa084ef470a84dbcc7"
+    },
+    {
+      "slug": "nuthatch",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "nuthatch",
+      "github": "https://github.com/Rahulchaube1/blyx-nuthatch/tree/a44516eff2bb3871d9441423ae91e67f372bd276",
+      "nest": "https://nest.blyx-lang.space/files/nuthatch/0.2.0.zip",
+      "archiveSha256": "b7897e73ae58ac927dd0df97a920a26df179c677f53f4967facf328b24a34882",
+      "commit": "a44516eff2bb3871d9441423ae91e67f372bd276",
+      "batch": {
+        "source": "vendor/nuthatch/batch_example.blyx",
+        "expected": "vendor/nuthatch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "1a02c724a86197276c68e8245e729dcf066645094dc381b3aa9dff27d4f7b7cb"
+    },
+    {
+      "slug": "ocr_review",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "ocr_review",
+      "github": "https://github.com/Rahulchaube1/blyx-ocr-review/tree/0b4b73203b058286aa0c6c659c20eb3fd62d0d96/vendor/ocr_review",
+      "nest": "https://nest.blyx-lang.space/files/ocr_review/0.2.0.zip",
+      "archiveSha256": "b89699a6c05cec1a767af348e3a64ef7abef46bc21b1e6e47b52b929591bf07e",
+      "commit": "0b4b73203b058286aa0c6c659c20eb3fd62d0d96",
+      "batch": {
+        "source": "vendor/ocr_review/batch_example.blyx",
+        "expected": "vendor/ocr_review/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "903651935cb8fc0c292bf432e780bc4dbe8cc063666ff9b5ed8262e611cc4e31"
+    },
+    {
+      "slug": "offline_drafts",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "offline_drafts",
+      "github": "https://github.com/Rahulchaube1/blyx-offline-drafts/tree/b32aba6647f5e34ee513d20d0bba2a55ddcd8d53/vendor/offline_drafts",
+      "nest": "https://nest.blyx-lang.space/files/offline_drafts/0.2.0.zip",
+      "archiveSha256": "f70c0e535cee505701b2d717ded7bac45935851fa00a92e23160e9ef5195e518",
+      "commit": "b32aba6647f5e34ee513d20d0bba2a55ddcd8d53",
+      "batch": {
+        "source": "vendor/offline_drafts/batch_example.blyx",
+        "expected": "vendor/offline_drafts/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "17454dc84f8344adfea10c223372bad22b04f25fc0c7d576a1199fd3dc275fcd"
+    },
+    {
+      "slug": "oriole",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "oriole",
+      "github": "https://github.com/Rahulchaube1/blyx-oriole/tree/125da8fdf6d0cc51c988fba3fb87c2ddfa25233c",
+      "nest": "https://nest.blyx-lang.space/files/oriole/0.2.0.zip",
+      "archiveSha256": "d66f96e68916a341a1ca09859ed816aed306d473590ab3766aff478aacccc7a4",
+      "commit": "125da8fdf6d0cc51c988fba3fb87c2ddfa25233c",
+      "batch": {
+        "source": "vendor/oriole/batch_example.blyx",
+        "expected": "vendor/oriole/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "24c2481e013437c532a1418679d46bd1b396efe24eb5befbc8781ac6e02a2886"
+    },
+    {
+      "slug": "osprey",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "osprey",
+      "github": "https://github.com/Rahulchaube1/blyx-osprey/tree/4cc612822ec4fde53455ee8d79a6d146b3c7883d",
+      "nest": "https://nest.blyx-lang.space/files/osprey/0.2.0.zip",
+      "archiveSha256": "3b1e986161593fd538c08a17ae2d291d3e90a85070aca67bd422ff8785a64e6e",
+      "commit": "4cc612822ec4fde53455ee8d79a6d146b3c7883d",
+      "batch": {
+        "source": "vendor/osprey/batch_example.blyx",
+        "expected": "vendor/osprey/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "59e862ba784622b702af78c95839ceda848df949fff32e646e6133ab60854475"
+    },
+    {
+      "slug": "outbox_delivery",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "outbox_delivery",
+      "github": "https://github.com/Rahulchaube1/blyx-outbox-delivery/tree/0902b15577f4ffbadaf612abea5798321850be20/vendor/outbox_delivery",
+      "nest": "https://nest.blyx-lang.space/files/outbox_delivery/0.2.0.zip",
+      "archiveSha256": "499d22746c2dbbd08ba043f910a77fd9b01a2e155fb994c2123cdb467fb2ca3d",
+      "commit": "0902b15577f4ffbadaf612abea5798321850be20",
+      "batch": {
+        "source": "vendor/outbox_delivery/batch_example.blyx",
+        "expected": "vendor/outbox_delivery/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "74c7d7732b3bfb92136438df991e00b5cd0c5f5d54834d7c77e37d997182e87c"
+    },
+    {
+      "slug": "outline_depth",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "outline_depth",
+      "github": "https://github.com/Rahulchaube1/blyx-outline-depth/tree/5b420c3cb32032e1e69c044bcdf1374c5e850c25/vendor/outline_depth",
+      "nest": "https://nest.blyx-lang.space/files/outline_depth/0.2.0.zip",
+      "archiveSha256": "9a3fa9efbb621d310858735cf04c50dd776fab373740192ea4829012bfaf8962",
+      "commit": "5b420c3cb32032e1e69c044bcdf1374c5e850c25",
+      "batch": {
+        "source": "vendor/outline_depth/batch_example.blyx",
+        "expected": "vendor/outline_depth/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f1f15ae86fa5a3c374778f997314388cd7f58a08f465f58ed40d31c96d7ad3b9"
+    },
+    {
+      "slug": "pallet_break",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "pallet_break",
+      "github": "https://github.com/Rahulchaube1/blyx-pallet-break/tree/720fe6cf6edeeeb0ff6b226569bf1683edaad7cc/vendor/pallet_break",
+      "nest": "https://nest.blyx-lang.space/files/pallet_break/0.2.0.zip",
+      "archiveSha256": "41930fc55d3d198aa77df860d56cbbc50f44fc3272d8fd7204e3563e7713912b",
+      "commit": "720fe6cf6edeeeb0ff6b226569bf1683edaad7cc",
+      "batch": {
+        "source": "vendor/pallet_break/batch_example.blyx",
+        "expected": "vendor/pallet_break/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "a4c8029462b037c329c0e3814b48f0edb9ebbca3e183a4e4ded413fa5e7b9f9a"
+    },
+    {
+      "slug": "panorama_stitch",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "panorama_stitch",
+      "github": "https://github.com/Rahulchaube1/blyx-panorama-stitch/tree/384614ffc1356560048362ea1aeda4ffcc10fd6b/vendor/panorama_stitch",
+      "nest": "https://nest.blyx-lang.space/files/panorama_stitch/0.2.0.zip",
+      "archiveSha256": "7016650128a38cc8a467ad812bd5e6a6fd2a74f091441dbaca8557b9c0f2e84e",
+      "commit": "384614ffc1356560048362ea1aeda4ffcc10fd6b",
+      "batch": {
+        "source": "vendor/panorama_stitch/batch_example.blyx",
+        "expected": "vendor/panorama_stitch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "27e2a2f21be3bad6887336107824874312e0f469d14abdf2d9b23d861a94062f"
+    },
+    {
+      "slug": "parcel_claim",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "parcel_claim",
+      "github": "https://github.com/Rahulchaube1/blyx-parcel-claim/tree/6d37f823998c05f6befece4b51db3670b9ed63a7/vendor/parcel_claim",
+      "nest": "https://nest.blyx-lang.space/files/parcel_claim/0.2.0.zip",
+      "archiveSha256": "0d74d437af41e3384f2faec61efbb33978b388f6bd65a08350bf79ebdd16a3b1",
+      "commit": "6d37f823998c05f6befece4b51db3670b9ed63a7",
+      "batch": {
+        "source": "vendor/parcel_claim/batch_example.blyx",
+        "expected": "vendor/parcel_claim/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "cf8d39d6702a3dcbc03bc4aa13ff801f7054052d945262fe448042a48197ff20"
+    },
+    {
+      "slug": "pdf_signature_set",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "pdf_signature_set",
+      "github": "https://github.com/Rahulchaube1/blyx-pdf-signature-set/tree/27dadbbbdb309ff93ecbd9e749b6854d3a0e3f54/vendor/pdf_signature_set",
+      "nest": "https://nest.blyx-lang.space/files/pdf_signature_set/0.2.0.zip",
+      "archiveSha256": "2fda9daa9c121d6d4aabe8668ae91e97d18b25efda10ef0458f4b6733b4a0077",
+      "commit": "27dadbbbdb309ff93ecbd9e749b6854d3a0e3f54",
+      "batch": {
+        "source": "vendor/pdf_signature_set/batch_example.blyx",
+        "expected": "vendor/pdf_signature_set/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4fe51dfb8fdf33c3b311e488a09e8e4e3c7460cc637e09c6285791b1008cb3f1"
+    },
+    {
+      "slug": "pelican",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "pelican",
+      "github": "https://github.com/Rahulchaube1/blyx-pelican/tree/96a384de6b63b1b290e187976dd8e54839e5b6d5",
+      "nest": "https://nest.blyx-lang.space/files/pelican/0.2.0.zip",
+      "archiveSha256": "650a2f40362809afceddd091b3cd0b196efa53eeca3570914a7d9f67bf31670c",
+      "commit": "96a384de6b63b1b290e187976dd8e54839e5b6d5",
+      "batch": {
+        "source": "vendor/pelican/batch_example.blyx",
+        "expected": "vendor/pelican/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "5c5c1bc5b560ae48ac8d49bcfd5ddb6bd10748859c4d9ab83d3a616975d4e92e"
+    },
+    {
+      "slug": "petrel",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "petrel",
+      "github": "https://github.com/Rahulchaube1/blyx-petrel/tree/10930860d386acca6d26bcd5e382f200bf15a5b3",
+      "nest": "https://nest.blyx-lang.space/files/petrel/0.2.0.zip",
+      "archiveSha256": "2e17810fe78e66ff262a22f701a6c3ac8310bae212a23bf429e45c6cf6b7c2ce",
+      "commit": "10930860d386acca6d26bcd5e382f200bf15a5b3",
+      "batch": {
+        "source": "vendor/petrel/batch_example.blyx",
+        "expected": "vendor/petrel/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "1afd2a116ec89f63932a2ba99ce8e62a93f945435e09255caec598baffacc749"
+    },
+    {
+      "slug": "pintail",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "pintail",
+      "github": "https://github.com/Rahulchaube1/blyx-pintail/tree/0bff40f619b527714432b78c38f42b44de557096",
+      "nest": "https://nest.blyx-lang.space/files/pintail/0.2.0.zip",
+      "archiveSha256": "c61358dc9b575577ea7a6992b92c4bc2e14b4d179fc0f48d772a53674925eb45",
+      "commit": "0bff40f619b527714432b78c38f42b44de557096",
+      "batch": {
+        "source": "vendor/pintail/batch_example.blyx",
+        "expected": "vendor/pintail/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "35d37c457408707c045940ce446a5d5053887e5a42af650af2750a8030b40147"
+    },
+    {
+      "slug": "pipit",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "pipit",
+      "github": "https://github.com/Rahulchaube1/blyx-pipit/tree/05b5512d0f2fdb7e69c561609dc42e7143da838c",
+      "nest": "https://nest.blyx-lang.space/files/pipit/0.2.0.zip",
+      "archiveSha256": "53455a6d3d637aa01ab0528a9b546b9c58d477962e3a2ebfe1bb01c73acf9d13",
+      "commit": "05b5512d0f2fdb7e69c561609dc42e7143da838c",
+      "batch": {
+        "source": "vendor/pipit/batch_example.blyx",
+        "expected": "vendor/pipit/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "39a8c6f538747aa77a040f61a2723906da6711730e6f437fc32d8d1733c15d43"
+    },
+    {
+      "slug": "plover",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "plover",
+      "github": "https://github.com/Rahulchaube1/blyx-plover/tree/8d4a4b3b6b031a9d92999e9e67665e793abe9089",
+      "nest": "https://nest.blyx-lang.space/files/plover/0.2.0.zip",
+      "archiveSha256": "23c10a7b2134cf140bb208e0b70c312521c9d2bf822589c730bc2f1d1732ea0f",
+      "commit": "8d4a4b3b6b031a9d92999e9e67665e793abe9089",
+      "batch": {
+        "source": "vendor/plover/batch_example.blyx",
+        "expected": "vendor/plover/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "ef8bd530f1f81e51a958a74e8b8109faaf0ec8ff98d7780404f554ce4f700031"
+    },
+    {
+      "slug": "print_imposition",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "print_imposition",
+      "github": "https://github.com/Rahulchaube1/blyx-print-imposition/tree/bf7745289e56fbff08e954caf05fbf208a6553f1/vendor/print_imposition",
+      "nest": "https://nest.blyx-lang.space/files/print_imposition/0.2.0.zip",
+      "archiveSha256": "d84772dae510f4c807fa637f8a476c6601a0e4ec5c39c34aff016bc830d43e5e",
+      "commit": "bf7745289e56fbff08e954caf05fbf208a6553f1",
+      "batch": {
+        "source": "vendor/print_imposition/batch_example.blyx",
+        "expected": "vendor/print_imposition/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "e27d133953a659a34f212a89f2d39cba6118ef25d8c08a908d8d4dab4ee1b8f6"
+    },
+    {
+      "slug": "proxy_encode",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "proxy_encode",
+      "github": "https://github.com/Rahulchaube1/blyx-proxy-encode/tree/06169da60e935236dcf27190dac1063bd2431d1e/vendor/proxy_encode",
+      "nest": "https://nest.blyx-lang.space/files/proxy_encode/0.2.0.zip",
+      "archiveSha256": "7df59c1dc46bf266f2bca2f41a2bbb873fc2bfa9ac290e099704a626e2df8426",
+      "commit": "06169da60e935236dcf27190dac1063bd2431d1e",
+      "batch": {
+        "source": "vendor/proxy_encode/batch_example.blyx",
+        "expected": "vendor/proxy_encode/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "e2cf9f9d076423a8501489843e7e258136d378bc713af0e0600afe57f8f52829"
+    },
+    {
+      "slug": "quail",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "quail",
+      "github": "https://github.com/Rahulchaube1/blyx-quail/tree/35b97e13b3c969bf996063721ca92224dcb16fa8",
+      "nest": "https://nest.blyx-lang.space/files/quail/0.2.0.zip",
+      "archiveSha256": "730785c364f0edc5ba9e277007c4e934a394537b5888302ae06b7a10c5f7fbed",
+      "commit": "35b97e13b3c969bf996063721ca92224dcb16fa8",
+      "batch": {
+        "source": "vendor/quail/batch_example.blyx",
+        "expected": "vendor/quail/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4f0b077d457141cd785537fbcbac0b45691db75836f1711a8bf6bfad9e91e2ae"
+    },
+    {
+      "slug": "raven",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "raven",
+      "github": "https://github.com/Rahulchaube1/blyx-raven/tree/bd9aa2f890d78ffeb0be4a4a562bb540fb6417d0",
+      "nest": "https://nest.blyx-lang.space/files/raven/0.2.0.zip",
+      "archiveSha256": "fcfd2367747cd9391d56980fe5949d661d7864627667d68507645b945057faf4",
+      "commit": "bd9aa2f890d78ffeb0be4a4a562bb540fb6417d0",
+      "batch": {
+        "source": "vendor/raven/batch_example.blyx",
+        "expected": "vendor/raven/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "5dbf5e7e27157402c51d7e9f0e0ad812b32a8191bd85d86eb034823d754016ce"
+    },
+    {
+      "slug": "reboot_ring",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "reboot_ring",
+      "github": "https://github.com/Rahulchaube1/blyx-reboot-ring/tree/f9c377c529444245c8c7defd788868b3a10d0a3f/vendor/reboot_ring",
+      "nest": "https://nest.blyx-lang.space/files/reboot_ring/0.2.0.zip",
+      "archiveSha256": "ad3201a21693dde45f45eb7fa45f510febb90d6567645d7d6f6e55964a3792b1",
+      "commit": "f9c377c529444245c8c7defd788868b3a10d0a3f",
+      "batch": {
+        "source": "vendor/reboot_ring/batch_example.blyx",
+        "expected": "vendor/reboot_ring/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "df76f2ef69cc1a44b6b6baf923c03b926680228c0136cd76d2a2bea05bb44894"
+    },
+    {
+      "slug": "redstart",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "redstart",
+      "github": "https://github.com/Rahulchaube1/blyx-redstart/tree/a3e7c10b6f4b9bc1dc39d372bafa5e12da9e96e3",
+      "nest": "https://nest.blyx-lang.space/files/redstart/0.2.0.zip",
+      "archiveSha256": "ce26bb17997831c170ed39f7600b8caec2df361548743cd1a7b69767cfbee9a8",
+      "commit": "a3e7c10b6f4b9bc1dc39d372bafa5e12da9e96e3",
+      "batch": {
+        "source": "vendor/redstart/batch_example.blyx",
+        "expected": "vendor/redstart/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "0004a8f3fd2abdbabf1c284ca646f17e027dfc857c0669c72d1d600729da9b86"
+    },
+    {
+      "slug": "rental_turnaround",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "rental_turnaround",
+      "github": "https://github.com/Rahulchaube1/blyx-rental-turnaround/tree/ef711ea95d33c1fe4d6d6fcd78d672ad55a79ba7/vendor/rental_turnaround",
+      "nest": "https://nest.blyx-lang.space/files/rental_turnaround/0.2.0.zip",
+      "archiveSha256": "ab96805803de5b2d51eadb6e16249c07aca4b83592aa0115fee729c901c5d9dc",
+      "commit": "ef711ea95d33c1fe4d6d6fcd78d672ad55a79ba7",
+      "batch": {
+        "source": "vendor/rental_turnaround/batch_example.blyx",
+        "expected": "vendor/rental_turnaround/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "86cde529576771f7d8c12be2b3494ab061a4e60dab2d90862c37717ddd3d5b99"
+    },
+    {
+      "slug": "replica_promote",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "replica_promote",
+      "github": "https://github.com/Rahulchaube1/blyx-replica-promote/tree/1288984f162890d62dd5f585ffad0bb6564a915f/vendor/replica_promote",
+      "nest": "https://nest.blyx-lang.space/files/replica_promote/0.2.0.zip",
+      "archiveSha256": "30e3a428a064dee5689af734f7acc94a4cf9df520dfdab485a4b527b74fd3d47",
+      "commit": "1288984f162890d62dd5f585ffad0bb6564a915f",
+      "batch": {
+        "source": "vendor/replica_promote/batch_example.blyx",
+        "expected": "vendor/replica_promote/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "313a29a009d41dd65ec5cb0e12a49479546ab61f86144eac249c0b85b0e24fbd"
+    },
+    {
+      "slug": "residualwatch",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "residualwatch",
+      "github": "https://github.com/Rahulchaube1/blyx-residualwatch/tree/25015e2b495e8bd0d41d71175c8ac4d3626293a6",
+      "nest": "https://nest.blyx-lang.space/files/residualwatch/0.2.0.zip",
+      "archiveSha256": "b792c7370ec3543aa25520201155d96cd9a8e003ff0b974fda673a6a87509d33",
+      "commit": "25015e2b495e8bd0d41d71175c8ac4d3626293a6",
+      "batch": {
+        "source": "vendor/residualwatch/batch_example.blyx",
+        "expected": "vendor/residualwatch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "8633a29edf3e83d10a4649653c98dcdb78f3df056f39a08588652e0fd3225925"
+    },
+    {
+      "slug": "restore_drill",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "restore_drill",
+      "github": "https://github.com/Rahulchaube1/blyx-restore-drill/tree/eadcfdfb5cd29ed46bf518fe4655f59b8c80abb9/vendor/restore_drill",
+      "nest": "https://nest.blyx-lang.space/files/restore_drill/0.2.0.zip",
+      "archiveSha256": "47f8fef563a4cb399da43ab624c2ea00ec52fc17ef63389fabc66ccf87e7e036",
+      "commit": "eadcfdfb5cd29ed46bf518fe4655f59b8c80abb9",
+      "batch": {
+        "source": "vendor/restore_drill/batch_example.blyx",
+        "expected": "vendor/restore_drill/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4eaa2b6073d5573c9d8233c6a9b91322acb9df1397096f640f85fb961aa26685"
+    },
+    {
+      "slug": "return_triage",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "return_triage",
+      "github": "https://github.com/Rahulchaube1/blyx-return-triage/tree/7ee502e5fdb3cc5b04a26d88494842757f0b2108/vendor/return_triage",
+      "nest": "https://nest.blyx-lang.space/files/return_triage/0.2.0.zip",
+      "archiveSha256": "cd03b09c30f6591481b6a08ccfa5a151c2ea2c64a6a09495d992b92afdb27b3c",
+      "commit": "7ee502e5fdb3cc5b04a26d88494842757f0b2108",
+      "batch": {
+        "source": "vendor/return_triage/batch_example.blyx",
+        "expected": "vendor/return_triage/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "70e7c5167c92109a88ec71b08ddcffae10b704f3f23429abf59422420e6212de"
+    },
+    {
+      "slug": "robin",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "robin",
+      "github": "https://github.com/Rahulchaube1/blyx-robin/tree/b169ee3098ffd1e930692e29a91c7118fe774f9a",
+      "nest": "https://nest.blyx-lang.space/files/robin/0.2.0.zip",
+      "archiveSha256": "ab9847a489c84f21db515da92888f0156702185a095ffc8ad6ec4d8dda101661",
+      "commit": "b169ee3098ffd1e930692e29a91c7118fe774f9a",
+      "batch": {
+        "source": "vendor/robin/batch_example.blyx",
+        "expected": "vendor/robin/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "773c5866f986bc2157640e29b8de7b905c76fc99e814bded8f91a6d5cc09805a"
+    },
+    {
+      "slug": "sample_custody",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "sample_custody",
+      "github": "https://github.com/Rahulchaube1/blyx-sample-custody/tree/fd27fc4f8b37ad50a3f82f97fc2d46871fff3b23/vendor/sample_custody",
+      "nest": "https://nest.blyx-lang.space/files/sample_custody/0.2.0.zip",
+      "archiveSha256": "24420ab36186248cd61db9da03e6a10ad43ebeee8ebd653d029db4c4ce1b90e1",
+      "commit": "fd27fc4f8b37ad50a3f82f97fc2d46871fff3b23",
+      "batch": {
+        "source": "vendor/sample_custody/batch_example.blyx",
+        "expected": "vendor/sample_custody/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b4cc6303329e93d2c560a836d64e226f2c102b9328a36c3588a91d809660542a"
+    },
+    {
+      "slug": "sanderling",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "sanderling",
+      "github": "https://github.com/Rahulchaube1/blyx-sanderling/tree/6fb57006b5e9c31e708196718fcc11720f424367",
+      "nest": "https://nest.blyx-lang.space/files/sanderling/0.2.0.zip",
+      "archiveSha256": "452cafb4158bb1f93b09a8c1f69735e23a0a2c2ac4749bdedf95f1cea3286d26",
+      "commit": "6fb57006b5e9c31e708196718fcc11720f424367",
+      "batch": {
+        "source": "vendor/sanderling/batch_example.blyx",
+        "expected": "vendor/sanderling/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "57e8bfcc7d6fb0d39c6a12fd63e9a1143bde8ae8579d98b60fcb659c1864a965"
+    },
+    {
+      "slug": "sandpiper",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "sandpiper",
+      "github": "https://github.com/Rahulchaube1/blyx-sandpiper/tree/a752b0a43d4261ae7953b831634fa49113a7dfc3",
+      "nest": "https://nest.blyx-lang.space/files/sandpiper/0.2.0.zip",
+      "archiveSha256": "992f580bf28dddf69f852e1c3bfd9e1f4f5530d408653237403469023024e670",
+      "commit": "a752b0a43d4261ae7953b831634fa49113a7dfc3",
+      "batch": {
+        "source": "vendor/sandpiper/batch_example.blyx",
+        "expected": "vendor/sandpiper/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "adc48cfcb740a015dee90c3bdfe4e38dc8d461d977457f6789eba4a4459210c8"
+    },
+    {
+      "slug": "savepoint_batch",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "savepoint_batch",
+      "github": "https://github.com/Rahulchaube1/blyx-savepoint-batch/tree/6e606a8200fac1a9b41ab91872c97138a992843b/vendor/savepoint_batch",
+      "nest": "https://nest.blyx-lang.space/files/savepoint_batch/0.2.0.zip",
+      "archiveSha256": "2648e4e1b05f27aca2f37761d1e1728778ba8787ef8db2a17fa695c90923c8e8",
+      "commit": "6e606a8200fac1a9b41ab91872c97138a992843b",
+      "batch": {
+        "source": "vendor/savepoint_batch/batch_example.blyx",
+        "expected": "vendor/savepoint_batch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "e94ee4522cbec03af294d1b1447cddcff0bee5a8895cb2d51bc10f56b95982ac"
+    },
+    {
+      "slug": "scene_stream",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "scene_stream",
+      "github": "https://github.com/Rahulchaube1/blyx-scene-stream/tree/35db8cb1d864e6e5fc7eb23d0d641434bea464ca/vendor/scene_stream",
+      "nest": "https://nest.blyx-lang.space/files/scene_stream/0.2.0.zip",
+      "archiveSha256": "71e6c1516f109b6b9d29e9db9867a80c38202f61009ec39294f1f253ad5cfdc3",
+      "commit": "35db8cb1d864e6e5fc7eb23d0d641434bea464ca",
+      "batch": {
+        "source": "vendor/scene_stream/batch_example.blyx",
+        "expected": "vendor/scene_stream/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "3c274279b00dfdf1751c517243dd1f8668f3b18be177279faf12d5256f3ca08f"
+    },
+    {
+      "slug": "schema_shadow",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "schema_shadow",
+      "github": "https://github.com/Rahulchaube1/blyx-schema-shadow/tree/f1ac419e11549f385df306aa3f3e157710283362/vendor/schema_shadow",
+      "nest": "https://nest.blyx-lang.space/files/schema_shadow/0.2.0.zip",
+      "archiveSha256": "3e4e690abd145c4b08eeb3523c222a8c9807c79e8058a8b8f83232e27f4a5873",
+      "commit": "f1ac419e11549f385df306aa3f3e157710283362",
+      "batch": {
+        "source": "vendor/schema_shadow/batch_example.blyx",
+        "expected": "vendor/schema_shadow/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "1363db7eb408be856f93015e6c34f7f78e9ba82066964c2684cc1575f05aa5cf"
+    },
+    {
+      "slug": "segment_roll",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "segment_roll",
+      "github": "https://github.com/Rahulchaube1/blyx-segment-roll/tree/89422e71ab1f2761b27c8d068343599c98abeb85/vendor/segment_roll",
+      "nest": "https://nest.blyx-lang.space/files/segment_roll/0.2.0.zip",
+      "archiveSha256": "0e34d606386e4e5d7b74bb3ba1f208e976e2885fcb38e14b392a48357ed39c2a",
+      "commit": "89422e71ab1f2761b27c8d068343599c98abeb85",
+      "batch": {
+        "source": "vendor/segment_roll/batch_example.blyx",
+        "expected": "vendor/segment_roll/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "268172638490406c100c5246774a4a8f3287da5041ab7fe6ce34cf4d3690b5cd"
+    },
+    {
+      "slug": "sensor_warmup",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "sensor_warmup",
+      "github": "https://github.com/Rahulchaube1/blyx-sensor-warmup/tree/10dea5d977bb933c71abbec720f64f5f44c15483/vendor/sensor_warmup",
+      "nest": "https://nest.blyx-lang.space/files/sensor_warmup/0.2.0.zip",
+      "archiveSha256": "28028af581283f486c9e57b102c5e70ef5960dc392ef9b0b42fdc8f1facfc103",
+      "commit": "10dea5d977bb933c71abbec720f64f5f44c15483",
+      "batch": {
+        "source": "vendor/sensor_warmup/batch_example.blyx",
+        "expected": "vendor/sensor_warmup/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "2342b89eaa54b5686eb018c1987c3012a34eb2e95f2bd362beedd51930289c8b"
+    },
+    {
+      "slug": "sheet_recalc",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "sheet_recalc",
+      "github": "https://github.com/Rahulchaube1/blyx-sheet-recalc/tree/5837e62e11607b6b842ff3125e9ea25f2a541335/vendor/sheet_recalc",
+      "nest": "https://nest.blyx-lang.space/files/sheet_recalc/0.2.0.zip",
+      "archiveSha256": "cb29351c17b1b748bf1b152b5f20f3319b1fe3ea7fb07365b1eca77f689c26a3",
+      "commit": "5837e62e11607b6b842ff3125e9ea25f2a541335",
+      "batch": {
+        "source": "vendor/sheet_recalc/batch_example.blyx",
+        "expected": "vendor/sheet_recalc/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "a1900cb7d9a14724473607d00ee288b08fb44276e94c923c0d55f1d9748e2d32"
+    },
+    {
+      "slug": "shrike",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "shrike",
+      "github": "https://github.com/Rahulchaube1/blyx-shrike/tree/ecbb12a0febef383676da480ba8d9fb0facc8a1a",
+      "nest": "https://nest.blyx-lang.space/files/shrike/0.2.0.zip",
+      "archiveSha256": "b0b4166941ab78f74404246e185ca887ab1de58d0f0c7e295553d711840858f1",
+      "commit": "ecbb12a0febef383676da480ba8d9fb0facc8a1a",
+      "batch": {
+        "source": "vendor/shrike/batch_example.blyx",
+        "expected": "vendor/shrike/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c6bf3594290714cf1d4a7fe8c02e85993c26d7d05bfd2b3425ac62bcbd084b51"
+    },
+    {
+      "slug": "silence_gate",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "silence_gate",
+      "github": "https://github.com/Rahulchaube1/blyx-silence-gate/tree/6cfce467e62645b6f196ed35d67a4bbe1b3910c7/vendor/silence_gate",
+      "nest": "https://nest.blyx-lang.space/files/silence_gate/0.2.0.zip",
+      "archiveSha256": "10b2ff51eb6b014ef80b4f0c99c0b999db49a8a4d530c105f66e7e7fe18bada6",
+      "commit": "6cfce467e62645b6f196ed35d67a4bbe1b3910c7",
+      "batch": {
+        "source": "vendor/silence_gate/batch_example.blyx",
+        "expected": "vendor/silence_gate/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "48ca7ddd1310a814a3085f130aa8cb3cec409088fa13a89e8100bd6004aa8bd5"
+    },
+    {
+      "slug": "siskin",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "siskin",
+      "github": "https://github.com/Rahulchaube1/blyx-siskin/tree/4bfb2e5a7eeca32686bfee2b3871b49e99174664",
+      "nest": "https://nest.blyx-lang.space/files/siskin/0.2.0.zip",
+      "archiveSha256": "6ded949e950ceb6ebe29a331ce809fee40ab65f37f1d36d3d70c188b46fafdf7",
+      "commit": "4bfb2e5a7eeca32686bfee2b3871b49e99174664",
+      "batch": {
+        "source": "vendor/siskin/batch_example.blyx",
+        "expected": "vendor/siskin/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "c5396a1775e2735ff68501ad5466b99b8bba5dd9f155316b9abe3e44a62e8630"
+    },
+    {
+      "slug": "skimmer",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "skimmer",
+      "github": "https://github.com/Rahulchaube1/blyx-skimmer/tree/6a53e5536a2f9f0f92895853a08d021a8021b098",
+      "nest": "https://nest.blyx-lang.space/files/skimmer/0.2.0.zip",
+      "archiveSha256": "99f592ee2787b1734800a668be991cd1fe0e098fabbc05df453e046e555c5a31",
+      "commit": "6a53e5536a2f9f0f92895853a08d021a8021b098",
+      "batch": {
+        "source": "vendor/skimmer/batch_example.blyx",
+        "expected": "vendor/skimmer/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "54c865a035c0eaedb738a90bfe2bbc6a1be59bda321d489478a8d3abd542c1e7"
+    },
+    {
+      "slug": "snapshot_fence",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "snapshot_fence",
+      "github": "https://github.com/Rahulchaube1/blyx-snapshot-fence/tree/5d7e2bb57b1fb7d19006ca18e7d7759e702f79bf/vendor/snapshot_fence",
+      "nest": "https://nest.blyx-lang.space/files/snapshot_fence/0.2.0.zip",
+      "archiveSha256": "b20a94089eb654b61f4dd7ae9e446a73190f9dc030c319d0b5bd4bd8a3be94fc",
+      "commit": "5d7e2bb57b1fb7d19006ca18e7d7759e702f79bf",
+      "batch": {
+        "source": "vendor/snapshot_fence/batch_example.blyx",
+        "expected": "vendor/snapshot_fence/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b2945d2a538daed3969673372ffb3f885103428dcc8c6c9ebb58b2ba8e4a0d9d"
+    },
+    {
+      "slug": "split_tender",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "split_tender",
+      "github": "https://github.com/Rahulchaube1/blyx-split-tender/tree/e3389ba91af7a09c79c2bbca11a4bddb362f5378/vendor/split_tender",
+      "nest": "https://nest.blyx-lang.space/files/split_tender/0.2.0.zip",
+      "archiveSha256": "edc0b69c65290abc4cb4ae5705ba04213ad6451ce8dff44baedd7c6e2096347a",
+      "commit": "e3389ba91af7a09c79c2bbca11a4bddb362f5378",
+      "batch": {
+        "source": "vendor/split_tender/batch_example.blyx",
+        "expected": "vendor/split_tender/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b54b8773dbfc91254ecc0600cc8864ad75041aad03e58264519c9b2fe1d5bef4"
+    },
+    {
+      "slug": "spoonbill",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "spoonbill",
+      "github": "https://github.com/Rahulchaube1/blyx-spoonbill/tree/7adfa41f9268bb8d76c29e708b62ac4e6a22b7f5",
+      "nest": "https://nest.blyx-lang.space/files/spoonbill/0.2.0.zip",
+      "archiveSha256": "784c408883854638b26780055bb5b9a4241a6c38ef904820fce0645f3e9b96b5",
+      "commit": "7adfa41f9268bb8d76c29e708b62ac4e6a22b7f5",
+      "batch": {
+        "source": "vendor/spoonbill/batch_example.blyx",
+        "expected": "vendor/spoonbill/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "5c3b06078c3d24b8890d5e1b439a7b4cc4956137ce2818f083955a9f3f01c0c9"
+    },
+    {
+      "slug": "sprite_sheet",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "sprite_sheet",
+      "github": "https://github.com/Rahulchaube1/blyx-sprite-sheet/tree/e2d2e8277bd05cbb96963bfcc63d8402a77b853a/vendor/sprite_sheet",
+      "nest": "https://nest.blyx-lang.space/files/sprite_sheet/0.2.0.zip",
+      "archiveSha256": "17d2db09db666213e7d69707f7fef86092e8342127c597bbd237739ede4c39cc",
+      "commit": "e2d2e8277bd05cbb96963bfcc63d8402a77b853a",
+      "batch": {
+        "source": "vendor/sprite_sheet/batch_example.blyx",
+        "expected": "vendor/sprite_sheet/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "22866670df9ac3da00dd8b4b0d978ccf80f5ba0c51c882fdb3a679c8208fd74c"
+    },
+    {
+      "slug": "starling",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "starling",
+      "github": "https://github.com/Rahulchaube1/blyx-starling/tree/2a38bc7035d686f6ee77b196822ccc6310a0ac13",
+      "nest": "https://nest.blyx-lang.space/files/starling/0.2.0.zip",
+      "archiveSha256": "899c89c6efc44a0906fd3d7b3578e84790889ce18d8afa7c8b30df18f8d04a6b",
+      "commit": "2a38bc7035d686f6ee77b196822ccc6310a0ac13",
+      "batch": {
+        "source": "vendor/starling/batch_example.blyx",
+        "expected": "vendor/starling/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "55dfbc6f01fcf8c6571e6fc8c959d50df909d4d0c315c84650178ec6aa240948"
+    },
+    {
+      "slug": "stream_watermark",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "stream_watermark",
+      "github": "https://github.com/Rahulchaube1/blyx-stream-watermark/tree/a6f88277eb5e992f5f7a16a90536e0f2dd367c3d/vendor/stream_watermark",
+      "nest": "https://nest.blyx-lang.space/files/stream_watermark/0.2.0.zip",
+      "archiveSha256": "7d2240f2b791103087a61b4506b2f19d4a4b23d2f4bfa8eac076d24a1e1af853",
+      "commit": "a6f88277eb5e992f5f7a16a90536e0f2dd367c3d",
+      "batch": {
+        "source": "vendor/stream_watermark/batch_example.blyx",
+        "expected": "vendor/stream_watermark/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "072b8441e88db8396300100ec5655f1d4a16493d6dfa5ba11b496835771569f7"
+    },
+    {
+      "slug": "subscription_grace",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "subscription_grace",
+      "github": "https://github.com/Rahulchaube1/blyx-subscription-grace/tree/319d39d4a2d0bc40c81c327201b15590e1ba6897/vendor/subscription_grace",
+      "nest": "https://nest.blyx-lang.space/files/subscription_grace/0.2.0.zip",
+      "archiveSha256": "b5ac3de2e08883cf762849460b9bce734486300926d12cf79150b3735915e920",
+      "commit": "319d39d4a2d0bc40c81c327201b15590e1ba6897",
+      "batch": {
+        "source": "vendor/subscription_grace/batch_example.blyx",
+        "expected": "vendor/subscription_grace/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b19314c780d4a58584f8aba7daf1da4aa01f2b3cb747eaa5be23b152fe6afb33"
+    },
+    {
+      "slug": "subtitle_clock",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "subtitle_clock",
+      "github": "https://github.com/Rahulchaube1/blyx-subtitle-clock/tree/77297f7627b08dc01b3a086f76d719d2efd79291/vendor/subtitle_clock",
+      "nest": "https://nest.blyx-lang.space/files/subtitle_clock/0.2.0.zip",
+      "archiveSha256": "41292f79da5f1db779321fb884757bf4b5e9181064ba45973f67db0c67c1295f",
+      "commit": "77297f7627b08dc01b3a086f76d719d2efd79291",
+      "batch": {
+        "source": "vendor/subtitle_clock/batch_example.blyx",
+        "expected": "vendor/subtitle_clock/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f634c80c01d76b58bc015f81b3112d24924a2fac12b0ec0a26ac5c38067344d8"
+    },
+    {
+      "slug": "survey_closure",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "survey_closure",
+      "github": "https://github.com/Rahulchaube1/blyx-survey-closure/tree/0296bf66c615e3cf52a774e9250ed4e06c18e974/vendor/survey_closure",
+      "nest": "https://nest.blyx-lang.space/files/survey_closure/0.2.0.zip",
+      "archiveSha256": "7dadb55a3ecdd08e6b137294874c2c1602f7d8d5e291e5ec5f920a9295ff77f0",
+      "commit": "0296bf66c615e3cf52a774e9250ed4e06c18e974",
+      "batch": {
+        "source": "vendor/survey_closure/batch_example.blyx",
+        "expected": "vendor/survey_closure/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "3e576621c04c82100aec8e18af40e4ec0a25c15c4ee9d0af8137328da6fb14c0"
+    },
+    {
+      "slug": "survey_transect",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "survey_transect",
+      "github": "https://github.com/Rahulchaube1/blyx-survey-transect/tree/85093a74dc639fb546bfda020320459789297184/vendor/survey_transect",
+      "nest": "https://nest.blyx-lang.space/files/survey_transect/0.2.0.zip",
+      "archiveSha256": "2901ac07bbf4775f63325a4969485b46301c781ce28e81b899f34f7fe519be58",
+      "commit": "85093a74dc639fb546bfda020320459789297184",
+      "batch": {
+        "source": "vendor/survey_transect/batch_example.blyx",
+        "expected": "vendor/survey_transect/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "3d0247033629279f9e9291816a03cef2b5fe9a9bad0107b6fdf6acf7504046d2"
+    },
+    {
+      "slug": "swallow",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "swallow",
+      "github": "https://github.com/Rahulchaube1/blyx-swallow/tree/5f724c4ad194c4a5392981cedcbdad4d0c347b1b",
+      "nest": "https://nest.blyx-lang.space/files/swallow/0.2.0.zip",
+      "archiveSha256": "f91d1d218b74df8034b0c6b891d17210f9964418887eeaf24de1c0061bf9eebf",
+      "commit": "5f724c4ad194c4a5392981cedcbdad4d0c347b1b",
+      "batch": {
+        "source": "vendor/swallow/batch_example.blyx",
+        "expected": "vendor/swallow/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "facb379d72a6b87f7d54c90191aaad04f46bb59fc15d1cab2e0d9372c37bcf70"
+    },
+    {
+      "slug": "swiftlet",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "swiftlet",
+      "github": "https://github.com/Rahulchaube1/blyx-swiftlet/tree/77504339e58e232c6779911a97aa2711137eaef4",
+      "nest": "https://nest.blyx-lang.space/files/swiftlet/0.2.0.zip",
+      "archiveSha256": "644a026588735489793c551c5c6ccef20969c39fad19c4b72dc1cb6157418a2f",
+      "commit": "77504339e58e232c6779911a97aa2711137eaef4",
+      "batch": {
+        "source": "vendor/swiftlet/batch_example.blyx",
+        "expected": "vendor/swiftlet/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f01cf8600ee54011ec9a51aee4e47fe2dcb38df2e3e4166ec49e947622802f32"
+    },
+    {
+      "slug": "take_punch",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "take_punch",
+      "github": "https://github.com/Rahulchaube1/blyx-take-punch/tree/35a4d760bca2bd50930500b96c3173d5c443b32b/vendor/take_punch",
+      "nest": "https://nest.blyx-lang.space/files/take_punch/0.2.0.zip",
+      "archiveSha256": "d852d22aa15f506436e9fe5af35010dd3965daf40946eae6cb7f049d55ba2e28",
+      "commit": "35a4d760bca2bd50930500b96c3173d5c443b32b",
+      "batch": {
+        "source": "vendor/take_punch/batch_example.blyx",
+        "expected": "vendor/take_punch/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "43acf938c8736138c16cc22d4a9e8d82b95c9d6303157f6803aabb4ddc37036a"
+    },
+    {
+      "slug": "tanager",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "tanager",
+      "github": "https://github.com/Rahulchaube1/blyx-tanager/tree/40baed195a7093e5f22db807d6f38a4865af3222",
+      "nest": "https://nest.blyx-lang.space/files/tanager/0.2.0.zip",
+      "archiveSha256": "5b3a34b868274344bae0fba3276154b25bdd14a59c592bc84fbce5f5ab7aeb38",
+      "commit": "40baed195a7093e5f22db807d6f38a4865af3222",
+      "batch": {
+        "source": "vendor/tanager/batch_example.blyx",
+        "expected": "vendor/tanager/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "92fa77b94a405132a39980535b029bbf6abe24d77c3bc2e6adce9dd44328d800"
+    },
+    {
+      "slug": "tank_replenish",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "tank_replenish",
+      "github": "https://github.com/Rahulchaube1/blyx-tank-replenish/tree/7135e186592597ab681a154cf7a22ea6b1821066/vendor/tank_replenish",
+      "nest": "https://nest.blyx-lang.space/files/tank_replenish/0.2.0.zip",
+      "archiveSha256": "86fd567787c86462f149b9518034235c9d1deb8dc5dfb7cf5b41c47fd724c654",
+      "commit": "7135e186592597ab681a154cf7a22ea6b1821066",
+      "batch": {
+        "source": "vendor/tank_replenish/batch_example.blyx",
+        "expected": "vendor/tank_replenish/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "628cf20ac253f2fc87c280168a22e1591d2602e47b1fe01c54b13f4ad33a39bc"
+    },
+    {
+      "slug": "tile_pyramid",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "tile_pyramid",
+      "github": "https://github.com/Rahulchaube1/blyx-tile-pyramid/tree/6e80b40638494f8c1ee4a4a9513f470f779747a1/vendor/tile_pyramid",
+      "nest": "https://nest.blyx-lang.space/files/tile_pyramid/0.2.0.zip",
+      "archiveSha256": "1f1cb9856a3821699cdb693c3e6989f728f85c13477eb3b4e6285f1da7795a7a",
+      "commit": "6e80b40638494f8c1ee4a4a9513f470f779747a1",
+      "batch": {
+        "source": "vendor/tile_pyramid/batch_example.blyx",
+        "expected": "vendor/tile_pyramid/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "1fbd577b45711390309c182220cd79284e4023c6e615a66716c8214941d0a3bb"
+    },
+    {
+      "slug": "towhee",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "towhee",
+      "github": "https://github.com/Rahulchaube1/blyx-towhee/tree/40ca3faef6141fe4059202178d1118d675236590",
+      "nest": "https://nest.blyx-lang.space/files/towhee/0.2.0.zip",
+      "archiveSha256": "1c0c3dc633d31e20ba4a72a68c1c2feb115daff3720066b6948b20f8de543921",
+      "commit": "40ca3faef6141fe4059202178d1118d675236590",
+      "batch": {
+        "source": "vendor/towhee/batch_example.blyx",
+        "expected": "vendor/towhee/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "a1343b0516aef994d583506dd45d9031c59f26d29ede29fb7f55edeb1a516167"
+    },
+    {
+      "slug": "translation_memory",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "translation_memory",
+      "github": "https://github.com/Rahulchaube1/blyx-translation-memory/tree/25baf5ae83c9b5ca978945536222826bb05b973d/vendor/translation_memory",
+      "nest": "https://nest.blyx-lang.space/files/translation_memory/0.2.0.zip",
+      "archiveSha256": "4b83c75feb0136a3f952540e714515ee0b1015fd40cdbfe722d27c947c872f06",
+      "commit": "25baf5ae83c9b5ca978945536222826bb05b973d",
+      "batch": {
+        "source": "vendor/translation_memory/batch_example.blyx",
+        "expected": "vendor/translation_memory/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "b4eb2adeafb45f5a5f3d0fe5e26756a32196621694a3810b57d5634b87507c46"
+    },
+    {
+      "slug": "turnstone",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "turnstone",
+      "github": "https://github.com/Rahulchaube1/blyx-turnstone/tree/1c6242cd84c4ac5fe79ad87cdfd27fe3b380bc29",
+      "nest": "https://nest.blyx-lang.space/files/turnstone/0.2.0.zip",
+      "archiveSha256": "56766b5a5aa548c78b59b5a1425e555916f4368906c412ae193b89f4000dd245",
+      "commit": "1c6242cd84c4ac5fe79ad87cdfd27fe3b380bc29",
+      "batch": {
+        "source": "vendor/turnstone/batch_example.blyx",
+        "expected": "vendor/turnstone/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "f7a2be8b5b0566b5438c848203c0c40e5ebd45f67c24f48fac1557d437eebc3d"
+    },
+    {
+      "slug": "undo_cursor",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "undo_cursor",
+      "github": "https://github.com/Rahulchaube1/blyx-undo-cursor/tree/03a5a8abca6e61de6125a362038f3d987d84c3aa/vendor/undo_cursor",
+      "nest": "https://nest.blyx-lang.space/files/undo_cursor/0.2.0.zip",
+      "archiveSha256": "24c283b21b9faa81b596463d9ea77b7ecdc335e545e9706fb4242a5a783976f4",
+      "commit": "03a5a8abca6e61de6125a362038f3d987d84c3aa",
+      "batch": {
+        "source": "vendor/undo_cursor/batch_example.blyx",
+        "expected": "vendor/undo_cursor/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "93761452c86f18c3543f5dc602b1f8a02082aa91109122b5c8d5eced6e33f7d7"
+    },
+    {
+      "slug": "video_keycut",
+      "version": "0.2.0",
+      "family": "workbench",
+      "module": "video_keycut",
+      "github": "https://github.com/Rahulchaube1/blyx-video-keycut/tree/7236bbd298db77accbcfe2c80e62554a9c4db422/vendor/video_keycut",
+      "nest": "https://nest.blyx-lang.space/files/video_keycut/0.2.0.zip",
+      "archiveSha256": "af410f2dafd2013e8e51ff69fa00a103254cfbf185f83bc193c489805c45b466",
+      "commit": "7236bbd298db77accbcfe2c80e62554a9c4db422",
+      "batch": {
+        "source": "vendor/video_keycut/batch_example.blyx",
+        "expected": "vendor/video_keycut/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "988098c52aa46a7dc9cc374085953ec862ed6b48902e897f00d4a6bcdc9074a5"
+    },
+    {
+      "slug": "warbler",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "warbler",
+      "github": "https://github.com/Rahulchaube1/blyx-warbler/tree/d892e8d9d061edaa8c3fd7b58e1a916d41116941",
+      "nest": "https://nest.blyx-lang.space/files/warbler/0.2.0.zip",
+      "archiveSha256": "817d683afd5890b7db9f1d8f7136b836136a4c2bbf61aadb50c8cb5de8df3d16",
+      "commit": "d892e8d9d061edaa8c3fd7b58e1a916d41116941",
+      "batch": {
+        "source": "vendor/warbler/batch_example.blyx",
+        "expected": "vendor/warbler/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "4bd57fdd2f433fca3ec0d01e959a52bfaea295a96a32fa8eb1396905a72981ef"
+    },
+    {
+      "slug": "waxwing",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "waxwing",
+      "github": "https://github.com/Rahulchaube1/blyx-waxwing/tree/b1849cb0be408974fa8f28e12b1c00b64e28ee09",
+      "nest": "https://nest.blyx-lang.space/files/waxwing/0.2.0.zip",
+      "archiveSha256": "e9df31d1f128643b00ad2d99f11ecd067b875682e9f64921011818fb788dc46e",
+      "commit": "b1849cb0be408974fa8f28e12b1c00b64e28ee09",
+      "batch": {
+        "source": "vendor/waxwing/batch_example.blyx",
+        "expected": "vendor/waxwing/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "256213f091154512bbfe34582a28ae7ef876ae51c69bc70fa248df2fbda4048d"
+    },
+    {
+      "slug": "weaver",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "weaver",
+      "github": "https://github.com/Rahulchaube1/blyx-weaver/tree/4014d8326366cc4b5fe3a3f258f7c05cc15b481a",
+      "nest": "https://nest.blyx-lang.space/files/weaver/0.2.0.zip",
+      "archiveSha256": "35f7aee9501e15a427050bcc6267ba70744f4a0e311b43c8c3101adb8bc45551",
+      "commit": "4014d8326366cc4b5fe3a3f258f7c05cc15b481a",
+      "batch": {
+        "source": "vendor/weaver/batch_example.blyx",
+        "expected": "vendor/weaver/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "5245999347389fb98b92a3c360621771536cc5025b81d175cbb20ef1c7873440"
+    },
+    {
+      "slug": "wren",
+      "version": "0.2.0",
+      "family": "standalone",
+      "module": "wren",
+      "github": "https://github.com/Rahulchaube1/blyx-wren/tree/33f6ff347f1e4596dce7680ce9802b7c65498404",
+      "nest": "https://nest.blyx-lang.space/files/wren/0.2.0.zip",
+      "archiveSha256": "24cfc4677fa2b57fa4e8a435b690055958316c2d4cc11ca258cd002a2297872f",
+      "commit": "33f6ff347f1e4596dce7680ce9802b7c65498404",
+      "batch": {
+        "source": "vendor/wren/batch_example.blyx",
+        "expected": "vendor/wren/batch_example.expected.txt"
+      },
+      "expectedOutputSha256LF": "97fb53389d76caffcc15808c165ef95f45a7cd8b3d96ccc77b8060e0d23812d5"
+    }
+  ]
+}

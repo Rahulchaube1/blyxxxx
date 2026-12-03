@@ -1,5 +1,13 @@
 # Blyx Changelog
 
+## Blyx Direct 0.4.0
+
+- Use an exhaustive `match` expression for integers, booleans and UTF-8 strings. Direct evaluates the input once and checks every arm's result type.
+- Local names in large functions use an index that preserves scope and shadowing. On the 384-field benchmark, median build time fell from 435.483 to 286.815 ms on Windows and from 256.397 to 83.246 ms on Linux under WSL2. On Windows the 768-rule benchmark took 5.1% longer. All four inputs produced the same executable bytes as 0.3.0 on each platform.
+- Blyx Language 1.5.0 runs an installed framework editor's batch example and checks its output. The web playground can share an edited program by link. A recipient can inspect the source before running it.
+
+[Direct 0.4.0 archives](https://github.com/Rahulchaube1/blyx-direct/releases/tag/v0.4.0) · [Worked example, measurements and framework changes](https://www.blyx-lang.space/articles/matching-status) · [Blyx Language 1.5.0](https://github.com/Rahulchaube1/blyxxxx/releases/tag/editor-v1.5.0)
+
 ## Blyx Direct 0.2.0
 
 - Build and type-check explicitly supplied Blyx source files together. The checker reports each error's input number, byte offset, line and column and can also read from standard input.
