@@ -12,6 +12,10 @@ on:
         description: Verify the release and show the current publication window
         default: false
         type: boolean
+      existing_only:
+        description: Resume existing listing updates without creating an extension
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -35,7 +39,12 @@ jobs:
         with:
           node-version: 24
       - name: Verify all 217 archives and check current store versions
-        run: python3 -B tools/publish-frameworks-dec03.py prepare "$RUNNER_TEMP/dec03/vsix"
+        env:
+          EXISTING_ONLY: ${{ inputs.existing_only }}
+        run: |
+          scope=()
+          if [[ "$EXISTING_ONLY" == 'true' ]]; then scope+=(--existing-only); fi
+          python3 -B tools/publish-frameworks-dec03.py prepare "$RUNNER_TEMP/dec03/vsix" "${scope[@]}"
       - name: Bundle the checked files and registry client without publishing credentials
         id: bundle
         if: ${{ !inputs.dry_run }}
@@ -79,6 +88,7 @@ jobs:
       - name: Publish only checked files using Microsoft Trusted Publishing
         env:
           EXPECTED_BUNDLE_SHA: ${{ needs.prepare.outputs.bundle_sha }}
+          EXISTING_ONLY: ${{ inputs.existing_only }}
         run: |
           set -euo pipefail
           request_url=$ACTIONS_ID_TOKEN_REQUEST_URL
@@ -89,5 +99,7 @@ jobs:
           mkdir extracted
           tar -xzf dec03.tar.gz -C extracted
           cd extracted
+          scope=()
+          if [[ "$EXISTING_ONLY" == 'true' ]]; then scope+=(--existing-only); fi
           ACTIONS_ID_TOKEN_REQUEST_URL="$request_url" ACTIONS_ID_TOKEN_REQUEST_TOKEN="$request_token" \
-            exec python3 -B tools/publish-frameworks-dec03.py publish "$PWD/vsix"
+            exec python3 -B tools/publish-frameworks-dec03.py publish "$PWD/vsix" "${scope[@]}"

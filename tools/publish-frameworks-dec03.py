@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import runpy
 import subprocess
+import time
 
 
 TAG = "framework-editors-2026.12.03"
@@ -119,30 +120,61 @@ def release_plan(records, catalog):
     return creation, updates, installed, superseded
 
 
+def rejection(message):
+    # Registry response bodies sometimes echo a URL or an authentication claim.
+    # Emit only known operation names, status numbers and fixed descriptions.
+    text = message.lower()
+    operation = next((s for s in ("github actions oidc token request", "marketplace oidc token exchange")
+                      if s in text), "publish request")
+    match = re.search(r"(?:failed with|status(?:code)?\s*[:=]?|http(?: error)?)\s*([45]\d{2})\b", text)
+    status = int(match[1]) if match else None
+    reason, action = "unclassified rejection", "stop"
+    if "maximum number of extensions that can be created" in text or "creation limit" in text:
+        reason, action = "creation limit", "creation-limit"
+    elif operation != "publish request" and any(s in text for s in ("already been used", "already used", "already redeemed", "replayed")):
+        reason, action = "one-time OIDC credential was already exchanged", "transient"
+    elif any(s in text for s in ("version already exists", "already published", "already been published")) or ("version" in text and "already exists" in text):
+        reason, action = "version already received", "duplicate"
+    elif status == 429 or any(s in text for s in ("too many requests", "rate limit", "rate-limit", "throttl")):
+        reason, action = "provider rate limit", "throttled"
+    elif operation != "publish request" and (status in (500, 502, 503, 504) or any(s in text for s in ("fetch failed", "econnreset", "timed out", "network error"))):
+        reason, action = "transient OIDC request failure", "transient"
+    elif status in (401, 403) or any(s in text for s in ("forbidden", "unauthoriz", "no matching policy", "permission denied")):
+        reason = "publisher authorization denied"
+    elif "already exists" in text:
+        reason = "a Marketplace object already exists"
+    elif "validat" in text:
+        reason = "package validation failed"
+    delay = re.search(r"retry[- ]after\s*[:=]?\s*(\d{1,6})(?:\s*(?:seconds?|s))?\b", text)
+    return action, f"{operation}: {reason}" + (f" (HTTP {status})" if status else ""), int(delay[1]) if delay else None
+
+
 def submit(name, record, node, cli, child_env):
     version, expected, path = record
     check_archive(path.name, path.read_bytes(), expected)
-    result = subprocess.run([str(node), str(cli), "publish", "--oidc", "--packagePath", str(path)],
-                            capture_output=True, env=child_env)
-    if not result.returncode:
-        print("Submitted", name, version, expected, now().isoformat(), flush=True)
-        return "accepted"
-    reason = (result.stdout + result.stderr).decode(errors="replace").lower()
-    if any(text in reason for text in ("maximum number of extensions that can be created", "creation limit")):
-        return "creation-limit"
-    if any(text in reason for text in ("already exists", "already published", "already been published")):
-        return "duplicate"
-    if any(text in reason for text in ("too many requests", "rate limit", "rate-limit", "429")):
-        raise SystemExit("Microsoft throttled requests for " + name + ". Resume after its cooldown.")
-    if any(text in reason for text in ("403", "401", "forbidden", "unauthoriz", "oidc", "credential")):
-        raise SystemExit("Microsoft rejected trusted publishing for " + name + ". Check the named publisher policy.")
-    raise SystemExit(f"Microsoft rejected {name} with client exit {result.returncode}.")
+    for attempt in range(2):
+        result = subprocess.run([str(node), str(cli), "publish", "--oidc", "--packagePath", str(path)],
+                                capture_output=True, env=child_env)
+        if not result.returncode:
+            print("Submitted", name, version, expected, now().isoformat(), flush=True)
+            return "accepted"
+        action, details, delay = rejection((result.stdout + result.stderr).decode(errors="replace"))
+        if action in ("creation-limit", "duplicate"):
+            return action
+        if delay is not None:
+            print("Provider Retry-After in seconds:", delay, flush=True)
+        if attempt == 0 and action == "transient" and (delay is None or delay <= 60):
+            print("Retrying a failed credential request for", name, details, flush=True)
+            time.sleep(max(delay or 0, 20))
+            continue
+        raise SystemExit(f"Microsoft stopped {name}: {details} (client exit {result.returncode}).")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("prepare", "plan", "publish"))
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--existing-only", action="store_true", help="Recover previously submitted batches without creating a listing.")
     args = parser.parse_args()
     request_vars = {k: os.environ.pop(k, "") for k in ("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL")}
     if args.mode == "publish":
@@ -154,7 +186,7 @@ def main():
     catalog = publisher_catalog()
     additions, updates, installed, superseded = release_plan(records, catalog)
     recent = recent_listings(catalog, now())
-    available = max(0, LIMIT - len(recent))
+    available = 0 if args.existing_only else max(0, LIMIT - len(recent))
     print(f"{len(installed)} exact public downloads, {len(updates)} updates, {len(additions)} new IDs, "
           f"{len(superseded)} newer store editions. {available} new listings allowed in this window.", flush=True)
     if recent:
