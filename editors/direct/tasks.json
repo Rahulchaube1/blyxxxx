@@ -22,6 +22,14 @@
       "problemMatcher": []
     },
     {
+      "label": "Blyx Direct: Check bundled status policy",
+      "type": "process",
+      "command": "${extensionInstallFolder:RahulChaube.blyx-direct}/bin/blyxc",
+      "windows": { "command": "${extensionInstallFolder:RahulChaube.blyx-direct}/bin/blyxc.exe" },
+      "args": ["check", "${extensionInstallFolder:RahulChaube.blyx-direct}/starter/status-policy.blyx"],
+      "problemMatcher": []
+    },
+    {
       "label": "Blyx Direct: Build active file",
       "type": "process",
       "command": "${extensionInstallFolder:RahulChaube.blyx-direct}/bin/blyxc",

@@ -47,6 +47,7 @@ exports.run = async function () {
     const originalTasks = JSON.parse(fs.readFileSync(path.join(extension.extensionPath, 'tasks.json'), 'utf8'));
     assert.deepEqual(JSON.parse(blank.getText()), originalTasks, 'snippet must preserve VS Code task variables');
     assert.equal(await execute('Blyx Direct: Check bundled packed-reading example'), 0);
+    assert.equal(await execute('Blyx Direct: Check bundled status policy'), 0);
     await vscode.window.showTextDocument(source);
     assert.equal(await execute('Blyx Direct: Check active file'), 0);
     assert.equal(await execute('Blyx Direct: Build active file'), 0);

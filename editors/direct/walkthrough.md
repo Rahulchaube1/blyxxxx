@@ -13,6 +13,6 @@ fn main() {
 }
 ```
 
-The fourth task, **Blyx Direct: Check bundled packed-reading example**, checks the sensor decoder included with the compiler. Copy the extension’s `starter` directory to a writable location, open its `packed-reading.blyx` and run the build and run tasks to see the device channel, sensor reading and ready flag.
+**Blyx Direct: Check bundled packed-reading example** checks the sensor decoder. **Blyx Direct: Check bundled status policy** checks a typed `match` that chooses how to handle a status code. Copy the extension’s `starter` directory to a writable location and open either example to build and run it.
 
 If the folder already has a task configuration, merge the task entries and the input from the extension's `tasks.json` into the corresponding arrays. The full-file snippet replaces the content of the current editor.

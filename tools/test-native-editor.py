@@ -21,7 +21,7 @@ def command(args, *, expected=0, env=None, cwd=None):
     return run.stdout.decode("utf-8").strip()
 
 
-def native_checks(compiler, starter, packed_starter, workspace, version):
+def native_checks(compiler, starter, packed_starter, policy_starter, workspace, version):
     clean = {**os.environ, "PATH": ""}
     assert command([compiler, "--version"], env=clean) == "blyxc direct " + version
     source = workspace / "input with spaces.blyx"
@@ -41,6 +41,12 @@ def native_checks(compiler, starter, packed_starter, workspace, version):
     assert command([packed_output], env=clean).splitlines() == [
         "ready: true", "channel: 10", "reading: 300", "ready after toggle: false",
     ]
+    policy_output = workspace / ("status policy.exe" if os.name == "nt" else "status policy")
+    command([compiler, "check", policy_starter], env=clean)
+    command([compiler, "build", policy_starter, "-o", policy_output], env=clean)
+    assert command([policy_output], env=clean).splitlines() == [
+        "accept", "retry", "investigate", "retry budget exhausted",
+    ]
 
 
 def desktop_checks(cli, vsix, package, workspace, temp):
@@ -54,7 +60,7 @@ def desktop_checks(cli, vsix, package, workspace, temp):
     extension_path, = extensions.glob("rahulchaube.blyx-direct-*")
     native_checks(extension_path / "bin" / ("blyxc.exe" if os.name == "nt" else "blyxc"),
                   extension_path / "starter/reading.blyx", extension_path / "starter/packed-reading.blyx",
-                  workspace, version)
+                  extension_path / "starter/status-policy.blyx", workspace, version)
     shutil.copyfile(extension_path / "starter/reading.blyx", workspace / "reading.blyx")
     tasks = json.loads(package.read("extension/starter/.vscode/tasks.json"))
     tasks["inputs"] = [{"id": "blyxDirectOutput", "type": "command", "command": "blyx-test.outputName"}]
@@ -95,8 +101,10 @@ def main():
             starter.write_bytes(package.read("extension/starter/reading.blyx"))
             packed_starter = root / "packed-reading.blyx"
             packed_starter.write_bytes(package.read("extension/starter/packed-reading.blyx"))
+            policy_starter = root / "status-policy.blyx"
+            policy_starter.write_bytes(package.read("extension/starter/status-policy.blyx"))
             version = json.loads(package.read("extension/package.json"))["version"]
-            native_checks(binary, starter, packed_starter, workspace, version)
+            native_checks(binary, starter, packed_starter, policy_starter, workspace, version)
     print("Passed native editor checks on", platform.system(), platform.machine())
 
 
