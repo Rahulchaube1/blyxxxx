@@ -53,18 +53,19 @@ export default async function Community({ searchParams }: Props) {
         (cursor !== undefined && (typeof cursor !== "string" || cursor.length > 2048))) notFound();
     let parent: Post | null = null;
     let page: Awaited<ReturnType<typeof getPage>> | undefined;
+    let unavailable = false;
     try {
         if (topic) parent = await readTopic(board, topic);
         if (!topic || parent) page = await getPage(board, topic, cursor);
     } catch (error) {
         console.error("Blyx community read failed", error instanceof Error ? error.name : "unknown");
-        return <main className="wrap"><header className="page-head"><h1>Blyx community</h1><p>We couldn’t load these discussions. Please try again.</p><a href={forumLink(board, topic)}>Reload discussions</a></header></main>;
+        unavailable = true;
     }
-    if (!page) notFound();
+    if (!page && !unavailable) notFound();
     return (
         <main className="wrap community">
             <header className="page-head">
-                {topic ? <><Link href={forumLink(board)}>← Back to {boards[board].label.toLowerCase()}</Link><h1>{parent!.title}</h1></> :
+                {topic ? <><Link href={forumLink(board)}>← Back to {boards[board].label.toLowerCase()}</Link><h1>{parent?.title ?? boards[board].label}</h1></> :
                     <><h1>Blyx community</h1><p>Ask about a Blyx program, suggest a language change, or tell other developers what you learned.</p></>}
             </header>
             <div className="forum-layout"><div className="forum-main">
@@ -73,7 +74,11 @@ export default async function Community({ searchParams }: Props) {
                 </nav>}
                 {parent ? <article className="forum-original"><Byline post={parent} /><p className="post-body">{parent.body}</p></article> :
                     <div className="board-intro"><h2>{boards[board].label}</h2><p>{boards[board].prompt}</p></div>}
-                <details className="forum-compose" key={board + (topic || "")}>
+                {unavailable ? <section className="forum-empty" aria-label="Discussion status">
+                    <h2>{parent ? "Replies are temporarily unavailable" : "Discussions are temporarily unavailable"}</h2>
+                    <p>You can still discuss Blyx on <a href="https://discord.gg/ZPNWqNsvC">Discord</a> or share a reproducible issue on <a href={repository + "/issues"}>GitHub</a>.</p>
+                    <a href={forumLink(board, topic, cursor)}>Retry this page</a>
+                </section> : page && <><details className="forum-compose" key={board + (topic || "")}>
                     <summary>{topic ? "Write a reply" : "Start a discussion"}</summary>
                     <Composer board={board} topic={topic} serverTime={Date.now()} />
                 </details>
@@ -93,7 +98,7 @@ export default async function Community({ searchParams }: Props) {
                         {page.next && <Link href={forumLink(board, topic, page.next)}>Older {topic ? "replies" : "discussions"} →</Link>}
                     </nav>
                 </section>
-                {!cursor && <LiveUpdates />}
+                {!cursor && <LiveUpdates />}</>}
             </div><Resources /></div>
         </main>
     );

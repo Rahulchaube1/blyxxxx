@@ -1,3 +1,8 @@
+.example-picker label,
+.example-picker select {
+	min-width: 0;
+	max-width: 100%;
+}
 .runner {
 	background: #fff;
 	border: 1px solid var(--rule);
@@ -21,6 +26,17 @@
 }
 .run-toolbar input {
 	accent-color: var(--teal);
+}
+.run-sharing:not(:empty) {
+	padding: 0 14px 12px;
+}
+.run-sharing p {
+	margin: 0;
+	font-size: 14px;
+}
+.run-sharing input {
+	width: 100%;
+	margin-top: 6px;
 }
 .run-toolbar button:disabled {
 	opacity: 0.55;

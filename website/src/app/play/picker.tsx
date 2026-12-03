@@ -5,7 +5,7 @@ export default function ExamplePicker({ id, samples }: { id: string; samples: { 
     const ready = useHydrated();
     const router = useRouter();
     return (
-        <div className="filters">
+        <div className="filters example-picker">
             <label>
                 Example
                 <select

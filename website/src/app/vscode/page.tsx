@@ -33,7 +33,7 @@ const sections = [
     },
     {
         heading: "Install a framework",
-        body: "Choose a Blyx framework to get its editor extension, example and installation instructions. Each framework also has a direct VSIX download.",
+        body: "Install a framework’s editor and the numerical Blyx CLI. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example. The command runs a fresh copy and compares its output with the reference shipped in that extension. If a line differs, the output panel shows where.",
         label: "Browse framework extensions",
         href: "/frameworks/editors",
     },

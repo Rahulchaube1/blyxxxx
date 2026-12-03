@@ -30,7 +30,7 @@ export default async function Playground({
                 <p className="subtle">{active.description}</p>
             </div>
             <p><a href={"/examples/source/" + active.id} download>Download this Blyx example</a></p>
-            <Runner playground exampleOutput={active.expected} key={active.id} code={active.code} filename={active.file} />
+            <Runner playground={active.id} exampleOutput={active.expected} key={active.id} code={active.code} filename={active.file} />
         </main>
     );
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useHydrated } from "@/lib/useHydrated";
+import { programLink, sharedProgram } from "@/lib/shared-program";
 import { PlaygroundUsage, reportPlaygroundRun } from "./PlaygroundUsage";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import "../app/play/play.css";
@@ -14,14 +15,14 @@ export default function Runner({
     practiceOutput,
     exampleOutput,
     checkOnly = false,
-    playground = false,
+    playground,
 }: {
     code: string;
     filename: string;
     practiceOutput?: string;
     exampleOutput?: string;
     checkOnly?: boolean;
-    playground?: boolean;
+    playground?: string;
 }) {
     const ready = useHydrated();
     const id = useId();
@@ -29,6 +30,10 @@ export default function Runner({
         [live, setLive] = useState(true),
         [state, setState] = useState("Ready"),
         [output, setOutput] = useState("");
+    const [linkReady, setLinkReady] = useState(!playground);
+    const [linked, setLinked] = useState(false);
+    const [shareStatus, setShareStatus] = useState("");
+    const [copyLink, setCopyLink] = useState("");
     const worker = useRef<Worker | null>(null),
         deadline = useRef<ReturnType<typeof setTimeout> | undefined>(undefined),
         debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -38,6 +43,47 @@ export default function Runner({
         worker.current?.terminate();
         worker.current = null;
     }, []);
+    useEffect(() => {
+        if (!playground) return;
+        function loadLink() {
+            cancel();
+            setCopyLink("");
+            setShareStatus("");
+            setOutput("");
+            setLinked(window.location.hash.startsWith("#code="));
+            try {
+                const shared = sharedProgram(window.location.hash);
+                setSource(shared ?? code);
+                setLive(shared === undefined);
+                setState(shared === undefined ? "Ready" : "Shared program · press Run");
+            } catch (error) {
+                setSource(code);
+                setLive(false);
+                setState("Ready");
+                setShareStatus(error instanceof Error ? error.message : "Unable to open this program link.");
+            }
+            setLinkReady(true);
+        }
+        loadLink();
+        window.addEventListener("hashchange", loadLink);
+        return () => window.removeEventListener("hashchange", loadLink);
+    }, [cancel, code, playground]);
+    async function share() {
+        if (!playground) return;
+        setCopyLink("");
+        try {
+            const link = programLink(window.location.origin, playground, source, code);
+            try {
+                await navigator.clipboard.writeText(link);
+                setShareStatus("Program link copied.");
+            } catch {
+                setCopyLink(link);
+                setShareStatus("Select and copy your program link below.");
+            }
+        } catch (error) {
+            setShareStatus(error instanceof Error ? error.message : "Unable to create the link.");
+        }
+    }
     const run = useCallback((manual = false) => {
         cancel();
         setState("Running");
@@ -83,9 +129,9 @@ export default function Runner({
         job.postMessage({ source, run: !checkOnly });
     }, [source, code, cancel, checkOnly, playground]);
     useEffect(() => {
-        if (live) debounce.current = setTimeout(run, 300);
+        if (live && linkReady) debounce.current = setTimeout(run, 300);
         return cancel;
-    }, [live, run, cancel]);
+    }, [live, linkReady, run, cancel]);
     return (
         <div className="runner">
             <div className="run-toolbar">
@@ -104,16 +150,23 @@ export default function Runner({
                 </label>
                 <button
                     className="button secondary"
-                    disabled={!ready || source === code}
+                    disabled={!ready || (source === code && !linked)}
                     onClick={() => {
                         cancel();
                         setSource(code);
                         setOutput("");
                         setState("Ready");
+                        setCopyLink("");
+                        setShareStatus("");
+                        if (linked) {
+                            window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+                            setLinked(false);
+                        }
                     }}
                 >
                     Reset example
                 </button>
+                {playground && <button className="button secondary" disabled={!ready || !linkReady} onClick={share}>Share program</button>}
                 {state === "Running" ? (
                     <button
                         className="primary"
@@ -130,6 +183,10 @@ export default function Runner({
                     </button>
                 )}
             </div>
+            {playground && <div className="run-sharing" aria-live="polite">
+                {shareStatus && <p>{shareStatus}</p>}
+                {copyLink && <input aria-label="Program link" readOnly value={copyLink} onFocus={e => e.target.select()} />}
+            </div>}
             <div className="run-panes">
                 <div>
                     <label className="pane-title" htmlFor={id}>
@@ -146,6 +203,8 @@ export default function Runner({
                             setSource(e.target.value);
                             setState("Edited");
                             setOutput("");
+                            setCopyLink("");
+                            setShareStatus("");
                         }}
                     />
                 </div>
