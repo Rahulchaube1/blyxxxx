@@ -1,0 +1,93 @@
+name: Publish the December 3 framework editors
+run-name: Blyx framework editors ${{ inputs.batch_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_id:
+        description: Batch identifier for recovering this run
+        required: true
+        type: string
+      dry_run:
+        description: Verify the release and show the current publication window
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blyx-checked-editor-publishing
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'Rahulchaube1/blyxxxx' && github.ref == 'refs/heads/blyx-main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      bundle_sha: ${{ steps.bundle.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Verify all 217 archives and check current store versions
+        run: python3 -B tools/publish-frameworks-dec03.py prepare "$RUNNER_TEMP/dec03/vsix"
+      - name: Bundle the checked files and registry client without publishing credentials
+        id: bundle
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/dec03"
+          mkdir -p "$stage/tools" "$stage/editors/frameworks"
+          cp tools/publish-frameworks-dec03.py tools/publish-checked-editors.py "$stage/tools/"
+          cp editors/frameworks/publish-lock.json "$stage/editors/frameworks/"
+          cp "$(command -v node)" "$stage/node"
+          npm install --prefix "$stage/client" --no-audit --no-fund @vscode/vsce@4.1.1
+          "$stage/node" "$stage/client/node_modules/@vscode/vsce/vsce" publish --help | grep -F -- '--oidc'
+          tar -C "$stage" -czf "$RUNNER_TEMP/dec03.tar.gz" .
+          sha=$(sha256sum "$RUNNER_TEMP/dec03.tar.gz")
+          echo "sha=${sha%% *}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !inputs.dry_run }}
+        with:
+          name: dec03-publisher
+          path: ${{ runner.temp }}/dec03.tar.gz
+          compression-level: 0
+          retention-days: 1
+
+  publish:
+    needs: prepare
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    environment: framework-editors-2026-12-03
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        with:
+          name: dec03-publisher
+          path: ${{ runner.temp }}/dec03-input
+      - name: Publish only checked files using Microsoft Trusted Publishing
+        env:
+          EXPECTED_BUNDLE_SHA: ${{ needs.prepare.outputs.bundle_sha }}
+        run: |
+          set -euo pipefail
+          request_url=$ACTIONS_ID_TOKEN_REQUEST_URL
+          request_token=$ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          cd "$RUNNER_TEMP/dec03-input"
+          printf '%s  dec03.tar.gz\n' "$EXPECTED_BUNDLE_SHA" | sha256sum --check --status
+          mkdir extracted
+          tar -xzf dec03.tar.gz -C extracted
+          cd extracted
+          ACTIONS_ID_TOKEN_REQUEST_URL="$request_url" ACTIONS_ID_TOKEN_REQUEST_TOKEN="$request_token" \
+            exec python3 -B tools/publish-frameworks-dec03.py publish "$PWD/vsix"
