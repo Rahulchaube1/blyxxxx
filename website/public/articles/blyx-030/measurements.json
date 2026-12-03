@@ -1,0 +1,43 @@
+{
+  "recorded_at_utc": "2026-12-03T19:18:12.022109+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "compiler": "blyxc 0.3.0",
+  "compiler_sha256": "a52c1dfb4dce5e1b2dbf8a715957aaa486cbaff6bbdd33408911835c0f213e6d",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "source_sha256": "7e60afd249b4d77bf53a2bcc9b236200c839092503b5dc0be989d307ac2acea5",
+  "package_checksum": "f3cbfd7bb509275d98a9b963feb05fb6fe714abb8049ddff4bccfbd9c18b2605",
+  "comparisons_per_process": 30000,
+  "checked_stdout": "10000",
+  "warmups_per_mode": 2,
+  "samples_per_mode": 9,
+  "timing_scope": "Fresh process through stdout capture; order alternates. Native compilation occurs before timing.",
+  "samples_ms": {
+    "interpreter": [
+      41.194,
+      39.358,
+      41.62,
+      41.269,
+      38.2,
+      61.508,
+      67.341,
+      88.733,
+      56.034
+    ],
+    "native_executable": [
+      28.3,
+      26.964,
+      28.313,
+      25.542,
+      27.586,
+      28.446,
+      60.564,
+      69.391,
+      37.627
+    ]
+  },
+  "median_ms": {
+    "interpreter": 41.62,
+    "native_executable": 28.313
+  }
+}

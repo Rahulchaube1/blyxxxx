@@ -30,6 +30,12 @@ export default function Articles() {
             </div><a href="/articles/direct-compiler-02">Read the measurements →</a>
         </article>
         <article className={styles.feature}>
+            <div><p className={styles.byline}>Cargo numerical CLI 0.3.0</p>
+                <h2><a href="/articles/blyx-030">Comparing vector directions in Blyx</a></h2>
+                <p>Find the direction of a sensor reading when squaring its coordinates would overflow, then repeat a measured batch of 30,000 comparisons.</p>
+            </div><a href="/articles/blyx-030#example">Try the three readings →</a>
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}>28 November 2026 · Blyx 0.2.3</p>
                 <h2><a href="/articles/vector-distance">Finding the nearest center in one pass</a></h2>
                 <p>Follow a vector comparison from a Blyx loop to a built-in, then reproduce the timings in the editor runtime.</p>

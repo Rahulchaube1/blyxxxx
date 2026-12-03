@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
+import { sourceCollectionArchive, sourceCollectionCount } from "@/lib/source-channel";
 import { assets, directAssets, directRelease, directVersion, guideLink, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Download Blyx",
@@ -57,13 +58,22 @@ export default function Download() {
             <div className="prose block">
                 <section>
                     <h2>Download Blyx AI tools</h2>
-                    <p>Use the published executables with your own CSV files. Each release includes sample data and checksums.</p>
+                    <p>Use the published executables with your own data. Each tool’s page has platform downloads, example inputs and release checksums.</p>
                     <div className="actions">
                         <a href="/packages/blyxtorch">Train a neural network with BlyxTorch</a>
                         <a href="/packages/linearfit">Fit a regression with LinearFit</a>
                         <a href="/packages/residualwatch">Monitor errors with ResidualWatch</a>
                         <a href="/packages/modelgate">Compare classifiers with ModelGate</a>
+                        <a href="/packages/albatross">Budget worker memory with Albatross</a>
+                        <a href="/packages/kinglet">Locate checkpoint byte ranges with Kinglet</a>
+                        <a href="/packages/chaffinch">Merge sparse gradients with Chaffinch</a>
+                        <a href="/frameworks/flightdeck">Export tensor workflows with Flightdeck</a>
                     </div>
+                </section>
+                <section id="sources">
+                    <h2>Download framework and library source</h2>
+                    <p>The source collection includes {sourceCollectionCount} projects with runnable Blyx examples and their expected output. You can install a single dependency with Nest or Conda, or use the ZIP offline.</p>
+                    <div className="actions"><a href={sourceCollectionArchive}>Download the source ZIP</a><a href="/packages#install">Package installation commands</a><a href="/frameworks/editors">VS Code framework extensions</a></div>
                 </section>
                 <section>
                     <h2>Install on Windows with Scoop</h2>
@@ -98,12 +108,13 @@ export default function Download() {
                 <section>
                     <h2>Install the Rust-hosted CLI with Cargo</h2>
                     <p>
-                        With Rust and a host linker installed, Cargo can build
-                        the compiler from its published source package.
+                        The Cargo edition of the numerical CLI adds scale-safe cosine similarity in 0.3.0.
+                        To build it from its published source, install Rust and a host linker.
                     </p>
                     <pre>cargo install --locked --version 0.3.0 blyxc</pre>
                     <div className="actions">
                         <a href="https://crates.io/crates/blyxc/0.3.0">Numerical CLI on crates.io</a>
+                        <a href="/articles/blyx-030">Run the cosine similarity example</a>
                         <a href={guideLink("installation")}>Installation guide →</a>
                     </div>
                 </section>

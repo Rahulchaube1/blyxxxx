@@ -6,7 +6,8 @@ import { collectionEditorVersion, flightdeckEditor } from "@/lib/framework-edito
 import Browser from "./browser";
 
 export const metadata = pageMetadata("Flightdeck training workflows", "Find 50 Blyx workflows for training objectives, optimizers, transformer gradients, compression and inference on CPU and Vulkan GPU.", website + "/frameworks/flightdeck");
-const release = "https://github.com/Rahulchaube1/blyx-flightdeck/releases/tag/v0.1.0";
+const exporterVersion = "0.2.1";
+const release = "https://github.com/Rahulchaube1/blyx-flightdeck/releases/tag/v" + exporterVersion;
 export default function Flightdeck() {
     const workflows = tools.map((tool) => {
         const release = flightdeckRelease(tool.slug);
@@ -15,7 +16,9 @@ export default function Flightdeck() {
     return <main className="wrap"><header className="page-head">
         <a href="/frameworks">Blyx frameworks</a>
         <h1>Flightdeck training workflows</h1>
-        <p>Choose a tensor operation, inspect its inputs and outputs, and export a graph for your batch shape. Each workflow below links to its pinned Blyx source and gives the command for its published Nest version. The standalone Flightdeck 0.1.0 exporter runs all 50 workflows.</p>
-        <div id="editor" className="actions"><a className="button" href={release}>Download the standalone exporter</a><a href="/articles/flightdeck">Read the GPU study</a><a href="/articles/matching-status#batches">Test multiple shapes in one module</a><a href="https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-flightdeck">Visual Studio Marketplace</a><a href="https://open-vsx.org/extension/RahulChaube/blyx-flightdeck">Open VSX</a><a href={flightdeckEditor}>Download the {collectionEditorVersion} editor (.vsix)</a></div>
+        <p>Use the Flightdeck {exporterVersion} command-line tool to export any of the 50 tensor workflows. Each workflow below lists its inputs, outputs, Blyx source and Nest installation command. <a href="https://nest.blyx-lang.space/tools/flightdeck.html">Exporter record on Nest</a>.</p>
+        <p>For example, <code>flightdeck bundle adamw-step 2x3 1x4 2x3</code> writes one StableHLO module. It contains an entry point for each of the two distinct shapes. Use <code>flightdeck list</code> to find the other workflows.</p>
+        <p>On Apple Silicon macOS or Linux x64, run <code>brew install rahulchaube1/blyx/flightdeck</code>. On Windows x64, add the <a href="https://github.com/Rahulchaube1/scoop-blyx">Blyx Scoop bucket</a> and run <code>scoop install blyx/flightdeck</code>.</p>
+        <div id="editor" className="actions"><a className="button" href={release}>Download Flightdeck {exporterVersion}</a><a href="/articles/flightdeck">Read the GPU study</a><a href="/articles/matching-status#batches">Test multiple shapes in one module</a><a href="https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-flightdeck">Visual Studio Marketplace</a><a href="https://open-vsx.org/extension/RahulChaube/blyx-flightdeck">Open VSX</a><a href={flightdeckEditor}>Download the {collectionEditorVersion} editor (.vsix)</a></div>
     </header><Browser tools={workflows} /></main>;
 }

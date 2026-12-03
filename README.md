@@ -55,7 +55,7 @@ scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx
 scoop install blyx/blyx
 ```
 
-The same bucket distributes BlyxTorch, LinearFit, ResidualWatch and ModelGate. [Windows commands and example](https://github.com/Rahulchaube1/scoop-blyx)
+The same bucket distributes the BlyxTorch, LinearFit, ResidualWatch, ModelGate, Albatross, Kinglet and Chaffinch executables. [Windows commands and example](https://github.com/Rahulchaube1/scoop-blyx)
 
 On Apple Silicon macOS and x86-64 Linux, install the compiler with Homebrew.
 
@@ -63,10 +63,10 @@ On Apple Silicon macOS and x86-64 Linux, install the compiler with Homebrew.
 brew install rahulchaube1/blyx/blyx
 ```
 
-With Rust and a host linker installed, build the released compiler from crates.io:
+The Cargo edition of the numerical CLI adds `cosine_similarity` in 0.3.0. With Rust and a host linker installed, build that version from its published source. [Numerical CLI on crates.io](https://crates.io/crates/blyxc/0.3.0)
 
 ```sh
-cargo install --locked --version 0.2.3 blyxc
+cargo install --locked --version 0.3.0 blyxc
 ```
 
 Download the **Blyx 0.2.3** archive for Windows x86-64, Linux x86-64, or macOS on Apple Silicon. Verify it against the release’s `SHA256SUMS`, extract the archive, and put the directory containing `blyxc` on your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.2.3)

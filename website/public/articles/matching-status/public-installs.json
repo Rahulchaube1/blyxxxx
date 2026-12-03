@@ -1,0 +1,114 @@
+{
+  "checkedAtUTC": "2026-12-03T19:10:03.965146+00:00",
+  "inputs": {
+    "nestSource": "https://github.com/Rahulchaube1/blyx-nest/releases/download/v0.1.0/nest-0.1.0-windows-amd64.zip",
+    "nestSHA256": "54d058fc08f2424c5a18b0e5d59bfb9045a30ee772d096fa545538b9b75cb174",
+    "compilerSHA256": "8fb631047e236ea20c6a22aeb541b7febb788d6ef81db6df570226c0ccb2f9c5",
+    "registryCommit": "341f7d9f26a117dd5c225bc3f66743081f62ba34",
+    "registry": "public default Nest endpoints",
+    "nativeToolchain": "Blyx general native CLI 0.2.3",
+    "host": "Windows x64"
+  },
+  "packages": 4,
+  "passed": 4,
+  "nativeTSV": 2,
+  "articleCases": [
+    "accessible_images",
+    "blyxtorch",
+    "fd_adamw_step"
+  ],
+  "results": [
+    {
+      "slug": "accessible_images",
+      "version": "0.2.0",
+      "sourceCommit": "29747c0d7147dfb87b9915468c7ab98c0ae4565a",
+      "archiveSHA256": "4d96fd4c37f89c42dd8862e92b386961423658b050df17ef4f473342b88d8d53",
+      "registryOverridePresent": false,
+      "commands": [
+        "nest add accessible_images",
+        "blyxc native-run vendor/accessible_images/batch_example.blyx",
+        "nest add accessible_images@0.2.0"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/accessible_images/batch_example.blyx",
+      "stdout": "Accepted events before retry\n1\nrequest_alt_review\nrelease_document\n",
+      "stdoutSHA256": "fc676f2f84271a233b4d087cda50cbe6e4b3b33d4fc9d84455994e6fd1e8fac8",
+      "idempotentAddVerified": true,
+      "articleCase": "Accepted prefix, recovered checkpoint and release command",
+      "passed": true
+    },
+    {
+      "slug": "blyxtorch",
+      "version": "0.6.0",
+      "sourceCommit": "5cb6bb3a17f51c94459f6c67e6d874611086d2a9",
+      "archiveSHA256": "7687d7019a550e12a9932e098f43c3ea51be65bc21e7e5b6b5f5cbfc5df07d22",
+      "registryOverridePresent": false,
+      "commands": [
+        "nest add blyxtorch",
+        "blyxc native-run vendor/blyxtorch/batch_example.blyx",
+        "nest add blyxtorch@0.6.0"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/blyxtorch/batch_example.blyx",
+      "stdout": "logits\tlabels\tweights\n[0.0, 0.6931471805599451, -0.25]\n[0.0, 0.0, 0.0]\n",
+      "stdoutSHA256": "23c46eeb75b62c1ef79dc41b7433cdb66e1197f96dd33874bb9773bb84ee1316",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/blyxtorch/batch_sample.tsv",
+        "sampleSHA256": "51559fc2a4563caabfe07bb0fa4c07c7637fb83f5846a255e644bedb618b6289",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-windows-x64.zip",
+        "binaryArchiveSHA256": "cfc4967e3005aa4183e2147b88fc14180ed23e43abff65a366e0df789035b26e",
+        "stdout": "2\t0\t0.6931471805599451\t-0.25\n3\t0\t0\t0\n",
+        "stdoutSHA256": "b797dcf74a0db08e10ec69a061ed77b639d018dadef526655a88a7eb129c87ed"
+      },
+      "articleCase": "Weighted logit mean loss and shared-shift derivative",
+      "passed": true
+    },
+    {
+      "slug": "fd_adamw_step",
+      "version": "0.2.0",
+      "sourceCommit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+      "archiveSHA256": "afb4fb624218d6776b2b3b135abb9dca71d93fde3a4f5fe7390651dc827ff1b3",
+      "registryOverridePresent": false,
+      "commands": [
+        "nest add fd_adamw_step",
+        "blyxc native-run vendor/fd_adamw_step/batch_example.blyx",
+        "nest add fd_adamw_step@0.2.0"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/fd_adamw_step/batch_example.blyx",
+      "stdout": "@main_2x3\n@main_1x4\n",
+      "stdoutSHA256": "f58cbafc0262635e6c1d371c32d8f9472e5055079b7288ad5036448ddfa851b7",
+      "idempotentAddVerified": true,
+      "articleCase": "Two distinct named AdamW entry points in first-request order",
+      "moduleSHA256": "ac76fc20f71aab883966ad258a20d1e0f13dfe0518fdad59427ca748d887c9ec",
+      "passed": true
+    },
+    {
+      "slug": "linearfit",
+      "version": "0.3.0",
+      "sourceCommit": "db6f9307d8e1b3c461e3b89b72e24a02b5f49077",
+      "archiveSHA256": "4c17f69309b8ed47546071215018e9607e8e6e0f3151e4167523a5cfbbcd20ed",
+      "registryOverridePresent": false,
+      "commands": [
+        "nest add linearfit",
+        "blyxc native-run vendor/linearfit/batch_example.blyx",
+        "nest add linearfit@0.3.0"
+      ],
+      "pinVerified": true,
+      "examplePath": "vendor/linearfit/batch_example.blyx",
+      "stdout": "x\ty\tpenalty\n[0.0, 2.5, 6.0, 2.0]\n[0.0, 2.5, 6.0, 1.0]\n",
+      "stdoutSHA256": "c60087bc0fbb575b8001a60268c49ddd7571b32f814282fae9610d4181cdd515",
+      "idempotentAddVerified": true,
+      "nativeTSV": {
+        "samplePath": "vendor/linearfit/batch_sample.tsv",
+        "sampleSHA256": "4478cdeb65d68c1ccf118e5c70377feca0e5fe5cfad13cf6b7a20d83059c8dfa",
+        "binaryArchiveURL": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.3.0/linearfit-windows-x64.zip",
+        "binaryArchiveSHA256": "fd2acc2b268faa61a7d9ec397d1e33843a4fb07118cfb706ac31a0b2140d1373",
+        "stdout": "2\t0\t2.5\t6\t2\n3\t0\t2.5\t6\t1\n",
+        "stdoutSHA256": "13520a917c4845aeadbb1b137ef97539540e73cc7f9aaa8435856e51a2d9b2b3"
+      },
+      "passed": true
+    }
+  ]
+}

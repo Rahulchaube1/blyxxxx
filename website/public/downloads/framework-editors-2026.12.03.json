@@ -28,9 +28,9 @@
     "sha256": "fc0912d0773865379ce2987ae516f61cbc7cfd8bf5a80e3c48750438614cc653",
     "previousVersion": "0.2.2",
     "marketplace": {
-      "version": "0.2.2",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-albatross",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -133,9 +133,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-artifact-promote",
-      "verified": false
+      "verified": true
     },
     "bytes": 79101
   },
@@ -153,9 +153,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-auction-close",
-      "verified": false
+      "verified": true
     },
     "bytes": 89332
   },
@@ -188,14 +188,14 @@
     "sha256": "deb494bd8fcfac7a094f783a7af7ebd5bc91e5ee3fb7c748e9da51414c903026",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-avocet",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-avocet",
-      "verified": false
+      "verified": true
     },
     "bytes": 117270
   },
@@ -213,9 +213,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-backorder-fill",
-      "verified": false
+      "verified": true
     },
     "bytes": 105077
   },
@@ -228,14 +228,14 @@
     "sha256": "5c67c31367648cd6b99c7c39f2e0e0c912828f011a7b92c0d6d013e434d8862a",
     "previousVersion": "0.1.2",
     "marketplace": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-backtest",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-backtest",
-      "verified": false
+      "verified": true
     },
     "bytes": 129021
   },
@@ -253,9 +253,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-backup-chain",
-      "verified": false
+      "verified": true
     },
     "bytes": 103125
   },
@@ -268,14 +268,14 @@
     "sha256": "4cc36ed67fa1b2300ee3313d69e72842a99fb685636ff53ce4b1bff16c7949c3",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-barnowl",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-barnowl",
-      "verified": false
+      "verified": true
     },
     "bytes": 148346
   },
@@ -288,14 +288,14 @@
     "sha256": "2bc4bb5205db080e5406f5474818965b945d647b81d2eaed01e411200ef75f3b",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bittern",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-bittern",
-      "verified": false
+      "verified": true
     },
     "bytes": 126659
   },
@@ -308,14 +308,14 @@
     "sha256": "61d763e973be858697f8bdacba31bf0f33668e0f1209434dc19967d797014301",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-blackbird",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-blackbird",
-      "verified": false
+      "verified": true
     },
     "bytes": 135148
   },
@@ -348,14 +348,14 @@
     "sha256": "ae3df25b593e55afba181a99b16c87fef0642ef9b5ca85717fd8c168380b9d21",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bowerbird",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-bowerbird",
-      "verified": false
+      "verified": true
     },
     "bytes": 142329
   },
@@ -373,9 +373,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-breaker-probe",
-      "verified": false
+      "verified": true
     },
     "bytes": 56440
   },
@@ -388,14 +388,14 @@
     "sha256": "9469f3f80cb5c9c1e7b0160609e436c18e5071fe36e7650814f1a60a3fa88ae0",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bulbul",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-bulbul",
-      "verified": false
+      "verified": true
     },
     "bytes": 120464
   },
@@ -408,14 +408,14 @@
     "sha256": "e41c124e47ad1ef23aa1e158aa797f77f653c2569c9b7f0f2e5540df923f620f",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bunting",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-bunting",
-      "verified": false
+      "verified": true
     },
     "bytes": 136366
   },
@@ -433,9 +433,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-canary-traffic",
-      "verified": false
+      "verified": true
     },
     "bytes": 88821
   },
@@ -453,9 +453,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-caption-review",
-      "verified": false
+      "verified": true
     },
     "bytes": 66385
   },
@@ -473,9 +473,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-cart-reserve",
-      "verified": false
+      "verified": true
     },
     "bytes": 67750
   },
@@ -488,14 +488,14 @@
     "sha256": "ab954bae6d3c2277b4a22113bf919a2e129cf1047096b9be324a6bb33d7489dc",
     "previousVersion": "0.2.2",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-chaffinch",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.2.2",
+      "version": "0.3.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-chaffinch",
-      "verified": false
+      "verified": true
     },
     "bytes": 141745
   },
@@ -513,9 +513,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-chapter-lock",
-      "verified": false
+      "verified": true
     },
     "bytes": 125530
   },
@@ -533,9 +533,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-charge-session",
-      "verified": false
+      "verified": true
     },
     "bytes": 104619
   },
@@ -553,9 +553,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-checkpoint-elect",
-      "verified": false
+      "verified": true
     },
     "bytes": 82767
   },
@@ -573,9 +573,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-comment-appeals",
-      "verified": false
+      "verified": true
     },
     "bytes": 174816
   },
@@ -593,9 +593,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-compaction-swap",
-      "verified": false
+      "verified": true
     },
     "bytes": 76469
   },
@@ -608,14 +608,14 @@
     "sha256": "c73f60a67816098be0f77f6b64d1113a63c31082067a2396f2dfc3362655564f",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-conformal",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-conformal",
-      "verified": false
+      "verified": true
     },
     "bytes": 176718
   },
@@ -628,14 +628,14 @@
     "sha256": "9ba4a719daa63c2314bbf54bf039dd2fcc688250155a10454dffd6e39f4cac8c",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-cormorant",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-cormorant",
-      "verified": false
+      "verified": true
     },
     "bytes": 153426
   },
@@ -653,9 +653,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-coupon-pool",
-      "verified": false
+      "verified": true
     },
     "bytes": 99502
   },
@@ -673,9 +673,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-crs-handoff",
-      "verified": false
+      "verified": true
     },
     "bytes": 123963
   },
@@ -688,14 +688,14 @@
     "sha256": "3242ddd3a52a926f5f9538eeaa14bc079837c571bf832c2504ce9e9bcf08dc77",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-curlew",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-curlew",
-      "verified": false
+      "verified": true
     },
     "bytes": 144833
   },
@@ -713,9 +713,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-cycle-count",
-      "verified": false
+      "verified": true
     },
     "bytes": 86110
   },
@@ -733,9 +733,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-dark-frame-stack",
-      "verified": false
+      "verified": true
     },
     "bytes": 97246
   },
@@ -753,9 +753,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-deadletter-replay",
-      "verified": false
+      "verified": true
     },
     "bytes": 76073
   },
@@ -773,9 +773,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-device-pairing",
-      "verified": false
+      "verified": true
     },
     "bytes": 100264
   },
@@ -788,14 +788,14 @@
     "sha256": "875b4683658b70176501b377766f86eed7879bc6089b138ec3d934567c74c7d8",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dipper",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-dipper",
-      "verified": false
+      "verified": true
     },
     "bytes": 122967
   },
@@ -813,9 +813,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-dispatch-manifest",
-      "verified": false
+      "verified": true
     },
     "bytes": 90684
   },
@@ -833,9 +833,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-distill-cache",
-      "verified": false
+      "verified": true
     },
     "bytes": 122208
   },
@@ -853,9 +853,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-dock-appointments",
-      "verified": false
+      "verified": true
     },
     "bytes": 73976
   },
@@ -873,9 +873,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-drag-capture",
-      "verified": false
+      "verified": true
     },
     "bytes": 93580
   },
@@ -893,9 +893,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-drain-workers",
-      "verified": false
+      "verified": true
     },
     "bytes": 105894
   },
@@ -908,14 +908,14 @@
     "sha256": "9128a7b015253f08c9205fb3882e193ce9abda3e5abbd0d1085622de3583a23a",
     "previousVersion": "0.1.1",
     "marketplace": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dunlin",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-dunlin",
-      "verified": false
+      "verified": true
     },
     "bytes": 125440
   },
@@ -933,9 +933,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-early-plateau",
-      "verified": false
+      "verified": true
     },
     "bytes": 90999
   },
@@ -953,9 +953,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-edit-lease",
-      "verified": false
+      "verified": true
     },
     "bytes": 75220
   },
@@ -973,9 +973,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-edition-review",
-      "verified": false
+      "verified": true
     },
     "bytes": 73428
   },
@@ -993,9 +993,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-egret",
-      "verified": false
+      "verified": true
     },
     "bytes": 138980
   },
@@ -1013,9 +1013,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-embargo-clock",
-      "verified": false
+      "verified": true
     },
     "bytes": 86225
   },
@@ -1033,9 +1033,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-embedding-reindex",
-      "verified": false
+      "verified": true
     },
     "bytes": 114921
   },
@@ -1053,9 +1053,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-exchange-stock",
-      "verified": false
+      "verified": true
     },
     "bytes": 81819
   },
@@ -1073,9 +1073,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fantail",
-      "verified": false
+      "verified": true
     },
     "bytes": 164346
   },
@@ -1093,9 +1093,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adadelta-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 112344
   },
@@ -1113,9 +1113,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adagrad-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 101556
   },
@@ -1133,9 +1133,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adamw-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 70291
   },
@@ -1153,9 +1153,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adaptive-clip",
-      "verified": false
+      "verified": true
     },
     "bytes": 109789
   },
@@ -1173,9 +1173,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-affine-quantize",
-      "verified": false
+      "verified": true
     },
     "bytes": 78195
   },
@@ -1193,9 +1193,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-amsgrad-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 62617
   },
@@ -1213,9 +1213,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-brier-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 90018
   },
@@ -1233,9 +1233,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-cauchy-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 93681
   },
@@ -1253,9 +1253,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-centralize-grad",
-      "verified": false
+      "verified": true
     },
     "bytes": 105106
   },
@@ -1273,9 +1273,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-clip-row-grad",
-      "verified": false
+      "verified": true
     },
     "bytes": 91857
   },
@@ -1293,9 +1293,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-cosine-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 104919
   },
@@ -1313,9 +1313,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-dice-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 90489
   },
@@ -1333,9 +1333,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-error-feedback",
-      "verified": false
+      "verified": true
     },
     "bytes": 80159
   },
@@ -1353,9 +1353,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-geglu-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 72901
   },
@@ -1373,9 +1373,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-glu-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 85186
   },
@@ -1393,9 +1393,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-gradient-conflict",
-      "verified": false
+      "verified": true
     },
     "bytes": 127403
   },
@@ -1413,9 +1413,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-guidance-mix",
-      "verified": false
+      "verified": true
     },
     "bytes": 74788
   },
@@ -1433,9 +1433,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-huber-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 109558
   },
@@ -1453,9 +1453,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-int8-roundtrip",
-      "verified": false
+      "verified": true
     },
     "bytes": 98739
   },
@@ -1473,9 +1473,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-lars-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 63990
   },
@@ -1493,9 +1493,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-layernorm-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 105255
   },
@@ -1513,9 +1513,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-lion-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 81313
   },
@@ -1533,9 +1533,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-listwise-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 73849
   },
@@ -1553,9 +1553,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-log-cosh",
-      "verified": false
+      "verified": true
     },
     "bytes": 86529
   },
@@ -1573,9 +1573,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-logistic-loss",
-      "verified": false
+      "verified": true
     },
     "bytes": 71296
   },
@@ -1593,9 +1593,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-logit-ensemble",
-      "verified": false
+      "verified": true
     },
     "bytes": 90615
   },
@@ -1613,9 +1613,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-logsoftmax-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 96954
   },
@@ -1633,9 +1633,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-lookahead-sync",
-      "verified": false
+      "verified": true
     },
     "bytes": 91950
   },
@@ -1653,9 +1653,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-masked-attention",
-      "verified": false
+      "verified": true
     },
     "bytes": 96809
   },
@@ -1673,9 +1673,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-momentum-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 91803
   },
@@ -1693,9 +1693,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-nesterov-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 83827
   },
@@ -1713,9 +1713,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-pairwise-rank",
-      "verified": false
+      "verified": true
     },
     "bytes": 69405
   },
@@ -1733,9 +1733,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-poisson-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 109052
   },
@@ -1753,9 +1753,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-policy-ratio",
-      "verified": false
+      "verified": true
     },
     "bytes": 92473
   },
@@ -1773,9 +1773,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-preference-dpo",
-      "verified": false
+      "verified": true
     },
     "bytes": 71067
   },
@@ -1793,9 +1793,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-pseudo-huber",
-      "verified": false
+      "verified": true
     },
     "bytes": 63686
   },
@@ -1813,9 +1813,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-quantile-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 87664
   },
@@ -1833,9 +1833,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-reglu-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 102603
   },
@@ -1853,9 +1853,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-residual-rms",
-      "verified": false
+      "verified": true
     },
     "bytes": 90628
   },
@@ -1873,9 +1873,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-rmsnorm-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 142357
   },
@@ -1893,9 +1893,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-rmsprop-step",
-      "verified": false
+      "verified": true
     },
     "bytes": 88995
   },
@@ -1913,9 +1913,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-rope-pairs",
-      "verified": false
+      "verified": true
     },
     "bytes": 84664
   },
@@ -1933,9 +1933,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-softmax-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 67017
   },
@@ -1953,9 +1953,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-squared-hinge",
-      "verified": false
+      "verified": true
     },
     "bytes": 104614
   },
@@ -1973,9 +1973,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-swiglu-backward",
-      "verified": false
+      "verified": true
     },
     "bytes": 87243
   },
@@ -1993,9 +1993,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-teacher-ema",
-      "verified": false
+      "verified": true
     },
     "bytes": 90521
   },
@@ -2013,9 +2013,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-teacher-fit",
-      "verified": false
+      "verified": true
     },
     "bytes": 72682
   },
@@ -2033,9 +2033,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-ternary-compress",
-      "verified": false
+      "verified": true
     },
     "bytes": 90258
   },
@@ -2053,9 +2053,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-unit-embeddings",
-      "verified": false
+      "verified": true
     },
     "bytes": 80931
   },
@@ -2073,9 +2073,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-weighted-accumulation",
-      "verified": false
+      "verified": true
     },
     "bytes": 68186
   },
@@ -2093,9 +2093,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-feature-freeze",
-      "verified": false
+      "verified": true
     },
     "bytes": 151515
   },
@@ -2113,9 +2113,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-flamingo",
-      "verified": false
+      "verified": true
     },
     "bytes": 141480
   },
@@ -2133,9 +2133,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-focus-trap",
-      "verified": false
+      "verified": true
     },
     "bytes": 103365
   },
@@ -2153,9 +2153,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fold-holdout",
-      "verified": false
+      "verified": true
     },
     "bytes": 100895
   },
@@ -2173,9 +2173,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-footnote-bind",
-      "verified": false
+      "verified": true
     },
     "bytes": 94615
   },
@@ -2193,9 +2193,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-frame-reorder",
-      "verified": false
+      "verified": true
     },
     "bytes": 106459
   },
@@ -2213,9 +2213,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-fulmar",
-      "verified": false
+      "verified": true
     },
     "bytes": 110658
   },
@@ -2233,9 +2233,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-game-rounds",
-      "verified": false
+      "verified": true
     },
     "bytes": 89864
   },
@@ -2253,9 +2253,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-gauge-hysteresis",
-      "verified": false
+      "verified": true
     },
     "bytes": 75214
   },
@@ -2273,9 +2273,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-gesture-hold",
-      "verified": false
+      "verified": true
     },
     "bytes": 98951
   },
@@ -2293,9 +2293,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-gift-balance",
-      "verified": false
+      "verified": true
     },
     "bytes": 85536
   },
@@ -2313,9 +2313,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-gradient-barrier",
-      "verified": false
+      "verified": true
     },
     "bytes": 81323
   },
@@ -2333,9 +2333,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-grebe",
-      "verified": false
+      "verified": true
     },
     "bytes": 121550
   },
@@ -2353,9 +2353,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-grid-resample",
-      "verified": false
+      "verified": true
     },
     "bytes": 143141
   },
@@ -2373,9 +2373,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-harrier",
-      "verified": false
+      "verified": true
     },
     "bytes": 123081
   },
@@ -2393,9 +2393,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-heron",
-      "verified": false
+      "verified": true
     },
     "bytes": 132111
   },
@@ -2413,9 +2413,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-hoopoe",
-      "verified": false
+      "verified": true
     },
     "bytes": 136275
   },
@@ -2433,9 +2433,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-ibis",
-      "verified": false
+      "verified": true
     },
     "bytes": 132943
   },
@@ -2453,9 +2453,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-incident-silence",
-      "verified": false
+      "verified": true
     },
     "bytes": 104477
   },
@@ -2473,9 +2473,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-inference-batch",
-      "verified": false
+      "verified": true
     },
     "bytes": 87959
   },
@@ -2493,9 +2493,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-inspection-lot",
-      "verified": false
+      "verified": true
     },
     "bytes": 156558
   },
@@ -2513,9 +2513,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-instrument-zero",
-      "verified": false
+      "verified": true
     },
     "bytes": 67503
   },
@@ -2533,9 +2533,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-jacana",
-      "verified": false
+      "verified": true
     },
     "bytes": 115803
   },
@@ -2553,9 +2553,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-kestrel",
-      "verified": false
+      "verified": true
     },
     "bytes": 137229
   },
@@ -2573,9 +2573,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.2.1",
+      "version": "0.3.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-kinglet",
-      "verified": false
+      "verified": true
     },
     "bytes": 170154
   },
@@ -2593,9 +2593,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-kit-assembly",
-      "verified": false
+      "verified": true
     },
     "bytes": 104640
   },
@@ -2613,9 +2613,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-label-consensus",
-      "verified": false
+      "verified": true
     },
     "bytes": 90736
   },
@@ -2633,9 +2633,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-lapwing",
-      "verified": false
+      "verified": true
     },
     "bytes": 129807
   },
@@ -2653,9 +2653,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-level-checkpoint",
-      "verified": false
+      "verified": true
     },
     "bytes": 114066
   },
@@ -2673,9 +2673,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.2.2",
+      "version": "0.3.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-linearfit",
-      "verified": false
+      "verified": true
     },
     "bytes": 126144
   },
@@ -2693,9 +2693,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-linnet",
-      "verified": false
+      "verified": true
     },
     "bytes": 150723
   },
@@ -2713,9 +2713,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-locale-bundle",
-      "verified": false
+      "verified": true
     },
     "bytes": 83277
   },
@@ -2733,9 +2733,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-loudness-pass",
-      "verified": false
+      "verified": true
     },
     "bytes": 91335
   },
@@ -2753,9 +2753,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-magpie",
-      "verified": false
+      "verified": true
     },
     "bytes": 143347
   },
@@ -2773,9 +2773,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-mail-merge-batch",
-      "verified": false
+      "verified": true
     },
     "bytes": 74421
   },
@@ -2793,9 +2793,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-maintenance-slot",
-      "verified": false
+      "verified": true
     },
     "bytes": 78386
   },
@@ -2813,9 +2813,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-martin",
-      "verified": false
+      "verified": true
     },
     "bytes": 124121
   },
@@ -2833,9 +2833,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-media-rights",
-      "verified": false
+      "verified": true
     },
     "bytes": 96223
   },
@@ -2853,9 +2853,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-merganser",
-      "verified": false
+      "verified": true
     },
     "bytes": 134603
   },
@@ -2873,9 +2873,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-meter-rollover",
-      "verified": false
+      "verified": true
     },
     "bytes": 118447
   },
@@ -2893,9 +2893,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-microbatch-seal",
-      "verified": false
+      "verified": true
     },
     "bytes": 72284
   },
@@ -2913,9 +2913,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-mirror-repair",
-      "verified": false
+      "verified": true
     },
     "bytes": 103240
   },
@@ -2933,9 +2933,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-modelgate",
-      "verified": false
+      "verified": true
     },
     "bytes": 83964
   },
@@ -2953,9 +2953,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-newsletter-proof",
-      "verified": false
+      "verified": true
     },
     "bytes": 87877
   },
@@ -2973,9 +2973,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-nightingale",
-      "verified": false
+      "verified": true
     },
     "bytes": 156011
   },
@@ -2993,9 +2993,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-nuthatch",
-      "verified": false
+      "verified": true
     },
     "bytes": 130319
   },
@@ -3013,9 +3013,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-ocr-review",
-      "verified": false
+      "verified": true
     },
     "bytes": 74353
   },
@@ -3033,9 +3033,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-offline-drafts",
-      "verified": false
+      "verified": true
     },
     "bytes": 88567
   },
@@ -3053,9 +3053,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-oriole",
-      "verified": false
+      "verified": true
     },
     "bytes": 151561
   },
@@ -3073,9 +3073,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-osprey",
-      "verified": false
+      "verified": true
     },
     "bytes": 147400
   },
@@ -3093,9 +3093,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-outbox-delivery",
-      "verified": false
+      "verified": true
     },
     "bytes": 122420
   },
@@ -3113,9 +3113,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-outline-depth",
-      "verified": false
+      "verified": true
     },
     "bytes": 96871
   },
@@ -3133,9 +3133,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-pallet-break",
-      "verified": false
+      "verified": true
     },
     "bytes": 100926
   },
@@ -3153,9 +3153,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-panorama-stitch",
-      "verified": false
+      "verified": true
     },
     "bytes": 150258
   },
@@ -3173,9 +3173,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-parcel-claim",
-      "verified": false
+      "verified": true
     },
     "bytes": 105383
   },
@@ -3193,9 +3193,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-pdf-signature-set",
-      "verified": false
+      "verified": true
     },
     "bytes": 103703
   },
@@ -3213,9 +3213,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-pelican",
-      "verified": false
+      "verified": true
     },
     "bytes": 159849
   },
@@ -3233,9 +3233,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-petrel",
-      "verified": false
+      "verified": true
     },
     "bytes": 133346
   },
@@ -3253,9 +3253,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-pintail",
-      "verified": false
+      "verified": true
     },
     "bytes": 127074
   },
@@ -3273,9 +3273,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-pipit",
-      "verified": false
+      "verified": true
     },
     "bytes": 143473
   },
@@ -3293,9 +3293,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-plover",
-      "verified": false
+      "verified": true
     },
     "bytes": 123799
   },
@@ -3313,9 +3313,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-print-imposition",
-      "verified": false
+      "verified": true
     },
     "bytes": 123197
   },
@@ -3333,9 +3333,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-proxy-encode",
-      "verified": false
+      "verified": true
     },
     "bytes": 117037
   },
@@ -3353,9 +3353,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-quail",
-      "verified": false
+      "verified": true
     },
     "bytes": 137860
   },
@@ -3373,9 +3373,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-raven",
-      "verified": false
+      "verified": true
     },
     "bytes": 147499
   },
@@ -3393,9 +3393,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-reboot-ring",
-      "verified": false
+      "verified": true
     },
     "bytes": 61401
   },
@@ -3413,9 +3413,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-redstart",
-      "verified": false
+      "verified": true
     },
     "bytes": 146020
   },
@@ -3433,9 +3433,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-rental-turnaround",
-      "verified": false
+      "verified": true
     },
     "bytes": 120504
   },
@@ -3453,9 +3453,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-replica-promote",
-      "verified": false
+      "verified": true
     },
     "bytes": 66944
   },
@@ -3473,9 +3473,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-residualwatch",
-      "verified": false
+      "verified": true
     },
     "bytes": 143420
   },
@@ -3493,9 +3493,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-restore-drill",
-      "verified": false
+      "verified": true
     },
     "bytes": 103218
   },
@@ -3513,9 +3513,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-return-triage",
-      "verified": false
+      "verified": true
     },
     "bytes": 87765
   },
@@ -3533,9 +3533,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-robin",
-      "verified": false
+      "verified": true
     },
     "bytes": 135659
   },
@@ -3553,9 +3553,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-sample-custody",
-      "verified": false
+      "verified": true
     },
     "bytes": 81909
   },
@@ -3573,9 +3573,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-sanderling",
-      "verified": false
+      "verified": true
     },
     "bytes": 122523
   },
@@ -3593,9 +3593,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-sandpiper",
-      "verified": false
+      "verified": true
     },
     "bytes": 131426
   },
@@ -3613,9 +3613,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-savepoint-batch",
-      "verified": false
+      "verified": true
     },
     "bytes": 72072
   },
@@ -3633,9 +3633,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-scene-stream",
-      "verified": false
+      "verified": true
     },
     "bytes": 154912
   },
@@ -3653,9 +3653,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-schema-shadow",
-      "verified": false
+      "verified": true
     },
     "bytes": 88061
   },
@@ -3673,9 +3673,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-segment-roll",
-      "verified": false
+      "verified": true
     },
     "bytes": 72523
   },
@@ -3693,9 +3693,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-sensor-warmup",
-      "verified": false
+      "verified": true
     },
     "bytes": 114624
   },
@@ -3713,9 +3713,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-sheet-recalc",
-      "verified": false
+      "verified": true
     },
     "bytes": 116099
   },
@@ -3733,9 +3733,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-shrike",
-      "verified": false
+      "verified": true
     },
     "bytes": 155759
   },
@@ -3753,9 +3753,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-silence-gate",
-      "verified": false
+      "verified": true
     },
     "bytes": 91037
   },
@@ -3773,9 +3773,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-siskin",
-      "verified": false
+      "verified": true
     },
     "bytes": 138604
   },
@@ -3793,9 +3793,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-skimmer",
-      "verified": false
+      "verified": true
     },
     "bytes": 124818
   },
@@ -3813,9 +3813,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-snapshot-fence",
-      "verified": false
+      "verified": true
     },
     "bytes": 101936
   },
@@ -3833,9 +3833,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-split-tender",
-      "verified": false
+      "verified": true
     },
     "bytes": 82014
   },
@@ -3853,9 +3853,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-spoonbill",
-      "verified": false
+      "verified": true
     },
     "bytes": 141567
   },
@@ -3873,9 +3873,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-sprite-sheet",
-      "verified": false
+      "verified": true
     },
     "bytes": 99518
   },
@@ -3893,9 +3893,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-starling",
-      "verified": false
+      "verified": true
     },
     "bytes": 136671
   },
@@ -3913,9 +3913,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-stream-watermark",
-      "verified": false
+      "verified": true
     },
     "bytes": 82917
   },
@@ -3933,9 +3933,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-subscription-grace",
-      "verified": false
+      "verified": true
     },
     "bytes": 102013
   },
@@ -3953,9 +3953,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-subtitle-clock",
-      "verified": false
+      "verified": true
     },
     "bytes": 116060
   },
@@ -3973,9 +3973,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-survey-closure",
-      "verified": false
+      "verified": true
     },
     "bytes": 83259
   },
@@ -3993,9 +3993,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-survey-transect",
-      "verified": false
+      "verified": true
     },
     "bytes": 58610
   },
@@ -4013,9 +4013,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-swallow",
-      "verified": false
+      "verified": true
     },
     "bytes": 108161
   },
@@ -4033,9 +4033,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-swiftlet",
-      "verified": false
+      "verified": true
     },
     "bytes": 101601
   },
@@ -4053,9 +4053,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-take-punch",
-      "verified": false
+      "verified": true
     },
     "bytes": 61933
   },
@@ -4073,9 +4073,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-tanager",
-      "verified": false
+      "verified": true
     },
     "bytes": 130650
   },
@@ -4093,9 +4093,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-tank-replenish",
-      "verified": false
+      "verified": true
     },
     "bytes": 84751
   },
@@ -4113,9 +4113,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-tile-pyramid",
-      "verified": false
+      "verified": true
     },
     "bytes": 93792
   },
@@ -4133,9 +4133,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-towhee",
-      "verified": false
+      "verified": true
     },
     "bytes": 154820
   },
@@ -4153,9 +4153,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-translation-memory",
-      "verified": false
+      "verified": true
     },
     "bytes": 107434
   },
@@ -4173,9 +4173,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-turnstone",
-      "verified": false
+      "verified": true
     },
     "bytes": 136024
   },
@@ -4193,9 +4193,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-undo-cursor",
-      "verified": false
+      "verified": true
     },
     "bytes": 158319
   },
@@ -4213,9 +4213,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-video-keycut",
-      "verified": false
+      "verified": true
     },
     "bytes": 90104
   },
@@ -4233,9 +4233,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.2",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-warbler",
-      "verified": false
+      "verified": true
     },
     "bytes": 152089
   },
@@ -4253,9 +4253,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-waxwing",
-      "verified": false
+      "verified": true
     },
     "bytes": 136864
   },
@@ -4273,9 +4273,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-weaver",
-      "verified": false
+      "verified": true
     },
     "bytes": 136078
   },
@@ -4293,9 +4293,9 @@
       "verified": false
     },
     "openVsx": {
-      "version": "0.1.1",
+      "version": "0.2.0",
       "url": "https://open-vsx.org/extension/RahulChaube/blyx-wren",
-      "verified": false
+      "verified": true
     },
     "bytes": 152303
   }

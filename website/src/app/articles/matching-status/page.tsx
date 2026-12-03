@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import StructuredData from "@/components/StructuredData";
 import { pageMetadata } from "@/lib/metadata";
 import { guideLink, nestRegistry, repository, website } from "@/lib/site";
 import styles from "../articles.module.css";
@@ -26,6 +27,11 @@ export default function Article() {
         name, data: JSON.parse(read(i === 0 ? "windows.json" : "linux.json")) as Timings,
     }));
     return <main className={"wrap " + styles.body}><article>
+        <StructuredData data={{
+            "@context": "https://schema.org", "@type": "TechArticle", headline: meta.title, description: meta.description,
+            datePublished: "2026-12-03", author: { "@type": "Organization", name: "Blyx", url: website },
+            mainEntityOfPage: website + path, image: preview.url,
+        }} />
         <a href="/articles">← Engineering articles</a>
         <header><p className={styles.byline}><time dateTime="2026-12-03">3 December 2026</time> · Blyx Direct 0.4.0 and the Blyx frameworks</p>
             <h1>When should a Blyx program retry?</h1>
@@ -55,11 +61,14 @@ export default function Article() {
         <h2 id="batches">Three ways to process a batch</h2>
         <p><strong>Recover an interrupted workflow.</strong> The Accessible Images example declares two images, then receives an unrecognized event. It reports one accepted event. Its saved state still asks for an accessibility review. A corrected chunk marks one image decorative and the other described, then reaches <code>release_document</code>. Workbench’s 100 frameworks expose this replay and resume operation for their own event types.</p>
         <p><strong>Compile more than one tensor shape.</strong> The Flightdeck AdamW example requests <code>2x3</code>, <code>1x4</code> and <code>2x3</code>. Its StableHLO module contains two named entry points, <code>@main_2x3</code> and <code>@main_1x4</code>. The second request for the first shape reuses its entry. All 50 Flightdeck framework packages can emit a module this way. Running those operations on a device requires a compatible backend.</p>
-        <p>We compiled the 50 modules with IREE and ran both shapes on a CPU and an Intel UHD Graphics Vulkan adapter, using two input seeds. Each backend returned 472 arrays with 2,360 values in total. Against a NumPy double-precision reference, the largest absolute difference was 0.000007475. These small fixtures test numerical results and entry-point selection. <a href={asset("flightdeck-checks.json")}>Inspect the per-workflow measurements</a>.</p>
+        <p>With the Flightdeck 0.2.1 exporter on your path, run this in a Linux or macOS shell, or in Windows Command Prompt. Open the resulting file to inspect the two entry points. <a href="/frameworks/flightdeck">Find the exporter and the inputs for each workflow</a>.</p>
+        <pre><code>{"flightdeck bundle adamw-step 2x3 1x4 2x3 > adamw.mlir"}</code></pre>
+        <p>We compiled the 50 modules with IREE and ran both shapes on a CPU and an Intel UHD Graphics Vulkan adapter, using two input seeds. Each backend returned 472 arrays with 2,360 values in total. Against a NumPy double-precision reference, the largest absolute difference was 0.000007475. We repeated the test with modules produced by the public Windows exporter and observed the same maximum error on each device. These small fixtures test numerical results and entry-point selection. <a href={asset("flightdeck-checks.json")}>Per-framework measurements</a> · <a href={asset("flightdeck-exporter-checks.json")}>Standalone exporter results</a>.</p>
         <p><strong>Keep sample weights meaningful.</strong> BlyxTorch 0.6.0 accepts logits, labels and weights for a batch of binary outcomes. For two zero logits, labels 0 and 1 and weights 1 and 3, its mean cross-entropy is about 0.693147. The derivative for a shared shift to the logits is −0.25. Weights are scaled before summation so that even two finite weights of 10<sup>308</sup> can be combined. The other original frameworks ship their own domain operations and examples.</p>
         <p>From an empty project, install one framework and run its member file with the numerical CLI. The relative imports resolve inside that installed package. Its sibling <code>batch_example.expected.txt</code> records the output. In a trusted VS Code workspace, the <strong>Blyx: Run Installed Framework Example</strong> command in Blyx Language 1.5.0 can also run the example from an installed framework editor.</p>
         <pre><code>{"nest add blyxtorch@0.6.0\nblyxc native-run vendor/blyxtorch/batch_example.blyx"}</code></pre>
         <p>We installed each of the 215 frameworks in an empty Windows project using the released Nest client and a local copy of the registry. Every example ran from its installed path and produced the expected output. Installing the same version again preserved its archive checksum in the lockfile. The seven native command-line tools also processed the tab-separated files supplied by their packages. <a href={asset("nest-install-checks.json")}>Read the commands and outputs from all 215 installs</a>.</p>
+        <p>We repeated the installation against the live Nest registry for Accessible Images, Flightdeck AdamW, BlyxTorch and LinearFit. Asking for each package by name selected the version in this release and all four examples produced the same output. <a href={asset("public-installs.json")}>Read the four public installation results</a>.</p>
         <p>The public download records list the pinned source revision, archive checksum, runnable path and expected output hash for each framework. Use them to repeat the checks on your machine. <a href={asset("framework-batches.json")}>Download the public archive records</a>.</p>
         <div className="actions"><a href={nestRegistry + "/packages/accessible_images.html#batch"}>Replay a Workbench stream</a><a href={nestRegistry + "/packages/fd_adamw_step.html#batch"}>Inspect the AdamW example</a><a href={nestRegistry + "/packages/blyxtorch.html#batch"}>Run the weighted-logit example</a><a href="/frameworks/editors">Check editor versions</a><a href={guideLink("native-builds")}>Read the native build handbook</a></div>
     </article></main>;

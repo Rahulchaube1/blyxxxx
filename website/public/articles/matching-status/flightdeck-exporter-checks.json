@@ -1,0 +1,18 @@
+[
+  {
+    "driver": "local-task",
+    "shape_functions": 100,
+    "seeds_per_shape": 2,
+    "output_tensors": 472,
+    "output_values": 2360,
+    "maximum_absolute_difference": 7.474640284499401e-06
+  },
+  {
+    "driver": "vulkan",
+    "shape_functions": 100,
+    "seeds_per_shape": 2,
+    "output_tensors": 472,
+    "output_values": 2360,
+    "maximum_absolute_difference": 7.474640284499401e-06
+  }
+]

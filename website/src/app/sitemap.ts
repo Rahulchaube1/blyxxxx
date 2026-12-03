@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               "articles/flightdeck",
               "articles/workbench",
               "articles/vector-distance",
+              "articles/blyx-030",
               "articles/direct-compiler-02",
               "articles/packed-readings",
               "articles/matching-status",
