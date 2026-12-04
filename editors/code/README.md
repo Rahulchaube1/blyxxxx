@@ -1,6 +1,6 @@
 # Blyx Language for VS Code
 
-Write and run Blyx programs in desktop VS Code. The extension highlights `.blyx` files, checks syntax as you type, and runs the current editor buffer with a bundled WebAssembly build of the Blyx interpreter. You can try the language before installing the command-line compiler.
+Write and run Blyx programs in desktop VS Code. The extension highlights `.blyx` files, checks syntax as you type, and runs single-file programs with a bundled WebAssembly interpreter. Saved projects with imports run with the general Blyx CLI. You can try the language before installing the command-line compiler.
 
 [Language guide](https://doc.blyx-lang.space/) · [Browser playground](https://www.blyx-lang.space/play) · [Extension source](https://github.com/Rahulchaube1/blyxxxx/tree/blyx-main/editors/code)
 
@@ -26,7 +26,7 @@ Change the last weight from `2.0` to `1.0` and run again before saving. The resu
 | --- | --- |
 | Open or edit a Blyx file | The parser checks the current text and reports syntax errors in the editor and Problems panel. |
 | Type a snippet prefix such as `fn` | Select the Blyx completion to insert a function template. |
-| Choose **Blyx: Run File** | A local worker interprets the current buffer. Output and execution errors appear in the **Blyx** channel. |
+| Choose **Blyx: Run File** | Single-file programs run in a local worker. Programs that import a module run from a trusted workspace with the general CLI. Output and execution errors appear in the **Blyx** channel. |
 
 For a quick diagnostic check, remove the closing brace from `readings.blyx`. Restore it to clear the parser error. If the run command is unavailable, check that the active editor’s language mode is **Blyx**. [Editor walkthrough](https://doc.blyx-lang.space/guide/editor) · [Diagnostics guide](https://doc.blyx-lang.space/guide/diagnostics)
 
@@ -34,9 +34,15 @@ For a quick diagnostic check, remove the closing brace from `readings.blyx`. Res
 
 Use `squared_distance(a, b)` to compare positions or `cosine_similarity(a, b)` to compare directions in the offline interpreter. Both operate on numerical vectors of equal length. Interpreter runs have a one-million-step budget and an eight-second worker timeout. [Compiler downloads](https://www.blyx-lang.space/download) · [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
 
+### Run a project with imports
+
+Open the folder containing your program and its modules. Save any edited dependencies. The play button saves the active file and runs `blyxc native-run` from the workspace folder when the program contains a `use` declaration. For example, open the starter from a Nest package and run its `main.blyx` to load the accompanying `vendor` modules. Install the general CLI and its native toolchain on the machine hosting your workspace. You can cancel the run from the progress notification. [CLI installation](https://www.blyx-lang.space/download)
+
+For a scratch file, **Blyx: Run in Bundled Interpreter** executes the current buffer with the local WebAssembly interpreter. Single-file runs work before saving.
+
 ### Run an installed framework’s example
 
-Install an individual framework editor such as **Blyx Wren**, then open a workspace you trust. On the machine running the extension host, install the general Blyx CLI and its native toolchain. Run **Blyx: Run Installed Framework Example** from the Command Palette, choose the framework, and select **Starter example** or **Batch example**. The December 2 editions supply the starter choice. [Framework packages](https://nest.blyx-lang.space/)
+Install an individual framework editor such as **Blyx Wren**, then open a workspace you trust. On the machine running the extension host, install the general Blyx CLI and its native toolchain. Run **Blyx: Run Installed Framework Example** from the Command Palette, choose the framework, and choose an example the installed edition supplies. Current editions offer **Starter example**, **Batch example** and **Window example**. Earlier editions retain their original choices. [Framework packages](https://nest.blyx-lang.space/)
 
 The extension builds a temporary copy of the shipped project. Its output and comparison appear in the **Blyx** output channel. On a difference, the report shows the first differing line and column, the expected text and the text produced. Comparison accepts Windows and Unix line endings and preserves spaces and blank lines. Use **Blyx › General CLI Path** in User Settings to select `blyxc` if VS Code cannot find it. You can cancel a running example from the progress notification.
 
@@ -44,7 +50,7 @@ The extension builds a temporary copy of the shipped project. Its output and com
 
 On Windows x64 or Linux x64, install **Blyx Direct** alongside this extension. Open a saved Blyx file in a trusted local workspace and choose **Blyx: Check with Native Compiler**. A successful check prints the filename in the Blyx output channel. Native syntax errors include the line and column. To produce an executable, choose **Blyx: Build Native Executable** and enter a fresh output filename.
 
-Both commands use the companion extension’s platform compiler automatically. To select a particular release, set **Blyx › Direct Compiler Path** in User Settings. If neither is available, the editor prompts for an executable. Direct 0.3.0 can decode a packed sensor word with bit masks and shifts. Run the sample through the native compiler. The editor’s play button uses the bundled interpreter. [Download Direct](https://www.blyx-lang.space/download#direct) · [Sensor program](https://github.com/Rahulchaube1/blyxxxx/blob/direct-v0.3.0/examples/direct/packed-reading.blyx)
+Both commands use the companion extension’s platform compiler automatically. To select a particular release, set **Blyx › Direct Compiler Path** in User Settings. If neither is available, the editor prompts for an executable. Direct 0.3.0 can decode a packed sensor word with bit masks and shifts. Run the sample through the native compiler. The editor’s bundled interpreter remains available for single-file examples. [Download Direct](https://www.blyx-lang.space/download#direct) · [Sensor program](https://github.com/Rahulchaube1/blyxxxx/blob/direct-v0.3.0/examples/direct/packed-reading.blyx)
 
 For manual installation, download the editor VSIX from the project’s editor page and choose **Extensions: Install from VSIX…** in desktop VS Code. The repository includes the worker, the WebAssembly runtime tests, and the license for this extension. [Editor downloads](https://www.blyx-lang.space/vscode) · [Runtime tests](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/tools/test-editor-runtime.mjs) · [MIT license](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/editors/code/LICENSE)
 
