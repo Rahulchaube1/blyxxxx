@@ -1,0 +1,4302 @@
+{
+  "accessible_images": {
+    "id": "RahulChaube.blyx-accessible-images",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "accessible_images",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-accessible-images-0.3.0.vsix",
+    "sha256": "971e7025514f538b85984171b2fe807b8ea8b0811313045bac6e249194fb9981",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-accessible-images",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-accessible-images",
+      "verified": false
+    },
+    "bytes": 78433
+  },
+  "albatross": {
+    "id": "RahulChaube.blyx-albatross",
+    "version": "0.4.0",
+    "packageVersion": "0.4.0",
+    "module": "albatross",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-albatross-0.4.0.vsix",
+    "sha256": "b6faad6e2e8ec6ee0275520a5f1ce7a49946ba0f307b4f8a7d8efb2060c19199",
+    "previousVersion": "0.3.0",
+    "marketplace": {
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-albatross",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.3.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-albatross",
+      "verified": false
+    },
+    "bytes": 131532
+  },
+  "alias_cutover": {
+    "id": "RahulChaube.blyx-alias-cutover",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "alias_cutover",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-alias-cutover-0.3.0.vsix",
+    "sha256": "85ddc1f89ef764fcde75643dc26064964fb2273c815e6ca0535bb7e38a2ecf06",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-alias-cutover",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-alias-cutover",
+      "verified": false
+    },
+    "bytes": 68746
+  },
+  "animation_scrub": {
+    "id": "RahulChaube.blyx-animation-scrub",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "animation_scrub",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-animation-scrub-0.3.0.vsix",
+    "sha256": "c8ede6d3fc4cbeba8038d6db9f8fcc49d8714abb6c3bdef77f6b048302a72a81",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-animation-scrub",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-animation-scrub",
+      "verified": false
+    },
+    "bytes": 98586
+  },
+  "annotation_budget": {
+    "id": "RahulChaube.blyx-annotation-budget",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "annotation_budget",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-annotation-budget-0.3.0.vsix",
+    "sha256": "2e85dcec03264e233fbd84213a79f12f12ed47b8aaa656485533155c80d7227f",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-annotation-budget",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-annotation-budget",
+      "verified": false
+    },
+    "bytes": 104665
+  },
+  "archive_verify": {
+    "id": "RahulChaube.blyx-archive-verify",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "archive_verify",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-archive-verify-0.3.0.vsix",
+    "sha256": "dd623d86452d78b853fa2d37c6da6ab3d052f8fabeddb129d4736338ee23c697",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-archive-verify",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-archive-verify",
+      "verified": false
+    },
+    "bytes": 110834
+  },
+  "artifact_promote": {
+    "id": "RahulChaube.blyx-artifact-promote",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "artifact_promote",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-artifact-promote-0.3.0.vsix",
+    "sha256": "4ec224b063f737edf551d1a252bb9a3cca4666c7acb4cd2798089d8cabba371a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-artifact-promote",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-artifact-promote",
+      "verified": false
+    },
+    "bytes": 81891
+  },
+  "auction_close": {
+    "id": "RahulChaube.blyx-auction-close",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "auction_close",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-auction-close-0.3.0.vsix",
+    "sha256": "baa7bffaf9bfbf4b39c8c114ec6c9097a6ad3dc485b2283ef9401745c2d6b7ab",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-auction-close",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-auction-close",
+      "verified": false
+    },
+    "bytes": 92086
+  },
+  "audio_preroll": {
+    "id": "RahulChaube.blyx-audio-preroll",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "audio_preroll",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-audio-preroll-0.3.0.vsix",
+    "sha256": "6ad310f911a2fb8467ae7bea4f90ab3fae52fc027882338627ff7d6574fd6d7e",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-audio-preroll",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-audio-preroll",
+      "verified": false
+    },
+    "bytes": 68647
+  },
+  "avocet": {
+    "id": "RahulChaube.blyx-avocet",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "avocet",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-avocet-0.3.0.vsix",
+    "sha256": "a8035dbced6b6406db6e092fdd0db3d3d50134725f50e15a336d7426d607ec41",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-avocet",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-avocet",
+      "verified": false
+    },
+    "bytes": 120044
+  },
+  "backorder_fill": {
+    "id": "RahulChaube.blyx-backorder-fill",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "backorder_fill",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-backorder-fill-0.3.0.vsix",
+    "sha256": "913971eefe4f20028b813ff20a13c89ae7653fed3003ca2f59ee19f264607d2b",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-backorder-fill",
+      "verified": false
+    },
+    "bytes": 107846
+  },
+  "backtest": {
+    "id": "RahulChaube.blyx-backtest",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "backtest",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-backtest-0.3.0.vsix",
+    "sha256": "daf1dbdb4de6f20dc08b532444f897b75a9e6a9ed25463a1e5a9d24fe609c7e1",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-backtest",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-backtest",
+      "verified": false
+    },
+    "bytes": 131798
+  },
+  "backup_chain": {
+    "id": "RahulChaube.blyx-backup-chain",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "backup_chain",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-backup-chain-0.3.0.vsix",
+    "sha256": "35fc06743d522837a0d2a512f6c8cb8d78beeda200059077a22489e329226a9f",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-backup-chain",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-backup-chain",
+      "verified": false
+    },
+    "bytes": 105881
+  },
+  "barnowl": {
+    "id": "RahulChaube.blyx-barnowl",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "barnowl",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-barnowl-0.3.0.vsix",
+    "sha256": "12db22c060a160708efb2941a357ae58b9ea6eb3e83a636cc65fc07d75372cc0",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-barnowl",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-barnowl",
+      "verified": false
+    },
+    "bytes": 151078
+  },
+  "bittern": {
+    "id": "RahulChaube.blyx-bittern",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "bittern",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bittern-0.3.0.vsix",
+    "sha256": "63b2cdc772867c6f5dfd4bc0d8bae4e610d895da382bdf9027c331a0879a5090",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bittern",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-bittern",
+      "verified": false
+    },
+    "bytes": 129478
+  },
+  "blackbird": {
+    "id": "RahulChaube.blyx-blackbird",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "blackbird",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-blackbird-0.3.0.vsix",
+    "sha256": "9198b61ae51e9741dbf1ae5bcb6f15014da0bc3e30b51bd5c335a301adf1be30",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-blackbird",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-blackbird",
+      "verified": false
+    },
+    "bytes": 137987
+  },
+  "blyxtorch": {
+    "id": "RahulChaube.blyxtorch",
+    "version": "0.7.0",
+    "packageVersion": "0.7.0",
+    "module": "blyxtorch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyxtorch-0.7.0.vsix",
+    "sha256": "738aff653d199f164a54cc2fcac47b0263712e94db4adb50c61071d4f2577e6b",
+    "previousVersion": "0.6.0",
+    "marketplace": {
+      "version": "0.6.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyxtorch",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.6.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyxtorch",
+      "verified": false
+    },
+    "bytes": 1214927
+  },
+  "bowerbird": {
+    "id": "RahulChaube.blyx-bowerbird",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "bowerbird",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bowerbird-0.3.0.vsix",
+    "sha256": "737e27edc864684ee21fe73f51d129c5f97b259af9a7f615be94a360f68d3256",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bowerbird",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-bowerbird",
+      "verified": false
+    },
+    "bytes": 145124
+  },
+  "breaker_probe": {
+    "id": "RahulChaube.blyx-breaker-probe",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "breaker_probe",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-breaker-probe-0.3.0.vsix",
+    "sha256": "e719234a76b5cfcef77fd1fca79294c0dbd84c0bd01ceb923a010702267fe9f0",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-breaker-probe",
+      "verified": false
+    },
+    "bytes": 59197
+  },
+  "bulbul": {
+    "id": "RahulChaube.blyx-bulbul",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "bulbul",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bulbul-0.3.0.vsix",
+    "sha256": "3e0cc9b2c9780c5ecf5acbff4eadf092776992c4383534ec8acf27c68fefeecd",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bulbul",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-bulbul",
+      "verified": false
+    },
+    "bytes": 123221
+  },
+  "bunting": {
+    "id": "RahulChaube.blyx-bunting",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "bunting",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bunting-0.3.0.vsix",
+    "sha256": "3e819a4366cd552eca0c3a833d3884415142bf6ed5513456195f39de72c30b97",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bunting",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-bunting",
+      "verified": false
+    },
+    "bytes": 139049
+  },
+  "canary_traffic": {
+    "id": "RahulChaube.blyx-canary-traffic",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "canary_traffic",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-canary-traffic-0.3.0.vsix",
+    "sha256": "1956cc90e7d343aed5e1ecb73c458c3946231a6322c762aadaef8b966edcdd7a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-canary-traffic",
+      "verified": false
+    },
+    "bytes": 91608
+  },
+  "caption_review": {
+    "id": "RahulChaube.blyx-caption-review",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "caption_review",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-caption-review-0.3.0.vsix",
+    "sha256": "660daf2af54fc394362c7f6cb48217fe8c0bc405bc6489867fdaeec0fcfa9467",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-caption-review",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-caption-review",
+      "verified": false
+    },
+    "bytes": 69168
+  },
+  "cart_reserve": {
+    "id": "RahulChaube.blyx-cart-reserve",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "cart_reserve",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-cart-reserve-0.3.0.vsix",
+    "sha256": "d09327c5ef2be72ba4806d488a1a0483985828de15458ff658c7a4feeab48daf",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-cart-reserve",
+      "verified": false
+    },
+    "bytes": 70482
+  },
+  "chaffinch": {
+    "id": "RahulChaube.blyx-chaffinch",
+    "version": "0.4.0",
+    "packageVersion": "0.4.0",
+    "module": "chaffinch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-chaffinch-0.4.0.vsix",
+    "sha256": "62065ac7f7208ec7f51d7215882526a2f52dda7d7e99df8c06a812e683c49443",
+    "previousVersion": "0.3.0",
+    "marketplace": {
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-chaffinch",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.3.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-chaffinch",
+      "verified": false
+    },
+    "bytes": 144500
+  },
+  "chapter_lock": {
+    "id": "RahulChaube.blyx-chapter-lock",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "chapter_lock",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-chapter-lock-0.3.0.vsix",
+    "sha256": "a9d396a7719ee233666f3f940d751320ab4efe780f21aabd11147531e24a1c3e",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-chapter-lock",
+      "verified": false
+    },
+    "bytes": 128269
+  },
+  "charge_session": {
+    "id": "RahulChaube.blyx-charge-session",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "charge_session",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-charge-session-0.3.0.vsix",
+    "sha256": "7fa11c9cd9674e639db4b1f1488ebb8b86841f4a94bbc6dfb74e2f4656fff5f4",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-charge-session",
+      "verified": false
+    },
+    "bytes": 107398
+  },
+  "checkpoint_elect": {
+    "id": "RahulChaube.blyx-checkpoint-elect",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "checkpoint_elect",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-checkpoint-elect-0.3.0.vsix",
+    "sha256": "8d8e1117eabc1e35ea68159b4b3472bf2e32c3b134f68924d3d2165330754254",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-checkpoint-elect",
+      "verified": false
+    },
+    "bytes": 85570
+  },
+  "comment_appeals": {
+    "id": "RahulChaube.blyx-comment-appeals",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "comment_appeals",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-comment-appeals-0.3.0.vsix",
+    "sha256": "c7a2d71c3747d2814c44fd9f8ac17b1a9b0ea8a3f73c8703fee79fc306936819",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-comment-appeals",
+      "verified": false
+    },
+    "bytes": 177583
+  },
+  "compaction_swap": {
+    "id": "RahulChaube.blyx-compaction-swap",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "compaction_swap",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-compaction-swap-0.3.0.vsix",
+    "sha256": "8d5ac767c2fde653de2f667661b802f3878dab1d5436e53f3ac44130dcf85445",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-compaction-swap",
+      "verified": false
+    },
+    "bytes": 79242
+  },
+  "conformal": {
+    "id": "RahulChaube.blyx-conformal",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "conformal",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-conformal-0.3.0.vsix",
+    "sha256": "d6b340e4bcb3fab9566d28f97b9bcecdaf59b5792a71d5fe00f8f2bc50963dc3",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-conformal",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-conformal",
+      "verified": false
+    },
+    "bytes": 179454
+  },
+  "cormorant": {
+    "id": "RahulChaube.blyx-cormorant",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "cormorant",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-cormorant-0.3.0.vsix",
+    "sha256": "e00ed0997dc9d6b16ed8d31fea88636ccced2575d71e1ce45b1738517b0f3128",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-cormorant",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-cormorant",
+      "verified": false
+    },
+    "bytes": 156213
+  },
+  "coupon_pool": {
+    "id": "RahulChaube.blyx-coupon-pool",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "coupon_pool",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-coupon-pool-0.3.0.vsix",
+    "sha256": "6e06593e97fde4f57675fcc092e290df125e07932c490a35b774baf01f2340d9",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-coupon-pool",
+      "verified": false
+    },
+    "bytes": 102254
+  },
+  "crs_handoff": {
+    "id": "RahulChaube.blyx-crs-handoff",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "crs_handoff",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-crs-handoff-0.3.0.vsix",
+    "sha256": "d38cc0bff9e5e4c3301e4ce07452e9272cd8158fde6d07bee3d3e724e51655ff",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-crs-handoff",
+      "verified": false
+    },
+    "bytes": 126722
+  },
+  "curlew": {
+    "id": "RahulChaube.blyx-curlew",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "curlew",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-curlew-0.3.0.vsix",
+    "sha256": "49bafcd59c6f4a9e4e0bb237cff9f162c5e44afca1ed0826a867b4780ba60c56",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-curlew",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-curlew",
+      "verified": false
+    },
+    "bytes": 147573
+  },
+  "cycle_count": {
+    "id": "RahulChaube.blyx-cycle-count",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "cycle_count",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-cycle-count-0.3.0.vsix",
+    "sha256": "63aed3c28bcc9fc8b22404c9c624b56bc6a781445892aed8f1a7e9cbbe75d9b2",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-cycle-count",
+      "verified": false
+    },
+    "bytes": 88830
+  },
+  "dark_frame_stack": {
+    "id": "RahulChaube.blyx-dark-frame-stack",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "dark_frame_stack",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-dark-frame-stack-0.3.0.vsix",
+    "sha256": "20311b4319ec277eebc85cdcce6f8215caa0d339cde159bd950667f67a5ad0a0",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-dark-frame-stack",
+      "verified": false
+    },
+    "bytes": 100046
+  },
+  "deadletter_replay": {
+    "id": "RahulChaube.blyx-deadletter-replay",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "deadletter_replay",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-deadletter-replay-0.3.0.vsix",
+    "sha256": "2c91d2750eef5347533b71bdf88186a6ad2f35bc6b1bcdbddabc2c5f0d94ee4b",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-deadletter-replay",
+      "verified": false
+    },
+    "bytes": 78865
+  },
+  "device_pairing": {
+    "id": "RahulChaube.blyx-device-pairing",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "device_pairing",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-device-pairing-0.3.0.vsix",
+    "sha256": "d23c50c05cc97b05ae3e40adc965ea0988e3f958f4baefcbda42c3c275a0c64c",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-device-pairing",
+      "verified": false
+    },
+    "bytes": 103049
+  },
+  "dipper": {
+    "id": "RahulChaube.blyx-dipper",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "dipper",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-dipper-0.3.0.vsix",
+    "sha256": "6fe9a7879f2362924a07d1c59a99072e9f67a6d928c16fe13b1ad391be903493",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dipper",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-dipper",
+      "verified": false
+    },
+    "bytes": 125614
+  },
+  "dispatch_manifest": {
+    "id": "RahulChaube.blyx-dispatch-manifest",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "dispatch_manifest",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-dispatch-manifest-0.3.0.vsix",
+    "sha256": "3cc2408ca9d4e8ac53343b2ff81ca2519d704cefc6a2ac70dfee9738a3fd2e71",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-dispatch-manifest",
+      "verified": false
+    },
+    "bytes": 93500
+  },
+  "distill_cache": {
+    "id": "RahulChaube.blyx-distill-cache",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "distill_cache",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-distill-cache-0.3.0.vsix",
+    "sha256": "a0454073aeaafe3a14433c5b657ca41df704d0074413b5a3215763bcc32d23b7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-distill-cache",
+      "verified": false
+    },
+    "bytes": 124968
+  },
+  "dock_appointments": {
+    "id": "RahulChaube.blyx-dock-appointments",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "dock_appointments",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-dock-appointments-0.3.0.vsix",
+    "sha256": "50e8256fab0536e33d775a0a9beb1bf763ca33b443aa8bcfa7aa0c5045c3e9f0",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-dock-appointments",
+      "verified": false
+    },
+    "bytes": 76768
+  },
+  "drag_capture": {
+    "id": "RahulChaube.blyx-drag-capture",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "drag_capture",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-drag-capture-0.3.0.vsix",
+    "sha256": "4984755e2138a458db698612ac7819c6672a9e8e18a5d543d5ea414302c54014",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-drag-capture",
+      "verified": false
+    },
+    "bytes": 96299
+  },
+  "drain_workers": {
+    "id": "RahulChaube.blyx-drain-workers",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "drain_workers",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-drain-workers-0.3.0.vsix",
+    "sha256": "b5deccb28a5877cb3578a8476023c0ec169c72f1dd828a77ea97a34c68777720",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-drain-workers",
+      "verified": false
+    },
+    "bytes": 108630
+  },
+  "dunlin": {
+    "id": "RahulChaube.blyx-dunlin",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "dunlin",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-dunlin-0.3.0.vsix",
+    "sha256": "bbcf4c5f51debe0aab14d02bc068f364d57171c8e766a8de9ea7dc5231667f55",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dunlin",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-dunlin",
+      "verified": false
+    },
+    "bytes": 128150
+  },
+  "early_plateau": {
+    "id": "RahulChaube.blyx-early-plateau",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "early_plateau",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-early-plateau-0.3.0.vsix",
+    "sha256": "6796802fce619e3fd1b141777e644f0d99084632b6ba7c61028ac34747a81385",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-early-plateau",
+      "verified": false
+    },
+    "bytes": 93760
+  },
+  "edit_lease": {
+    "id": "RahulChaube.blyx-edit-lease",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "edit_lease",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-edit-lease-0.3.0.vsix",
+    "sha256": "07671cc7261c71900c9ab41304e4a158a6ba7e6fc02521572debbaa99e1fa2b6",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-edit-lease",
+      "verified": false
+    },
+    "bytes": 77916
+  },
+  "edition_review": {
+    "id": "RahulChaube.blyx-edition-review",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "edition_review",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-edition-review-0.3.0.vsix",
+    "sha256": "38c8f027d59af1c0f7ee4bbb36aa9f133a658f8c0601275af5bdbb61c1e26caa",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-edition-review",
+      "verified": false
+    },
+    "bytes": 76191
+  },
+  "egret": {
+    "id": "RahulChaube.blyx-egret",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "egret",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-egret-0.3.0.vsix",
+    "sha256": "9cf84875084d990aecabf58a7577d48fff690547051e997b0a008053c8643a32",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-egret",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-egret",
+      "verified": false
+    },
+    "bytes": 141628
+  },
+  "embargo_clock": {
+    "id": "RahulChaube.blyx-embargo-clock",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "embargo_clock",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-embargo-clock-0.3.0.vsix",
+    "sha256": "afceb7f876c43431383819b1c74a76de272a7771fc197fad169edd9d2938a9c8",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-embargo-clock",
+      "verified": false
+    },
+    "bytes": 88983
+  },
+  "embedding_reindex": {
+    "id": "RahulChaube.blyx-embedding-reindex",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "embedding_reindex",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-embedding-reindex-0.3.0.vsix",
+    "sha256": "38ade4ae3b31894cc810f3bb8a287196fcac3106813e37c87217036893e286b4",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-embedding-reindex",
+      "verified": false
+    },
+    "bytes": 117746
+  },
+  "exchange_stock": {
+    "id": "RahulChaube.blyx-exchange-stock",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "exchange_stock",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-exchange-stock-0.3.0.vsix",
+    "sha256": "e29d028e9ab8f7774e9dd9ec77d80add1ef84e8149d25e462e6555fb350b9d1e",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-exchange-stock",
+      "verified": false
+    },
+    "bytes": 84597
+  },
+  "fantail": {
+    "id": "RahulChaube.blyx-fantail",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "fantail",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fantail-0.3.0.vsix",
+    "sha256": "1bddd33d52563b10f3e6a09588f246d9d665c017951d6e52d473e5e472306bfa",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fantail",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fantail",
+      "verified": false
+    },
+    "bytes": 167169
+  },
+  "fd_adadelta_step": {
+    "id": "RahulChaube.blyx-fd-adadelta-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "adadelta_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-adadelta-step-0.3.0.vsix",
+    "sha256": "5cfc8cd975252e93269998644f91c05ff0e8e5198c20adfad58b3084b88082c6",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adadelta-step",
+      "verified": false
+    },
+    "bytes": 114666
+  },
+  "fd_adagrad_step": {
+    "id": "RahulChaube.blyx-fd-adagrad-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "adagrad_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-adagrad-step-0.3.0.vsix",
+    "sha256": "bbe029f65f6f7911110016683e159b4c0be28556efb5ac31d605405dc1a9a94b",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adagrad-step",
+      "verified": false
+    },
+    "bytes": 103863
+  },
+  "fd_adamw_step": {
+    "id": "RahulChaube.blyx-fd-adamw-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "adamw_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-adamw-step-0.3.0.vsix",
+    "sha256": "27d2242157d525b0271308bf19b9da18545e1851521e2ab1a3e63acd4a01eb8f",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fd-adamw-step",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adamw-step",
+      "verified": false
+    },
+    "bytes": 72582
+  },
+  "fd_adaptive_clip": {
+    "id": "RahulChaube.blyx-fd-adaptive-clip",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "adaptive_clip",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-adaptive-clip-0.3.0.vsix",
+    "sha256": "b234dc36762d3454c90b07f8793fd2d5dbb9548be3f5c30257e22d0de6233cac",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-adaptive-clip",
+      "verified": false
+    },
+    "bytes": 112108
+  },
+  "fd_affine_quantize": {
+    "id": "RahulChaube.blyx-fd-affine-quantize",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "affine_quantize",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-affine-quantize-0.3.0.vsix",
+    "sha256": "934587e69619da95af5d86c43ff473fadc16cf304ff978c3b37a58c5ba2cbcd6",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-affine-quantize",
+      "verified": false
+    },
+    "bytes": 80540
+  },
+  "fd_amsgrad_step": {
+    "id": "RahulChaube.blyx-fd-amsgrad-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "amsgrad_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-amsgrad-step-0.3.0.vsix",
+    "sha256": "6a4c013b489db3003b15e6b863f5dcd3c301775073530e9abb08187631324fe8",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-amsgrad-step",
+      "verified": false
+    },
+    "bytes": 64934
+  },
+  "fd_brier_fit": {
+    "id": "RahulChaube.blyx-fd-brier-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "brier_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-brier-fit-0.3.0.vsix",
+    "sha256": "bbd3d814c0517990a7a01f05c1197fc94dae5d7dd3029c2531bfc19f43b70949",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-brier-fit",
+      "verified": false
+    },
+    "bytes": 92281
+  },
+  "fd_cauchy_fit": {
+    "id": "RahulChaube.blyx-fd-cauchy-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "cauchy_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-cauchy-fit-0.3.0.vsix",
+    "sha256": "a1f0ec9d076a0fbe1e899af7a29892074fba7955920c45dbe097ef87200032b2",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-cauchy-fit",
+      "verified": false
+    },
+    "bytes": 95958
+  },
+  "fd_centralize_grad": {
+    "id": "RahulChaube.blyx-fd-centralize-grad",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "centralize_grad",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-centralize-grad-0.3.0.vsix",
+    "sha256": "5ceb7a0fecb5e6c72d20e7c4db5571349ac0b056940ece8fdc1525ed759c7366",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-centralize-grad",
+      "verified": false
+    },
+    "bytes": 107449
+  },
+  "fd_clip_row_grad": {
+    "id": "RahulChaube.blyx-fd-clip-row-grad",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "clip_row_grad",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-clip-row-grad-0.3.0.vsix",
+    "sha256": "f8c62c289c84edd8e8f43fe32d4be57be14ddbc6b3f082eabfbaa6a062b6a898",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-clip-row-grad",
+      "verified": false
+    },
+    "bytes": 94164
+  },
+  "fd_cosine_fit": {
+    "id": "RahulChaube.blyx-fd-cosine-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "cosine_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-cosine-fit-0.3.0.vsix",
+    "sha256": "e7ba8f8e8fa060f423648774e756ce308c3bec16afce1a196d14c9c4ab28fbb8",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-cosine-fit",
+      "verified": false
+    },
+    "bytes": 107192
+  },
+  "fd_dice_fit": {
+    "id": "RahulChaube.blyx-fd-dice-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "dice_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-dice-fit-0.3.0.vsix",
+    "sha256": "4ed56d0ba2fbd87623c4de98c13e993d43f75536684a7e15500267efd2b5c902",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-dice-fit",
+      "verified": false
+    },
+    "bytes": 92742
+  },
+  "fd_error_feedback": {
+    "id": "RahulChaube.blyx-fd-error-feedback",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "error_feedback",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-error-feedback-0.3.0.vsix",
+    "sha256": "9bb16ed1d7725544f2388fce3db755122cfaf0d202235ddcc61ecffceaf6876c",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-error-feedback",
+      "verified": false
+    },
+    "bytes": 82494
+  },
+  "fd_geglu_backward": {
+    "id": "RahulChaube.blyx-fd-geglu-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "geglu_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-geglu-backward-0.3.0.vsix",
+    "sha256": "4acb28f1be179bbfc5002637892b7f5992083e8b592bd187f10c0985dde21b30",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-geglu-backward",
+      "verified": false
+    },
+    "bytes": 75226
+  },
+  "fd_glu_backward": {
+    "id": "RahulChaube.blyx-fd-glu-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "glu_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-glu-backward-0.3.0.vsix",
+    "sha256": "f05b7fa8485a5d856370ba64c307d1a886e46657157dc90b130a4eb2d68a6b00",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-glu-backward",
+      "verified": false
+    },
+    "bytes": 87488
+  },
+  "fd_gradient_conflict": {
+    "id": "RahulChaube.blyx-fd-gradient-conflict",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "gradient_conflict",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-gradient-conflict-0.3.0.vsix",
+    "sha256": "357c4edf26b1258dc589fb4a0ccac8cf167e8730683168c5fd09d73c3aefbd76",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-gradient-conflict",
+      "verified": false
+    },
+    "bytes": 129753
+  },
+  "fd_guidance_mix": {
+    "id": "RahulChaube.blyx-fd-guidance-mix",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "guidance_mix",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-guidance-mix-0.3.0.vsix",
+    "sha256": "e8e98333a8e3e018cc8e4b0e355ec803f5dfd43efbec75187c484f3a4e764cac",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-guidance-mix",
+      "verified": false
+    },
+    "bytes": 77098
+  },
+  "fd_huber_fit": {
+    "id": "RahulChaube.blyx-fd-huber-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "huber_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-huber-fit-0.3.0.vsix",
+    "sha256": "3183034d5a0890009097c665fe64dc5d55077d19a59faa359961d32048af0a52",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-huber-fit",
+      "verified": false
+    },
+    "bytes": 111825
+  },
+  "fd_int8_roundtrip": {
+    "id": "RahulChaube.blyx-fd-int8-roundtrip",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "int8_roundtrip",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-int8-roundtrip-0.3.0.vsix",
+    "sha256": "46f51883f387596932bfbfe4ac96e75ff77df07e6e74bc62baa2769b856828a9",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-int8-roundtrip",
+      "verified": false
+    },
+    "bytes": 101070
+  },
+  "fd_lars_step": {
+    "id": "RahulChaube.blyx-fd-lars-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "lars_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-lars-step-0.3.0.vsix",
+    "sha256": "7476592f39837df36eacfa0d034a94ab5671c6c73ced763c1bf1d5553fd3a5f9",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-lars-step",
+      "verified": false
+    },
+    "bytes": 66259
+  },
+  "fd_layernorm_backward": {
+    "id": "RahulChaube.blyx-fd-layernorm-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "layernorm_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-layernorm-backward-0.3.0.vsix",
+    "sha256": "f5250539ea4fd343255550f7a41560645d65f69c2596c9f172fb0385b81e6e33",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-layernorm-backward",
+      "verified": false
+    },
+    "bytes": 107637
+  },
+  "fd_lion_step": {
+    "id": "RahulChaube.blyx-fd-lion-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "lion_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-lion-step-0.3.0.vsix",
+    "sha256": "3df978127622a1834c853ddacafed603506e341c306f7402270ceddee5bea571",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-lion-step",
+      "verified": false
+    },
+    "bytes": 83593
+  },
+  "fd_listwise_fit": {
+    "id": "RahulChaube.blyx-fd-listwise-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "listwise_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-listwise-fit-0.3.0.vsix",
+    "sha256": "6bf43c7dec7494d537f803702e2bec1810f497c2c5b74abd1091f99617caefb8",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-listwise-fit",
+      "verified": false
+    },
+    "bytes": 76141
+  },
+  "fd_log_cosh": {
+    "id": "RahulChaube.blyx-fd-log-cosh",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "log_cosh",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-log-cosh-0.3.0.vsix",
+    "sha256": "826ae92cc7e8190d5d0a45664bc5616abeed8ff5a01a1c2f67cee25eb9e5a681",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-log-cosh",
+      "verified": false
+    },
+    "bytes": 88789
+  },
+  "fd_logistic_loss": {
+    "id": "RahulChaube.blyx-fd-logistic-loss",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "logistic_loss",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-logistic-loss-0.3.0.vsix",
+    "sha256": "2456bf9f612b95977240147bcb9dcc45744ee1b13684822725b84b3e1fb2af59",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-logistic-loss",
+      "verified": false
+    },
+    "bytes": 73602
+  },
+  "fd_logit_ensemble": {
+    "id": "RahulChaube.blyx-fd-logit-ensemble",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "logit_ensemble",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-logit-ensemble-0.3.0.vsix",
+    "sha256": "cbe3f2c858ca7bdffd58fc3fd2fdd61b6c1806ffe03cc9c9a670a3f03ff276c4",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-logit-ensemble",
+      "verified": false
+    },
+    "bytes": 92947
+  },
+  "fd_logsoftmax_backward": {
+    "id": "RahulChaube.blyx-fd-logsoftmax-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "logsoftmax_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-logsoftmax-backward-0.3.0.vsix",
+    "sha256": "6c9b166a3ca8e306a3ab8bae60840c3be15c9830c1b2dcc70aaead1eafa69769",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-logsoftmax-backward",
+      "verified": false
+    },
+    "bytes": 99336
+  },
+  "fd_lookahead_sync": {
+    "id": "RahulChaube.blyx-fd-lookahead-sync",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "lookahead_sync",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-lookahead-sync-0.3.0.vsix",
+    "sha256": "1fd8ac78febbf2b200d23c3e6efaaee79169c79d47563e739a1e762460b802b8",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-lookahead-sync",
+      "verified": false
+    },
+    "bytes": 94284
+  },
+  "fd_masked_attention": {
+    "id": "RahulChaube.blyx-fd-masked-attention",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "masked_attention",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-masked-attention-0.3.0.vsix",
+    "sha256": "1a3d89b31625605440be47f935bf3dd7cde7492a2f6fc4b79389ad0978fdb142",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-masked-attention",
+      "verified": false
+    },
+    "bytes": 99166
+  },
+  "fd_momentum_step": {
+    "id": "RahulChaube.blyx-fd-momentum-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "momentum_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-momentum-step-0.3.0.vsix",
+    "sha256": "f804b43707f2c99240e378213d769acbef12bf99626228866c2db871d3e77901",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-momentum-step",
+      "verified": false
+    },
+    "bytes": 94122
+  },
+  "fd_nesterov_step": {
+    "id": "RahulChaube.blyx-fd-nesterov-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "nesterov_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-nesterov-step-0.3.0.vsix",
+    "sha256": "71fbb88a96c62912e62dde3d48ad93ca2cb47f66f36dad274be687dfb4322c7d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-nesterov-step",
+      "verified": false
+    },
+    "bytes": 86151
+  },
+  "fd_pairwise_rank": {
+    "id": "RahulChaube.blyx-fd-pairwise-rank",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "pairwise_rank",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-pairwise-rank-0.3.0.vsix",
+    "sha256": "2a7cf4e6f8e73aa95609d04cc622a17507cef441a3ce22a8036f44503272793a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-pairwise-rank",
+      "verified": false
+    },
+    "bytes": 71730
+  },
+  "fd_poisson_fit": {
+    "id": "RahulChaube.blyx-fd-poisson-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "poisson_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-poisson-fit-0.3.0.vsix",
+    "sha256": "da2f4bdadabf4e92aeb2f9aa00aca715027a391f61a1a797aa6cd980e2d59cd9",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-poisson-fit",
+      "verified": false
+    },
+    "bytes": 111338
+  },
+  "fd_policy_ratio": {
+    "id": "RahulChaube.blyx-fd-policy-ratio",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "policy_ratio",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-policy-ratio-0.3.0.vsix",
+    "sha256": "122e560c3ec054c03877434e468fdb7c6ada3a561d7ba63b70d7123db01d06a2",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-policy-ratio",
+      "verified": false
+    },
+    "bytes": 94786
+  },
+  "fd_preference_dpo": {
+    "id": "RahulChaube.blyx-fd-preference-dpo",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "preference_dpo",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-preference-dpo-0.3.0.vsix",
+    "sha256": "f96a3ea5849aafe5d382ab0d3222cf52e5ab90d1ad876c7985bba3dd11d4bfd1",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-preference-dpo",
+      "verified": false
+    },
+    "bytes": 73402
+  },
+  "fd_pseudo_huber": {
+    "id": "RahulChaube.blyx-fd-pseudo-huber",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "pseudo_huber",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-pseudo-huber-0.3.0.vsix",
+    "sha256": "21136e6e688d0c11d8a0a846429be9b08e95ff45e5b190066a9717d74fe35ef0",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-pseudo-huber",
+      "verified": false
+    },
+    "bytes": 65979
+  },
+  "fd_quantile_fit": {
+    "id": "RahulChaube.blyx-fd-quantile-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "quantile_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-quantile-fit-0.3.0.vsix",
+    "sha256": "ab8c57caa4b6f0971dfd869a255a23634b95234e0cc287fe737804474d0fc15e",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-quantile-fit",
+      "verified": false
+    },
+    "bytes": 89972
+  },
+  "fd_reglu_backward": {
+    "id": "RahulChaube.blyx-fd-reglu-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "reglu_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-reglu-backward-0.3.0.vsix",
+    "sha256": "d432b250a6913eb531c3246a5d3d91f31df64b5fa86728ed89b888b82112776a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-reglu-backward",
+      "verified": false
+    },
+    "bytes": 104930
+  },
+  "fd_residual_rms": {
+    "id": "RahulChaube.blyx-fd-residual-rms",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "residual_rms",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-residual-rms-0.3.0.vsix",
+    "sha256": "9061693bc6d528373211fe3b29e43951046b81bd9210cd6be9853f62a33750b4",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-residual-rms",
+      "verified": false
+    },
+    "bytes": 92934
+  },
+  "fd_rmsnorm_backward": {
+    "id": "RahulChaube.blyx-fd-rmsnorm-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "rmsnorm_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-rmsnorm-backward-0.3.0.vsix",
+    "sha256": "21ba2b6e27859cd4e4bffee38db3ed85872a3f07959c9836a43bdf7e4433b4e8",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-rmsnorm-backward",
+      "verified": false
+    },
+    "bytes": 144697
+  },
+  "fd_rmsprop_step": {
+    "id": "RahulChaube.blyx-fd-rmsprop-step",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "rmsprop_step",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-rmsprop-step-0.3.0.vsix",
+    "sha256": "020d61df73fe335e9a9936ff8cb60ed06a55b901ac671fe6c14e684354853999",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-rmsprop-step",
+      "verified": false
+    },
+    "bytes": 91304
+  },
+  "fd_rope_pairs": {
+    "id": "RahulChaube.blyx-fd-rope-pairs",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "rope_pairs",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-rope-pairs-0.3.0.vsix",
+    "sha256": "7b4ca98599e88ff8951d180edf4a388c9dac47b341e7d1abc337026ea750b572",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-rope-pairs",
+      "verified": false
+    },
+    "bytes": 86960
+  },
+  "fd_softmax_backward": {
+    "id": "RahulChaube.blyx-fd-softmax-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "softmax_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-softmax-backward-0.3.0.vsix",
+    "sha256": "13a860366efe3bb640fcbfe1dc28e4576c992b804a33364399bde10eb085f8a7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-softmax-backward",
+      "verified": false
+    },
+    "bytes": 69365
+  },
+  "fd_squared_hinge": {
+    "id": "RahulChaube.blyx-fd-squared-hinge",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "squared_hinge",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-squared-hinge-0.3.0.vsix",
+    "sha256": "be87347f111cec8a8ff165a21bb0cdfdbb6aa1cea4068e7abeee642804e14520",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-squared-hinge",
+      "verified": false
+    },
+    "bytes": 106929
+  },
+  "fd_swiglu_backward": {
+    "id": "RahulChaube.blyx-fd-swiglu-backward",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "swiglu_backward",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-swiglu-backward-0.3.0.vsix",
+    "sha256": "1c27698d30b74de8355c80fca1220fad5560b2f77e922495b5c6da4c23f66879",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-swiglu-backward",
+      "verified": false
+    },
+    "bytes": 89577
+  },
+  "fd_teacher_ema": {
+    "id": "RahulChaube.blyx-fd-teacher-ema",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "teacher_ema",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-teacher-ema-0.3.0.vsix",
+    "sha256": "fda1a6d4be014adea58ba8eb0d3a653555cff2ac955a1dc1bad5bbce1d6b3b28",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-teacher-ema",
+      "verified": false
+    },
+    "bytes": 92819
+  },
+  "fd_teacher_fit": {
+    "id": "RahulChaube.blyx-fd-teacher-fit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "teacher_fit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-teacher-fit-0.3.0.vsix",
+    "sha256": "0c2181ce9988a7ceca4023915b2959f6a1c07c366a3f1d8ff629a74c100268a9",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-teacher-fit",
+      "verified": false
+    },
+    "bytes": 74965
+  },
+  "fd_ternary_compress": {
+    "id": "RahulChaube.blyx-fd-ternary-compress",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "ternary_compress",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-ternary-compress-0.3.0.vsix",
+    "sha256": "d1077b2338aa837c4a1871eff04cddaaa4a5759ba511ce9efc800b48d5804cdd",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-ternary-compress",
+      "verified": false
+    },
+    "bytes": 92612
+  },
+  "fd_unit_embeddings": {
+    "id": "RahulChaube.blyx-fd-unit-embeddings",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "unit_embeddings",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-unit-embeddings-0.3.0.vsix",
+    "sha256": "a0b6115638b2ef9032cdbffdacda902f368a93ea1ddc1e177738474f1ab7efcd",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-unit-embeddings",
+      "verified": false
+    },
+    "bytes": 83261
+  },
+  "fd_weighted_accumulation": {
+    "id": "RahulChaube.blyx-fd-weighted-accumulation",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "weighted_accumulation",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-weighted-accumulation-0.3.0.vsix",
+    "sha256": "7d7635369fcc69cd89d25e866e8c3ae50986c973ca09934c7d44353348661cfd",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fd-weighted-accumulation",
+      "verified": false
+    },
+    "bytes": 70595
+  },
+  "feature_freeze": {
+    "id": "RahulChaube.blyx-feature-freeze",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "feature_freeze",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-feature-freeze-0.3.0.vsix",
+    "sha256": "58f7320950d56eb41fece96109df3e98110297075d9752d87820c5ba2a8feabe",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-feature-freeze",
+      "verified": false
+    },
+    "bytes": 154278
+  },
+  "flamingo": {
+    "id": "RahulChaube.blyx-flamingo",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "flamingo",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-flamingo-0.3.0.vsix",
+    "sha256": "67d1aac7433e505fccf97190968bedebd3e48487da24bb1c0878768d69ae61fa",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-flamingo",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-flamingo",
+      "verified": false
+    },
+    "bytes": 144276
+  },
+  "focus_trap": {
+    "id": "RahulChaube.blyx-focus-trap",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "focus_trap",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-focus-trap-0.3.0.vsix",
+    "sha256": "7c561bd11bdae97820f4f9c3f14eb268ad78c7ed711454b826b3f8ddbc95e735",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-focus-trap",
+      "verified": false
+    },
+    "bytes": 106098
+  },
+  "fold_holdout": {
+    "id": "RahulChaube.blyx-fold-holdout",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "fold_holdout",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fold-holdout-0.3.0.vsix",
+    "sha256": "804428514cf539019294f8ee58b2a15208b11c746e9a051cfb72d995f78f180d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fold-holdout",
+      "verified": false
+    },
+    "bytes": 103632
+  },
+  "footnote_bind": {
+    "id": "RahulChaube.blyx-footnote-bind",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "footnote_bind",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-footnote-bind-0.3.0.vsix",
+    "sha256": "f4f450527df8d343f457fb8562989452c83def04b7038c54bf8357bc1056d115",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-footnote-bind",
+      "verified": false
+    },
+    "bytes": 97383
+  },
+  "frame_reorder": {
+    "id": "RahulChaube.blyx-frame-reorder",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "frame_reorder",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-frame-reorder-0.3.0.vsix",
+    "sha256": "13903155b9261f85a9508c607431c300dd96be13779a9b6b32a0d973ba8825a9",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-frame-reorder",
+      "verified": false
+    },
+    "bytes": 109206
+  },
+  "fulmar": {
+    "id": "RahulChaube.blyx-fulmar",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "fulmar",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fulmar-0.3.0.vsix",
+    "sha256": "c4723a96a0471e8cc50ef19bd52249af6810c6318affb5709e4fcb3b551737bc",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fulmar",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-fulmar",
+      "verified": false
+    },
+    "bytes": 113430
+  },
+  "game_rounds": {
+    "id": "RahulChaube.blyx-game-rounds",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "game_rounds",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-game-rounds-0.3.0.vsix",
+    "sha256": "879559a2057eeb7d1af6945333c890aaff97b8cb0d7dbad55d2a832978bbed62",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-game-rounds",
+      "verified": false
+    },
+    "bytes": 92604
+  },
+  "gauge_hysteresis": {
+    "id": "RahulChaube.blyx-gauge-hysteresis",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "gauge_hysteresis",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-gauge-hysteresis-0.3.0.vsix",
+    "sha256": "674c085c6e4d5c2afe6e2063c646a73671fae48ccefec3626e214432d52be706",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-gauge-hysteresis",
+      "verified": false
+    },
+    "bytes": 77990
+  },
+  "gesture_hold": {
+    "id": "RahulChaube.blyx-gesture-hold",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "gesture_hold",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-gesture-hold-0.3.0.vsix",
+    "sha256": "b29ba7f61a57d2223114d9f1cd8d1c3c94fe9febc7a3ef1042255642ae46e47c",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-gesture-hold",
+      "verified": false
+    },
+    "bytes": 101682
+  },
+  "gift_balance": {
+    "id": "RahulChaube.blyx-gift-balance",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "gift_balance",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-gift-balance-0.3.0.vsix",
+    "sha256": "3ec2056f8663adaad24e06f3239e2bea45d47450786cada1b6ddeb6c41b64dde",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-gift-balance",
+      "verified": false
+    },
+    "bytes": 88284
+  },
+  "gradient_barrier": {
+    "id": "RahulChaube.blyx-gradient-barrier",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "gradient_barrier",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-gradient-barrier-0.3.0.vsix",
+    "sha256": "b190a196b07f31d7193b6e03c689bc2aff0d98816aa1a31d25bb3e848ce4727a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-gradient-barrier",
+      "verified": false
+    },
+    "bytes": 84118
+  },
+  "grebe": {
+    "id": "RahulChaube.blyx-grebe",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "grebe",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-grebe-0.3.0.vsix",
+    "sha256": "e93a9d5d1c34bd3b88f4656ee01bf8c71cf6ad0c7ba92f89ba87df1ab849efc1",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-grebe",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-grebe",
+      "verified": false
+    },
+    "bytes": 124280
+  },
+  "grid_resample": {
+    "id": "RahulChaube.blyx-grid-resample",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "grid_resample",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-grid-resample-0.3.0.vsix",
+    "sha256": "80a8d27e9007173f0421b573a74cd7e64b217e0a034b65fae412d72945e2c203",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-grid-resample",
+      "verified": false
+    },
+    "bytes": 145915
+  },
+  "harrier": {
+    "id": "RahulChaube.blyx-harrier",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "harrier",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-harrier-0.3.0.vsix",
+    "sha256": "eae28925b23a47420570915fdd7376b6845f52a1b02275dd3b2902621f0c7e6d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-harrier",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-harrier",
+      "verified": false
+    },
+    "bytes": 125955
+  },
+  "heron": {
+    "id": "RahulChaube.blyx-heron",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "heron",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-heron-0.3.0.vsix",
+    "sha256": "520e4c2be63bbb930bf906e5b39df7549d9aa28a8d5d44bd722d6b2246a8c192",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-heron",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-heron",
+      "verified": false
+    },
+    "bytes": 134815
+  },
+  "hoopoe": {
+    "id": "RahulChaube.blyx-hoopoe",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "hoopoe",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-hoopoe-0.3.0.vsix",
+    "sha256": "b85623b1ad01012ef1aa49661b917f4daefa9c17178551e01874a530043ec714",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-hoopoe",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-hoopoe",
+      "verified": false
+    },
+    "bytes": 139142
+  },
+  "ibis": {
+    "id": "RahulChaube.blyx-ibis",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "ibis",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-ibis-0.3.0.vsix",
+    "sha256": "1c25b2c763a23e906b946a907d42fb0439cd7d90d3e51f639122440d933e2d10",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-ibis",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-ibis",
+      "verified": false
+    },
+    "bytes": 135668
+  },
+  "incident_silence": {
+    "id": "RahulChaube.blyx-incident-silence",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "incident_silence",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-incident-silence-0.3.0.vsix",
+    "sha256": "634c73a91d13e3d90b3ff2400b03eddb5f75022bd01dbd8119d68819e330382a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-incident-silence",
+      "verified": false
+    },
+    "bytes": 107295
+  },
+  "inference_batch": {
+    "id": "RahulChaube.blyx-inference-batch",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "inference_batch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-inference-batch-0.3.0.vsix",
+    "sha256": "f38867c48500a5df9c487b3802e5577372ecf489f5a990f388aba7d4bd96ac6a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-inference-batch",
+      "verified": false
+    },
+    "bytes": 90733
+  },
+  "inspection_lot": {
+    "id": "RahulChaube.blyx-inspection-lot",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "inspection_lot",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-inspection-lot-0.3.0.vsix",
+    "sha256": "0a51d4e282af3e9297bb0dfdd587120a912d3bdc6868bd59d05818117c3f0037",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-inspection-lot",
+      "verified": false
+    },
+    "bytes": 159326
+  },
+  "instrument_zero": {
+    "id": "RahulChaube.blyx-instrument-zero",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "instrument_zero",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-instrument-zero-0.3.0.vsix",
+    "sha256": "392d091d8d190c728e0be74cba3c239971813617726cf28fa0bca785fce5808a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-instrument-zero",
+      "verified": false
+    },
+    "bytes": 70278
+  },
+  "jacana": {
+    "id": "RahulChaube.blyx-jacana",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "jacana",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-jacana-0.3.0.vsix",
+    "sha256": "a15fea43b16f09de1fd395d8e6f0903a0acb135e5191f7976f1e7f54bccbe63f",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-jacana",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-jacana",
+      "verified": false
+    },
+    "bytes": 118555
+  },
+  "kestrel": {
+    "id": "RahulChaube.blyx-kestrel",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "kestrel",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-kestrel-0.3.0.vsix",
+    "sha256": "6e6913118005624289302cdfec3da7d8095ff76e02d2cb7e3c87f3a6c621a85d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-kestrel",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-kestrel",
+      "verified": false
+    },
+    "bytes": 139979
+  },
+  "kinglet": {
+    "id": "RahulChaube.blyx-kinglet",
+    "version": "0.4.0",
+    "packageVersion": "0.4.0",
+    "module": "kinglet",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-kinglet-0.4.0.vsix",
+    "sha256": "cb851cf1ae81f6453b318440d0b11cc285c50aa975cc1993114546d2544eecfd",
+    "previousVersion": "0.3.0",
+    "marketplace": {
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-kinglet",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.3.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-kinglet",
+      "verified": false
+    },
+    "bytes": 172920
+  },
+  "kit_assembly": {
+    "id": "RahulChaube.blyx-kit-assembly",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "kit_assembly",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-kit-assembly-0.3.0.vsix",
+    "sha256": "e276c899a145d79fc8c6b56f1c5946f90f4dbd143bd1a37ad1ae5da1f4c890a3",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-kit-assembly",
+      "verified": false
+    },
+    "bytes": 107389
+  },
+  "label_consensus": {
+    "id": "RahulChaube.blyx-label-consensus",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "label_consensus",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-label-consensus-0.3.0.vsix",
+    "sha256": "b73faeb5bb6d42e459dab230a61e3ecfcca092bac595cdc14b56d1d91ada4b5a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-label-consensus",
+      "verified": false
+    },
+    "bytes": 93510
+  },
+  "lapwing": {
+    "id": "RahulChaube.blyx-lapwing",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "lapwing",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-lapwing-0.3.0.vsix",
+    "sha256": "3ff4b97f609f506728e0a8e784bad0df45e6b129c96a8c3de5eba5365685721d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-lapwing",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-lapwing",
+      "verified": false
+    },
+    "bytes": 132599
+  },
+  "level_checkpoint": {
+    "id": "RahulChaube.blyx-level-checkpoint",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "level_checkpoint",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-level-checkpoint-0.3.0.vsix",
+    "sha256": "2607b173fdad2d791509bc4a1debc57731c2bb5f03e61a8f27e30356018ca93a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-level-checkpoint",
+      "verified": false
+    },
+    "bytes": 116877
+  },
+  "linearfit": {
+    "id": "RahulChaube.blyx-linearfit",
+    "version": "0.4.0",
+    "packageVersion": "0.4.0",
+    "module": "linearfit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-linearfit-0.4.0.vsix",
+    "sha256": "0a6b48b801b86c879769787726633e70b77052a637716458c3d69af96bab7f7d",
+    "previousVersion": "0.3.0",
+    "marketplace": {
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-linearfit",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.3.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-linearfit",
+      "verified": false
+    },
+    "bytes": 128897
+  },
+  "linnet": {
+    "id": "RahulChaube.blyx-linnet",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "linnet",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-linnet-0.3.0.vsix",
+    "sha256": "241da11c1e4aaba898d52982b89c946be83e93d238e88e0c6a3070bc24a735cf",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-linnet",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-linnet",
+      "verified": false
+    },
+    "bytes": 153499
+  },
+  "locale_bundle": {
+    "id": "RahulChaube.blyx-locale-bundle",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "locale_bundle",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-locale-bundle-0.3.0.vsix",
+    "sha256": "71269a919aa9e0df516b383a7405fb0b48c1efa4dd4beb4ee5ba70cc8b996132",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-locale-bundle",
+      "verified": false
+    },
+    "bytes": 86034
+  },
+  "loudness_pass": {
+    "id": "RahulChaube.blyx-loudness-pass",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "loudness_pass",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-loudness-pass-0.3.0.vsix",
+    "sha256": "6f85c78e63d8ee7ebea506c829bc062ffc1eb40656846f30de56c885197ac365",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-loudness-pass",
+      "verified": false
+    },
+    "bytes": 94108
+  },
+  "magpie": {
+    "id": "RahulChaube.blyx-magpie",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "magpie",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-magpie-0.3.0.vsix",
+    "sha256": "d3d7fb186f080a5481ec3c5e2e884ec540ff83c228f529faa19e8067450e4630",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-magpie",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-magpie",
+      "verified": false
+    },
+    "bytes": 146075
+  },
+  "mail_merge_batch": {
+    "id": "RahulChaube.blyx-mail-merge-batch",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "mail_merge_batch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-mail-merge-batch-0.3.0.vsix",
+    "sha256": "48fdbff96ca9e38c279fb4337c6364a06e1fe8850bdf1356de6ca1cef2fd32c4",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-mail-merge-batch",
+      "verified": false
+    },
+    "bytes": 77227
+  },
+  "maintenance_slot": {
+    "id": "RahulChaube.blyx-maintenance-slot",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "maintenance_slot",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-maintenance-slot-0.3.0.vsix",
+    "sha256": "cc7afc8013690d3cc01b1f6848f6ff3e34b0b42801e97df417aa82892e7dffe8",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-maintenance-slot",
+      "verified": false
+    },
+    "bytes": 81165
+  },
+  "martin": {
+    "id": "RahulChaube.blyx-martin",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "martin",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-martin-0.3.0.vsix",
+    "sha256": "a3b14f5e56dda759615316c3c49baa9783ad7727d446df87fdbef89cf8b6cd1d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-martin",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-martin",
+      "verified": false
+    },
+    "bytes": 126999
+  },
+  "media_rights": {
+    "id": "RahulChaube.blyx-media-rights",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "media_rights",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-media-rights-0.3.0.vsix",
+    "sha256": "9790d1469fcbe15ae4e3da3f0d078f3c04dce4b427ea4af0b71eff25535cd85a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-media-rights",
+      "verified": false
+    },
+    "bytes": 98975
+  },
+  "merganser": {
+    "id": "RahulChaube.blyx-merganser",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "merganser",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-merganser-0.3.0.vsix",
+    "sha256": "bb76c1ab29c1952c7d2803d81a286b3ae79cb98e4744453126dfdf8ff5c1c558",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-merganser",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-merganser",
+      "verified": false
+    },
+    "bytes": 137438
+  },
+  "meter_rollover": {
+    "id": "RahulChaube.blyx-meter-rollover",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "meter_rollover",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-meter-rollover-0.3.0.vsix",
+    "sha256": "4ca8b23be3febfcfbdae64fdf8304aa08eefda9086508d7860b9b967246583ef",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-meter-rollover",
+      "verified": false
+    },
+    "bytes": 121203
+  },
+  "microbatch_seal": {
+    "id": "RahulChaube.blyx-microbatch-seal",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "microbatch_seal",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-microbatch-seal-0.3.0.vsix",
+    "sha256": "1242a2c0fd8673a4d33d79fb910391055326a72b248c02504811d37c4a4bf762",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-microbatch-seal",
+      "verified": false
+    },
+    "bytes": 75077
+  },
+  "mirror_repair": {
+    "id": "RahulChaube.blyx-mirror-repair",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "mirror_repair",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-mirror-repair-0.3.0.vsix",
+    "sha256": "30d2c249e9b2e5fd9d9342710c9c6aa8598bb973dd3eb5ff3775ff8e2b92f70d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-mirror-repair",
+      "verified": false
+    },
+    "bytes": 105999
+  },
+  "modelgate": {
+    "id": "RahulChaube.blyx-modelgate",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "gate",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-modelgate-0.3.0.vsix",
+    "sha256": "f2a76cf4155da40124179493488cd554272a5b33ae63b6f1bc5061c5ba8b3860",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-modelgate",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-modelgate",
+      "verified": false
+    },
+    "bytes": 86795
+  },
+  "newsletter_proof": {
+    "id": "RahulChaube.blyx-newsletter-proof",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "newsletter_proof",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-newsletter-proof-0.3.0.vsix",
+    "sha256": "6e86569f9f1f5d2e74fbc422a96887c71b75e245c67ef089a0286b762231ad5b",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-newsletter-proof",
+      "verified": false
+    },
+    "bytes": 90672
+  },
+  "nightingale": {
+    "id": "RahulChaube.blyx-nightingale",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "nightingale",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-nightingale-0.3.0.vsix",
+    "sha256": "2b77467e84f2ae8dcb872a6ef70985dddef52182ede36642be3b30f4bef02840",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-nightingale",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-nightingale",
+      "verified": false
+    },
+    "bytes": 158871
+  },
+  "nuthatch": {
+    "id": "RahulChaube.blyx-nuthatch",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "nuthatch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-nuthatch-0.3.0.vsix",
+    "sha256": "344587de92561c9732ffa6aec3a6cd2c631266312c280ce5c6cec3a53e9a61b2",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-nuthatch",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-nuthatch",
+      "verified": false
+    },
+    "bytes": 133124
+  },
+  "ocr_review": {
+    "id": "RahulChaube.blyx-ocr-review",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "ocr_review",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-ocr-review-0.3.0.vsix",
+    "sha256": "75bb012bc37f1d70ba8ae42029cda37a18a27ca3867a88c173489dcdf6975c3a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-ocr-review",
+      "verified": false
+    },
+    "bytes": 77094
+  },
+  "offline_drafts": {
+    "id": "RahulChaube.blyx-offline-drafts",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "offline_drafts",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-offline-drafts-0.3.0.vsix",
+    "sha256": "45393fadc0c6a22c0e82007280d5f46999c6c18b205bdf741c91ea4352940ca7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-offline-drafts",
+      "verified": false
+    },
+    "bytes": 91330
+  },
+  "oriole": {
+    "id": "RahulChaube.blyx-oriole",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "oriole",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-oriole-0.3.0.vsix",
+    "sha256": "144198215969cd2d10a8c9ecd043d60c6cb1d26bc40ac0cc4791d98bc7f692b3",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-oriole",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-oriole",
+      "verified": false
+    },
+    "bytes": 154347
+  },
+  "osprey": {
+    "id": "RahulChaube.blyx-osprey",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "osprey",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-osprey-0.3.0.vsix",
+    "sha256": "427fa67bdd8e47cbba22efb38578a69546f677222e63aee2828545a94a5f16de",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-osprey",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-osprey",
+      "verified": false
+    },
+    "bytes": 150220
+  },
+  "outbox_delivery": {
+    "id": "RahulChaube.blyx-outbox-delivery",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "outbox_delivery",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-outbox-delivery-0.3.0.vsix",
+    "sha256": "29ed9116bd2b8b2af6d1b26dd2200866d69f6ecbf777e3fba06fb84761ed7ad6",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-outbox-delivery",
+      "verified": false
+    },
+    "bytes": 125209
+  },
+  "outline_depth": {
+    "id": "RahulChaube.blyx-outline-depth",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "outline_depth",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-outline-depth-0.3.0.vsix",
+    "sha256": "6b1b3220496b02a6a1007d0109ad3b70715df79aad000a3b7dc0235932de3398",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-outline-depth",
+      "verified": false
+    },
+    "bytes": 99622
+  },
+  "pallet_break": {
+    "id": "RahulChaube.blyx-pallet-break",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "pallet_break",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pallet-break-0.3.0.vsix",
+    "sha256": "8cd5d8c1a1298d8f827a1268b83b127a995f1cd7282dd73393dbeea0c94e5556",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-pallet-break",
+      "verified": false
+    },
+    "bytes": 103672
+  },
+  "panorama_stitch": {
+    "id": "RahulChaube.blyx-panorama-stitch",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "panorama_stitch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-panorama-stitch-0.3.0.vsix",
+    "sha256": "381bbfb75545d461237313d5e72e860892e4aa8194ef271d7417249cd9f12dd5",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-panorama-stitch",
+      "verified": false
+    },
+    "bytes": 153048
+  },
+  "parcel_claim": {
+    "id": "RahulChaube.blyx-parcel-claim",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "parcel_claim",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-parcel-claim-0.3.0.vsix",
+    "sha256": "7c17120d34c4624b7f07292b31309b9c057681196348f3c4af0c6f7cf501dbb3",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-parcel-claim",
+      "verified": false
+    },
+    "bytes": 108116
+  },
+  "pdf_signature_set": {
+    "id": "RahulChaube.blyx-pdf-signature-set",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "pdf_signature_set",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pdf-signature-set-0.3.0.vsix",
+    "sha256": "c5c961e9da5bdb02108d57fec1ef77fb70d53fd9c783df85207fdb44207387d6",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-pdf-signature-set",
+      "verified": false
+    },
+    "bytes": 106502
+  },
+  "pelican": {
+    "id": "RahulChaube.blyx-pelican",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "pelican",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pelican-0.3.0.vsix",
+    "sha256": "0e22ac8b136143994157ca725816933e8909fbc1e5818f4298eccc8aed558b86",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pelican",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-pelican",
+      "verified": false
+    },
+    "bytes": 162657
+  },
+  "petrel": {
+    "id": "RahulChaube.blyx-petrel",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "petrel",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-petrel-0.3.0.vsix",
+    "sha256": "4ce5fe5ce9b39b45a8f9ba12ec4104295790ca361a06e445ac2702f9ba8be5c7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-petrel",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-petrel",
+      "verified": false
+    },
+    "bytes": 136156
+  },
+  "pintail": {
+    "id": "RahulChaube.blyx-pintail",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "pintail",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pintail-0.3.0.vsix",
+    "sha256": "3ec5bbb1bbae71bd1ed1b2dc414f7276550c62d3978ed95709a147ae7cb5a946",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pintail",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-pintail",
+      "verified": false
+    },
+    "bytes": 129862
+  },
+  "pipit": {
+    "id": "RahulChaube.blyx-pipit",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "pipit",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pipit-0.3.0.vsix",
+    "sha256": "a498079626a62c71f0a23680da0862e8ed186c3ddd247f6f7ebe3ede343ebb84",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pipit",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-pipit",
+      "verified": false
+    },
+    "bytes": 146218
+  },
+  "plover": {
+    "id": "RahulChaube.blyx-plover",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "plover",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-plover-0.3.0.vsix",
+    "sha256": "6d736d536d26fe5e77fa21b05472f573f792054db401b5b7af1d6d9476739504",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-plover",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-plover",
+      "verified": false
+    },
+    "bytes": 126612
+  },
+  "print_imposition": {
+    "id": "RahulChaube.blyx-print-imposition",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "print_imposition",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-print-imposition-0.3.0.vsix",
+    "sha256": "f27af4279a3f3363d6dc777f977b4f071a324c56c7aed7ef252efcecadc74376",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-print-imposition",
+      "verified": false
+    },
+    "bytes": 125993
+  },
+  "proxy_encode": {
+    "id": "RahulChaube.blyx-proxy-encode",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "proxy_encode",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-proxy-encode-0.3.0.vsix",
+    "sha256": "333c1c50ccec78703b6fc8cccd105cb4617e68fb3cb8e42ff0ded392c2386163",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-proxy-encode",
+      "verified": false
+    },
+    "bytes": 119779
+  },
+  "quail": {
+    "id": "RahulChaube.blyx-quail",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "quail",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-quail-0.3.0.vsix",
+    "sha256": "71f4084a2d5e605e264215c7964299ed2b53b17e24e5f3c5a446877e1006ec9d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-quail",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-quail",
+      "verified": false
+    },
+    "bytes": 140603
+  },
+  "raven": {
+    "id": "RahulChaube.blyx-raven",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "raven",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-raven-0.3.0.vsix",
+    "sha256": "8072e403a08e333bdb7a7b2126f9bff42b4e23d10436362e99a1903ee5ac2dec",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-raven",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-raven",
+      "verified": false
+    },
+    "bytes": 150267
+  },
+  "reboot_ring": {
+    "id": "RahulChaube.blyx-reboot-ring",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "reboot_ring",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-reboot-ring-0.3.0.vsix",
+    "sha256": "c101a8525d38a38bd30ea6f7c5537280118934b6c9ae728b5dd07d20ce2ecfac",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-reboot-ring",
+      "verified": false
+    },
+    "bytes": 64135
+  },
+  "redstart": {
+    "id": "RahulChaube.blyx-redstart",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "redstart",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-redstart-0.3.0.vsix",
+    "sha256": "df1a198c01d4cce56627522ffbc473482a698c0a67f0e877882f631dd818fe92",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-redstart",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-redstart",
+      "verified": false
+    },
+    "bytes": 148777
+  },
+  "rental_turnaround": {
+    "id": "RahulChaube.blyx-rental-turnaround",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "rental_turnaround",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-rental-turnaround-0.3.0.vsix",
+    "sha256": "6c3ea99370c192a0edf23c24058d00e2002732e3fe509a5e0c7e97703f4de224",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-rental-turnaround",
+      "verified": false
+    },
+    "bytes": 123322
+  },
+  "replica_promote": {
+    "id": "RahulChaube.blyx-replica-promote",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "replica_promote",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-replica-promote-0.3.0.vsix",
+    "sha256": "4b82e0e09f72d41e870133c12d165910088220fa9d297038f807d0af7a58ca4a",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-replica-promote",
+      "verified": false
+    },
+    "bytes": 69748
+  },
+  "residualwatch": {
+    "id": "RahulChaube.blyx-residualwatch",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "residualwatch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-residualwatch-0.3.0.vsix",
+    "sha256": "6408c5c46ef931cc17d422f6d688016baba555e3bf3104a3dbc2c22fe71c9002",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-residualwatch",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-residualwatch",
+      "verified": false
+    },
+    "bytes": 146276
+  },
+  "restore_drill": {
+    "id": "RahulChaube.blyx-restore-drill",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "restore_drill",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-restore-drill-0.3.0.vsix",
+    "sha256": "08b5d47a0569a367221e2bfd396334d6461f2a96bc7f569d8dd39a77e38d2b91",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-restore-drill",
+      "verified": false
+    },
+    "bytes": 105956
+  },
+  "return_triage": {
+    "id": "RahulChaube.blyx-return-triage",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "return_triage",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-return-triage-0.3.0.vsix",
+    "sha256": "ede0928c63581cc93cb1d3d05e39a5cef9871ecf45c2f65f7041b44754a58ec4",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-return-triage",
+      "verified": false
+    },
+    "bytes": 90519
+  },
+  "robin": {
+    "id": "RahulChaube.blyx-robin",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "robin",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-robin-0.3.0.vsix",
+    "sha256": "e142d2b639109b7a387dbd41162c99c1078335922c537954b17580114a908808",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-robin",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-robin",
+      "verified": false
+    },
+    "bytes": 138362
+  },
+  "sample_custody": {
+    "id": "RahulChaube.blyx-sample-custody",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "sample_custody",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sample-custody-0.3.0.vsix",
+    "sha256": "1a86121917ecd9ddcb2b75ae8eff17d6ca116d4fda3afd8b92ff6dcfb9c6d73b",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-sample-custody",
+      "verified": false
+    },
+    "bytes": 84704
+  },
+  "sanderling": {
+    "id": "RahulChaube.blyx-sanderling",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "sanderling",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sanderling-0.3.0.vsix",
+    "sha256": "003954a59b8cbf3676088a53e63d7e31616dd15d85be348befb03556b6e85161",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-sanderling",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-sanderling",
+      "verified": false
+    },
+    "bytes": 125394
+  },
+  "sandpiper": {
+    "id": "RahulChaube.blyx-sandpiper",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "sandpiper",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sandpiper-0.3.0.vsix",
+    "sha256": "e36d28b411d0034b2291d0b1b48e918b10365adcc7e26c01144ce522c9c3bce6",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-sandpiper",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-sandpiper",
+      "verified": false
+    },
+    "bytes": 134259
+  },
+  "savepoint_batch": {
+    "id": "RahulChaube.blyx-savepoint-batch",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "savepoint_batch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-savepoint-batch-0.3.0.vsix",
+    "sha256": "00830a90029eb5c281d9b0da7a2a0320358a25d24287ba87123c1ead6e5ea9b2",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-savepoint-batch",
+      "verified": false
+    },
+    "bytes": 74852
+  },
+  "scene_stream": {
+    "id": "RahulChaube.blyx-scene-stream",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "scene_stream",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-scene-stream-0.3.0.vsix",
+    "sha256": "2cad3d0cadcc7731a8e0e8ddb7d34f03c5135b0cabad424fe84521b55780be7b",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-scene-stream",
+      "verified": false
+    },
+    "bytes": 157641
+  },
+  "schema_shadow": {
+    "id": "RahulChaube.blyx-schema-shadow",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "schema_shadow",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-schema-shadow-0.3.0.vsix",
+    "sha256": "a9ba39b5aaefb795f3532643e1d932b4e1375ead03b7526968b9a257424cc3a7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-schema-shadow",
+      "verified": false
+    },
+    "bytes": 90824
+  },
+  "segment_roll": {
+    "id": "RahulChaube.blyx-segment-roll",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "segment_roll",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-segment-roll-0.3.0.vsix",
+    "sha256": "9e4360303c3561c5a8c1fc017cfc0b179a394f0fea0b1a917b98c70a234a8025",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-segment-roll",
+      "verified": false
+    },
+    "bytes": 75278
+  },
+  "sensor_warmup": {
+    "id": "RahulChaube.blyx-sensor-warmup",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "sensor_warmup",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sensor-warmup-0.3.0.vsix",
+    "sha256": "dc4e85a1212d495c94ed2327722aa89b2f8dd3c709c737b46aa1b98e7440e9ba",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-sensor-warmup",
+      "verified": false
+    },
+    "bytes": 117372
+  },
+  "sheet_recalc": {
+    "id": "RahulChaube.blyx-sheet-recalc",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "sheet_recalc",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sheet-recalc-0.3.0.vsix",
+    "sha256": "dad7b41e9326e5915023ca457ec61faff26e6fd3219f44cdbad8849bb89433e5",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-sheet-recalc",
+      "verified": false
+    },
+    "bytes": 118833
+  },
+  "shrike": {
+    "id": "RahulChaube.blyx-shrike",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "shrike",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-shrike-0.3.0.vsix",
+    "sha256": "fb2bd464cc084e550a646cd96b60a7a53c4f5ef1db29dab0f929036f85b8fde2",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-shrike",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-shrike",
+      "verified": false
+    },
+    "bytes": 158502
+  },
+  "silence_gate": {
+    "id": "RahulChaube.blyx-silence-gate",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "silence_gate",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-silence-gate-0.3.0.vsix",
+    "sha256": "c2ac3a6257166d23d4fa7f75483225061b9d63ff05f8c2bd8b15ee709905c718",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-silence-gate",
+      "verified": false
+    },
+    "bytes": 93778
+  },
+  "siskin": {
+    "id": "RahulChaube.blyx-siskin",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "siskin",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-siskin-0.3.0.vsix",
+    "sha256": "2cbeb8ebcb1df1bd52dfc3730f76578330b238ac0460fe03500e025a6c99930f",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-siskin",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-siskin",
+      "verified": false
+    },
+    "bytes": 141376
+  },
+  "skimmer": {
+    "id": "RahulChaube.blyx-skimmer",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "skimmer",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-skimmer-0.3.0.vsix",
+    "sha256": "acaf2014049725cc4155247b3cc75a6d79db55fc0d7edffaafdbb554f41eb23e",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-skimmer",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-skimmer",
+      "verified": false
+    },
+    "bytes": 127607
+  },
+  "snapshot_fence": {
+    "id": "RahulChaube.blyx-snapshot-fence",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "snapshot_fence",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-snapshot-fence-0.3.0.vsix",
+    "sha256": "cd2efa572198a6e71c4a1c1b5db90949c6f3c475294fdb1e1f677b1dc1fbf30d",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-snapshot-fence",
+      "verified": false
+    },
+    "bytes": 104714
+  },
+  "split_tender": {
+    "id": "RahulChaube.blyx-split-tender",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "split_tender",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-split-tender-0.3.0.vsix",
+    "sha256": "deb54f354770ebb3a5658ca26284c5e4d3fe80d01a7a22ccb94a41f34dd8dece",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-split-tender",
+      "verified": false
+    },
+    "bytes": 84741
+  },
+  "spoonbill": {
+    "id": "RahulChaube.blyx-spoonbill",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "spoonbill",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-spoonbill-0.3.0.vsix",
+    "sha256": "e94dab9b2ed5065294a84a6ca7bc6f9ee1f4d1f4ed58b9398cda310b7469c6e6",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-spoonbill",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-spoonbill",
+      "verified": false
+    },
+    "bytes": 144418
+  },
+  "sprite_sheet": {
+    "id": "RahulChaube.blyx-sprite-sheet",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "sprite_sheet",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sprite-sheet-0.3.0.vsix",
+    "sha256": "d2af0575ab163396498d2caca280f3a11d06f1f796b6046eedacdf5d30073c09",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-sprite-sheet",
+      "verified": false
+    },
+    "bytes": 102274
+  },
+  "starling": {
+    "id": "RahulChaube.blyx-starling",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "starling",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-starling-0.3.0.vsix",
+    "sha256": "cc1ed1d9309ef6b99f2d74a0dbaf339ecc1b08e446eee48b83754360356e44e7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-starling",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-starling",
+      "verified": false
+    },
+    "bytes": 139446
+  },
+  "stream_watermark": {
+    "id": "RahulChaube.blyx-stream-watermark",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "stream_watermark",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-stream-watermark-0.3.0.vsix",
+    "sha256": "91bc1d8ddee29518e46b9c0cecd547827ce753bdd8bff930a02112e9a3b2d708",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-stream-watermark",
+      "verified": false
+    },
+    "bytes": 85710
+  },
+  "subscription_grace": {
+    "id": "RahulChaube.blyx-subscription-grace",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "subscription_grace",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-subscription-grace-0.3.0.vsix",
+    "sha256": "7b16df1677d706108977be35c910845d32bee103550df36e0cca8e68ccef25cd",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-subscription-grace",
+      "verified": false
+    },
+    "bytes": 104844
+  },
+  "subtitle_clock": {
+    "id": "RahulChaube.blyx-subtitle-clock",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "subtitle_clock",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-subtitle-clock-0.3.0.vsix",
+    "sha256": "622eca9ed86f4801eae468c2db1d511dc9077861cefdfc320db82816533d40f3",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-subtitle-clock",
+      "verified": false
+    },
+    "bytes": 118826
+  },
+  "survey_closure": {
+    "id": "RahulChaube.blyx-survey-closure",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "survey_closure",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-survey-closure-0.3.0.vsix",
+    "sha256": "09ed1b0d13b63384e6fba70af84a17332e6f084be0624fb1fd8547a6977826bb",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-survey-closure",
+      "verified": false
+    },
+    "bytes": 86037
+  },
+  "survey_transect": {
+    "id": "RahulChaube.blyx-survey-transect",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "survey_transect",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-survey-transect-0.3.0.vsix",
+    "sha256": "a9fd380e540539d979e2b96c6f6d7722aa905af95aefa965cc2f512ae0c4d4f7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-survey-transect",
+      "verified": false
+    },
+    "bytes": 61381
+  },
+  "swallow": {
+    "id": "RahulChaube.blyx-swallow",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "swallow",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-swallow-0.3.0.vsix",
+    "sha256": "9bb3dbb2c7fffac09e4f4a502be9afd30d71bb16510c3ecc871e636799953604",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-swallow",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-swallow",
+      "verified": false
+    },
+    "bytes": 110983
+  },
+  "swiftlet": {
+    "id": "RahulChaube.blyx-swiftlet",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "swiftlet",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-swiftlet-0.3.0.vsix",
+    "sha256": "65a2d08a112b3039729eda9107a35a9b80129205e87f2c43917ce9236d976bc7",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-swiftlet",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-swiftlet",
+      "verified": false
+    },
+    "bytes": 104347
+  },
+  "take_punch": {
+    "id": "RahulChaube.blyx-take-punch",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "take_punch",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-take-punch-0.3.0.vsix",
+    "sha256": "737906bd81bc9d1419b7a827a97043244083da8f866b5788a6f275eba2ec5e94",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-take-punch",
+      "verified": false
+    },
+    "bytes": 64650
+  },
+  "tanager": {
+    "id": "RahulChaube.blyx-tanager",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "tanager",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-tanager-0.3.0.vsix",
+    "sha256": "5536d325d84db71da00e651c15b721c88f1fd2ebc55fbaf8ec5732c386f797c0",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-tanager",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-tanager",
+      "verified": false
+    },
+    "bytes": 133400
+  },
+  "tank_replenish": {
+    "id": "RahulChaube.blyx-tank-replenish",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "tank_replenish",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-tank-replenish-0.3.0.vsix",
+    "sha256": "b4cc76f6c32b13f62aaa576523ec116f65c0127fe1151436b96764eefe25ba28",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-tank-replenish",
+      "verified": false
+    },
+    "bytes": 87503
+  },
+  "tile_pyramid": {
+    "id": "RahulChaube.blyx-tile-pyramid",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "tile_pyramid",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-tile-pyramid-0.3.0.vsix",
+    "sha256": "104b2d35f5f3dc7e843cfc74953b3cd018992a3e80b8aaf4867e6b549332e5ea",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-tile-pyramid",
+      "verified": false
+    },
+    "bytes": 96530
+  },
+  "towhee": {
+    "id": "RahulChaube.blyx-towhee",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "towhee",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-towhee-0.3.0.vsix",
+    "sha256": "5381d23309ff0f356005dfed22675efff91f7872f747bc62f716dc689e4738fd",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-towhee",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-towhee",
+      "verified": false
+    },
+    "bytes": 157602
+  },
+  "translation_memory": {
+    "id": "RahulChaube.blyx-translation-memory",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "translation_memory",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-translation-memory-0.3.0.vsix",
+    "sha256": "c1483096b17e53357749e5fbfba8f4564fdf72c7d40ab5352cf982cd8a74c1db",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-translation-memory",
+      "verified": false
+    },
+    "bytes": 110281
+  },
+  "turnstone": {
+    "id": "RahulChaube.blyx-turnstone",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "turnstone",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-turnstone-0.3.0.vsix",
+    "sha256": "d5ccbbe1eeb5862ee4a511bc9aedc1cec8fe8384c108462024e7f7afdb08ae5e",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-turnstone",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-turnstone",
+      "verified": false
+    },
+    "bytes": 138806
+  },
+  "undo_cursor": {
+    "id": "RahulChaube.blyx-undo-cursor",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "undo_cursor",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-undo-cursor-0.3.0.vsix",
+    "sha256": "0cdf9ac6fa965c9bfc50dfb00852ca2d789cd7e6add8fd6fd7fb58df4c24ed3b",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-undo-cursor",
+      "verified": false
+    },
+    "bytes": 161038
+  },
+  "video_keycut": {
+    "id": "RahulChaube.blyx-video-keycut",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "video_keycut",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-video-keycut-0.3.0.vsix",
+    "sha256": "e10904250df999ce56faf7322456bca0b24d094632965e052a52aae3b0c6049c",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": null,
+      "url": null,
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-video-keycut",
+      "verified": false
+    },
+    "bytes": 92852
+  },
+  "warbler": {
+    "id": "RahulChaube.blyx-warbler",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "warbler",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-warbler-0.3.0.vsix",
+    "sha256": "ee4c6ec8b31c3d5a9310764e962dce2408ab769cbd956fbcee8b3434d67fb180",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-warbler",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-warbler",
+      "verified": false
+    },
+    "bytes": 154848
+  },
+  "waxwing": {
+    "id": "RahulChaube.blyx-waxwing",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "waxwing",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-waxwing-0.3.0.vsix",
+    "sha256": "53b7bee728d28fb69fbb40944a9b912c0bf503a4426efc0d16f1cfee11e5f0cb",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-waxwing",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-waxwing",
+      "verified": false
+    },
+    "bytes": 139690
+  },
+  "weaver": {
+    "id": "RahulChaube.blyx-weaver",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "weaver",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-weaver-0.3.0.vsix",
+    "sha256": "513133d3a032b4a810134339fbed02173890217d0b730144e53d67ba0c76b496",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-weaver",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-weaver",
+      "verified": false
+    },
+    "bytes": 138856
+  },
+  "wren": {
+    "id": "RahulChaube.blyx-wren",
+    "version": "0.3.0",
+    "packageVersion": "0.3.0",
+    "module": "wren",
+    "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-wren-0.3.0.vsix",
+    "sha256": "fd8bba53d4ba592acbb910894383e6523b8d6f4525e59a44b68fdeb664bbe8f3",
+    "previousVersion": "0.2.0",
+    "marketplace": {
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-wren",
+      "verified": false
+    },
+    "openVsx": {
+      "version": "0.2.0",
+      "url": "https://open-vsx.org/extension/RahulChaube/blyx-wren",
+      "verified": false
+    },
+    "bytes": 155035
+  }
+}

@@ -100,14 +100,14 @@
             "trainedExample": "package-blyxtorch-xor",
             "editor": {
                 "id": "RahulChaube.blyxtorch",
-                "version": "0.6.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyxtorch-0.6.0.vsix",
+                "version": "0.7.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyxtorch-0.7.0.vsix",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyxtorch",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyxtorch",
                 "starter": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.5.2/blyxtorch-projects-0.5.2.zip",
                 "examplePrefix": "bt-sensor",
                 "source": "https://github.com/Rahulchaube1/blyxtorch/tree/04c2e047c14315e52573ff054770fe5adaa7c1ba/editor",
-                "sha256": "bd3143152e691c920cd3af1ed1635955119b2dd605e7dc9336ce4e8da786abdd"
+                "sha256": "738aff653d199f164a54cc2fcac47b0263712e94db4adb50c61071d4f2577e6b"
             },
             "projects": [
                 {
@@ -211,14 +211,14 @@
             "logoAlt": "An ivory gannet dives along the line of its long blue-grey bill.",
             "editor": {
                 "id": "RahulChaube.blyx-linearfit",
-                "version": "0.3.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-linearfit-0.3.0.vsix",
+                "version": "0.4.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-linearfit-0.4.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-linearfit",
                 "starter": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.2.2/blyx-linearfit-starter-0.2.0.zip",
                 "examplePrefix": "blyx-linearfit-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-linearfit",
                 "source": "https://github.com/Rahulchaube1/blyx-linearfit/tree/bf37a21028dc738b7953d82a7e9d32a3bebb6f84/editor",
-                "sha256": "c5e73250d7c8c92906821a19bbf71183049247afe5c365fb20d7dcda91f92e23"
+                "sha256": "0a6b48b801b86c879769787726633e70b77052a637716458c3d69af96bab7f7d"
             },
             "releaseStudy": {
                 "title": "Bilinear regression on paired features",
@@ -283,14 +283,14 @@
             "logoAlt": "A snowy owl cups its speckled wings around its body.",
             "editor": {
                 "id": "RahulChaube.blyx-conformal",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-conformal-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-conformal-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-conformal",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-conformal-starter-0.1.0.zip",
                 "examplePrefix": "blyx-conformal-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-conformal",
                 "source": "https://github.com/Rahulchaube1/blyx-conformal/tree/21df5b80b1174402f042b9e526b86557139b401c/editor",
-                "sha256": "0164b500f520d1f4c0977ca7b69c251bca93ae1204cec931f2de34df8ec59a97"
+                "sha256": "d6b340e4bcb3fab9566d28f97b9bcecdaf59b5792a71d5fe00f8f2bc50963dc3"
             }
         },
         {
@@ -368,14 +368,14 @@
             "logoAlt": "A blue kingfisher with a ragged crest leans forward to watch.",
             "editor": {
                 "id": "RahulChaube.blyx-residualwatch",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-residualwatch-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-residualwatch-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-residualwatch",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-residualwatch-starter-0.1.0.zip",
                 "examplePrefix": "blyx-residualwatch-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-residualwatch",
                 "source": "https://github.com/Rahulchaube1/blyx-residualwatch/tree/1da963956d5b22c8c66a065dea8b61c474e459e4/editor",
-                "sha256": "6539b427b16302fdb478e4dbe15227dd268adec834c078cbc5c762d41eae7fd9"
+                "sha256": "6408c5c46ef931cc17d422f6d688016baba555e3bf3104a3dbc2c22fe71c9002"
             },
             "native": {
                 "downloads": [
@@ -465,14 +465,14 @@
             "logoAlt": "A grey secretarybird raises a black wing beside its copper eye patch.",
             "editor": {
                 "id": "RahulChaube.blyx-modelgate",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-modelgate-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-modelgate-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-modelgate",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-modelgate-starter-0.1.0.zip",
                 "examplePrefix": "blyx-modelgate-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-modelgate",
                 "source": "https://github.com/Rahulchaube1/blyx-modelgate/tree/c6fbc8a5b7b2ff31922d33d345d0f1392c944709/editor",
-                "sha256": "48efb0fe51664af785da2049489da2ed3e4987303aa77af5c4ccbfb181578a12"
+                "sha256": "f2a76cf4155da40124179493488cd554272a5b33ae63b6f1bc5061c5ba8b3860"
             },
             "native": {
                 "downloads": [
@@ -628,14 +628,14 @@
             "logoAlt": "A silver Arctic tern banks back towards its forked tail.",
             "editor": {
                 "id": "RahulChaube.blyx-backtest",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-backtest-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-backtest-0.3.0.vsix",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-backtest",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-backtest",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-backtest-starter-0.1.0.zip",
                 "examplePrefix": "blyx-backtest-demo",
                 "source": "https://github.com/Rahulchaube1/blyx-backtest/tree/4464dc2d70238d107678b76d7a23b33d0c313e7a/editor",
-                "sha256": "ddacc55ce9633bc86a4fee052789e089d8f4437a5905cf1fabc8e009ef658cee"
+                "sha256": "daf1dbdb4de6f20dc08b532444f897b75a9e6a9ed25463a1e5a9d24fe609c7e1"
             }
         },
         {
@@ -707,14 +707,14 @@
             "logoAlt": "A dark swiftlet changes direction on long, curved wings.",
             "editor": {
                 "id": "RahulChaube.blyx-swiftlet",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-swiftlet-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-swiftlet-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-swiftlet",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-swiftlet-starter-0.1.0.zip",
                 "examplePrefix": "blyx-swiftlet-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-swiftlet",
                 "source": "https://github.com/Rahulchaube1/blyx-swiftlet/tree/afec01cad3db3086f124939f9077da3e205589ab/editor",
-                "sha256": "4e851e79f013f7ef4fa588b522e2cc5046e3f116e5a2e85e58f19de4117fbab9"
+                "sha256": "65a2d08a112b3039729eda9107a35a9b80129205e87f2c43917ce9236d976bc7"
             }
         },
         {
@@ -782,14 +782,14 @@
             "logoAlt": "A black-masked shrike turns its small hooked bill.",
             "editor": {
                 "id": "RahulChaube.blyx-shrike",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-shrike-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-shrike-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-shrike",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-shrike-starter-0.1.0.zip",
                 "examplePrefix": "blyx-shrike-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-shrike",
                 "source": "https://github.com/Rahulchaube1/blyx-shrike/tree/d89d5d656443380df96d33fd256145be3d3ee847/editor",
-                "sha256": "3ac70396050a1892e3db4374651bfdaf67f3758989143f334fbef4d1222fb406"
+                "sha256": "fb2bd464cc084e550a646cd96b60a7a53c4f5ef1db29dab0f929036f85b8fde2"
             }
         },
         {
@@ -857,14 +857,14 @@
             "logoAlt": "A painted bunting with a cobalt head, red breast and green wing.",
             "editor": {
                 "id": "RahulChaube.blyx-bunting",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-bunting-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bunting-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-bunting",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bunting-starter-0.1.0.zip",
                 "examplePrefix": "blyx-bunting-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bunting",
                 "source": "https://github.com/Rahulchaube1/blyx-bunting/tree/438eee1d29db34edf236cab8e38fb3f387a20392/editor",
-                "sha256": "136828d76cc19bdd790295254d8980e6c89f32e52a60f92f1796a3b28355fbba"
+                "sha256": "3e819a4366cd552eca0c3a833d3884415142bf6ed5513456195f39de72c30b97"
             }
         },
         {
@@ -936,14 +936,14 @@
             "logoAlt": "A chestnut wren with a cream eyebrow holds its striped tail upright.",
             "editor": {
                 "id": "RahulChaube.blyx-wren",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-wren-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-wren-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-wren",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-wren-starter-0.1.0.zip",
                 "examplePrefix": "blyx-wren-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-wren",
                 "source": "https://github.com/Rahulchaube1/blyx-wren/tree/0cf4648e2a09d218d8f11203550471c6993661ae/editor",
-                "sha256": "91d84246245d62e52e01f12296ee9a85816274ba434341777b9be0f49a2d53e0"
+                "sha256": "fd8bba53d4ba592acbb910894383e6523b8d6f4525e59a44b68fdeb664bbe8f3"
             }
         },
         {
@@ -1011,14 +1011,14 @@
             "logoAlt": "A golden masked weaver grips a green reed in its bill.",
             "editor": {
                 "id": "RahulChaube.blyx-weaver",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-weaver-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-weaver-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-weaver",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-weaver-starter-0.1.0.zip",
                 "examplePrefix": "blyx-weaver-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-weaver",
                 "source": "https://github.com/Rahulchaube1/blyx-weaver/tree/1e7e8feba190665d4777ab7a2a1ff47f1f76d9bc/editor",
-                "sha256": "2d6890dde8c3243b5bf829d39428e4bcf8a20b7f782bef61848503315f63d49a"
+                "sha256": "513133d3a032b4a810134339fbed02173890217d0b730144e53d67ba0c76b496"
             }
         },
         {
@@ -1090,14 +1090,14 @@
             "logoAlt": "A round brown dipper with a white breast leans towards a ripple.",
             "editor": {
                 "id": "RahulChaube.blyx-dipper",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-dipper-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-dipper-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-dipper",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-dipper-starter-0.1.0.zip",
                 "examplePrefix": "blyx-dipper-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dipper",
                 "source": "https://github.com/Rahulchaube1/blyx-dipper/tree/a44b2daa2a796b91fb7350ce55d1f8a8fddbce34/editor",
-                "sha256": "8ebea95fae166205a2f52faa08aec4f5014dde13b89e68dc542e4512150b598d"
+                "sha256": "6fe9a7879f2362924a07d1c59a99072e9f67a6d928c16fe13b1ad391be903493"
             }
         },
         {
@@ -1165,14 +1165,14 @@
             "logoAlt": "A russet and blue-grey kestrel hovers with its tail spread.",
             "editor": {
                 "id": "RahulChaube.blyx-kestrel",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-kestrel-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-kestrel-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-kestrel",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-kestrel-starter-0.1.0.zip",
                 "examplePrefix": "blyx-kestrel-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-kestrel",
                 "source": "https://github.com/Rahulchaube1/blyx-kestrel/tree/d72fd9dd2dc65dfecd813c5cd135580fb7d1478d/editor",
-                "sha256": "6ade650f3cf7ed7f7797a66a07d4325ef5feadfca5761cd81d48bdffcfcddd29"
+                "sha256": "6e6913118005624289302cdfec3da7d8095ff76e02d2cb7e3c87f3a6c621a85d"
             }
         },
         {
@@ -1240,14 +1240,14 @@
             "logoAlt": "A blue heron folds its neck and points its golden bill forward.",
             "editor": {
                 "id": "RahulChaube.blyx-heron",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-heron-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-heron-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-heron",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-heron-starter-0.1.0.zip",
                 "examplePrefix": "blyx-heron-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-heron",
                 "source": "https://github.com/Rahulchaube1/blyx-heron/tree/89736c2d2a8e21d42abb6a84de4a09dbd471cd85/editor",
-                "sha256": "0453a8d4dac1561ae6442182280f2736343f55f9bfca50538ea3eaf981f1f18b"
+                "sha256": "520e4c2be63bbb930bf906e5b39df7549d9aa28a8d5d44bd722d6b2246a8c192"
             }
         },
         {
@@ -1385,14 +1385,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-oriole",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-oriole-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-oriole-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-oriole",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-oriole-starter-0.1.0.zip",
                 "examplePrefix": "blyx-oriole-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-oriole",
                 "source": "https://github.com/Rahulchaube1/blyx-oriole/tree/15f41f28ed18b584dd91d647a152dd60cc781ac2/editor",
-                "sha256": "49634f92a1e45b72431eb6f6959bdffb6494d393ec51384e2694b023eaadffad"
+                "sha256": "144198215969cd2d10a8c9ecd043d60c6cb1d26bc40ac0cc4791d98bc7f692b3"
             }
         },
         {
@@ -1530,14 +1530,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-avocet",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-avocet-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-avocet-0.3.0.vsix",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-avocet",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-avocet",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-avocet-starter-0.1.0.zip",
                 "examplePrefix": "blyx-avocet-demo",
                 "source": "https://github.com/Rahulchaube1/blyx-avocet/tree/d74f4ee19ee27fd0680d090bb213e1961363745f/editor",
-                "sha256": "19fcf6eac24489b54f8a12e26cedff7ffa086b480f0f8cde6289d0b460afe509"
+                "sha256": "a8035dbced6b6406db6e092fdd0db3d3d50134725f50e15a336d7426d607ec41"
             }
         },
         {
@@ -1675,14 +1675,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-ibis",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-ibis-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-ibis-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-ibis",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-ibis-starter-0.1.0.zip",
                 "examplePrefix": "blyx-ibis-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-ibis",
                 "source": "https://github.com/Rahulchaube1/blyx-ibis/tree/6a2fb72dce50cf6312b7b93df0e48d0ed022bc1d/editor",
-                "sha256": "ad7d40f36899922752a13ea550319d25d1e29a999e8f920060a56016444e2063"
+                "sha256": "1c25b2c763a23e906b946a907d42fb0439cd7d90d3e51f639122440d933e2d10"
             }
         },
         {
@@ -1820,14 +1820,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-pipit",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-pipit-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pipit-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-pipit",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-pipit-starter-0.1.0.zip",
                 "examplePrefix": "blyx-pipit-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pipit",
                 "source": "https://github.com/Rahulchaube1/blyx-pipit/tree/1fd49be56d980db45ec51cf7b3c53266456cc19e/editor",
-                "sha256": "c8f106b6c745d5be57ee219c59f8bd683d9849549b139e2d7f08d85fb9a5a6a3"
+                "sha256": "a498079626a62c71f0a23680da0862e8ed186c3ddd247f6f7ebe3ede343ebb84"
             }
         },
         {
@@ -1965,14 +1965,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-nuthatch",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-nuthatch-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-nuthatch-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-nuthatch",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-nuthatch-starter-0.1.0.zip",
                 "examplePrefix": "blyx-nuthatch-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-nuthatch",
                 "source": "https://github.com/Rahulchaube1/blyx-nuthatch/tree/a602b4774cc2f2a432d2d7f598197aa57075d833/editor",
-                "sha256": "8e34d3440c1643ea16bb98cfb83672950122cdcb4ffe638da5f4b9abe89b1508"
+                "sha256": "344587de92561c9732ffa6aec3a6cd2c631266312c280ce5c6cec3a53e9a61b2"
             }
         },
         {
@@ -2110,14 +2110,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-turnstone",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-turnstone-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-turnstone-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-turnstone",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-turnstone-starter-0.1.0.zip",
                 "examplePrefix": "blyx-turnstone-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-turnstone",
                 "source": "https://github.com/Rahulchaube1/blyx-turnstone/tree/7c08c8169b85ad6c20974cc941138a4022c86583/editor",
-                "sha256": "eb094a34aa7c6174c0c61ea41cbca3d796a44a6c85f9800ddfb5eacd6b5016c7"
+                "sha256": "d5ccbbe1eeb5862ee4a511bc9aedc1cec8fe8384c108462024e7f7afdb08ae5e"
             }
         },
         {
@@ -2255,14 +2255,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-osprey",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-osprey-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-osprey-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-osprey",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-osprey-starter-0.1.0.zip",
                 "examplePrefix": "blyx-osprey-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-osprey",
                 "source": "https://github.com/Rahulchaube1/blyx-osprey/tree/fc6e8a1789ff0eef117a0532baef30b4dbfd6ee8/editor",
-                "sha256": "af59cd6fc19b14958ca9e866651b23fd641aad183c8ab451eb5b675cc1241646"
+                "sha256": "427fa67bdd8e47cbba22efb38578a69546f677222e63aee2828545a94a5f16de"
             }
         },
         {
@@ -2400,14 +2400,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-warbler",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-warbler-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-warbler-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-warbler",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-warbler-starter-0.1.0.zip",
                 "examplePrefix": "blyx-warbler-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-warbler",
                 "source": "https://github.com/Rahulchaube1/blyx-warbler/tree/c2994bb9824aebf4f8a51a39e2169a5d65895f33/editor",
-                "sha256": "e881fbf2bce60fed32e0768f7cdc245fc15dc3c62b0addfec769d95957aff79a"
+                "sha256": "ee4c6ec8b31c3d5a9310764e962dce2408ab769cbd956fbcee8b3434d67fb180"
             }
         },
         {
@@ -2545,14 +2545,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-linnet",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-linnet-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-linnet-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-linnet",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-linnet-starter-0.1.0.zip",
                 "examplePrefix": "blyx-linnet-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-linnet",
                 "source": "https://github.com/Rahulchaube1/blyx-linnet/tree/5ecffbc810989ef3b389717a0ad4b2be9a848360/editor",
-                "sha256": "94cdd92a658cc6ef1ede0df74d506e44c009fd62137ba436532105cb2daaeaca"
+                "sha256": "241da11c1e4aaba898d52982b89c946be83e93d238e88e0c6a3070bc24a735cf"
             }
         },
         {
@@ -2690,14 +2690,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-curlew",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-curlew-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-curlew-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-curlew",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-curlew-starter-0.1.0.zip",
                 "examplePrefix": "blyx-curlew-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-curlew",
                 "source": "https://github.com/Rahulchaube1/blyx-curlew/tree/3119edbf50250ad1b95c95223b22306c9f316741/editor",
-                "sha256": "43207c29fdf34b715e0f49f8f8433aa3426e6df3b93347acf32f491cda596edb"
+                "sha256": "49bafcd59c6f4a9e4e0bb237cff9f162c5e44afca1ed0826a867b4780ba60c56"
             }
         },
         {
@@ -2835,14 +2835,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-egret",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-egret-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-egret-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-egret",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-egret-starter-0.1.0.zip",
                 "examplePrefix": "blyx-egret-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-egret",
                 "source": "https://github.com/Rahulchaube1/blyx-egret/tree/b2896852ce3bbd23c45b53bf92a0392ede36ed4a/editor",
-                "sha256": "e57b7c917623879b245f2c0732717bcca3322e7be5231a2bef5ab3cea7a50747"
+                "sha256": "9cf84875084d990aecabf58a7577d48fff690547051e997b0a008053c8643a32"
             }
         },
         {
@@ -2980,14 +2980,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-tanager",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-tanager-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-tanager-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-tanager",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-tanager-starter-0.1.0.zip",
                 "examplePrefix": "blyx-tanager-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-tanager",
                 "source": "https://github.com/Rahulchaube1/blyx-tanager/tree/bcd693a33b6f37da2abebc17c040fc591f762603/editor",
-                "sha256": "98356284186857daf9afc2cccd52ed743cdf4ab23c6678367f0ff47c83f8f0e7"
+                "sha256": "5536d325d84db71da00e651c15b721c88f1fd2ebc55fbaf8ec5732c386f797c0"
             }
         },
         {
@@ -3125,14 +3125,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-merganser",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-merganser-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-merganser-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-merganser",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-merganser-starter-0.1.0.zip",
                 "examplePrefix": "blyx-merganser-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-merganser",
                 "source": "https://github.com/Rahulchaube1/blyx-merganser/tree/dd74ded274e8862c6c14b76e32ff0cb994be212a/editor",
-                "sha256": "8eec38f0b2260951b616825b46b3144ef7021891299026eec587e9504346b515"
+                "sha256": "bb76c1ab29c1952c7d2803d81a286b3ae79cb98e4744453126dfdf8ff5c1c558"
             }
         },
         {
@@ -3270,14 +3270,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-pintail",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-pintail-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pintail-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-pintail",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-pintail-starter-0.1.0.zip",
                 "examplePrefix": "blyx-pintail-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pintail",
                 "source": "https://github.com/Rahulchaube1/blyx-pintail/tree/b76f69ca4af5bb820ae43302f0899692f98ca5e9/editor",
-                "sha256": "f3b8e340691fa3b9e637f313e0846ac94a363af8299f22f445bde47dc0e580e2"
+                "sha256": "3ec5bbb1bbae71bd1ed1b2dc414f7276550c62d3978ed95709a147ae7cb5a946"
             }
         },
         {
@@ -3415,14 +3415,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-siskin",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-siskin-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-siskin-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-siskin",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-siskin-starter-0.1.0.zip",
                 "examplePrefix": "blyx-siskin-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-siskin",
                 "source": "https://github.com/Rahulchaube1/blyx-siskin/tree/89229662e7d3a26bd039c43268418df82a751a54/editor",
-                "sha256": "4f8c37796468dd5d026cc85050668a70f440d132d30f47a9e24514b9567b7d5e"
+                "sha256": "2cbeb8ebcb1df1bd52dfc3730f76578330b238ac0460fe03500e025a6c99930f"
             }
         },
         {
@@ -3560,14 +3560,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-sandpiper",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-sandpiper-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sandpiper-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-sandpiper",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-sandpiper-starter-0.1.0.zip",
                 "examplePrefix": "blyx-sandpiper-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-sandpiper",
                 "source": "https://github.com/Rahulchaube1/blyx-sandpiper/tree/4e8ee29da04b9534f3427ac813538704687b052c/editor",
-                "sha256": "0b5877268741411337767544f0576478436981d71c6c4b985396b0a9db0b33ff"
+                "sha256": "e36d28b411d0034b2291d0b1b48e918b10365adcc7e26c01144ce522c9c3bce6"
             }
         },
         {
@@ -3705,14 +3705,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-petrel",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-petrel-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-petrel-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-petrel",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-petrel-starter-0.1.0.zip",
                 "examplePrefix": "blyx-petrel-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-petrel",
                 "source": "https://github.com/Rahulchaube1/blyx-petrel/tree/b4a7fd237d54b7ad26589f47d2d377c1095e176e/editor",
-                "sha256": "5c5b0dfc55a60b98f2346a6fcd9a66df9ccfceac85bfb2f2f3b380571b56537e"
+                "sha256": "4ce5fe5ce9b39b45a8f9ba12ec4104295790ca361a06e445ac2702f9ba8be5c7"
             }
         },
         {
@@ -3850,14 +3850,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-fulmar",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fulmar-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fulmar-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-fulmar",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fulmar-starter-0.1.0.zip",
                 "examplePrefix": "blyx-fulmar-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fulmar",
                 "source": "https://github.com/Rahulchaube1/blyx-fulmar/tree/ecf9ce10fb8c6141ea1507e7b0242cd4244ce63f/editor",
-                "sha256": "2ef75b54f3fa452e3e69de66cd7e5bc0d6c75acaaa226e8f9c23e637a6692d4a"
+                "sha256": "c4723a96a0471e8cc50ef19bd52249af6810c6318affb5709e4fcb3b551737bc"
             }
         },
         {
@@ -3995,14 +3995,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-waxwing",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-waxwing-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-waxwing-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-waxwing",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-waxwing-starter-0.1.0.zip",
                 "examplePrefix": "blyx-waxwing-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-waxwing",
                 "source": "https://github.com/Rahulchaube1/blyx-waxwing/tree/a7e38263ce76b55c917f86ee487ebd70b77f5d4c/editor",
-                "sha256": "1e12f20bc79a6ba9ebaeb3c87dd8029682410e4e26080afb346b00996b8ce720"
+                "sha256": "53b7bee728d28fb69fbb40944a9b912c0bf503a4426efc0d16f1cfee11e5f0cb"
             }
         },
         {
@@ -4140,14 +4140,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-martin",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-martin-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-martin-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-martin",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-martin-starter-0.1.0.zip",
                 "examplePrefix": "blyx-martin-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-martin",
                 "source": "https://github.com/Rahulchaube1/blyx-martin/tree/420d8a438a5564448525427b746186f9502ed105/editor",
-                "sha256": "0f9d93726020850ce90c70cf00799d6b671b96bfb498a4683232b3827d43c59a"
+                "sha256": "a3b14f5e56dda759615316c3c49baa9783ad7727d446df87fdbef89cf8b6cd1d"
             }
         },
         {
@@ -4292,14 +4292,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-kinglet",
-                "version": "0.3.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-kinglet-0.3.0.vsix",
+                "version": "0.4.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-kinglet-0.4.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-kinglet",
                 "starter": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.2.1/blyx-kinglet-starter-0.2.0.zip",
                 "examplePrefix": "blyx-kinglet-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-kinglet",
                 "source": "https://github.com/Rahulchaube1/blyx-kinglet/tree/01bcffbec33c84119f9664eb2d40351bda5e31e9/editor",
-                "sha256": "71ae2c7bc00dc1f43492569d6944fd08b80e8ed44e91b626a60e233ba5f97c29"
+                "sha256": "cb851cf1ae81f6453b318440d0b11cc285c50aa975cc1993114546d2544eecfd"
             },
             "releaseStudy": {
                 "title": "Checkpoint slices across shard boundaries",
@@ -4443,14 +4443,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-barnowl",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-barnowl-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-barnowl-0.3.0.vsix",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-barnowl",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-barnowl",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-barnowl-starter-0.1.0.zip",
                 "examplePrefix": "blyx-barnowl-demo",
                 "source": "https://github.com/Rahulchaube1/blyx-barnowl/tree/3e07936749044c16a8f2ae2f762b48f899664f6c/editor",
-                "sha256": "c98c8b95e3d09e3e304b8d9224496933d46560ef28d100bdfa7a8df2bbfdd302"
+                "sha256": "12db22c060a160708efb2941a357ae58b9ea6eb3e83a636cc65fc07d75372cc0"
             }
         },
         {
@@ -4588,14 +4588,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-harrier",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-harrier-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-harrier-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-harrier",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-harrier-starter-0.1.0.zip",
                 "examplePrefix": "blyx-harrier-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-harrier",
                 "source": "https://github.com/Rahulchaube1/blyx-harrier/tree/d4cf6e8d128e9626c39bd4c413dcada6e28070b2/editor",
-                "sha256": "1a37bd21026182f8436727253c4f1217be6d4039a1f5e26e5fa0ed058c4694ad"
+                "sha256": "eae28925b23a47420570915fdd7376b6845f52a1b02275dd3b2902621f0c7e6d"
             }
         },
         {
@@ -4733,14 +4733,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-plover",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-plover-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-plover-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-plover",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-plover-starter-0.1.0.zip",
                 "examplePrefix": "blyx-plover-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-plover",
                 "source": "https://github.com/Rahulchaube1/blyx-plover/tree/2da343c11a5d18c0da0e6d060eb93ef8f22021a7/editor",
-                "sha256": "0d910e16e7d6ed6af39b23b859b7726046c1f7c236b4042f4be78f9da6a04a03"
+                "sha256": "6d736d536d26fe5e77fa21b05472f573f792054db401b5b7af1d6d9476739504"
             }
         },
         {
@@ -4878,14 +4878,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-jacana",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-jacana-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-jacana-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-jacana",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-jacana-starter-0.1.0.zip",
                 "examplePrefix": "blyx-jacana-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-jacana",
                 "source": "https://github.com/Rahulchaube1/blyx-jacana/tree/a15755d19ba1336efdc28edead2484c8709a3873/editor",
-                "sha256": "0c7f4b6e2131935547303a770292a0fdbb67fe2e8faea3f84bff71399c7e52a5"
+                "sha256": "a15fea43b16f09de1fd395d8e6f0903a0acb135e5191f7976f1e7f54bccbe63f"
             }
         },
         {
@@ -5023,14 +5023,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-redstart",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-redstart-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-redstart-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-redstart",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-redstart-starter-0.1.0.zip",
                 "examplePrefix": "blyx-redstart-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-redstart",
                 "source": "https://github.com/Rahulchaube1/blyx-redstart/tree/fe11254b5678d7a80fe4297857fb885e8f7d7edc/editor",
-                "sha256": "394c593e5331f9644e02ecd07120f79e692cc97309f4dfdb0ecbb06053cb7f43"
+                "sha256": "df1a198c01d4cce56627522ffbc473482a698c0a67f0e877882f631dd818fe92"
             }
         },
         {
@@ -5168,14 +5168,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-quail",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-quail-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-quail-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-quail",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-quail-starter-0.1.0.zip",
                 "examplePrefix": "blyx-quail-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-quail",
                 "source": "https://github.com/Rahulchaube1/blyx-quail/tree/e7e920a6fba6e6cfda795824825963c2b92d86f8/editor",
-                "sha256": "d6e24ac82be2e4d6535b621d5eed67ea644313234f1bb1521f66435da403ec60"
+                "sha256": "71f4084a2d5e605e264215c7964299ed2b53b17e24e5f3c5a446877e1006ec9d"
             }
         },
         {
@@ -5313,14 +5313,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-skimmer",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-skimmer-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-skimmer-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-skimmer",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-skimmer-starter-0.1.0.zip",
                 "examplePrefix": "blyx-skimmer-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-skimmer",
                 "source": "https://github.com/Rahulchaube1/blyx-skimmer/tree/958d535b7713f62401c3553fa36a56c93b2019ef/editor",
-                "sha256": "07a8e965c10fee59e7f33cca83c17e8335650010a52c0ad315659b10e090fd94"
+                "sha256": "acaf2014049725cc4155247b3cc75a6d79db55fc0d7edffaafdbb554f41eb23e"
             }
         },
         {
@@ -5458,14 +5458,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-magpie",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-magpie-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-magpie-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-magpie",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-magpie-starter-0.1.0.zip",
                 "examplePrefix": "blyx-magpie-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-magpie",
                 "source": "https://github.com/Rahulchaube1/blyx-magpie/tree/869234f4887d5a7b9d3b4b4e56bb9c456bc00448/editor",
-                "sha256": "d81b25b022bb77f89f4bde242542f18e28258b7bb6bf4d8f3ec4b947532bc5e9"
+                "sha256": "d3d7fb186f080a5481ec3c5e2e884ec540ff83c228f529faa19e8067450e4630"
             }
         },
         {
@@ -5603,14 +5603,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-flamingo",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-flamingo-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-flamingo-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-flamingo",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-flamingo-starter-0.1.0.zip",
                 "examplePrefix": "blyx-flamingo-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-flamingo",
                 "source": "https://github.com/Rahulchaube1/blyx-flamingo/tree/e78d22e20d9c666004c5fd32d611d16ecce9dcf2/editor",
-                "sha256": "4f80751d148b3961ccfe3733626af287b4e46a4170d4cbcb1c9f53515a7ed78e"
+                "sha256": "67d1aac7433e505fccf97190968bedebd3e48487da24bb1c0878768d69ae61fa"
             }
         },
         {
@@ -5748,14 +5748,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-bittern",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-bittern-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bittern-0.3.0.vsix",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bittern",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-bittern",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bittern-starter-0.1.0.zip",
                 "examplePrefix": "blyx-bittern-demo",
                 "source": "https://github.com/Rahulchaube1/blyx-bittern/tree/af7e801d8b4ce4dc4fe84bad5dae5d9508c21c8c/editor",
-                "sha256": "dcd288d55d8b9410b0c06b675578c8444a4f2bf50990709e71cbee6bfa13e75c"
+                "sha256": "63b2cdc772867c6f5dfd4bc0d8bae4e610d895da382bdf9027c331a0879a5090"
             }
         },
         {
@@ -5893,14 +5893,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-grebe",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-grebe-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-grebe-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-grebe",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-grebe-starter-0.1.0.zip",
                 "examplePrefix": "blyx-grebe-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-grebe",
                 "source": "https://github.com/Rahulchaube1/blyx-grebe/tree/91ea243ad5ee0f8092107f3e3f78289e75005f00/editor",
-                "sha256": "a01bfd2ebd69b1cd1b9fbaac641ab0849cf00096244bb63f7faf971d73892fa0"
+                "sha256": "e93a9d5d1c34bd3b88f4656ee01bf8c71cf6ad0c7ba92f89ba87df1ab849efc1"
             }
         },
         {
@@ -6038,14 +6038,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-dunlin",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-dunlin-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-dunlin-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-dunlin",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-dunlin-starter-0.1.0.zip",
                 "examplePrefix": "blyx-dunlin-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dunlin",
                 "source": "https://github.com/Rahulchaube1/blyx-dunlin/tree/85ff6492cdad88e6d9eba42a7cc91bd5de0aebb4/editor",
-                "sha256": "2ef34622febdf6873fa9d98add579f6c67740c8abeff9db6703992b28f2b7b81"
+                "sha256": "bbcf4c5f51debe0aab14d02bc068f364d57171c8e766a8de9ea7dc5231667f55"
             }
         },
         {
@@ -6183,14 +6183,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-sanderling",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-sanderling-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-sanderling-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-sanderling",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-sanderling-starter-0.1.0.zip",
                 "examplePrefix": "blyx-sanderling-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-sanderling",
                 "source": "https://github.com/Rahulchaube1/blyx-sanderling/tree/0d21666c7708759e901db85c7767d3fc3d4f4ce2/editor",
-                "sha256": "a076735cd92a293c942d86d61d01e73031fdf2a307ed3102b21919b5d2494ee0"
+                "sha256": "003954a59b8cbf3676088a53e63d7e31616dd15d85be348befb03556b6e85161"
             }
         },
         {
@@ -6328,14 +6328,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-cormorant",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-cormorant-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-cormorant-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-cormorant",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-cormorant-starter-0.1.0.zip",
                 "examplePrefix": "blyx-cormorant-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-cormorant",
                 "source": "https://github.com/Rahulchaube1/blyx-cormorant/tree/16365b30efba463237da277032777fe2f2a76499/editor",
-                "sha256": "afffcd6172512627e2059fce61174122a60115704d37806423679a0aa0fd01d8"
+                "sha256": "e00ed0997dc9d6b16ed8d31fea88636ccced2575d71e1ce45b1738517b0f3128"
             }
         },
         {
@@ -6473,14 +6473,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-bulbul",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-bulbul-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bulbul-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-bulbul",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bulbul-starter-0.1.0.zip",
                 "examplePrefix": "blyx-bulbul-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bulbul",
                 "source": "https://github.com/Rahulchaube1/blyx-bulbul/tree/62cc819fd40bbf41c5694dd186ae28cf9d16f316/editor",
-                "sha256": "bf51c4a32020ea66ed3400c34ef8a66f2c30806c3eaf94e7fb42d3bd598075e3"
+                "sha256": "3e0cc9b2c9780c5ecf5acbff4eadf092776992c4383534ec8acf27c68fefeecd"
             }
         },
         {
@@ -6618,14 +6618,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-fantail",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fantail-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fantail-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-fantail",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fantail-starter-0.1.0.zip",
                 "examplePrefix": "blyx-fantail-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fantail",
                 "source": "https://github.com/Rahulchaube1/blyx-fantail/tree/01059f958e132332188a07702a47eca3bd857272/editor",
-                "sha256": "c5998420f9b5e929aabe04e81dee244b9a52ae130797572c5231cb05f191067c"
+                "sha256": "1bddd33d52563b10f3e6a09588f246d9d665c017951d6e52d473e5e472306bfa"
             }
         },
         {
@@ -6763,14 +6763,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-swallow",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-swallow-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-swallow-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-swallow",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-swallow-starter-0.1.0.zip",
                 "examplePrefix": "blyx-swallow-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-swallow",
                 "source": "https://github.com/Rahulchaube1/blyx-swallow/tree/2c51ae2e42d7fd4fe0e3b113188ddad675fadae6/editor",
-                "sha256": "945ed59aa5b488c71f151323702783c00b69b466bf2b264501bb193fb13b443e"
+                "sha256": "9bb3dbb2c7fffac09e4f4a502be9afd30d71bb16510c3ecc871e636799953604"
             }
         },
         {
@@ -6908,14 +6908,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-lapwing",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-lapwing-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-lapwing-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-lapwing",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-lapwing-starter-0.1.0.zip",
                 "examplePrefix": "blyx-lapwing-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-lapwing",
                 "source": "https://github.com/Rahulchaube1/blyx-lapwing/tree/7a83559e8306e1ca991eaad0f506de311648199b/editor",
-                "sha256": "4eb9194b06ea8220deb8f322bfffbc3674d23bf8545df49b9a008cae6ef7508d"
+                "sha256": "3ff4b97f609f506728e0a8e784bad0df45e6b129c96a8c3de5eba5365685721d"
             }
         },
         {
@@ -7053,14 +7053,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-hoopoe",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-hoopoe-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-hoopoe-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-hoopoe",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-hoopoe-starter-0.1.0.zip",
                 "examplePrefix": "blyx-hoopoe-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-hoopoe",
                 "source": "https://github.com/Rahulchaube1/blyx-hoopoe/tree/2c260c53ca339394b24e4f6a187ec6f39b7bf818/editor",
-                "sha256": "b774e767b8ea0880afdde3c24aec12c37d10b853a7a1c4dbf658f2f867bb2d99"
+                "sha256": "b85623b1ad01012ef1aa49661b917f4daefa9c17178551e01874a530043ec714"
             }
         },
         {
@@ -7198,14 +7198,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-spoonbill",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-spoonbill-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-spoonbill-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-spoonbill",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-spoonbill-starter-0.1.0.zip",
                 "examplePrefix": "blyx-spoonbill-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-spoonbill",
                 "source": "https://github.com/Rahulchaube1/blyx-spoonbill/tree/06e825ac65c8b160ff275dce9d677de9c7d68614/editor",
-                "sha256": "95103444503a65d815b3d8ffab578a262da1628aab2ae2d3224922ab33c62ec0"
+                "sha256": "e94dab9b2ed5065294a84a6ca7bc6f9ee1f4d1f4ed58b9398cda310b7469c6e6"
             }
         },
         {
@@ -7343,14 +7343,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-raven",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-raven-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-raven-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-raven",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-raven-starter-0.1.0.zip",
                 "examplePrefix": "blyx-raven-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-raven",
                 "source": "https://github.com/Rahulchaube1/blyx-raven/tree/23224782760f9de1c3a0ab155620eea40477932c/editor",
-                "sha256": "ec4d8da59176e55ad3ab70611bb765254f1fdfe711fdecc7b0de1900a2291faf"
+                "sha256": "8072e403a08e333bdb7a7b2126f9bff42b4e23d10436362e99a1903ee5ac2dec"
             }
         },
         {
@@ -7488,14 +7488,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-robin",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-robin-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-robin-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-robin",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-robin-starter-0.1.0.zip",
                 "examplePrefix": "blyx-robin-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-robin",
                 "source": "https://github.com/Rahulchaube1/blyx-robin/tree/9c158953322864b924b5758a7fe401bc1886c5ca/editor",
-                "sha256": "b11e54b42e5b9bb85089da30cd1f869e51120422ffb5df8274dfce5759b62182"
+                "sha256": "e142d2b639109b7a387dbd41162c99c1078335922c537954b17580114a908808"
             }
         },
         {
@@ -7633,14 +7633,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-starling",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-starling-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-starling-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-starling",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-starling-starter-0.1.0.zip",
                 "examplePrefix": "blyx-starling-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-starling",
                 "source": "https://github.com/Rahulchaube1/blyx-starling/tree/973ce75d5c41b9485d32a4c7a359cf293d3452a2/editor",
-                "sha256": "76afae31b8098481c5fe43fa09c1a3378f8f51bee0dd4f5d66c94c3151bae561"
+                "sha256": "cc1ed1d9309ef6b99f2d74a0dbaf339ecc1b08e446eee48b83754360356e44e7"
             }
         },
         {
@@ -7778,14 +7778,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-blackbird",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-blackbird-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-blackbird-0.3.0.vsix",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-blackbird",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-blackbird",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-blackbird-starter-0.1.0.zip",
                 "examplePrefix": "blyx-blackbird-demo",
                 "source": "https://github.com/Rahulchaube1/blyx-blackbird/tree/e56244317ccab97e78490de078bdfda1b5b03f68/editor",
-                "sha256": "9f50f0e3f25b51e37e740a7db641cfd4662b17cb73b9cbec009f55d99ad74972"
+                "sha256": "9198b61ae51e9741dbf1ae5bcb6f15014da0bc3e30b51bd5c335a301adf1be30"
             }
         },
         {
@@ -7923,14 +7923,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-towhee",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-towhee-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-towhee-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-towhee",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-towhee-starter-0.1.0.zip",
                 "examplePrefix": "blyx-towhee-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-towhee",
                 "source": "https://github.com/Rahulchaube1/blyx-towhee/tree/6613da44d9c753673812db14a69856dc69c85768/editor",
-                "sha256": "ae33ca9d28200eaaeea095edc52f8d5893f87de6f4c319ce48ce8c25f7ffc9cb"
+                "sha256": "5381d23309ff0f356005dfed22675efff91f7872f747bc62f716dc689e4738fd"
             }
         },
         {
@@ -8068,14 +8068,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-bowerbird",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-bowerbird-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-bowerbird-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-bowerbird",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-bowerbird-starter-0.1.0.zip",
                 "examplePrefix": "blyx-bowerbird-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bowerbird",
                 "source": "https://github.com/Rahulchaube1/blyx-bowerbird/tree/9c995e3fa06b083c697ab7c337e22c55622c716c/editor",
-                "sha256": "64d21dbcb05acfe0045b86ee54a1d8189697a12eaa8b9725c22c92daaf5c4cee"
+                "sha256": "737e27edc864684ee21fe73f51d129c5f97b259af9a7f615be94a360f68d3256"
             }
         },
         {
@@ -8224,14 +8224,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-albatross",
-                "version": "0.3.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-albatross-0.3.0.vsix",
+                "version": "0.4.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-albatross-0.4.0.vsix",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-albatross",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-albatross",
                 "starter": "https://github.com/Rahulchaube1/blyx-albatross/releases/download/v0.2.2/blyx-albatross-starter-0.2.0.zip",
                 "examplePrefix": "blyx-albatross-demo",
                 "source": "https://github.com/Rahulchaube1/blyx-albatross/tree/c3f9f57832a089744ffa5cce383b5876232f4385/editor",
-                "sha256": "6c5cf7d553ce2c753068f94d398df6b9200cc7436ddba1bb68a9ab7d5e621565"
+                "sha256": "b6faad6e2e8ec6ee0275520a5f1ce7a49946ba0f307b4f8a7d8efb2060c19199"
             },
             "releaseStudy": {
                 "title": "Per-worker model-state memory",
@@ -8382,14 +8382,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-chaffinch",
-                "version": "0.3.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-chaffinch-0.3.0.vsix",
+                "version": "0.4.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-chaffinch-0.4.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-chaffinch",
                 "starter": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.2.2/blyx-chaffinch-starter-0.2.0.zip",
                 "examplePrefix": "blyx-chaffinch-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-chaffinch",
                 "source": "https://github.com/Rahulchaube1/blyx-chaffinch/tree/fb83b7dbd6be1c180d4a335c3c1d319cf9162103/editor",
-                "sha256": "3088f67a689d89cf5816bec69fa4de3504a355acbb8b8d82d9997ddfa7304eac"
+                "sha256": "62065ac7f7208ec7f51d7215882526a2f52dda7d7e99df8c06a812e683c49443"
             },
             "releaseStudy": {
                 "title": "Reduce sparse worker gradients",
@@ -8533,14 +8533,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-pelican",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-pelican-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-pelican-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-pelican",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-pelican-starter-0.1.0.zip",
                 "examplePrefix": "blyx-pelican-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pelican",
                 "source": "https://github.com/Rahulchaube1/blyx-pelican/tree/165de7ae8f72c5eb8e5dc6aede859facdc37a417/editor",
-                "sha256": "bfd02a82dbac7a11e6331b32176fbf7bef4bb96f48978a0225cddd59899c22c9"
+                "sha256": "0e22ac8b136143994157ca725816933e8909fbc1e5818f4298eccc8aed558b86"
             }
         },
         {
@@ -8678,14 +8678,14 @@
             },
             "editor": {
                 "id": "RahulChaube.blyx-nightingale",
-                "version": "0.2.0",
-                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-nightingale-0.2.0.vsix",
+                "version": "0.3.0",
+                "vsix": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-nightingale-0.3.0.vsix",
                 "openVsx": "https://open-vsx.org/extension/RahulChaube/blyx-nightingale",
                 "starter": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-nightingale-starter-0.1.0.zip",
                 "examplePrefix": "blyx-nightingale-demo",
                 "marketplace": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-nightingale",
                 "source": "https://github.com/Rahulchaube1/blyx-nightingale/tree/d2f94daa92b2f84af69a777972126cc53a2825c9/editor",
-                "sha256": "a2ffb81354b533fa4a825086e691bd9ec6ed50106493b5fefb5c23ba8bd3fd3c"
+                "sha256": "2b77467e84f2ae8dcb872a6ef70985dddef52182ede36642be3b30f4bef02840"
             }
         }
     ]
