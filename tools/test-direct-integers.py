@@ -69,7 +69,7 @@ def main():
             ("0x", 2, "expected a digit"), ("0b___", 5, "expected a digit"),
             ("9223372036854775808", 18, "integer literal exceeds i64"), ("-0x8000000000000001", 18, "integer literal exceeds i64"),
             ("0x8000000000000000", 17, "integer literal exceeds i64"), ("0b1" + "0"*63, 65, "integer literal exceeds i64"),
-            ("1.25", 1, "floating-point literals"), ("1e9", 1, "floating-point literals"),
+            ("1.25e", 5, "expected exponent digits"), ("1e9z", 3, "invalid digit in float exponent"),
         ]:
             prefix = "// sensor\nfn main(){println!("
             diagnostic = run(compiler, "check", data=(prefix + literal + ");}").encode())

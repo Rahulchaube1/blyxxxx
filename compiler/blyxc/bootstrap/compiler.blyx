@@ -61,7 +61,7 @@ fn letter(c: i64) -> bool {
 }
 fn digit(c: i64) -> bool { return c >= 48 && c <= 57; }
 fn is_pair(a: i64, b: i64) -> bool {
-    return ((a == 60 || a == 62 || a == 33 || a == 61 || a == 43 || a == 45 || a == 42 || a == 47 || a == 37) && b == 61)
+    return ((a == 60 || a == 62 || a == 33 || a == 61 || a == 43 || a == 45 || a == 42 || a == 47 || a == 37 || a == 38 || a == 124 || a == 94) && b == 61)
         || ((a == 60 || a == 62 || a == 38 || a == 124 || a == 58) && a == b) || ((a == 45 || a == 61) && b == 62);
 }
 fn after_block_comment(start: i64) -> i64 {
@@ -99,27 +99,42 @@ fn advance() {
     }
     boot_set(2, i);
     if c < 0 { boot_set(1, i); return; }
+    let first = c;
     i = i + 1;
-    if letter(c) {
+    if letter(first) {
         c = source(i);
         while letter(c) || digit(c) { i += 1; c = source(i); }
-    } else {
-        if digit(c) {
-            c = source(i);
+    } else if digit(first) {
+        c = source(i);
+        if first == 48 && (c == 120 || c == 88 || c == 111 || c == 79 || c == 98 || c == 66) {
+            i += 1; c = source(i);
+            while digit(c) || letter(c) { i += 1; c = source(i); }
+        } else {
+            while digit(c) || c == 95 { i += 1; c = source(i); }
+            if c == 46 && digit(source(i + 1)) {
+                i += 1; c = source(i);
+                while digit(c) || c == 95 { i += 1; c = source(i); }
+            }
+            if c == 101 || c == 69 {
+                i += 1; c = source(i);
+                if c == 43 || c == 45 { i += 1; c = source(i); }
+                while digit(c) || c == 95 { i += 1; c = source(i); }
+            }
             while digit(c) || letter(c) { i += 1; c = source(i); }
         }
-        else {
-            if c == 34 {
-                while source(i) != 34 {
-                    c = source(i);
-                    if c < 0 || c == 10 || c == 13 { reject("unterminated string"); }
-                    if c == 92 { i = string_escape(i, false); } else { i += 1; }
-                }
-                i = i + 1;
-            } else if c == 46 && source(i) == 46 {
-                i += 1; if source(i) == 61 { i += 1; }
-            } else { if is_pair(c, source(i)) { i = i + 1; } }
+    } else if first == 34 {
+        while source(i) != 34 {
+            c = source(i);
+            if c < 0 || c == 10 || c == 13 { reject("unterminated string"); }
+            if c == 92 { i = string_escape(i, false); } else { i += 1; }
         }
+        i = i + 1;
+    } else if first == 46 && source(i) == 46 {
+        i += 1; if source(i) == 61 { i += 1; }
+    } else if (first == 60 || first == 62) && source(i) == first && source(i + 1) == 61 {
+        i += 2;
+    } else if is_pair(first, source(i)) {
+        i = i + 1;
     }
     boot_set(1, i);
 }
@@ -202,6 +217,8 @@ fn frame_slot() -> i64 {
 fn typename() -> i64 {
     if take("i64") { return 1; } if take("bool") { return 2; }
     if take("String") || take("str") { return 3; }
+    if take("f64") { boot_set(33, 1); return 5; }
+    if take("vector") { boot_set(33, 1); return 6; }
     if take("unit") { return 0; }
     reject("type outside the direct compiler"); return 0;
 }
@@ -285,15 +302,42 @@ fn typed_params(i: i64, bind: bool) {
     boot_set(f+3,n); let mut result = 0;
     if take("->") { result = typename(); } boot_set(f+2,result);
 }
+fn is_float_token() -> bool {
+    let start = boot_get(2); let end = boot_get(1);
+    if start >= end || !digit(source(start)) { return false; }
+    if end - start >= 2 && source(start) == 48 {
+        let p = source(start + 1);
+        if p == 120 || p == 88 || p == 111 || p == 79 || p == 98 || p == 66 { return false; }
+    }
+    if end - start >= 4 && source(end - 3) == 102 && source(end - 2) == 54 && source(end - 1) == 52 {
+        return true;
+    }
+    let mut i = start;
+    while i < end {
+        let c = source(i);
+        if c == 46 || c == 101 || c == 69 { return true; }
+        i += 1;
+    }
+    return false;
+}
 fn skip_body() {
     expect("{"); let mut depth = 1;
     while depth > 0 {
         let start = boot_get(2); let length = boot_get(1)-start;
         if length == 0 { reject("unclosed function"); }
+        let c = source(start);
         if length == 1 {
-            let c = source(start);
             if c == 123 { depth += 1; }
             if c == 125 { depth -= 1; }
+            if c == 91 { boot_set(33, 1); }
+        } else if digit(c) {
+            if is_float_token() { boot_set(33, 1); }
+        } else if letter(c) {
+            if token("f64") || token("vector") || token("sum") || token("dot")
+                || token("squared_distance") || token("vec_norm") || token("cosine_similarity")
+                || token("vec_add") || token("vec_sub") || token("vec_scale") || token("at") {
+                boot_set(33, 1);
+            }
         }
         advance();
     }
@@ -303,6 +347,159 @@ fn hex_digit(c: i64) -> i64 {
     if c >= 65 && c <= 70 { return c - 55; }
     if c >= 97 && c <= 102 { return c - 87; }
     return -1;
+}
+fn i64_to_f64_bits(n: i64) -> i64 {
+    if n == 0 { return 0; }
+    let sign_bit = -9223372036854775807 - 1;
+    if n == sign_bit { return sign_bit | (1086 << 52); }
+    let neg = n < 0;
+    let m = if neg { -n } else { n };
+    let mut exp = 0; let mut t = m;
+    while t >= 2 { t = t >> 1; exp += 1; }
+    let mut sig = 0;
+    if exp <= 52 {
+        sig = m << (52 - exp);
+    } else {
+        let shift = exp - 52;
+        sig = m >> shift;
+        let half = 1 << (shift - 1);
+        let rem = m & ((1 << shift) - 1);
+        if rem > half || (rem == half && (sig & 1) != 0) {
+            sig += 1;
+            if sig == (1 << 53) { sig = sig >> 1; exp += 1; }
+        }
+    }
+    let bits = ((1023 + exp) << 52) | (sig & ((1 << 52) - 1));
+    if neg { return bits | sign_bit; }
+    return bits;
+}
+// Convert decimal/scientific float literal to exact IEEE-754 f64 bits using 116-bit (2x58-bit) integer limbs.
+fn float_value(negative: bool) -> i64 {
+    boot_set(33, 1);
+    let start = boot_get(2); let mut end = boot_get(1); let mut i = start;
+    if end - i >= 4 && source(end - 3) == 102 && source(end - 2) == 54 && source(end - 1) == 52 {
+        end -= 3;
+    }
+    let sign_bit = -9223372036854775807 - 1;
+    let inf_bits = 2047 << 52;
+    let b58 = 1 << 58;
+    let mask58 = b58 - 1;
+    let half58 = 1 << 57;
+    let mut hi = 0; let mut lo = 0; let mut digits = 0; let mut any_digit = false;
+    let mut frac = false; let mut exp10 = 0; let mut sticky = 0;
+    while i < end {
+        let c = source(i);
+        if c == 101 || c == 69 {
+            i += 1;
+            let mut exp_neg = false;
+            if i < end && (source(i) == 43 || source(i) == 45) {
+                exp_neg = source(i) == 45; i += 1;
+            }
+            let mut exp_val = 0; let mut exp_digits = 0;
+            while i < end {
+                let ec = source(i);
+                if ec != 95 {
+                    if !digit(ec) { reject_at("invalid digit in float exponent", i); }
+                    if exp_val < 100000 { exp_val = exp_val * 10 + (ec - 48); }
+                    exp_digits += 1;
+                }
+                i += 1;
+            }
+            if exp_digits == 0 { reject_at("expected exponent digits in float literal", i); }
+            if exp_neg { exp10 -= exp_val; } else { exp10 += exp_val; }
+            break;
+        } else if c == 46 {
+            if frac { reject_at("duplicate decimal point in float literal", i); }
+            frac = true;
+        } else if c != 95 {
+            if !digit(c) { reject_at("invalid digit in float literal", i); }
+            any_digit = true;
+            let d = c - 48;
+            if digits == 0 && d == 0 {
+                if frac { exp10 -= 1; }
+            } else if digits < 34 {
+                let nlo = lo * 10 + d;
+                let carry = nlo >> 58;
+                lo = nlo & mask58;
+                hi = hi * 10 + carry;
+                digits += 1;
+                if frac { exp10 -= 1; }
+            } else {
+                if d != 0 { sticky = 1; }
+                if !frac { exp10 += 1; }
+            }
+        }
+        i += 1;
+    }
+    if !any_digit { reject_at("expected digits in float literal", start); }
+    advance();
+    if hi == 0 && lo == 0 { if negative { return sign_bit; } return 0; }
+    if exp10 > 350 { if negative { return inf_bits | sign_bit; } return inf_bits; }
+    if exp10 < -380 { if negative { return sign_bit; } return 0; }
+    let mut exp2 = 0;
+    while hi >= b58 {
+        sticky = sticky | (lo & 1);
+        lo = (lo >> 1) | ((hi & 1) << 57);
+        hi = hi >> 1; exp2 += 1;
+    }
+    while hi < half58 {
+        hi = (hi << 1) | (lo >> 57);
+        lo = (lo << 1) & mask58;
+        exp2 -= 1;
+    }
+    while exp10 > 0 {
+        let nlo = lo * 5;
+        let carry = nlo >> 58;
+        lo = nlo & mask58;
+        hi = hi * 5 + carry;
+        exp2 += 1;
+        while hi >= b58 {
+            sticky = sticky | (lo & 1);
+            lo = (lo >> 1) | ((hi & 1) << 57);
+            hi = hi >> 1; exp2 += 1;
+        }
+        exp10 -= 1;
+    }
+    while exp10 < 0 {
+        let r1 = hi % 5; hi = hi / 5;
+        let t = r1 * b58 + lo;
+        let r2 = t % 5; lo = t / 5;
+        if r2 != 0 { sticky = 1; }
+        exp2 -= 1;
+        while hi < half58 {
+            hi = (hi << 1) | (lo >> 57);
+            lo = (lo << 1) & mask58;
+            exp2 -= 1;
+        }
+        exp10 += 1;
+    }
+    let mut biased = exp2 + 115 + 1023;
+    if biased >= 2047 { if negative { return inf_bits | sign_bit; } return inf_bits; }
+    let mask52 = (1 << 52) - 1;
+    if biased <= 0 {
+        let shift = 1 - biased;
+        if shift > 53 { if negative { return sign_bit; } return 0; }
+        let total = 5 + shift;
+        let mut sig = hi >> total;
+        let round_bit = (hi >> (total - 1)) & 1;
+        let rest = (hi & ((1 << (total - 1)) - 1)) | lo | sticky;
+        if round_bit != 0 && (rest != 0 || (sig & 1) != 0) { sig += 1; }
+        let sub_exp = if sig >= (1 << 52) { 1 } else { 0 };
+        let bits = (sub_exp << 52) | (sig & mask52);
+        if negative { return bits | sign_bit; } return bits;
+    }
+    let mut sig = hi >> 5;
+    let round_bit = (hi >> 4) & 1;
+    let rest = (hi & 15) | lo | sticky;
+    if round_bit != 0 && (rest != 0 || (sig & 1) != 0) {
+        sig += 1;
+        if sig == (1 << 53) {
+            sig = sig >> 1; biased += 1;
+            if biased >= 2047 { if negative { return inf_bits | sign_bit; } return inf_bits; }
+        }
+    }
+    let bits = (biased << 52) | (sig & mask52);
+    if negative { return bits | sign_bit; } return bits;
 }
 fn integer_value(negative: bool) -> i64 {
     let start = boot_get(2); let mut end = boot_get(1); let mut i = start;
@@ -323,7 +520,6 @@ fn integer_value(negative: bool) -> i64 {
         let c = source(i);
         if c != 95 {
             let d = hex_digit(c);
-            if base == 10 && (c == 101 || c == 69) { reject_at("floating-point literals are outside Blyx Direct",i); }
             if d < 0 || d >= base { reject_at("invalid digit or suffix in integer literal",i); }
             if value < cutoff || (value == cutoff && d > last) { reject_at("integer literal exceeds i64",i); }
             value = value*base-d; digits += 1;
@@ -331,7 +527,6 @@ fn integer_value(negative: bool) -> i64 {
         i += 1;
     }
     if digits == 0 { reject_at("expected a digit after the radix prefix",i); }
-    if base == 10 && source(end) == 46 && digit(source(end+1)) { reject_at("floating-point literals are outside Blyx Direct",end); }
     advance();
     if negative { return value; } return -value;
 }
@@ -437,7 +632,9 @@ fn print_value(newline: bool) -> i64 {
         let t = expr(1); emit(80);
         if t == 1 { invoke_builtin(10); } else {
             if t == 3 { invoke_builtin(11); } else {
-                if t == 2 { invoke_builtin(12); } else { reject("unprintable value"); }
+                if t == 2 { invoke_builtin(12); } else {
+                    if t == 5 { invoke_builtin(25); } else { reject("unprintable value"); }
+                }
             }
         }
         hex("4883c408");
@@ -458,11 +655,162 @@ fn branch_if_false() -> i64 {
     }
     hex("4885c0"); return branch("0f84");
 }
+fn name_is(name: i64, s: String) -> bool {
+    let mut i = 0; let n = boot_len(s);
+    while i < n {
+        if source(name + i) != boot_char(s, i) { return false; }
+        i += 1;
+    }
+    let end = source(name + n);
+    return !letter(end) && !digit(end);
+}
+fn vec_literal() -> i64 {
+    boot_set(33, 1);
+    if take("]") {
+        let over = branch("e9");
+        while (pos() & 31) != 0 { emit(0); }
+        let data = pos(); little(0, 8); little(0, 8); little(0, 8); little(0, 8);
+        resolve(over, pos()); resolve(branch("488d05"), data); return 6;
+    }
+    // Look ahead to count top-level elements and detect pure numeric constant vectors.
+    let s1 = boot_get(1); let s2 = boot_get(2);
+    let mut depth = 0; let mut count = 1; let mut is_const = true; let mut expect_elem = true;
+    loop {
+        let p = boot_get(2); let length = boot_get(1) - p;
+        if length == 0 { reject("unclosed vector literal"); }
+        let c = source(p);
+        if depth == 0 && length == 1 && c == 93 {
+            if expect_elem { count -= 1; }
+            break;
+        }
+        if depth == 0 && length == 1 && c == 44 {
+            if expect_elem { is_const = false; }
+            count += 1; expect_elem = true; advance();
+        } else if depth == 0 && expect_elem {
+            if length == 1 && c == 45 {
+                advance();
+                if !digit(source(boot_get(2))) { is_const = false; }
+                else {
+                    advance();
+                    let nc = source(boot_get(2)); let nlen = boot_get(1) - boot_get(2);
+                    if !(nlen == 1 && (nc == 44 || nc == 93)) { is_const = false; }
+                    expect_elem = false;
+                }
+            } else if digit(c) {
+                advance();
+                let nc = source(boot_get(2)); let nlen = boot_get(1) - boot_get(2);
+                if !(nlen == 1 && (nc == 44 || nc == 93)) { is_const = false; }
+                expect_elem = false;
+            } else {
+                is_const = false; expect_elem = false;
+                if length == 1 && (c == 40 || c == 91 || c == 123) { depth += 1; }
+                advance();
+            }
+        } else {
+            is_const = false;
+            if length == 1 && (c == 40 || c == 91 || c == 123) { depth += 1; }
+            if length == 1 && (c == 41 || c == 93 || c == 125) { depth -= 1; }
+            advance();
+        }
+    }
+    boot_set(1, s1); boot_set(2, s2);
+    if is_const {
+        let over = branch("e9");
+        while (pos() & 31) != 0 { emit(0); }
+        let data = pos(); little(count, 8); little(0, 8); little(0, 8); little(0, 8);
+        loop {
+            let neg = take("-");
+            let bits = if is_float_token() { float_value(neg) } else { i64_to_f64_bits(integer_value(neg)) };
+            little(bits, 8);
+            if take("]") { break; } expect(","); if take("]") { break; }
+        }
+        resolve(over, pos()); resolve(branch("488d05"), data); return 6;
+    }
+    literal(count); hex("4889c7"); invoke_builtin(24);
+    let live = boot_get(8); let slot = frame_slot();
+    hex("4889"); frame_offset(69, slot);
+    let mut idx = 0;
+    loop {
+        let et = expr(1);
+        if et == 1 { hex("f2480f2ac0 66480f7ec0"); } else { require_type(et, 5); }
+        hex("488b"); frame_offset(77, slot);
+        let off = 32 + idx * 8;
+        if off <= 127 { hex("488941"); emit(off); } else { hex("488981"); little(off, 4); }
+        idx += 1;
+        if take("]") { break; } expect(","); if take("]") { break; }
+    }
+    hex("488b"); frame_offset(69, slot); boot_set(8, live); return 6;
+}
+fn ext_builtin(name: i64) -> i64 {
+    if name_is(name, "clock_ns") {
+        if boot_get(32) == 0 { reject("missing use std::rt"); }
+        expect(")"); invoke_builtin(20); return 1;
+    }
+    if name_is(name, "sleep_us") {
+        if boot_get(32) == 0 { reject("missing use std::rt"); }
+        require_type(expr(1), 1); emit(80); expect(")"); invoke_builtin(21); hex("4883c408"); return 0;
+    }
+    if name_is(name, "deadline_wait") {
+        if boot_get(32) == 0 { reject("missing use std::rt"); }
+        require_type(expr(1), 1); emit(80); expect(")"); invoke_builtin(22); hex("4883c408"); return 1;
+    }
+    if name_is(name, "len") {
+        let t = expr(1);
+        if t != 3 && t != 6 && t != 4 { reject("type mismatch"); }
+        expect(")"); hex("488b00"); return 1;
+    }
+    if name_is(name, "vec_len") {
+        require_type(expr(1), 6); expect(")"); hex("488b00"); return 1;
+    }
+    if name_is(name, "sum") {
+        require_type(expr(1), 6); emit(80); expect(")"); invoke_builtin(26); hex("4883c408"); return 5;
+    }
+    if name_is(name, "dot") {
+        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
+        invoke_builtin(27); hex("4883c410"); return 5;
+    }
+    if name_is(name, "squared_distance") {
+        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
+        invoke_builtin(28); hex("4883c410"); return 5;
+    }
+    if name_is(name, "vec_norm") {
+        require_type(expr(1), 6); emit(80); expect(")"); invoke_builtin(29); hex("4883c408"); return 5;
+    }
+    if name_is(name, "cosine_similarity") {
+        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
+        invoke_builtin(30); hex("4883c410"); return 5;
+    }
+    if name_is(name, "vec_add") {
+        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
+        invoke_builtin(31); hex("4883c410"); return 6;
+    }
+    if name_is(name, "vec_sub") {
+        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
+        invoke_builtin(32); hex("4883c410"); return 6;
+    }
+    if name_is(name, "vec_scale") {
+        require_type(expr(1), 6); emit(80); expect(",");
+        let ft = expr(1);
+        if ft == 1 { hex("f2480f2ac0 66480f7ec0"); } else { require_type(ft, 5); }
+        emit(80); expect(")"); invoke_builtin(33); hex("4883c410"); return 6;
+    }
+    if name_is(name, "at") {
+        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 1); emit(80); expect(")");
+        invoke_builtin(34); hex("4883c410"); return 5;
+    }
+    return -1;
+}
 fn primary() -> i64 {
     if take("(") { if take(")") { return 0; } let t = expr(1); expect(")"); return t; }
+    if take("[") { return vec_literal(); }
     if take("-") {
-        if digit(source(boot_get(2))) { literal(integer_value(true)); return 1; }
-        require_type(primary(),1); hex("48f7d8"); trap_if("0f80"); return 1;
+        if digit(source(boot_get(2))) {
+            if is_float_token() { literal(float_value(true)); return 5; }
+            literal(integer_value(true)); return 1;
+        }
+        let t = primary();
+        if t == 5 { hex("48b90000000000000080 4831c8"); return 5; }
+        require_type(t,1); hex("48f7d8"); trap_if("0f80"); return 1;
     }
     if token("loop") { return compile_loop(); }
     if token("{") { return block(); }
@@ -481,13 +829,21 @@ fn primary() -> i64 {
     }
     let start = boot_get(2); let c = source(start);
     if c == 34 { string_value(); return 3; }
-    if digit(c) { literal(integer_value(false)); return 1; }
+    if digit(c) {
+        if is_float_token() { literal(float_value(false)); return 5; }
+        literal(integer_value(false)); return 1;
+    }
     if take("println") { return print_value(true); }
     if take("print") { return print_value(false); }
     let id = builtin(); if id != 0 { return intrinsic(id); }
     let name = ident();
     if take("(") {
-        let f = find_function(name,function_bucket(name)); if f < 0 { reject("unknown function"); }
+        let f = find_function(name,function_bucket(name));
+        if f < 0 {
+            let ext = ext_builtin(name);
+            if ext >= 0 { return ext; }
+            reject("unknown function");
+        }
         let p = record(f); let mut n = 0;
         if !take(")") {
             loop {
@@ -552,15 +908,48 @@ fn is_plain_local() -> bool {
     if token("println") || token("print") || builtin() != 0 { return false; }
     return true;
 }
+fn f64_arith(a: i64) {
+    hex("66480f6ec0 66480f6ec9");
+    if a == 43 { hex("f20f58c1"); }
+    else if a == 45 { hex("f20f5cc1"); }
+    else if a == 42 { hex("f20f59c1"); }
+    else if a == 47 { hex("f20f5ec1"); }
+    else { reject("unsupported floating-point operator"); }
+    hex("66480f7ec0");
+}
+fn f64_cmp(a: i64, pair: bool) {
+    hex("66480f6ec0 66480f6ec9");
+    if a == 61 { hex("660f2ec1 0f94c0 0f9bc1 20c8 480fb6c0"); }
+    else if a == 33 { hex("660f2ec1 0f95c0 0f9ac1 08c8 480fb6c0"); }
+    else if a == 62 {
+        hex("660f2ec1"); emit(15); emit(if pair { 147 } else { 151 });
+        hex("c0 480fb6c0"); boot_set(28, pos());
+    } else if a == 60 {
+        hex("660f2ec8"); emit(15); emit(if pair { 147 } else { 151 });
+        hex("c0 480fb6c0"); boot_set(28, pos());
+    } else { reject("unsupported floating-point comparison"); }
+}
+fn pow2_shift(v: i64) -> i64 {
+    if v <= 1 || (v & (v - 1)) != 0 { return 0; }
+    let mut k = 0; let mut t = v;
+    while t > 1 { t = t >> 1; k += 1; }
+    return k;
+}
 fn arithmetic(a:i64) {
     if a == 43 { hex("4801c8"); trap_if("0f80"); }
     if a == 45 { hex("4829c8"); trap_if("0f80"); }
     if a == 42 { hex("480fafc1"); trap_if("0f80"); }
     if a == 47 || a == 37 {
         hex("4885c9"); trap_if("0f84");
+        // Fast 32-bit unsigned division when both operands fit in u32 (edx == 0 after shr 32).
+        hex("4889c2 4809ca 48c1ea20"); let slow = branch("0f85");
+        hex("f7f1"); if a == 37 { hex("89d0"); }
+        let done = branch("e9");
+        resolve(slow, pos());
         hex("4883f9ff"); let ok = branch("0f85");
         hex("4889c2 48f7da"); trap_if("0f80"); resolve(ok,pos());
         hex("4899 48f7f9"); if a == 37 { hex("4889d0"); }
+        resolve(done, pos());
     }
 }
 fn expr(level: i64) -> i64 {
@@ -579,17 +968,36 @@ fn binary_tail(left: i64, level: i64, first: i64) -> i64 {
             require_type(expr(p+1),2); resolve(skip,pos()); ty = 2;
         } else {
             let mut fast = false;
-            // Fast path 1: immediate integer literal RHS when no higher-precedence operator follows.
-            if digit(source(boot_get(2))) && peek_next_prec() <= p {
+            // Fast path 1a: immediate float literal RHS when no higher-precedence operator follows.
+            if digit(source(boot_get(2))) && is_float_token() && peek_next_prec() <= p {
+                let fb = float_value(false);
+                require_type(ty, 5);
+                if fb >= 0 && fb <= 4294967295 { emit(185); little(fb, 4); }
+                else { hex("48b9"); little(fb, 8); }
+                if p >= 9 { f64_arith(a); }
+                else if p == 3 || p == 4 { f64_cmp(a, pair); ty = 2; }
+                else { reject("unsupported floating-point operator"); }
+                fast = true;
+            }
+            // Fast path 1b: immediate integer literal RHS when no higher-precedence operator follows.
+            if !fast && digit(source(boot_get(2))) && !is_float_token() && peek_next_prec() <= p {
                 let v = integer_value(false);
                 require_type(ty,1);
                 if p >= 9 {
+                    let k = if a == 47 || a == 37 { pow2_shift(v) } else { 0 };
                     if a == 43 && fits_i32(v) { alu_imm(0,v); trap_if("0f80"); fast = true; }
                     else if a == 45 && fits_i32(v) { alu_imm(5,v); trap_if("0f80"); fast = true; }
                     else if a == 42 && fits_i32(v) {
                         if v >= -128 && v <= 127 { hex("486bc0"); emit(low(v)); }
                         else { hex("4869c0"); little(v,4); }
                         trap_if("0f80"); fast = true;
+                    } else if k > 0 && a == 47 {
+                        hex("4889c2 48c1fa3f 48c1ea"); emit(64 - k);
+                        hex("4801d0 48c1f8"); emit(k); fast = true;
+                    } else if k > 0 && a == 37 {
+                        hex("4889c1 4889c2 48c1fa3f 48c1ea"); emit(64 - k);
+                        hex("4801d1 48c1f9"); emit(k);
+                        hex("48c1e1"); emit(k); hex("4829c8"); fast = true;
                     } else {
                         if v >= 0 && v <= 4294967295 { emit(185); little(v,4); }
                         else { hex("48b9"); little(v,8); }
@@ -626,7 +1034,12 @@ fn binary_tail(left: i64, level: i64, first: i64) -> i64 {
                     if !token("(") && !token("!") && precedence() <= p {
                         let disp = boot_get(q+1);
                         require_type(boot_get(q+2),ty);
-                        if p >= 9 {
+                        if ty == 5 {
+                            hex("488b"); frame_offset(77, disp);
+                            if p >= 9 { f64_arith(a); fast = true; }
+                            else if p == 3 || p == 4 { f64_cmp(a, pair); ty = 2; fast = true; }
+                            else { reject("unsupported floating-point operator"); }
+                        } else if p >= 9 {
                             require_type(ty,1);
                             if a == 43 { hex("4803"); frame_offset(69,disp); trap_if("0f80"); }
                             else if a == 45 { hex("482b"); frame_offset(69,disp); trap_if("0f80"); }
@@ -657,7 +1070,11 @@ fn binary_tail(left: i64, level: i64, first: i64) -> i64 {
             if !fast {
                 emit(80); let rhs = expr(p+1);
                 require_type(rhs,ty); hex("4889c1 58");
-                if p >= 9 {
+                if ty == 5 {
+                    if p >= 9 { f64_arith(a); }
+                    else if p == 3 || p == 4 { f64_cmp(a, pair); ty = 2; }
+                    else { reject("unsupported floating-point operator"); }
+                } else if p >= 9 {
                     require_type(ty,1);
                     arithmetic(a);
                 } else if p >= 5 {
@@ -800,18 +1217,18 @@ fn statement() -> i64 {
     let block_form = token("if") || token("{") || token("match"); let start = boot_get(2); let end = boot_get(1);
     if letter(source(start)) && !block_form {
         advance();
-        if token("=") || token("+=") || token("-=") || token("*=") || token("/=") || token("%=") {
+        if token("=") || token("+=") || token("-=") || token("*=") || token("/=") || token("%=")
+            || token("|=") || token("&=") || token("^=") || token("<<=") || token(">>=") {
             let p = binding(start); if boot_get(p+3) == 0 { reject("immutable binding"); }
             let op = source(boot_get(2)); advance();
-            let disp = boot_get(p+1);
+            let disp = boot_get(p+1); let vty = boot_get(p+2);
             // Fast path: direct in-place `x += imm;` / `x -= imm;`
-            if (op == 43 || op == 45) && digit(source(boot_get(2))) {
+            if vty == 1 && (op == 43 || op == 45) && digit(source(boot_get(2))) && !is_float_token() {
                 let s1 = boot_get(1); let s2 = boot_get(2);
                 advance();
                 if token(";") {
                     boot_set(1,s1); boot_set(2,s2);
                     let v = integer_value(false);
-                    require_type(boot_get(p+2),1);
                     expect(";");
                     if fits_i32(v) {
                         mem_imm(if op == 43 { 0 } else { 5 },disp,v); trap_if("0f80");
@@ -824,17 +1241,25 @@ fn statement() -> i64 {
                 boot_set(1,s1); boot_set(2,s2);
             }
             // Fast path: pure expression `x += expr;` / `x -= expr;` without stack push/pop
-            if (op == 43 || op == 45) && rhs_is_pure() {
-                require_type(boot_get(p+2),1);
+            if vty == 1 && (op == 43 || op == 45) && rhs_is_pure() {
                 require_type(expr(1),1); expect(";");
                 hex(if op == 43 { "4801" } else { "4829" }); frame_offset(69,disp); trap_if("0f80");
                 return 0;
             }
             if op != 61 { emit(255); frame_offset(117,disp); }
-            require_type(expr(1),boot_get(p+2)); expect(";");
+            require_type(expr(1),vty); expect(";");
             if op != 61 {
-                require_type(boot_get(p+2),1); hex("4889c1 58");
-                arithmetic(op);
+                hex("4889c1 58");
+                if vty == 5 { f64_arith(op); }
+                else {
+                    require_type(vty,1);
+                    if op == 124 { hex("4809c8"); }
+                    else if op == 38 { hex("4821c8"); }
+                    else if op == 94 { hex("4831c8"); }
+                    else if op == 60 { hex("4883f940"); trap_if("0f83"); hex("48d3e0"); }
+                    else if op == 62 { hex("4883f940"); trap_if("0f83"); hex("48d3f8"); }
+                    else { arithmetic(op); }
+                }
             }
             hex("4889"); frame_offset(69,disp); return 0;
         }
@@ -877,34 +1302,45 @@ fn range_loop() {
     let upper=boot_get(2);
     let upper_type=expr(1);
     if upper_type!=1 && upper_type!=4 { reject_at("range end must be an integer",upper); }
-    // Compute the final included value only after excluding empty ranges.
-    // At a half-open upper bound of i64::MIN the decrement is never executed.
+    // Exclude empty ranges up front. Exclusive ranges use a single back-edge branch (cursor never wraps past end).
     hex("483b"); frame_offset(69,cursor);
     let empty=if inclusive { branch("0f8c") } else { branch("0f8e") };
-    if !inclusive { hex("48ffc8"); }
     hex("4889"); frame_offset(69,last);
     local(name,cursor,1,0);
     let outer=boot_get(10); let saved_brk=boot_get(11); let saved_type=boot_get(21);
     let saved_stack=boot_get(22); let saved_cont=boot_get(29);
     boot_set(10,-2); boot_set(11,-1); boot_set(21,0); boot_set(22,stack); boot_set(29,-1);
+    while (pos() & 15) != 0 { emit(144); }
     let body_start=pos();
     block();
     resolve_jumps(boot_get(29));
-    hex("488b"); frame_offset(69,cursor); hex("483b"); frame_offset(69,last);
-    let finished=branch("0f84");
-    hex("48ff"); frame_offset(69,cursor);
-    resolve(branch("e9"),body_start);
-    resolve_jumps(boot_get(11));
-    resolve(empty,pos()); resolve(finished,pos());
+    if !inclusive {
+        hex("48ff"); frame_offset(69,cursor);
+        hex("488b"); frame_offset(69,cursor);
+        hex("483b"); frame_offset(69,last);
+        resolve(branch("0f85"),body_start);
+        resolve_jumps(boot_get(11));
+        resolve(empty,pos());
+    } else {
+        hex("488b"); frame_offset(69,cursor); hex("483b"); frame_offset(69,last);
+        let finished=branch("0f84");
+        hex("48ff"); frame_offset(69,cursor);
+        resolve(branch("e9"),body_start);
+        resolve_jumps(boot_get(11));
+        resolve(empty,pos()); resolve(finished,pos());
+    }
     boot_set(10,outer); boot_set(11,saved_brk); boot_set(21,saved_type);
     boot_set(22,saved_stack); boot_set(29,saved_cont);
     restore_bindings(mark); boot_set(8,live);
 }
 fn unit_functions(bind: bool, first: i64) -> i64 {
-    boot_set(26,0);
-    if take("use") {
-        expect("std"); expect("::"); expect("bootstrap"); expect(";");
-        boot_set(13,1); boot_set(26,1);
+    boot_set(26,0); boot_set(32,0);
+    while take("use") {
+        expect("std"); expect("::");
+        if take("bootstrap") { boot_set(13,1); boot_set(26,1); }
+        else if take("rt") { boot_set(31,1); boot_set(32,1); }
+        else { reject("unknown std module"); }
+        expect(";");
     }
     let mut i = first;
     while !token("") {
@@ -941,17 +1377,17 @@ fn functions(bind: bool) {
 // PE imports live in a dedicated .idata section. Each thunk is eight bytes.
 fn win_api(i: i64) {
     let entry=boot_get(16);
-    if entry>=64 { reject("import fixup limit"); }
+    if entry>=96 { reject("import fixup limit"); }
     hex("ff15"); boot_set(1570000+2*entry,pos()); boot_set(1570001+2*entry,i);
     little(0,4); boot_set(16,entry+1);
 }
 // Loader metadata precedes the Blyx workspace, outside its accessible indices.
 fn metadata_ptr() {
-    let i=boot_get(20); if i>=64 { reject("loader fixup limit"); }
+    let i=boot_get(20); if i>=256 { reject("loader fixup limit"); }
     hex("4c8d15"); boot_set(1570200+i,pos()); little(0,4); boot_set(20,i+1);
 }
-// The launcher owns 64 bytes of metadata, including u32 input cursor/count at +16/+20
-// and u32 output count/file flag at +24/+28. Bootstrap programs reserve 4 KiB per buffer.
+// The launcher owns 64 bytes of metadata: argc(+0), argv(+8), in_cursor/count(+16/+20),
+// out_count/file_flag(+24/+28), rt_origin(+32), has_avx2(+40), vec_arena_cur/end(+48/+56).
 fn workspace_start() -> i64 { if boot_get(13)!=0 { return 8256; } return 64; }
 fn fix_memory(arena: i64) {
     let mut i=0;
@@ -961,7 +1397,7 @@ fn fix_memory(arena: i64) {
 fn capture_args() {
     if windows_target() {
         hex("4889e3 4883e4f0 4883ec30"); win_api(5);
-        hex("4889c1 488d542428"); win_api(11);
+        hex("4889c1 488d542428"); win_api(14);
         metadata_ptr(); hex("49894208 8b442428 498902 4889dc");
     } else { metadata_ptr(); hex("488b0424 498902 488d442408 49894208"); }
 }
@@ -1120,6 +1556,273 @@ fn fixed_text(s: String) {
     resolve(branch("488d35"),data); emit(186); little(n,4);
     resolve(branch("e9"),boot_get(59));
 }
+fn rt_runtime() {
+    if windows_target() {
+        // Windows clock_ns: QueryPerformanceCounter * 1e9 / QueryPerformanceFrequency anchored at [r10+32].
+        boot_set(60, pos());
+        hex("55 4889e5 4883e4f0 4883ec30 488d4c2420"); win_api(8);
+        hex("488d4c2428"); win_api(9);
+        hex("488b442420 b900ca9a3b 48f7e1 48f7742428");
+        metadata_ptr(); hex("498b4a20 4885c9"); let has_o = branch("0f85");
+        hex("49894220 4889c1"); resolve(has_o, pos()); hex("4829c8 c9c3");
+        // Windows sleep_us(us)
+        boot_set(61, pos());
+        hex("488b442408 4885c0"); trap_if("0f8c"); let nw = branch("0f84");
+        hex("4805e7030000 31d2 b9e8030000 48f7f1 55 4889e5 4883e4f0 4883ec20 89c1"); win_api(10);
+        hex("c9c3"); resolve(nw, pos()); emit(195);
+        // Windows deadline_wait(target_ns) -> slack
+        boot_set(62, pos());
+        resolve(branch("e8"), boot_get(60));
+        hex("488b7c2408 4829c7"); let ok = branch("0f81");
+        hex("48bf0000000000000080"); resolve(ok, pos());
+        hex("4889f8 4885c0"); let exp = branch("0f8e");
+        hex("50 48053f420f00 31d2 b940420f00 48f7f1 55 4889e5 4883e4f0 4883ec20 89c1"); win_api(10);
+        hex("c9 58"); resolve(exp, pos()); emit(195);
+        return;
+    }
+    // Linux clock_ns: clock_gettime(CLOCK_MONOTONIC) anchored to first call at [r10+32].
+    boot_set(60, pos());
+    hex("4883ec10 bf01000000 4889e6 b8e4000000 0f05 4885c0"); trap_if("0f85");
+    hex("488b0424 4869c000ca9a3b 4803442408 4883c410");
+    metadata_ptr(); hex("498b4a20 4885c9"); let has_origin = branch("0f85");
+    hex("49894220 4889c1"); resolve(has_origin, pos()); hex("4829c8 c3");
+    // Internal nanosleep(rax = sec, rdx = nsec), retrying EINTR.
+    let nanosleep = pos();
+    hex("52 50");
+    let retry = pos();
+    hex("4889e7 4889e6 b823000000 0f05 4883f8fc"); resolve(branch("0f84"), retry);
+    hex("4885c0"); trap_if("0f85"); hex("4883c410 c3");
+    // Linux sleep_us([rsp+8] = us)
+    boot_set(61, pos());
+    hex("488b442408 4885c0"); trap_if("0f8c"); let no_wait = branch("0f84");
+    hex("31d2 b940420f00 48f7f1 4869d2e8030000"); resolve(branch("e9"), nanosleep);
+    resolve(no_wait, pos()); emit(195);
+    // Linux deadline_wait([rsp+8] = target_ns) -> saturating slack = target - now
+    boot_set(62, pos());
+    resolve(branch("e8"), boot_get(60));
+    hex("488b7c2408 4829c7"); let ok = branch("0f81");
+    hex("48bf0000000000000080"); resolve(ok, pos());
+    hex("4889f8 4885c0"); let expired = branch("0f8e");
+    hex("50 31d2 b900ca9a3b 48f7f1"); resolve(branch("e8"), nanosleep);
+    hex("58"); resolve(expired, pos()); emit(195);
+}
+fn modrm(m: i64, reg: i64, rm: i64) { emit(((m & 3) << 6) | ((reg & 7) << 3) | (rm & 7)); }
+fn disp_rm(reg: i64, base: i64, disp: i64) {
+    if disp == 0 && (base & 7) != 5 { modrm(0, reg, base); }
+    else if disp >= -128 && disp <= 127 { modrm(1, reg, base); emit(low(disp)); }
+    else { modrm(2, reg, base); little(disp, 4); }
+}
+fn vex3(mm: i64, w: i64, l: i64, pp: i64, reg: i64, vv: i64, rm: i64) {
+    let r_inv = if reg < 8 { 1 } else { 0 };
+    let b_inv = if rm < 8 { 1 } else { 0 };
+    emit(196);
+    emit((r_inv << 7) | 64 | (b_inv << 5) | (mm & 31));
+    emit(((w & 1) << 7) | (((15 ^ (vv & 15)) & 15) << 3) | ((l & 1) << 2) | (pp & 3));
+}
+fn vxorpd_y(d: i64, s: i64) { vex3(1, 0, 1, 1, d, s, s); emit(87); modrm(3, d, s); }
+fn vmovupd_ld(d: i64, base: i64, disp: i64) { vex3(1, 0, 1, 1, d, 0, base); emit(16); disp_rm(d, base, disp); }
+fn vmovupd_st(base: i64, disp: i64, s: i64) { vex3(1, 0, 1, 1, s, 0, base); emit(17); disp_rm(s, base, disp); }
+fn vpd_m(op: i64, d: i64, v: i64, base: i64, disp: i64) { vex3(1, 0, 1, 1, d, v, base); emit(op); disp_rm(d, base, disp); }
+fn vpd_r(op: i64, d: i64, v: i64, s: i64) { vex3(1, 0, 1, 1, d, v, s); emit(op); modrm(3, d, s); }
+fn vfma_m(acc: i64, a: i64, base: i64, disp: i64) { vex3(2, 1, 1, 1, acc, a, base); emit(184); disp_rm(acc, base, disp); }
+fn vfma_r(acc: i64, a: i64, b: i64) { vex3(2, 1, 1, 1, acc, a, b); emit(184); modrm(3, acc, b); }
+fn vbcast(d: i64, s: i64) { vex3(2, 0, 1, 1, d, 0, s); emit(25); modrm(3, d, s); }
+fn hsum_y(d: i64, s: i64, tmp: i64) {
+    vex3(3, 0, 1, 1, s, 0, tmp); emit(25); modrm(3, s, tmp); emit(1);
+    vex3(1, 0, 0, 1, d, s, tmp); emit(88); modrm(3, d, tmp);
+    vex3(1, 0, 0, 1, tmp, d, d); emit(21); modrm(3, tmp, d);
+    vex3(1, 0, 0, 3, d, d, tmp); emit(88); modrm(3, d, tmp);
+}
+fn avx2_disp() -> i64 { metadata_ptr(); hex("49837a2800"); return branch("0f84"); }
+fn emit_vec_binop_rt(op: i64) -> i64 {
+    let start = pos();
+    hex("488b7c2410 488b742408 488b0f 483b0e"); trap_if("0f85");
+    hex("57 56 51 4889cf"); resolve(branch("e8"), boot_get(64));
+    hex("59 5e 5f 50 4889c2 4883c720 4883c620 4883c220");
+    let sse_fb = avx2_disp();
+    let loop4 = pos();
+    hex("4883f904"); let end_avx = branch("0f8c");
+    vmovupd_ld(0, 7, 0); vpd_m(op, 0, 0, 6, 0); vmovupd_st(2, 0, 0);
+    hex("4883c720 4883c620 4883c220 4883e904"); resolve(branch("e9"), loop4);
+    resolve(end_avx, pos()); hex("c5f877");
+    let tail1 = pos(); resolve(sse_fb, tail1);
+    hex("4885c9"); let done = branch("0f84");
+    hex("f20f1007 f20f"); emit(op); hex("06 f20f1102 4883c708 4883c608 4883c208 48ffc9");
+    resolve(branch("e9"), tail1);
+    resolve(done, pos()); hex("58 c3");
+    return start;
+}
+fn emit_print_f64_rt() {
+    boot_set(65, pos());
+    hex("55 4889e5 4883ec50");
+    if boot_get(13) != 0 { invoke_builtin(18); }
+    hex("488b4510 66480f6ec0 660f2ec0"); let is_nan = branch("0f8a");
+    hex("4989c2 48d1e0 48d1e8 66480f6ec0 48b9"); little(9218868437227405312, 8);
+    hex("4839c8"); let is_inf = branch("0f84");
+    hex("48b9"); little(4845873199050653696, 8);
+    hex("66480f6ec9 660f2ec1"); let too_big = branch("0f83");
+    hex("f24c0f2cc0 f2490f2ac8 f20f10d0 f20f5cd1 48b9"); little(4786511204640096256, 8);
+    hex("66480f6ed9 f20f59d3 48b9"); little(4602678819172646912, 8);
+    hex("66480f6ed9 f20f58d3 f24c0f2cca 48b9"); little(1000000000000, 8);
+    hex("4939c9"); let no_carry = branch("0f8c"); hex("4929c9 49ffc0");
+    let fmt = pos(); resolve(no_carry, fmt);
+    hex("4c8d5df8 4d85c9"); let no_frac = branch("0f84");
+    hex("be0c000000 b90a000000");
+    let strip = pos();
+    hex("4c89c8 31d2 48f7f1 4885d2"); let emit_f = branch("0f85");
+    hex("4989c1 48ffce"); resolve(branch("e9"), strip);
+    resolve(emit_f, pos());
+    let fdig = pos();
+    hex("4c89c8 31d2 48f7f1 4989c1 80c230 49ffcb 418813 48ffce"); resolve(branch("0f85"), fdig);
+    hex("49ffcb 41c6032e");
+    resolve(no_frac, pos()); hex("b90a000000");
+    let idig = pos();
+    hex("4c89c0 31d2 48f7f1 4989c0 80c230 49ffcb 418813 4d85c0"); resolve(branch("0f85"), idig);
+    hex("4d85d2"); let no_sign = branch("0f89"); hex("49ffcb 41c6032d");
+    resolve(no_sign, pos());
+    hex("4c89de 488d55f8 4c29da"); invoke_builtin(19); hex("c9c3");
+    resolve(too_big, pos()); hex("f24c0f2cc0 4531c9"); resolve(branch("e9"), fmt);
+    resolve(is_nan, pos()); hex("c9"); fixed_text("NaN");
+    resolve(is_inf, pos()); hex("4d85d2"); let pos_inf = branch("0f89");
+    hex("c9"); fixed_text("-inf"); resolve(pos_inf, pos()); hex("c9"); fixed_text("inf");
+}
+fn simd_runtime() {
+    // 1. Runtime CPUID + XGETBV detection for AVX2 + FMA -> [r10 + 40].
+    boot_set(63, pos()); resolve(boot_get(34), pos());
+    hex("53 b801000000 0fa2 81e100100018 81f900100018"); let no1 = branch("0f85");
+    hex("31c9 0f01d0 83e006 83f806"); let no2 = branch("0f85");
+    hex("b807000000 31c9 0fa2 f6c320"); let no3 = branch("0f84");
+    metadata_ptr(); hex("49c7422801000000");
+    resolve(no1, pos()); resolve(no2, pos()); resolve(no3, pos()); hex("5b c3");
+    // 2. 32-byte aligned bump allocator: rdi = len -> rax = vec_ptr.
+    boot_set(64, pos());
+    hex("4889fe 48c1e603 4883c63f 4883e6e0");
+    metadata_ptr(); hex("498b4230 4885c0"); let m1 = branch("0f84");
+    hex("488d0c30 493b4a38"); let m2 = branch("0f83");
+    hex("49894a30 488938 c3");
+    resolve(m1, pos()); resolve(m2, pos());
+    hex("57 56 b800000400 4839c6"); let big = branch("0f83");
+    hex("4889c6"); resolve(big, pos()); hex("56");
+    if windows_target() {
+        hex("55 4889e5 4883e4f0 4883ec20 31c9 4889f2 41b800300000 41b904000000"); win_api(11);
+        hex("c9 4885c0"); trap_if("0f84");
+    } else {
+        hex("31ff ba03000000 41ba22000000 49c7c0ffffffff 4531c9 b809000000 0f05 4885c0"); trap_if("0f8e");
+    }
+    hex("5a 5e 5f"); metadata_ptr();
+    hex("488d0c30 49894a30 488d0c10 49894a38 488938 c3");
+    // 3. print_f64([rsp+8] = f64_bits)
+    emit_print_f64_rt();
+    // 4. vec_sum([rsp+8] = a) -> rax = f64_bits (16-f64/iter 4-accum AVX2 + SSE2 fallback)
+    boot_set(66, pos());
+    hex("488b7c2408 488b0f 488d7720"); let sum_sse = avx2_disp();
+    vxorpd_y(0, 0); vxorpd_y(1, 1); vxorpd_y(2, 2); vxorpd_y(3, 3);
+    let sum16 = pos();
+    hex("4883f910"); let sum4_j = branch("0f8c");
+    vpd_m(88, 0, 0, 6, 0); vpd_m(88, 1, 1, 6, 32); vpd_m(88, 2, 2, 6, 64); vpd_m(88, 3, 3, 6, 96);
+    hex("4881c680000000 4883e910"); resolve(branch("e9"), sum16);
+    resolve(sum4_j, pos()); vpd_r(88, 0, 0, 1); vpd_r(88, 2, 2, 3); vpd_r(88, 0, 0, 2);
+    let sum4 = pos();
+    hex("4883f904"); let sum_hr = branch("0f8c");
+    vpd_m(88, 0, 0, 6, 0); hex("4883c620 4883e904"); resolve(branch("e9"), sum4);
+    resolve(sum_hr, pos()); hsum_y(0, 0, 1); hex("c5f877"); let sum_t1j = branch("e9");
+    resolve(sum_sse, pos()); hex("660f57c0");
+    let sum_t1 = pos(); resolve(sum_t1j, sum_t1);
+    hex("4885c9"); let sum_done = branch("0f84");
+    hex("f20f5806 4883c608 48ffc9"); resolve(branch("e9"), sum_t1);
+    resolve(sum_done, pos()); hex("66480f7ec0 c3");
+    // 5. vec_dot([rsp+16] = a, [rsp+8] = b) -> rax = f64_bits (16-f64/iter 4-accum AVX2+FMA)
+    boot_set(67, pos());
+    hex("488b7c2410 488b742408 488b0f 483b0e"); trap_if("0f85");
+    hex("4883c720 4883c620"); let dot_sse = avx2_disp();
+    vxorpd_y(0, 0); vxorpd_y(1, 1); vxorpd_y(2, 2); vxorpd_y(3, 3);
+    let dot16 = pos();
+    hex("4883f910"); let dot4_j = branch("0f8c");
+    vmovupd_ld(4, 7, 0); vfma_m(0, 4, 6, 0); vmovupd_ld(5, 7, 32); vfma_m(1, 5, 6, 32);
+    vmovupd_ld(6, 7, 64); vfma_m(2, 6, 6, 64); vmovupd_ld(7, 7, 96); vfma_m(3, 7, 6, 96);
+    hex("4881c780000000 4881c680000000 4883e910"); resolve(branch("e9"), dot16);
+    resolve(dot4_j, pos()); vpd_r(88, 0, 0, 1); vpd_r(88, 2, 2, 3); vpd_r(88, 0, 0, 2);
+    let dot4 = pos();
+    hex("4883f904"); let dot_hr = branch("0f8c");
+    vmovupd_ld(4, 7, 0); vfma_m(0, 4, 6, 0);
+    hex("4883c720 4883c620 4883e904"); resolve(branch("e9"), dot4);
+    resolve(dot_hr, pos()); hsum_y(0, 0, 1); hex("c5f877"); let dot_t1j = branch("e9");
+    resolve(dot_sse, pos()); hex("660f57c0");
+    let dot_t1 = pos(); resolve(dot_t1j, dot_t1);
+    hex("4885c9"); let dot_done = branch("0f84");
+    hex("f20f100f f20f590e f20f58c1 4883c708 4883c608 48ffc9"); resolve(branch("e9"), dot_t1);
+    resolve(dot_done, pos()); hex("66480f7ec0 c3");
+    // 6. vec_sq_dist([rsp+16] = a, [rsp+8] = b) -> rax = f64_bits (16-f64/iter AVX2+FMA)
+    boot_set(68, pos());
+    hex("488b7c2410 488b742408 488b0f 483b0e"); trap_if("0f85");
+    hex("4883c720 4883c620"); let sq_sse = avx2_disp();
+    vxorpd_y(0, 0); vxorpd_y(1, 1); vxorpd_y(2, 2); vxorpd_y(3, 3);
+    let sq16 = pos();
+    hex("4883f910"); let sq4_j = branch("0f8c");
+    vmovupd_ld(4, 7, 0); vpd_m(92, 4, 4, 6, 0); vfma_r(0, 4, 4);
+    vmovupd_ld(5, 7, 32); vpd_m(92, 5, 5, 6, 32); vfma_r(1, 5, 5);
+    vmovupd_ld(6, 7, 64); vpd_m(92, 6, 6, 6, 64); vfma_r(2, 6, 6);
+    vmovupd_ld(7, 7, 96); vpd_m(92, 7, 7, 6, 96); vfma_r(3, 7, 7);
+    hex("4881c780000000 4881c680000000 4883e910"); resolve(branch("e9"), sq16);
+    resolve(sq4_j, pos()); vpd_r(88, 0, 0, 1); vpd_r(88, 2, 2, 3); vpd_r(88, 0, 0, 2);
+    let sq4 = pos();
+    hex("4883f904"); let sq_hr = branch("0f8c");
+    vmovupd_ld(4, 7, 0); vpd_m(92, 4, 4, 6, 0); vfma_r(0, 4, 4);
+    hex("4883c720 4883c620 4883e904"); resolve(branch("e9"), sq4);
+    resolve(sq_hr, pos()); hsum_y(0, 0, 1); hex("c5f877"); let sq_t1j = branch("e9");
+    resolve(sq_sse, pos()); hex("660f57c0");
+    let sq_t1 = pos(); resolve(sq_t1j, sq_t1);
+    hex("4885c9"); let sq_done = branch("0f84");
+    hex("f20f100f f20f5c0e f20f59c9 f20f58c1 4883c708 4883c608 48ffc9"); resolve(branch("e9"), sq_t1);
+    resolve(sq_done, pos()); hex("66480f7ec0 c3");
+    // 7. vec_norm([rsp+8] = a) -> sqrt(dot(a, a))
+    boot_set(69, pos());
+    hex("488b7c2408 57 57"); resolve(branch("e8"), boot_get(67));
+    hex("4883c410 66480f6ec0 f20f51c0 66480f7ec0 c3");
+    // 8. vec_cosine([rsp+16] = a, [rsp+8] = b) -> fused single-pass AVX2+FMA
+    boot_set(70, pos());
+    hex("488b7c2410 488b742408 488b0f 483b0e"); trap_if("0f85");
+    hex("4885c9"); trap_if("0f84");
+    hex("4883c720 4883c620"); let cos_sse = avx2_disp();
+    vxorpd_y(0, 0); vxorpd_y(1, 1); vxorpd_y(2, 2);
+    let cos4 = pos();
+    hex("4883f904"); let cos_hr = branch("0f8c");
+    vmovupd_ld(4, 7, 0); vmovupd_ld(5, 6, 0);
+    vfma_r(0, 4, 5); vfma_r(1, 4, 4); vfma_r(2, 5, 5);
+    hex("4883c720 4883c620 4883e904"); resolve(branch("e9"), cos4);
+    resolve(cos_hr, pos()); hsum_y(0, 0, 3); hsum_y(1, 1, 3); hsum_y(2, 2, 3);
+    hex("c5f877"); let cos_t1j = branch("e9");
+    resolve(cos_sse, pos()); hex("660f57c0 660f57c9 660f57d2");
+    let cos_t1 = pos(); resolve(cos_t1j, cos_t1);
+    hex("4885c9"); let cos_fin = branch("0f84");
+    hex("f20f101f f20f1026 f20f10eb f20f59ec f20f58c5 f20f59db f20f58cb f20f59e4 f20f58d4");
+    hex("4883c708 4883c608 48ffc9"); resolve(branch("e9"), cos_t1);
+    resolve(cos_fin, pos());
+    hex("f20f59ca f20f51c9 660f57db 660f2ecb"); trap_if("0f84");
+    hex("f20f5ec1 66480f7ec0 c3");
+    // 9 & 10. vec_add & vec_sub
+    boot_set(71, emit_vec_binop_rt(88));
+    boot_set(72, emit_vec_binop_rt(92));
+    // 11. vec_scale([rsp+16] = a, [rsp+8] = factor) -> rax = vec_ptr
+    boot_set(73, pos());
+    hex("488b7c2410 f20f10442408 488b0f 57 51 4883ec08 f20f110424 4889cf");
+    resolve(branch("e8"), boot_get(64));
+    hex("f20f100424 4883c408 59 5f 50 4889c2 4883c720 4883c220");
+    let sc_sse = avx2_disp(); vbcast(4, 0);
+    let sc4 = pos();
+    hex("4883f904"); let sc_end = branch("0f8c");
+    vpd_m(89, 1, 4, 7, 0); vmovupd_st(2, 0, 1);
+    hex("4883c720 4883c220 4883e904"); resolve(branch("e9"), sc4);
+    resolve(sc_end, pos()); hex("c5f877");
+    let sc_t1 = pos(); resolve(sc_sse, sc_t1);
+    hex("4885c9"); let sc_done = branch("0f84");
+    hex("f20f100f f20f59c8 f20f110a 4883c708 4883c208 48ffc9"); resolve(branch("e9"), sc_t1);
+    resolve(sc_done, pos()); hex("58 c3");
+    // 12. vec_at([rsp+16] = a, [rsp+8] = idx) -> rax = f64_bits (bounds-checked!)
+    boot_set(74, pos());
+    hex("488b7c2410 488b742408 483b37"); trap_if("0f83");
+    hex("488b44f720 c3");
+}
 fn runtime() {
     // String equality takes two length-prefixed UTF-8 values in RAX and RCX.
     // For two empty strings the successful length comparison already sets ZF.
@@ -1151,6 +1854,8 @@ fn runtime() {
     boot_set(49,pos()); literal(if windows_target() { 1 } else { 0 }); emit(195);
     print_runtime();
     cli_runtime();
+    if boot_get(31)!=0 { rt_runtime(); }
+    if boot_get(33)!=0 { simd_runtime(); }
 }
 // Serialize OS headers after resolving every call. Code is read/execute;
 // the zero-filled, bounds-checked workspace is in a separate read/write mapping.
@@ -1183,8 +1888,9 @@ fn section(name: String, size: i64, rva: i64, raw: i64, offset: i64, flags: i64)
     out(raw,4); out(offset,4); out(0,8); out(0,4); out(flags,4);
 }
 fn thunks(rva:i64) {
-    out(rva+328,8); out(rva+344,8); out(rva+356,8); out(rva+368,8);
-    out(rva+382,8); out(rva+398,8); out(rva+420,8); out(rva+436,8); out(0,8);
+    out(rva+384,8); out(rva+400,8); out(rva+412,8); out(rva+424,8);
+    out(rva+440,8); out(rva+456,8); out(rva+476,8); out(rva+492,8);
+    out(rva+508,8); out(rva+536,8); out(rva+564,8); out(rva+572,8); out(0,8);
 }
 fn import_name(at_byte: i64, name: String) { pad(at_byte); out(0,2); ascii(name); out(0,1); }
 fn pe() {
@@ -1192,30 +1898,32 @@ fn pe() {
     let imports=4096+(pos()+4095)/4096*4096;
     let arena=imports+4096;
     let mut i=0; while i<boot_get(16) {
-        resolve(boot_get(1570000+i*2),imports-4096+176+boot_get(1570001+i*2)*8); i=i+1;
+        resolve(boot_get(1570000+i*2),imports-4096+208+boot_get(1570001+i*2)*8); i=i+1;
     }
     fix_memory(arena-4096);
     ascii("MZ"); pad(60); out(128,4); pad(128); ascii("PE"); out(0,2);
     out(34404,2); out(3,2); out(0,4); out(0,8); out(240,2); out(35,2);
-    out(523,2); out(0,2); out(raw,4); out(512,4); out(workspace_size(),4);
+    out(523,2); out(0,2); out(raw,4); out(1024,4); out(workspace_size(),4);
     out(4096,4); out(4096,4); out(4194304,8); out(4096,4); out(512,4);
     out(6,2); out(0,2); out(0,4); out(6,2); out(0,2); out(0,4);
     out(arena+(workspace_size()+4095)/4096*4096,4); out(512,4); out(0,4); out(3,2); out(256,2);
     out(1048576,8); out(4096,8); out(1048576,8); out(4096,8); out(0,4); out(16,4);
     out(0,8); out(imports,4); out(60,4); pad(392);
     section(".text",pos(),4096,raw,512,1610612768);
-    section(".idata",480,imports,512,data,3221225536);
+    section(".idata",616,imports,1024,data,3221225536);
     section(".bss",workspace_size(),arena,0,0,3221225600);
-    pad(512); body(); pad(data); out(imports+64,4); out(0,8); out(imports+288,4); out(imports+176,4);
-    out(imports+144,4); out(0,8); out(imports+304,4); out(imports+264,4);
-    pad(data+64); thunks(imports); pad(data+144); out(imports+454,8); out(0,8);
-    pad(data+176); thunks(imports); pad(data+264); out(imports+454,8); out(0,8);
-    pad(data+288); ascii("KERNEL32.dll"); out(0,1); pad(data+304); ascii("SHELL32.dll"); out(0,1);
-    import_name(data+328,"GetStdHandle"); import_name(data+344,"ReadFile");
-    import_name(data+356,"WriteFile"); import_name(data+368,"ExitProcess");
-    import_name(data+382,"GetLastError"); import_name(data+398,"GetCommandLineW");
-    import_name(data+420,"CreateFileW"); import_name(data+436,"SetStdHandle");
-    import_name(data+454,"CommandLineToArgvW"); pad(data+512);
+    pad(512); body(); pad(data); out(imports+64,4); out(0,8); out(imports+352,4); out(imports+208,4);
+    out(imports+176,4); out(0,8); out(imports+368,4); out(imports+320,4);
+    pad(data+64); thunks(imports); pad(data+176); out(imports+588,8); out(0,8);
+    pad(data+208); thunks(imports); pad(data+320); out(imports+588,8); out(0,8);
+    pad(data+352); ascii("KERNEL32.dll"); out(0,1); pad(data+368); ascii("SHELL32.dll"); out(0,1);
+    import_name(data+384,"GetStdHandle"); import_name(data+400,"ReadFile");
+    import_name(data+412,"WriteFile"); import_name(data+424,"ExitProcess");
+    import_name(data+440,"GetLastError"); import_name(data+456,"GetCommandLineW");
+    import_name(data+476,"CreateFileW"); import_name(data+492,"SetStdHandle");
+    import_name(data+508,"QueryPerformanceCounter"); import_name(data+536,"QueryPerformanceFrequency");
+    import_name(data+564,"Sleep"); import_name(data+572,"VirtualAlloc");
+    import_name(data+588,"CommandLineToArgvW"); pad(data+1024);
 }
 fn load_inputs(count: i64, named: bool) {
     if count > 128 { message("blyxc: at most 128 input files"); boot_err(10); boot_exit(2); }
@@ -1262,6 +1970,7 @@ fn main() {
     functions(false);
     if boot_get(12)<0 { reject("missing fn main()"); }
     if boot_get(13)!=0 { capture_args(); }
+    if boot_get(33)!=0 { boot_set(34,branch("e8")); }
     call_fixup(boot_get(12)); if boot_get(13)!=0 { boot_set(30,branch("e8")); } literal(0); exit_code();
     runtime(); functions(true);
     let mut i=0;

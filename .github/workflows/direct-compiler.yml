@@ -15,6 +15,7 @@ on:
       - 'tools/test-direct-match.py'
       - 'tools/test-direct-ranges.py'
       - 'tools/test-direct-codegen.py'
+      - 'tools/test-direct-full.py'
       - 'website/public/articles/direct-compiler-02/**'
       - '.github/workflows/direct-compiler.yml'
   push:
@@ -65,6 +66,7 @@ jobs:
           python tools/test-direct-match.py "target/direct-package/blyxc$suffix"
           python tools/test-direct-ranges.py "target/direct-package/blyxc$suffix"
           python tools/test-direct-codegen.py "target/direct-seed/blyxc$suffix" "target/direct-package/blyxc$suffix"
+          python tools/test-direct-full.py "target/direct-package/blyxc$suffix"
           article=website/public/articles/direct-compiler-02
           "target/direct-package/blyxc$suffix" build "$article/report.blyx" "$article/results.blyx" -o "target/report$suffix"
           "target/report$suffix" > target/body.html
