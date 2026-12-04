@@ -116,6 +116,8 @@ fn advance() {
                     if c == 92 { i = string_escape(i, false); } else { i += 1; }
                 }
                 i = i + 1;
+            } else if c == 46 && source(i) == 46 {
+                i += 1; if source(i) == 61 { i += 1; }
             } else { if is_pair(c, source(i)) { i = i + 1; } }
         }
     }
@@ -190,6 +192,12 @@ fn literal(n: i64) {
 fn frame_offset(short_form: i64, displacement: i64) {
     if displacement >= -128 && displacement <= 127 { emit(short_form); emit(low(displacement)); }
     else { emit(short_form+64); little(displacement,4); }
+}
+// The frame covers the largest set of simultaneously live slots in this function.
+fn frame_slot() -> i64 {
+    let live = boot_get(8)+1; boot_set(8,live);
+    if live > boot_get(27) { boot_set(27,live); }
+    return -8*live;
 }
 fn typename() -> i64 {
     if take("i64") { return 1; } if take("bool") { return 2; }
@@ -574,8 +582,8 @@ fn match_value() -> i64 {
     if subject != 1 && subject != 2 && subject != 3 { reject_at("unsupported match subject",begin); }
     expect("{");
     // A frame slot survives calls and early exits without leaving a temporary on the operand stack.
-    let slot = boot_get(8)+1; boot_set(8,slot);
-    let displacement = -8*slot; hex("4889"); frame_offset(69,displacement);
+    let live = boot_get(8); let displacement = frame_slot();
+    hex("4889"); frame_offset(69,displacement);
     let mut result = 4; let mut pending = -1; let mut complete = false; let mut seen = 0;
     while !token("}") {
         if token("") { reject("unclosed match"); }
@@ -612,16 +620,16 @@ fn match_value() -> i64 {
         if !take(",") && !token("}") { reject("expected comma between match arms"); }
     }
     if !complete { reject("non-exhaustive match: add a final _ arm"); }
-    advance(); resolve_jumps(pending); return result;
+    advance(); resolve_jumps(pending); boot_set(8,live); return result;
 }
 fn block() -> i64 {
-    expect("{"); let mark = boot_get(6); let mut ty = 0; let mut falls = true;
+    expect("{"); let mark = boot_get(6); let live = boot_get(8); let mut ty = 0; let mut falls = true;
     while !take("}") {
         if token("") { reject("unclosed block"); }
         ty = statement();
         if ty == 4 { falls = false; }
     }
-    restore_bindings(mark);
+    restore_bindings(mark); boot_set(8,live);
     if !falls { return 4; } return ty;
 }
 fn statement() -> i64 {
@@ -629,12 +637,18 @@ fn statement() -> i64 {
         let mutable = if take("mut") { 1 } else { 0 }; let name = ident();
         let mut annotation = -1; if take(":") { annotation = typename(); }
         expect("="); let t = expr(1); if annotation >= 0 { require_type(t,annotation); }
-        expect(";"); let slot = boot_get(8)+1; boot_set(8,slot);
-        local(name,-slot*8,t,mutable); hex("4889"); frame_offset(69,-slot*8); return 0;
+        expect(";"); let displacement = frame_slot();
+        local(name,displacement,t,mutable); hex("4889"); frame_offset(69,displacement); return 0;
     }
     if take("return") {
         let mut t = 0; if !token(";") { t = expr(1); } require_type(t,boot_get(9));
         expect(";"); hex("c9c3"); return 4;
+    }
+    if token("for") {
+        // Keep calls or assignments to a pre-existing name `for` usable.
+        let start = boot_get(2); let end = boot_get(1); advance();
+        if letter(source(boot_get(2))) { range_loop(); take(";"); return 0; }
+        boot_set(2,start); boot_set(1,end);
     }
     if token("loop") || token("while") { let t=compile_loop(); if take(";") { return 0; } return t; }
     if take("break") {
@@ -673,16 +687,48 @@ fn statement() -> i64 {
 }
 fn compile_loop() -> i64 {
     let forever=token("loop"); advance();
-    let saved_stack=boot_get(22); let slot=boot_get(8)+1; boot_set(8,slot);
-    let displacement=-slot*8; hex("4889"); frame_offset(101,displacement);
+    let live=boot_get(8); let displacement=frame_slot(); hex("4889"); frame_offset(101,displacement);
     let start=pos(); let mut done=-1;
     if !forever { require_type(expr(1),2); hex("4885c0"); done=branch("0f84"); }
+    let ty=loop_body(start,displacement,if forever {-1} else {0});
+    if done>=0 { resolve(done,pos()); } boot_set(8,live); return ty;
+}
+fn loop_body(start:i64, displacement:i64, break_type:i64) -> i64 {
     let outer=boot_get(10); let saved=boot_get(11); let saved_type=boot_get(21);
-    boot_set(10,start); boot_set(11,-1); boot_set(21,if forever {-1} else {0}); boot_set(22,displacement);
-    block(); resolve(branch("e9"),start); if done>=0 { resolve(done,pos()); }
+    let saved_stack=boot_get(22);
+    boot_set(10,start); boot_set(11,-1); boot_set(21,break_type); boot_set(22,displacement);
+    block(); resolve(branch("e9"),start);
     resolve_jumps(boot_get(11));
     let ty=boot_get(21); boot_set(10,outer); boot_set(11,saved); boot_set(21,saved_type); boot_set(22,saved_stack);
     if ty<0 { return 4; } return ty;
+}
+fn range_loop() {
+    let name=ident(); expect("in");
+    let mark=boot_get(6); let live=boot_get(8);
+    let cursor=frame_slot(); let last=frame_slot(); let stack=frame_slot();
+    hex("4889"); frame_offset(101,stack);
+    let lower=boot_get(2);
+    let lower_type=expr(1);
+    if lower_type!=1 && lower_type!=4 { reject_at("range start must be an integer",lower); }
+    hex("4889"); frame_offset(69,cursor);
+    let inclusive=take("..="); if !inclusive { expect(".."); }
+    let upper=boot_get(2);
+    let upper_type=expr(1);
+    if upper_type!=1 && upper_type!=4 { reject_at("range end must be an integer",upper); }
+    // Compute the final included value only after excluding empty ranges.
+    // At a half-open upper bound of i64::MIN the decrement is never executed.
+    hex("483b"); frame_offset(69,cursor);
+    let empty=if inclusive { branch("0f8c") } else { branch("0f8e") };
+    if !inclusive { hex("48ffc8"); }
+    hex("4889"); frame_offset(69,last);
+    let first=branch("e9"); let step=pos();
+    hex("488b"); frame_offset(69,cursor); hex("483b"); frame_offset(69,last);
+    let finished=branch("0f84");
+    hex("48ff"); frame_offset(69,cursor);
+    resolve(first,pos()); local(name,cursor,1,0);
+    loop_body(step,stack,0);
+    resolve(empty,pos()); resolve(finished,pos());
+    restore_bindings(mark); boot_set(8,live);
 }
 fn unit_functions(bind: bool, first: i64) -> i64 {
     boot_set(26,0);
@@ -701,12 +747,12 @@ fn unit_functions(bind: bool, first: i64) -> i64 {
             boot_set(record(i),name); boot_set(4,i+1);
             if main_fn { boot_set(12,i); }
         }
-        boot_set(6,0); boot_set(8,0); typed_params(i,bind);
+        boot_set(6,0); boot_set(8,0); boot_set(27,0); typed_params(i,bind);
         if main_fn && (boot_get(record(i)+3) != 0 || boot_get(record(i)+2) != 0) { reject("expected fn main()"); }
         if bind {
             boot_set(record(i)+1,pos()); boot_set(9,boot_get(record(i)+2)); boot_set(10,-1);
             hex("55 4889e5 4881ec"); let frame = pos(); little(0,4);
-            let result = block(); require_type(result,boot_get(9)); hex("c9c3"); patch(frame,boot_get(8)*8);
+            let result = block(); require_type(result,boot_get(9)); hex("c9c3"); patch(frame,boot_get(27)*8);
         } else { skip_body(); }
         i = i+1;
     }
@@ -968,7 +1014,7 @@ fn load_inputs(count: i64, named: bool) {
 }
 fn main() {
     let args = boot_argc();
-    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.4.0"); return; }
+    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.5.0"); return; }
     if args == 1 && boot_flag(0,"--help") {
         println!("blyxc check [INPUT.blyx ...]");
         println!("blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");

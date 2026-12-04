@@ -1,8 +1,8 @@
 {
   "name": "blyx-language",
   "displayName": "Blyx Language",
-  "description": "Run Blyx with the bundled interpreter, see syntax diagnostics and build native executables with Blyx Direct.",
-  "version": "1.5.0",
+  "description": "Run single-file Blyx programs, execute project imports with the CLI and build executables with Blyx Direct.",
+  "version": "1.6.0",
   "publisher": "RahulChaube",
   "license": "MIT",
   "icon": "blyx.png",
@@ -75,6 +75,10 @@
         "icon": "$(play)"
       },
       {
+        "command": "blyx.runInInterpreter",
+        "title": "Blyx: Run in Bundled Interpreter"
+      },
+      {
         "command": "blyx.checkNative",
         "title": "Blyx: Check with Native Compiler",
         "enablement": "isWorkspaceTrusted && resourceLangId == blyx && resourceScheme == file"
@@ -95,6 +99,10 @@
       ],
       "commandPalette": [
         {
+          "command": "blyx.runInInterpreter",
+          "when": "resourceLangId == blyx"
+        },
+        {
           "command": "blyx.checkNative",
           "when": "resourceLangId == blyx"
         },
@@ -111,7 +119,7 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "Absolute path to the general Blyx CLI for installed framework examples. Defaults to blyxc on the extension host's PATH."
+          "description": "Absolute path to the general Blyx CLI for project imports and installed framework examples. Defaults to blyxc on the extension host’s PATH."
         },
         "blyx.directCompilerPath": {
           "type": "string",

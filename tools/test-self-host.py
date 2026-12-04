@@ -79,7 +79,7 @@ def main():
         assert second == third, "self-compilation did not reach a fixed point"
         check_source_text(two, exe, env)
         version = subprocess.run([two, "--version"], capture_output=True, env=env, check=True)
-        assert version.stdout.splitlines() == [b"blyxc direct 0.4.0"]
+        assert version.stdout.splitlines() == [b"blyxc direct 0.5.0"]
         project = SOURCE.parents[3] / "examples/direct/reading-labels"
         sources = [project / "main.blyx", project / "labels.blyx"]
         project_exe = root / ("project" + suffix)

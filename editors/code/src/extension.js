@@ -2,6 +2,7 @@ const vscode = require("vscode");
 const path = require("node:path");
 const { buildNative, checkNative } = require("./direct");
 const { registerFrameworkCommand } = require("./frameworks");
+const { usesModules, runProjectDocument } = require("./project");
 const { Worker } = require("node:worker_threads");
 
 function activate(context) {
@@ -107,8 +108,13 @@ function activate(context) {
     vscode.workspace.onDidCloseTextDocument(doc => { cancel(doc.uri.toString()); diagnostics.delete(doc.uri); }),
     vscode.commands.registerCommand("blyx.run", () => {
       const doc = vscode.window.activeTextEditor?.document;
+      if (doc?.languageId !== "blyx") return vscode.window.showInformationMessage("Open a Blyx program to run it.");
+      if (usesModules(doc.getText())) return runProjectDocument(vscode, output, doc);
+      schedule(doc, true);
+    }),
+    vscode.commands.registerCommand("blyx.runInInterpreter", () => {
+      const doc = vscode.window.activeTextEditor?.document;
       if (doc?.languageId === "blyx") schedule(doc, true);
-      else vscode.window.showInformationMessage("Open a Blyx program to run it.");
     }),
     vscode.commands.registerCommand("blyx.checkNative", () => nativeCommand(false)),
     vscode.commands.registerCommand("blyx.buildNative", () => nativeCommand(true)),

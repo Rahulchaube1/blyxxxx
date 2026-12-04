@@ -1,0 +1,28 @@
+fn bound(label: str, value: i64) -> i64 { println!(label); return value; }
+fn pair(left: i64, right: i64) -> i64 { return left + right; }
+fn for(value: i64) -> i64 { return value + 1; }
+
+fn main() {
+    let start = -2;
+    let mut end = 3;
+    let mut total = 0;
+    for start in bound("lower", start)..bound("upper", end) {
+        end = 100;
+        if start == -1 { continue; }
+        for inner in 1..=2 {
+            if inner == 2 { break; }
+            total += start;
+        }
+    }
+    println!(total);
+    println!(start);
+    let mut count = 0;
+    for n in 0..5 {
+        count += pair(10, if n == 1 { continue; } else if n == 4 { break; } else { n });
+    }
+    println!(count);
+    let mut for = 4;
+    for += 1;
+    println!(for);
+    println!(for(9));
+}

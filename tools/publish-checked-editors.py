@@ -124,6 +124,22 @@ def release_files(tag):
     return base,files
 
 
+def previous_is_public(item, target, files):
+    suffix = ("-" + target if target != "universal" else "") + ".vsix"
+    filename = re.compile(re.escape(item) + r"-(\d+\.\d+\.\d+)" + re.escape(suffix))
+    versions = [(match.group(1), checksum) for name, checksum in files.items()
+                if (match := filename.fullmatch(name))]
+    if len(versions) != 1:
+        raise ValueError(f"Expected one previous release for {item} on {target}")
+    version, checksum = versions[0]
+    _, url = registry_state("marketplace", item, version, target)
+    if not url:
+        return False
+    if digest(read(url)) != checksum:
+        raise ValueError(f"Microsoft's previous package differs for {item} {version} on {target}")
+    return True
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tag",choices=sorted(json.loads(LOCK.read_bytes())))
@@ -135,6 +151,8 @@ def main():
     if not args.dry_run and not os.environ.get(secret):
         raise SystemExit(secret+" is unavailable to the publishing job; configure this repository Actions secret and retry.")
     base,files=release_files(args.tag)
+    previous_tag = json.loads(LOCK.read_bytes())[args.tag].get("previousRelease")
+    previous = release_files(previous_tag)[1] if args.registry == "marketplace" and previous_tag else None
     remaining=max(0,6-recent_creations()) if args.registry=="marketplace" else len(files)
     existing=[]
     new=[]
@@ -152,6 +170,9 @@ def main():
                 if digest(read(public))!=value:
                     raise ValueError("Registry returned different bytes for "+name)
                 print("Verified current:",name,flush=True)
+                continue
+            if previous is not None and not previous_is_public(item, target, previous):
+                print(f"Deferred {name} until its previous release is public on Microsoft.", flush=True)
                 continue
             local=Path(tmp)/name
             local.write_bytes(contents)

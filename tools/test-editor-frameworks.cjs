@@ -38,6 +38,13 @@ async function test() {
     const command = operations.get("blyx.runFrameworkExample");
     await command();
     assert.match(log.join("\n"), /13\s+Output matches/);
+    assert.equal((await installedFramework(ext)).window, false);
+    ext.packageJSON.blyxFramework.examples.push("window");
+    await fs.writeFile(path.join(vendor, "window_example.blyx"), "fn main(){println!(21);}");
+    await fs.writeFile(path.join(vendor, "window_example.expected.txt"), "21\n");
+    choice = "window";
+    await command();
+    assert.match(log.join("\n"), /21\s+Output matches/);
     choice = "starter";
     await command("RahulChaube.blyx-count-demo");
     assert.match(log.join("\n"), /8\s+Output matches/);
@@ -58,6 +65,9 @@ async function test() {
     await fs.writeFile(path.join(tmp, "checks", "package.json"), JSON.stringify({ version:"0.2.0", slug:"count_demo" }));
     const previous = await installedFramework(ext);
     assert.equal(previous.batch,false);
+    assert.equal(previous.window,false);
+    assert.equal((await runExample(previous, "starter", compiler)).stdout.trim(), "8");
+    await assert.rejects(runExample(previous, "window", compiler), /unavailable/);
     const abort = new AbortController();
     abort.abort();
     await assert.rejects(runExample(previous, "starter", compiler, abort.signal), { name: "AbortError" });

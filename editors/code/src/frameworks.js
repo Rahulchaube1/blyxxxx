@@ -26,7 +26,8 @@ async function installedFramework(extension) {
   const name = slug === "blyxtorch" ? slug : "blyx-" + slug.replace(/_/g, "-");
   if (manifest.name !== name || !Array.isArray(examples) || !examples.includes("starter")) return;
   return { id: "RahulChaube." + name, label: manifest.displayName || name, description: manifest.version,
-    root: path.join(extension.extensionPath, "starter"), slug, batch: examples.includes("batch") };
+    root: path.join(extension.extensionPath, "starter"), slug, batch: examples.includes("batch"),
+    window: examples.includes("window") };
 }
 
 async function findCompiler(configured) {
@@ -65,23 +66,28 @@ function firstDifference(expected, actual) {
   }
 }
 
-async function runExample(framework, kind, compiler, signal) {
+async function runProject(compiler, cwd, source, signal) {
   const options = { shell: false, windowsHide: true, encoding: "utf8", maxBuffer: 4 * 1024 * 1024, signal };
-  const version = await execute(compiler, ["--version"], { ...options, timeout: 10000 });
+  const version = await execute(compiler, ["--version"], { ...options, cwd, timeout: 10000 });
   if (!/^blyxc \d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version.stdout.trim())) {
-    throw new Error("Framework projects require the general blyxc CLI with native-run. Select it in Blyx › General CLI Path.");
+    throw new Error("Project imports require the general blyxc CLI with native-run. Select it in Blyx › General CLI Path.");
   }
-  const batch = kind === "batch";
-  if ((batch && !framework.batch) || (!batch && kind !== "starter")) throw new Error("This example is unavailable.");
-  const prefix = batch ? path.join("vendor", framework.slug) : "";
-  const source = path.join(prefix, batch ? "batch_example.blyx" : "main.blyx");
-  const expectedFile = path.join(prefix, batch ? "batch_example.expected.txt" : "expected.txt");
+  return execute(compiler, ["native-run", source], { ...options, cwd, timeout: 120000 });
+}
+
+async function runExample(framework, kind, compiler, signal) {
+  if (kind !== "starter" && !(kind === "batch" && framework.batch) && !(kind === "window" && framework.window)) {
+    throw new Error("This example is unavailable.");
+  }
+  const prefix = kind === "starter" ? "" : path.join("vendor", framework.slug);
+  const source = path.join(prefix, kind === "starter" ? "main.blyx" : kind + "_example.blyx");
+  const expectedFile = path.join(prefix, kind === "starter" ? "expected.txt" : kind + "_example.expected.txt");
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), "Blyx framework "));
   try {
     const project = path.join(temp, "project");
     await fs.cp(framework.root, project, { recursive: true });
     const expected = await fs.readFile(path.join(project, expectedFile), "utf8");
-    const { stdout, stderr } = await execute(compiler, ["native-run", source], { ...options, cwd: project, timeout: 120000 });
+    const { stdout, stderr } = await runProject(compiler, project, source, signal);
     return { stdout, stderr, difference: firstDifference(expected, stdout) };
   } finally {
     await fs.rm(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 250 });
@@ -104,6 +110,7 @@ function registerFrameworkCommand(vscode, context, output) {
       }
       const examples = [{ label: "Starter example", id: "starter" }];
       if (framework.batch) examples.push({ label: "Batch example", id: "batch" });
+      if (framework.window) examples.push({ label: "Window example", id: "window" });
       const selected = examples.length === 1 ? examples[0] : await vscode.window.showQuickPick(examples, { title: framework.label });
       if (!selected) return;
       const configured = vscode.workspace.getConfiguration("blyx").inspect("generalCliPath")?.globalValue;
@@ -136,4 +143,4 @@ function registerFrameworkCommand(vscode, context, output) {
   }));
 }
 
-module.exports = { installedFramework, findCompiler, firstDifference, runExample, registerFrameworkCommand };
+module.exports = { installedFramework, findCompiler, firstDifference, runProject, runExample, registerFrameworkCommand };

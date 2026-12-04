@@ -36,6 +36,12 @@ jobs:
       - name: Test workspace
         run: cargo test --workspace
 
+      - name: Run editor projects and installed framework examples with the general CLI
+        run: |
+          node editors/code/scripts/prepare.cjs
+          node tools/test-editor-project.cjs target/debug/blyxc
+          node tools/test-editor-frameworks.cjs target/debug/blyxc
+
   cross-platform:
     name: Cross-platform build and interpreter tests
     strategy:

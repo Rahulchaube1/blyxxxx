@@ -16,3 +16,5 @@ fn main() {
 **Blyx Direct: Check bundled packed-reading example** checks the sensor decoder. **Blyx Direct: Check bundled status policy** checks a typed `match` that chooses how to handle a status code. Copy the extension’s `starter` directory to a writable location and open either example to build and run it.
 
 If the folder already has a task configuration, merge the task entries and the input from the extension's `tasks.json` into the corresponding arrays. The full-file snippet replaces the content of the current editor.
+
+To try range loops, choose **Blyx Direct: Check bundled range windows**. Build `range-windows.blyx` from the writable starter to see half-open window offsets and the inclusive maximum signed integer.

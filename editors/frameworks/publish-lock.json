@@ -7,9 +7,19 @@
     "sha256sums": "26969329c90e1b9ce5a3cec3325fa1c03a9d4949046ebb2dd36895859654299e",
     "packages": 2
   },
+  "direct-v0.5.0": {
+    "sha256sums": "863245ff72eb0ba02e47748a4deb36a0ed6f01543e2d2465dd14165278e32f72",
+    "packages": 2,
+    "previousRelease": "direct-v0.4.0"
+  },
   "editor-v1.5.0": {
     "sha256sums": "426c4e51af64448d91bfd4c51b5f95070eaf193ec1ad3a76c3c423a014279736",
     "packages": 1
+  },
+  "editor-v1.6.0": {
+    "sha256sums": "d94f0256d9d4a9698bc25da2e7514d5b1e804ab90c7ea12116ce7b11971de686",
+    "packages": 1,
+    "previousRelease": "editor-v1.5.0"
   },
   "framework-editors-2026.12": {
     "sha256sums": "cc3b034a920fe801142b45c98776cf577bf53606f223a94979a216b46ed624e5",
@@ -18,5 +28,10 @@
   "framework-editors-2026.12.03": {
     "sha256sums": "3e04143d2bb605e9859da9a9a29559b2cbc62830d816c420b7269fec40319ea7",
     "packages": 217
+  },
+  "framework-editors-2026.12.04": {
+    "sha256sums": "6b056523c7ed6e5351420709b98a5e2bb792f1f4bc080f43a913a4db74b09f37",
+    "packages": 217,
+    "previousRelease": "framework-editors-2026.12.03"
   }
 }

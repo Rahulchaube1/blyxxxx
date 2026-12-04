@@ -2,6 +2,11 @@
 
 All notable changes to the **Blyx Language** extension are documented here.
 
+## 1.6.0
+
+- The editor's play button resolves imports from a saved local project in a trusted workspace using the general Blyx CLI. Choose **Blyx: Run in Bundled Interpreter** to run the active buffer with WebAssembly.
+- Open an installed framework's window example and compare the output to its packaged reference. Older framework editions keep their starter and batch options.
+
 ## 1.5.0
 
 - Run an installed framework’s starter or batch example from the command palette in a trusted workspace. The general Blyx CLI builds a temporary copy, and the output channel identifies the first difference from the package’s expected output.

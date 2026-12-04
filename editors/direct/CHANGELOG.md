@@ -1,5 +1,9 @@
 # Blyx Direct editor releases
 
+## 0.5.0
+
+Use the bundled compiler to build integer range loops. The new window-offset starter covers a half-open range and an inclusive range ending at the largest signed 64-bit integer. The range-check task uses the same source shipped in the native compiler archive.
+
 ## 0.4.0
 
 The native compiler supports typed `match` expressions. Choose **Blyx Direct: Check bundled status policy** to check a complete program that selects an action from a status code and a retry allowance. The starter includes the same program for building and running locally.

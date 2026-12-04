@@ -52,7 +52,11 @@ jobs:
             $policy = Join-Path $env:RUNNER_TEMP 'Blyx Direct policy.exe'
             & $compiler build $policySource -o $policy
             if ((@(& $policy) -join ',') -ne 'accept,retry,investigate,retry budget exhausted') { throw 'Unexpected status policy output' }
-            Write-Host "$version compiled the sensor decoder and status policy."
+            $ranges = (Resolve-Path 'examples/direct/range-windows.blyx').Path
+            $offsets = Join-Path $env:RUNNER_TEMP 'Blyx Direct offsets.exe'
+            & $compiler build $ranges -o $offsets
+            if ((@(& $offsets) -join ',') -ne '0,4,8,12,9223372036854775807') { throw 'Unexpected range output' }
+            Write-Host "$version compiled the sensor decoder, status policy and range windows."
           } finally {
             $env:PATH = $originalPath
           }
