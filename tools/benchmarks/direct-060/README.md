@@ -12,4 +12,6 @@ python3 tools/test-direct-codegen.py path/to/0.5.0/blyxc path/to/0.6.0/blyxc
 python tools/test-direct-codegen.py path/to/0.5.0/blyxc.exe path/to/0.6.0/blyxc.exe
 ```
 
+Run [measure-example-code.py](measure-example-code.py) with the same two compiler paths to reproduce the branch-count example's code size. The script subtracts the native executable code for an empty `main` built by each compiler. The example added 393 bytes in 0.5.0 and 317 bytes in 0.6.0 on both platforms. The whole executable also contains OS headers and the runtime. [Windows measurements](windows-code-size.json) · [Linux measurements](linux-code-size.json)
+
 On Linux x86-64, run the two downloaded release archives through [the offline verifier](../../verify-direct-empty-root.py). It creates an empty filesystem and a fresh network namespace, then drops privileges before running the seed, the three compiler generations and their executables. The [offline record](empty-root.json) contains all sixteen commands and the file inventories. The branch-count example produced 3, 3 and 2.
