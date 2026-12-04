@@ -96,14 +96,14 @@
         "build",
         "/scratch/packed-reading.blyx",
         "-o",
-        "/scratch/packed-reading"
+        "/scratch/packed"
       ],
       "exit": 0,
       "stdout": ""
     },
     {
       "argv": [
-        "/scratch/packed-reading"
+        "/scratch/packed"
       ],
       "exit": 0,
       "stdout": "ready: true\nchannel: 10\nreading: 300\nready after toggle: false\n"
@@ -114,14 +114,14 @@
         "build",
         "/scratch/status-policy.blyx",
         "-o",
-        "/scratch/status-policy"
+        "/scratch/policy"
       ],
       "exit": 0,
       "stdout": ""
     },
     {
       "argv": [
-        "/scratch/status-policy"
+        "/scratch/policy"
       ],
       "exit": 0,
       "stdout": "accept\nretry\ninvestigate\nretry budget exhausted\n"
@@ -200,13 +200,17 @@
       "bytes": 163,
       "sha256": "36b9e2ec5c5c93cdb45f0035da291dca5a9c6d5126a9bb115c93383bce6faa0d"
     },
-    "/scratch/packed-reading": {
+    "/scratch/packed": {
       "bytes": 5575,
       "sha256": "75cbac3def59f2a6180e53e537af3b356eaf10aa1878cc8e435a8b5ea0378b6a"
     },
     "/scratch/packed-reading.blyx": {
       "bytes": 564,
       "sha256": "0c1c3a1d2a3ec99363985b1e7629bc0a48f5e8e8ce9d1c35268b1e5fac208aba"
+    },
+    "/scratch/policy": {
+      "bytes": 5474,
+      "sha256": "4967846da08e8d1568f3caf6ed98aee6be891cf40bb3cb9a1f801b6a581651f4"
     },
     "/scratch/range-windows": {
       "bytes": 5495,
@@ -231,10 +235,6 @@
     "/scratch/stage3": {
       "bytes": 58529,
       "sha256": "88a7cea7b95f34c8070ff7b8cdc5e3a3faa80c47cff3463aea9334cb5fbf56c3"
-    },
-    "/scratch/status-policy": {
-      "bytes": 5474,
-      "sha256": "4967846da08e8d1568f3caf6ed98aee6be891cf40bb3cb9a1f801b6a581651f4"
     },
     "/scratch/status-policy.blyx": {
       "bytes": 393,

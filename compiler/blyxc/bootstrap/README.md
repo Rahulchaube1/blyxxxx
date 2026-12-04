@@ -102,7 +102,7 @@ fn main() {
 
 `start..end` excludes the end. `start..=end` includes it. Both evaluate the start and then the end once, before introducing the read-only loop variable. A reversed interval is empty. An inclusive interval ending at the largest signed integer terminates after printing that value. Use `break` to leave the nearest loop and `continue` to advance it.
 
-The range-windows example finds the starting offsets of four complete windows in a 16-byte input. Compile it with `blyxc build examples/range-windows.blyx -o windows` (use `windows.exe` on Windows). It prints 0, 4, 8 and 12, followed by the largest representable signed endpoint.
+The range-windows example finds the starting rows of complete four-row windows in a 16-row dataset with a stride of four. Run `./blyxc build examples/range-windows.blyx -o windows` and then `./windows` on Linux. On Windows, run `.\blyxc.exe build examples/range-windows.blyx -o windows.exe` and then `.\windows.exe`. It prints 0, 4, 8 and 12, followed by the largest signed endpoint.
 
 This release also reuses space in a function's stack frame as each block goes out of scope. Temporary values from two sequential blocks can occupy the same slot. Nested blocks keep their simultaneously live values in separate slots.
 
