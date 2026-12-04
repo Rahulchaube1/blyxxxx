@@ -63,6 +63,7 @@ def prepare(stage, archive, executable, version):
     files = read_members(archive, [
         executable, "compiler.blyx", "LICENSE-MIT", "LICENSE-APACHE",
         "examples/annotated_readings.blyx", "examples/packed-reading.blyx", "examples/status-policy.blyx",
+        "examples/range-windows.blyx",
     ])
     version_string = f"blyxc direct {version}".encode()
     if version_string + b'"' not in files["compiler.blyx"] or version_string not in files[executable]:
@@ -78,6 +79,7 @@ def prepare(stage, archive, executable, version):
     write_file(stage, "starter/reading.blyx", files["examples/annotated_readings.blyx"])
     write_file(stage, "starter/packed-reading.blyx", files["examples/packed-reading.blyx"])
     write_file(stage, "starter/status-policy.blyx", files["examples/status-policy.blyx"])
+    write_file(stage, "starter/range-windows.blyx", files["examples/range-windows.blyx"])
     tasks = (stage / "tasks.json").read_text(encoding="utf-8")
     write_file(stage, "starter/.vscode/tasks.json", tasks.encode())
     snippet = {

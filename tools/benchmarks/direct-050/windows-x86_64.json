@@ -1,0 +1,96 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "compilers": [
+    {
+      "version": "blyxc direct 0.4.0",
+      "sha256": "fbfeff32b80887cf020fcc3b61c5076b4e47567b9770df607eb20c417dbb514e"
+    },
+    {
+      "version": "blyxc direct 0.5.0",
+      "sha256": "95729936dc8d673b5d30acf86555084709d04b7c545867c2d7b694df3647b63b"
+    }
+  ],
+  "scopes": [
+    {
+      "compiler": "blyxc direct 0.4.0",
+      "sequential_blocks": 1,
+      "stack_frame_bytes": 16,
+      "executable_bytes": 2560
+    },
+    {
+      "compiler": "blyxc direct 0.4.0",
+      "sequential_blocks": 32,
+      "stack_frame_bytes": 264,
+      "executable_bytes": 3584
+    },
+    {
+      "compiler": "blyxc direct 0.4.0",
+      "sequential_blocks": 512,
+      "stack_frame_bytes": 4104,
+      "executable_bytes": 22528
+    },
+    {
+      "compiler": "blyxc direct 0.5.0",
+      "sequential_blocks": 1,
+      "stack_frame_bytes": 16,
+      "executable_bytes": 2560
+    },
+    {
+      "compiler": "blyxc direct 0.5.0",
+      "sequential_blocks": 32,
+      "stack_frame_bytes": 16,
+      "executable_bytes": 3584
+    },
+    {
+      "compiler": "blyxc direct 0.5.0",
+      "sequential_blocks": 512,
+      "stack_frame_bytes": 16,
+      "executable_bytes": 19456
+    }
+  ],
+  "loops": {
+    "previous_while": {
+      "samples_ms": [
+        127.3354,
+        127.8792,
+        120.9456,
+        122.1391,
+        118.2483,
+        118.1217,
+        135.0019,
+        136.6724,
+        127.6663
+      ],
+      "median_ms": 127.3354
+    },
+    "current_while": {
+      "samples_ms": [
+        126.9032,
+        124.6842,
+        115.2076,
+        124.6873,
+        118.5366,
+        125.8563,
+        120.7278,
+        126.8792,
+        137.7075
+      ],
+      "median_ms": 124.6873
+    },
+    "current_for": {
+      "samples_ms": [
+        122.2771,
+        124.3717,
+        124.8286,
+        123.0607,
+        120.5633,
+        123.2312,
+        121.8949,
+        145.5096,
+        122.9446
+      ],
+      "median_ms": 123.0607
+    }
+  }
+}
