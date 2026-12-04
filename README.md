@@ -1,13 +1,13 @@
 # Blyx repository traffic
 
-GitHub traffic for 10 public Blyx repositories. Last collection **2026-12-04 08:15:45 UTC**.
+GitHub traffic for 5 public Blyx repositories. Last collection **2026-12-04 16:38:39 UTC**.
 
 | Metric | Total | Coverage |
 | --- | ---: | --- |
-| Page views over 14 days | 76 | 10 updated, 0 cached, 0 unavailable |
-| Clones over 14 days | 4,641 | 10 updated, 0 cached, 0 unavailable |
-| Stars | 3 | 10 repositories |
-| Forks | 3 | 10 repositories |
+| Page views over 14 days | 64 | 5 updated, 0 cached, 0 unavailable |
+| Clones over 14 days | 4,217 | 5 updated, 0 cached, 0 unavailable |
+| Stars | 3 | 5 repositories |
+| Forks | 3 | 5 repositories |
 
 GitHub updates visitor and full-clone statistics hourly across a rolling 14-day window. Each repository’s unique visitors and unique cloners come from GitHub’s full-window totals. The same person can visit or clone several repositories, so ecosystem totals cover page views and clones. Automated builds can also clone repositories. [How GitHub measures traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository) · [REST API reference](https://docs.github.com/en/rest/metrics/traffic)
 
@@ -15,13 +15,8 @@ Times below are UTC and indicate when GitHub last returned each metric. A cached
 
 | Repository | Views | Unique visitors | Clones | Unique cloners | Stars | Forks | Views observed (UTC) | Clones observed (UTC) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| <a name="blyx-direct"></a>[blyx-direct](https://github.com/Rahulchaube1/blyx-direct) | 1 | 1 | 37 | 22 | 0 | 0 | 2026-12-04 08:15:31 | 2026-12-04 08:15:32 |
-| <a name="blyx-flightdeck"></a>[blyx-flightdeck](https://github.com/Rahulchaube1/blyx-flightdeck) | 0 | 0 | 109 | 55 | 0 | 0 | 2026-12-04 08:15:32 | 2026-12-04 08:15:33 |
-| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 3 | 2 | 276 | 117 | 0 | 0 | 2026-12-04 08:15:34 | 2026-12-04 08:15:35 |
-| <a name="blyx-nest-js"></a>[blyx-nest-js](https://github.com/Rahulchaube1/blyx-nest-js) | 0 | 0 | 39 | 27 | 0 | 0 | 2026-12-04 08:15:35 | 2026-12-04 08:15:36 |
-| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 5 | 1 | 91 | 50 | 0 | 0 | 2026-12-04 08:15:37 | 2026-12-04 08:15:38 |
-| <a name="blyx-workbench"></a>[blyx-workbench](https://github.com/Rahulchaube1/blyx-workbench) | 0 | 0 | 75 | 44 | 0 | 0 | 2026-12-04 08:15:38 | 2026-12-04 08:15:39 |
-| <a name="blyxtorch"></a>[blyxtorch](https://github.com/Rahulchaube1/blyxtorch) | 11 | 3 | 251 | 80 | 0 | 0 | 2026-12-04 08:15:40 | 2026-12-04 08:15:40 |
-| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 51 | 33 | 3,297 | 1,034 | 3 | 3 | 2026-12-04 08:15:41 | 2026-12-04 08:15:42 |
-| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 2 | 2 | 260 | 140 | 0 | 0 | 2026-12-04 08:15:42 | 2026-12-04 08:15:43 |
-| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 3 | 2 | 206 | 100 | 0 | 0 | 2026-12-04 08:15:44 | 2026-12-04 08:15:45 |
+| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 3 | 2 | 299 | 128 | 0 | 0 | 2026-12-04 16:38:32 | 2026-12-04 16:38:33 |
+| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 5 | 1 | 104 | 55 | 0 | 0 | 2026-12-04 16:38:34 | 2026-12-04 16:38:35 |
+| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 51 | 33 | 3,297 | 1,034 | 3 | 3 | 2026-12-04 16:38:35 | 2026-12-04 16:38:36 |
+| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 2 | 2 | 260 | 140 | 0 | 0 | 2026-12-04 16:38:37 | 2026-12-04 16:38:38 |
+| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 3 | 2 | 257 | 121 | 0 | 0 | 2026-12-04 16:38:38 | 2026-12-04 16:38:39 |

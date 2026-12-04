@@ -1,71 +1,27 @@
 {
   "schema_version": 1,
   "owner": "Rahulchaube1",
-  "fetched_at": "2026-12-04T08:15:45Z",
+  "fetched_at": "2026-12-04T16:38:39Z",
   "window_days": 14,
   "traffic_retry_after_unix": null,
   "totals": {
-    "repositories": 10,
+    "repositories": 5,
     "stars": 3,
     "forks": 3,
     "views": {
-      "count": 76,
-      "current": 10,
+      "count": 64,
+      "current": 5,
       "stale": 0,
       "unavailable": 0
     },
     "clones": {
-      "count": 4641,
-      "current": 10,
+      "count": 4217,
+      "current": 5,
       "stale": 0,
       "unavailable": 0
     }
   },
   "repositories": {
-    "blyx-direct": {
-      "id": 1476700422,
-      "name": "blyx-direct",
-      "stars": 0,
-      "forks": 0,
-      "views": {
-        "count": 1,
-        "uniques": 1,
-        "observed_at": "2026-12-04T08:15:31Z",
-        "attempted_at": "2026-12-04T08:15:31Z",
-        "status": "current",
-        "reason": null
-      },
-      "clones": {
-        "count": 37,
-        "uniques": 22,
-        "observed_at": "2026-12-04T08:15:32Z",
-        "attempted_at": "2026-12-04T08:15:32Z",
-        "status": "current",
-        "reason": null
-      }
-    },
-    "blyx-flightdeck": {
-      "id": 1474286763,
-      "name": "blyx-flightdeck",
-      "stars": 0,
-      "forks": 0,
-      "views": {
-        "count": 0,
-        "uniques": 0,
-        "observed_at": "2026-12-04T08:15:32Z",
-        "attempted_at": "2026-12-04T08:15:32Z",
-        "status": "current",
-        "reason": null
-      },
-      "clones": {
-        "count": 109,
-        "uniques": 55,
-        "observed_at": "2026-12-04T08:15:33Z",
-        "attempted_at": "2026-12-04T08:15:33Z",
-        "status": "current",
-        "reason": null
-      }
-    },
     "blyx-nest": {
       "id": 1467030205,
       "name": "blyx-nest",
@@ -74,38 +30,16 @@
       "views": {
         "count": 3,
         "uniques": 2,
-        "observed_at": "2026-12-04T08:15:34Z",
-        "attempted_at": "2026-12-04T08:15:34Z",
+        "observed_at": "2026-12-04T16:38:32Z",
+        "attempted_at": "2026-12-04T16:38:32Z",
         "status": "current",
         "reason": null
       },
       "clones": {
-        "count": 276,
-        "uniques": 117,
-        "observed_at": "2026-12-04T08:15:35Z",
-        "attempted_at": "2026-12-04T08:15:35Z",
-        "status": "current",
-        "reason": null
-      }
-    },
-    "blyx-nest-js": {
-      "id": 1474454517,
-      "name": "blyx-nest-js",
-      "stars": 0,
-      "forks": 0,
-      "views": {
-        "count": 0,
-        "uniques": 0,
-        "observed_at": "2026-12-04T08:15:35Z",
-        "attempted_at": "2026-12-04T08:15:35Z",
-        "status": "current",
-        "reason": null
-      },
-      "clones": {
-        "count": 39,
-        "uniques": 27,
-        "observed_at": "2026-12-04T08:15:36Z",
-        "attempted_at": "2026-12-04T08:15:36Z",
+        "count": 299,
+        "uniques": 128,
+        "observed_at": "2026-12-04T16:38:33Z",
+        "attempted_at": "2026-12-04T16:38:33Z",
         "status": "current",
         "reason": null
       }
@@ -118,60 +52,16 @@
       "views": {
         "count": 5,
         "uniques": 1,
-        "observed_at": "2026-12-04T08:15:37Z",
-        "attempted_at": "2026-12-04T08:15:37Z",
+        "observed_at": "2026-12-04T16:38:34Z",
+        "attempted_at": "2026-12-04T16:38:34Z",
         "status": "current",
         "reason": null
       },
       "clones": {
-        "count": 91,
-        "uniques": 50,
-        "observed_at": "2026-12-04T08:15:38Z",
-        "attempted_at": "2026-12-04T08:15:38Z",
-        "status": "current",
-        "reason": null
-      }
-    },
-    "blyx-workbench": {
-      "id": 1474339820,
-      "name": "blyx-workbench",
-      "stars": 0,
-      "forks": 0,
-      "views": {
-        "count": 0,
-        "uniques": 0,
-        "observed_at": "2026-12-04T08:15:38Z",
-        "attempted_at": "2026-12-04T08:15:38Z",
-        "status": "current",
-        "reason": null
-      },
-      "clones": {
-        "count": 75,
-        "uniques": 44,
-        "observed_at": "2026-12-04T08:15:39Z",
-        "attempted_at": "2026-12-04T08:15:39Z",
-        "status": "current",
-        "reason": null
-      }
-    },
-    "blyxtorch": {
-      "id": 1466502701,
-      "name": "blyxtorch",
-      "stars": 0,
-      "forks": 0,
-      "views": {
-        "count": 11,
-        "uniques": 3,
-        "observed_at": "2026-12-04T08:15:40Z",
-        "attempted_at": "2026-12-04T08:15:40Z",
-        "status": "current",
-        "reason": null
-      },
-      "clones": {
-        "count": 251,
-        "uniques": 80,
-        "observed_at": "2026-12-04T08:15:40Z",
-        "attempted_at": "2026-12-04T08:15:40Z",
+        "count": 104,
+        "uniques": 55,
+        "observed_at": "2026-12-04T16:38:35Z",
+        "attempted_at": "2026-12-04T16:38:35Z",
         "status": "current",
         "reason": null
       }
@@ -184,16 +74,16 @@
       "views": {
         "count": 51,
         "uniques": 33,
-        "observed_at": "2026-12-04T08:15:41Z",
-        "attempted_at": "2026-12-04T08:15:41Z",
+        "observed_at": "2026-12-04T16:38:35Z",
+        "attempted_at": "2026-12-04T16:38:35Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 3297,
         "uniques": 1034,
-        "observed_at": "2026-12-04T08:15:42Z",
-        "attempted_at": "2026-12-04T08:15:42Z",
+        "observed_at": "2026-12-04T16:38:36Z",
+        "attempted_at": "2026-12-04T16:38:36Z",
         "status": "current",
         "reason": null
       }
@@ -206,16 +96,16 @@
       "views": {
         "count": 2,
         "uniques": 2,
-        "observed_at": "2026-12-04T08:15:42Z",
-        "attempted_at": "2026-12-04T08:15:42Z",
+        "observed_at": "2026-12-04T16:38:37Z",
+        "attempted_at": "2026-12-04T16:38:37Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 260,
         "uniques": 140,
-        "observed_at": "2026-12-04T08:15:43Z",
-        "attempted_at": "2026-12-04T08:15:43Z",
+        "observed_at": "2026-12-04T16:38:38Z",
+        "attempted_at": "2026-12-04T16:38:38Z",
         "status": "current",
         "reason": null
       }
@@ -228,16 +118,16 @@
       "views": {
         "count": 3,
         "uniques": 2,
-        "observed_at": "2026-12-04T08:15:44Z",
-        "attempted_at": "2026-12-04T08:15:44Z",
+        "observed_at": "2026-12-04T16:38:38Z",
+        "attempted_at": "2026-12-04T16:38:38Z",
         "status": "current",
         "reason": null
       },
       "clones": {
-        "count": 206,
-        "uniques": 100,
-        "observed_at": "2026-12-04T08:15:45Z",
-        "attempted_at": "2026-12-04T08:15:45Z",
+        "count": 257,
+        "uniques": 121,
+        "observed_at": "2026-12-04T16:38:39Z",
+        "attempted_at": "2026-12-04T16:38:39Z",
         "status": "current",
         "reason": null
       }
