@@ -1,6 +1,6 @@
 # Blyx repository traffic
 
-GitHub traffic for 10 public Blyx repositories. Last collection **2026-12-04 05:54:00 UTC**.
+GitHub traffic for 10 public Blyx repositories. Last collection **2026-12-04 06:38:38 UTC**.
 
 | Metric | Total | Coverage |
 | --- | ---: | --- |
@@ -15,13 +15,13 @@ Times below are UTC and indicate when GitHub last returned each metric. A cached
 
 | Repository | Views | Unique visitors | Clones | Unique cloners | Stars | Forks | Views observed (UTC) | Clones observed (UTC) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| <a name="blyx-direct"></a>[blyx-direct](https://github.com/Rahulchaube1/blyx-direct) | 1 | 1 | 37 | 22 | 0 | 0 | 2026-12-04 05:53:46 | 2026-12-04 05:53:46 |
-| <a name="blyx-flightdeck"></a>[blyx-flightdeck](https://github.com/Rahulchaube1/blyx-flightdeck) | 0 | 0 | 109 | 55 | 0 | 0 | 2026-12-04 05:53:47 | 2026-12-04 05:53:48 |
-| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 3 | 2 | 276 | 117 | 0 | 0 | 2026-12-04 05:53:49 | 2026-12-04 05:53:49 |
-| <a name="blyx-nest-js"></a>[blyx-nest-js](https://github.com/Rahulchaube1/blyx-nest-js) | 0 | 0 | 39 | 27 | 0 | 0 | 2026-12-04 05:53:50 | 2026-12-04 05:53:51 |
-| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 5 | 1 | 91 | 50 | 0 | 0 | 2026-12-04 05:53:52 | 2026-12-04 05:53:52 |
-| <a name="blyx-workbench"></a>[blyx-workbench](https://github.com/Rahulchaube1/blyx-workbench) | 0 | 0 | 75 | 44 | 0 | 0 | 2026-12-04 05:53:53 | 2026-12-04 05:53:54 |
-| <a name="blyxtorch"></a>[blyxtorch](https://github.com/Rahulchaube1/blyxtorch) | 11 | 3 | 251 | 80 | 0 | 0 | 2026-12-04 05:53:54 | 2026-12-04 05:53:55 |
-| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 51 | 33 | 3,297 | 1,034 | 3 | 3 | 2026-12-04 05:53:56 | 2026-12-04 05:53:57 |
-| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 2 | 2 | 260 | 140 | 0 | 0 | 2026-12-04 05:53:57 | 2026-12-04 05:53:58 |
-| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 3 | 2 | 206 | 100 | 0 | 0 | 2026-12-04 05:53:59 | 2026-12-04 05:54:00 |
+| <a name="blyx-direct"></a>[blyx-direct](https://github.com/Rahulchaube1/blyx-direct) | 1 | 1 | 37 | 22 | 0 | 0 | 2026-12-04 06:38:24 | 2026-12-04 06:38:25 |
+| <a name="blyx-flightdeck"></a>[blyx-flightdeck](https://github.com/Rahulchaube1/blyx-flightdeck) | 0 | 0 | 109 | 55 | 0 | 0 | 2026-12-04 06:38:25 | 2026-12-04 06:38:26 |
+| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 3 | 2 | 276 | 117 | 0 | 0 | 2026-12-04 06:38:27 | 2026-12-04 06:38:28 |
+| <a name="blyx-nest-js"></a>[blyx-nest-js](https://github.com/Rahulchaube1/blyx-nest-js) | 0 | 0 | 39 | 27 | 0 | 0 | 2026-12-04 06:38:28 | 2026-12-04 06:38:29 |
+| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 5 | 1 | 91 | 50 | 0 | 0 | 2026-12-04 06:38:30 | 2026-12-04 06:38:30 |
+| <a name="blyx-workbench"></a>[blyx-workbench](https://github.com/Rahulchaube1/blyx-workbench) | 0 | 0 | 75 | 44 | 0 | 0 | 2026-12-04 06:38:31 | 2026-12-04 06:38:32 |
+| <a name="blyxtorch"></a>[blyxtorch](https://github.com/Rahulchaube1/blyxtorch) | 11 | 3 | 251 | 80 | 0 | 0 | 2026-12-04 06:38:33 | 2026-12-04 06:38:33 |
+| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 51 | 33 | 3,297 | 1,034 | 3 | 3 | 2026-12-04 06:38:34 | 2026-12-04 06:38:35 |
+| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 2 | 2 | 260 | 140 | 0 | 0 | 2026-12-04 06:38:35 | 2026-12-04 06:38:36 |
+| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 3 | 2 | 206 | 100 | 0 | 0 | 2026-12-04 06:38:37 | 2026-12-04 06:38:37 |
