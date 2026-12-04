@@ -1,5 +1,5 @@
 // Blyx Dipper 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-dipper/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-dipper/tree/v0.1.0
 // States: field start (0), bare (1), quoted (2), after closing quote (3).
 // Tokens: nonempty text (0), comma (1), quote (2), record break (3).
 pub fn di_transition(state: i64, token: i64) -> i64 {

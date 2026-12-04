@@ -43,14 +43,23 @@
           "match": "//[^\\n]*"
         },
         {
+          "include": "#block-comments"
+        }
+      ]
+    },
+    "block-comments": {
+      "patterns": [
+        {
           "name": "comment.block.documentation.blyx",
-          "begin": "/\\*\\*",
-          "end": "\\*/"
+          "begin": "/\\*(?=\\*)",
+          "end": "\\*/",
+          "patterns": [{ "include": "#block-comments" }]
         },
         {
           "name": "comment.block.blyx",
           "begin": "/\\*",
-          "end": "\\*/"
+          "end": "\\*/",
+          "patterns": [{ "include": "#block-comments" }]
         }
       ]
     },

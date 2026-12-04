@@ -1771,5 +1771,23 @@
         "file": "examples/control/retry_budget.blyx",
         "expected": "accept\nretry\ninvestigate\nretry budget exhausted\n",
         "code": "fn response(status: i64, retries: i64) -> str {\n    if status == 200 {\n        return \"accept\";\n    }\n    if status == 429 {\n        if retries > 0 {\n            return \"retry\";\n        }\n        return \"retry budget exhausted\";\n    }\n    return \"investigate\";\n}\n\nfn main() {\n    println!(response(200, 2));\n    println!(response(429, 2));\n    println!(response(500, 2));\n    println!(response(429, 0));\n}\n"
+    },
+    {
+        "id": "timed-samples",
+        "title": "Wait for four deadlines",
+        "category": "Control flow",
+        "description": "Use the monotonic clock to record four successive deadlines in a bit mask.",
+        "file": "examples/basic/timed-samples.blyx",
+        "expected": "15\ntrue\n",
+        "code": "use std::rt;\n\n// Record which of four deadlines have been reached, two milliseconds apart.\nfn main() {\n    let start = clock_ns();\n    let mut observed = 0;\n    for tick in 1..=4 {\n        let deadline = start + tick * 2000000;\n        deadline_wait(deadline);\n        if clock_ns() >= deadline {\n            observed |= 1 << (tick - 1);\n        }\n    }\n    println!(observed);\n    println!(clock_ns() - start >= 8000000);\n}\n"
+    },
+    {
+        "id": "branch-count",
+        "title": "Count three delay bands",
+        "category": "Control flow",
+        "description": "Classify eight simulated sample delays with an integer loop and two thresholds.",
+        "file": "examples/direct/branch-count.blyx",
+        "expected": "3\n3\n2\n",
+        "code": "// Classify eight scheduled samples by their simulated delay in milliseconds.\nfn main() {\n    let mut on_time = 0;\n    let mut late = 0;\n    let mut very_late = 0;\n    for sample in 0..8 {\n        let delay = (sample * 7) % 11;\n        if delay >= 5 {\n            if delay >= 8 {\n                very_late += 1;\n            } else {\n                late += 1;\n            }\n        } else {\n            on_time += 1;\n        }\n    }\n    println!(on_time);\n    println!(late);\n    println!(very_late);\n}\n"
     }
 ]

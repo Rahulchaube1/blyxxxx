@@ -1,4 +1,4 @@
-// https://github.com/Rahulchaube1/blyx-modelgate/blob/v0.1.2/gate.blyx
+// https://github.com/Blyx-lang-space/blyx-modelgate/blob/v0.1.2/gate.blyx
 // All losses are per observation. Brier tolerance is an absolute difference.
 pub fn gate_passes(baseline_brier: f64, candidate_brier: f64, baseline_cost: f64, candidate_cost: f64, brier_tolerance: f64) -> bool {
     // Binary64 summation can give a different last bit for equal sets of errors.

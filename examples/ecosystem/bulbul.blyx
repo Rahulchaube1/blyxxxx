@@ -1,5 +1,5 @@
 // Bulbul 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-bulbul/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-bulbul/tree/v0.1.0
 
 fn allowfields_hasid(values: vector, key: f64) -> bool {
     let mut i = 0;

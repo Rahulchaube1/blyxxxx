@@ -1,5 +1,5 @@
 // Blyx Shrike 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-shrike/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-shrike/tree/v0.1.0
 // Document IDs fit exactly in a numeric vector. -1 is the iteration sentinel.
 fn sh_id(id: f64) -> bool {
     id >= 0.0 && id <= 9007199254740991.0 && id % 1.0 == 0.0

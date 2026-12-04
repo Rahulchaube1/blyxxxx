@@ -77,7 +77,7 @@ pub fn mom_sample_sd_y(s: vector) -> f64 {
     moments_positive_root(at(s, 5) / (at(s, 0) - 1.0))
 }
 
-// https://github.com/Rahulchaube1/blyx-linearfit/blob/v0.1.1/linearfit.blyx
+// https://github.com/Blyx-lang-space/blyx-linearfit/blob/v0.1.1/linearfit.blyx
 fn linearfit_finite(x: f64) -> bool { x - x == 0.0 }
 
 pub fn lf_start() -> vector { mom_empty() }

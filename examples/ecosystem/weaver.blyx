@@ -1,5 +1,5 @@
 // Blyx Weaver 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-weaver/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-weaver/tree/v0.1.0
 // Integer logical pixels. Layout and hit testing use the same track formula.
 fn we_dimension(v: i64) -> bool { v >= 0 && v <= 1000000 }
 pub fn we_columns(width: i64, inset: i64, gap: i64, minimum: i64, limit: i64) -> i64 {

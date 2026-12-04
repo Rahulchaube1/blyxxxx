@@ -103,7 +103,7 @@ pub fn cs_step(state: vector, z: f64, allowance: f64, limit: f64) -> vector {
     [high, low, 0]
 }
 
-// https://github.com/Rahulchaube1/blyx-residualwatch/blob/v0.1.0/residualwatch.blyx
+// https://github.com/Blyx-lang-space/blyx-residualwatch/blob/v0.1.0/residualwatch.blyx
 fn residualwatch_finite(x: f64) -> bool { x - x == 0.0 }
 
 pub fn rw_training() -> vector { mom_empty() }

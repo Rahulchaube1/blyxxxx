@@ -1,5 +1,5 @@
 // Skimmer 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-skimmer/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-skimmer/tree/v0.1.0
 
 fn bitparity_finite(values: vector) -> bool {
     let mut i = 0;

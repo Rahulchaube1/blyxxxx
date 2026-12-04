@@ -1,0 +1,16 @@
+use std::rt;
+
+// Record which of four deadlines have been reached, two milliseconds apart.
+fn main() {
+    let start = clock_ns();
+    let mut observed = 0;
+    for tick in 1..=4 {
+        let deadline = start + tick * 2000000;
+        deadline_wait(deadline);
+        if clock_ns() >= deadline {
+            observed |= 1 << (tick - 1);
+        }
+    }
+    println!(observed);
+    println!(clock_ns() - start >= 8000000);
+}

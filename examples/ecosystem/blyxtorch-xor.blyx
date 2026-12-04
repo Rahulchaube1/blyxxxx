@@ -1,6 +1,6 @@
 // Trained by the released BlyxTorch 0.1.0 CLI with seed 7.
 // The forward functions below are from its generated default_model.blyx.
-// MIT OR Apache-2.0: https://github.com/Rahulchaube1/blyxtorch/tree/v0.1.0
+// MIT OR Apache-2.0: https://github.com/Blyx-lang-space/blyxtorch/tree/v0.1.0
 fn main() {
     let weights = [
         -2.461839436891084, 3.676543606763006, -3.1780515233220745, -3.1098873799347073,

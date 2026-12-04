@@ -1,5 +1,5 @@
 // Barnowl 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-barnowl/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-barnowl/tree/v0.1.0
 
 fn eventorder_max2(a: f64, b: f64) -> f64 {
     if a > b {

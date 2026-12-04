@@ -1,5 +1,5 @@
 // Quail 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-quail/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-quail/tree/v0.1.0
 
 fn realqubit_absolute(value: f64) -> f64 {
     if value < 0.0 {

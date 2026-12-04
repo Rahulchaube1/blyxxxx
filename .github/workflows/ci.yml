@@ -100,3 +100,4 @@ jobs:
           cp target/wasm32-unknown-unknown/release/blyxc.wasm website/public/runtime/blyx.wasm
           node editors/code/scripts/prepare.cjs
           node tools/test-editor-runtime.mjs
+          node tools/test-wasm-timers.mjs

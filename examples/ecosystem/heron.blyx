@@ -1,5 +1,5 @@
 // Blyx Heron 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-heron/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-heron/tree/v0.1.0
 // [last sequence, receipt ms, accepted, duplicates, out of order, skipped IDs].
 pub fn he_start() -> vector { [-1, -1, 0, 0, 0, 0] }
 fn he_integer(n: f64) -> bool { n >= 0.0 && n <= 9007199254740991.0 && n % 1.0 == 0.0 }

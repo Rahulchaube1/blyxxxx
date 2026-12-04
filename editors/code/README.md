@@ -1,6 +1,6 @@
 # Blyx Language for VS Code
 
-Write and run Blyx programs in desktop VS Code. The extension highlights `.blyx` files, checks syntax as you type, and runs single-file programs with a bundled WebAssembly interpreter. Saved projects with imports run with the general Blyx CLI. You can try the language before installing the command-line compiler.
+Write and run Blyx programs in desktop VS Code. The extension highlights `.blyx` files, checks syntax as you type, and runs single-file programs with a bundled WebAssembly bytecode VM. The bundled runtime supports the `std::rt` clock and timers. A saved program that imports a project module runs through the general Blyx CLI.
 
 [Language guide](https://doc.blyx-lang.space/) · [Browser playground](https://www.blyx-lang.space/play) · [Extension source](https://github.com/Rahulchaube1/blyxxxx/tree/blyx-main/editors/code)
 
@@ -20,13 +20,27 @@ fn main() {
 
 Change the last weight from `2.0` to `1.0` and run again before saving. The result becomes `7`, the ordinary mean of the three readings. [Run the example online](https://www.blyx-lang.space/play?example=weighted-mean)
 
+## Run a timer offline
+
+```blyx
+use std::rt;
+
+fn main() {
+    let start = clock_ns();
+    sleep_us(2000);
+    println!(clock_ns() - start >= 2000000);
+}
+```
+
+Choose **Blyx: Run File**. The worker yields for at least 2,000 microseconds and prints `true`. `deadline_wait` accepts an absolute nanosecond timestamp from the same clock. Browser and operating-system scheduling can wake a timer later than requested. The editor's eight-second execution limit applies to waits. [Try four deadlines in the playground](https://www.blyx-lang.space/play?example=timed-samples)
+
 ## Editing and diagnostics
 
 | In the editor | What happens |
 | --- | --- |
 | Open or edit a Blyx file | The parser checks the current text and reports syntax errors in the editor and Problems panel. |
 | Type a snippet prefix such as `fn` | Select the Blyx completion to insert a function template. |
-| Choose **Blyx: Run File** | Single-file programs run in a local worker. Programs that import a module run from a trusted workspace with the general CLI. Output and execution errors appear in the **Blyx** channel. |
+| Choose **Blyx: Run File** | Single-file programs, including those with `use std::rt;`, run in a local worker. Programs with additional imports run from a trusted workspace with the general CLI. Output and execution errors appear in the **Blyx** channel. |
 
 For a quick diagnostic check, remove the closing brace from `readings.blyx`. Restore it to clear the parser error. If the run command is unavailable, check that the active editor’s language mode is **Blyx**. [Editor walkthrough](https://doc.blyx-lang.space/guide/editor) · [Diagnostics guide](https://doc.blyx-lang.space/guide/diagnostics)
 
@@ -36,7 +50,7 @@ Use `squared_distance(a, b)` to compare positions or `cosine_similarity(a, b)` t
 
 ### Run a project with imports
 
-Open the folder containing your program and its modules. Save any edited dependencies. The play button saves the active file and runs `blyxc native-run` from the workspace folder when the program contains a `use` declaration. For example, open the starter from a Nest package and run its `main.blyx` to load the accompanying `vendor` modules. Install the general CLI and its native toolchain on the machine hosting your workspace. You can cancel the run from the progress notification. [CLI installation](https://www.blyx-lang.space/download)
+Open the folder containing your program and its modules. Save any edited dependencies. The play button saves the active file and runs `blyxc native-run` from the workspace folder when the program imports a module outside the bundled `std::rt` support. For example, open the starter from a Nest package and run its `main.blyx` to load the accompanying `vendor` modules. Install the general CLI and its native toolchain on the machine hosting your workspace. You can cancel the run from the progress notification. [CLI installation](https://www.blyx-lang.space/download)
 
 For a scratch file, **Blyx: Run in Bundled Interpreter** executes the current buffer with the local WebAssembly interpreter. Single-file runs work before saving.
 

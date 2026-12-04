@@ -1,5 +1,5 @@
 // Harrier 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-harrier/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-harrier/tree/v0.1.0
 
 fn claimclock_finite(values: vector) -> bool {
     let mut i = 0;

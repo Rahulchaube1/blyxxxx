@@ -1,5 +1,5 @@
 // Linnet 0.1.1 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-linnet/tree/v0.1.1
+// https://github.com/Blyx-lang-space/blyx-linnet/tree/v0.1.1
 
 fn activityspan_finite(values: vector) -> bool {
     let mut i = 0;

@@ -2,21 +2,35 @@ const { findCompiler, runProject } = require("./frameworks");
 
 // Read the same comment and literal forms as the lexer. Text inside a nested
 // block comment or a quoted string cannot select an external toolchain.
-function usesModules(source) {
-  const tokens = /\/\/[^\r\n]*|\/\*|"(?:\\[\s\S]|[^"\\])*(?:"|$)|'(?:\\[\s\S]|[^'\\])*(?:'|$)|[\p{L}\p{N}_]+/gu;
+function* sourceTokens(source) {
+  const tokens = /\/\/[^\r\n]*|\/\*|"(?:\\[\s\S]|[^"\\])*(?:"|$)|'(?:\\[\s\S]|[^'\\])*(?:'|$)|[\p{L}\p{N}_]+|::|\S/gu;
   const comments = /\/\*|\*\//g;
   let token;
   while ((token = tokens.exec(source))) {
-    if (token[0] === "use") return true;
-    if (token[0] !== "/*") continue;
+    if (token[0].startsWith("//")) continue;
+    if (token[0] !== "/*") {
+      yield token[0];
+      continue;
+    }
     comments.lastIndex = tokens.lastIndex;
     let depth = 1;
     while (depth > 0) {
       const marker = comments.exec(source);
-      if (!marker) return false;
+      if (!marker) return;
       depth += marker[0] === "/*" ? 1 : -1;
     }
     tokens.lastIndex = comments.lastIndex;
+  }
+}
+
+function usesModules(source) {
+  const tokens = sourceTokens(source);
+  for (const token of tokens) {
+    if (token !== "use") continue;
+    // The bundled runtime implements the complete std::rt import in its worker.
+    for (const part of ["std", "::", "rt", ";"]) {
+      if (tokens.next().value !== part) return true;
+    }
   }
   return false;
 }

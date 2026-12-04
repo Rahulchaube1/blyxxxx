@@ -1,4 +1,4 @@
-// https://github.com/Rahulchaube1/blyx-conformal/blob/v0.1.0/conformal.blyx
+// https://github.com/Blyx-lang-space/blyx-conformal/blob/v0.1.0/conformal.blyx
 fn conformal_finite(x: f64) -> bool { x - x == 0.0 }
 fn conformal_absolute(x: f64) -> f64 { if x < 0.0 { return -x; } x }
 

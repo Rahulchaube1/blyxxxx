@@ -35,6 +35,11 @@ assert.ok(matches('numbers', 'let value = 1.5e-3;', 'constant.numeric.blyx'));
 assert.ok(matches('macros', 'println!(x)', 'entity.name.function.macro.blyx'));
 assert.ok(matches('types', 'fn f(x: vector) -> f64', 'support.type.primitive.blyx'));
 assert.ok(matches('operators', 'a -> b', 'keyword.operator.blyx'));
+const nestedComments = grammar.repository['block-comments'].patterns;
+assert.ok(nestedComments.every(rule => rule.patterns.some(p => p.include === '#block-comments')));
+const emptyDoc = '/**/';
+const docOpen = new RegExp(nestedComments[0].begin).exec(emptyDoc);
+assert.equal(emptyDoc.slice(docOpen[0].length), '*/');
 for (const section of Object.values(grammar.repository)) {
   for (const rule of section.patterns) {
     if (rule.match) new RegExp(rule.match);

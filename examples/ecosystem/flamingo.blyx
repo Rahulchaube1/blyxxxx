@@ -1,5 +1,5 @@
 // Flamingo 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-flamingo/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-flamingo/tree/v0.1.0
 
 fn axisrange_min2(a: f64, b: f64) -> f64 {
     if a < b {

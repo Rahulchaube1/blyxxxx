@@ -4,7 +4,10 @@ import { readFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
 import { evaluate } from "../website/public/runtime/engine.mjs";
 
-const wasm = await WebAssembly.compile(await readFile(new URL("../website/public/runtime/blyx.wasm", import.meta.url)));
+const runtime = await readFile(new URL("../website/public/runtime/blyx.wasm", import.meta.url));
+const editorRuntime = await readFile(new URL("../editors/code/runtime/blyx.wasm", import.meta.url));
+assert.ok(editorRuntime.equals(runtime), "the shipped editor and playground must run the same VM");
+const wasm = await WebAssembly.compile(runtime);
 const examples = JSON.parse(await readFile(new URL("../website/src/lib/samples.json", import.meta.url), "utf8"));
 for (const sample of examples) {
   const source = await readFile(new URL("../" + sample.file, import.meta.url), "utf8");
@@ -63,4 +66,8 @@ assert.equal((await evaluate(wasm, "fn main() { loop {} }", false)).status, 0);
 const worker = new Worker(new URL("../editors/code/src/worker.mjs", import.meta.url), { workerData: { source: examples[0].code, run: true } });
 const result = await new Promise((resolve, reject) => { worker.once("message", resolve); worker.once("error", reject); });
 assert.deepEqual(result, { status: 0, output: "2\n10\n", diagnostics: [] });
+const timerSample = examples.find(sample => sample.id === "timed-samples");
+const timerWorker = new Worker(new URL("../editors/code/src/worker.mjs", import.meta.url), { workerData: { source: timerSample.code, run: true } });
+const timed = await new Promise((resolve, reject) => { timerWorker.once("message", resolve); timerWorker.once("error", reject); });
+assert.deepEqual(timed, { status: 0, output: timerSample.expected, diagnostics: [] });
 console.log(`Passed ${examples.length} example fixtures, ${guides.filter((g) => g.example).length} handbook solutions, WebAssembly checks, and editor worker execution.`);

@@ -1,5 +1,5 @@
 // Pintail 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-pintail/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-pintail/tree/v0.1.0
 
 fn weightdrift_absolute(value: f64) -> f64 {
     if value < 0.0 {

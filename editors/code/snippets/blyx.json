@@ -1,4 +1,14 @@
 {
+  "Integer range loop": {
+    "prefix": "forrange",
+    "body": ["for ${1:i} in ${2:0}..${3:4} {", "    ${0:println!(i);}", "}"],
+    "description": "Visit an integer range, excluding the end value"
+  },
+  "Wait for a deadline": {
+    "prefix": "deadline",
+    "body": ["let due = clock_ns() + ${1:2000000};", "deadline_wait(due);", "${0}"],
+    "description": "Wait for a monotonic deadline in nanoseconds using std::rt"
+  },
   "Cosine similarity": {
     "prefix": "cosine_similarity",
     "body": "cosine_similarity(${1:query}, ${2:candidate})",

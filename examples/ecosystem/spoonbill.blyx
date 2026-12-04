@@ -1,5 +1,5 @@
 // Spoonbill 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-spoonbill/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-spoonbill/tree/v0.1.0
 
 fn timebase_floorpos(value: f64) -> f64 {
     value - value % 1.0

@@ -1,5 +1,5 @@
 // Blyx Wren 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-wren/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-wren/tree/v0.1.0
 // Compare finite measurements using the larger of an absolute and relative tolerance.
 pub fn wr_near(actual: f64, expected: f64, absolute: f64, relative: f64) -> bool {
     if actual - actual != 0.0 || expected - expected != 0.0 { return false; }

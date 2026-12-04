@@ -1,5 +1,5 @@
 // Blyx Swiftlet 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-swiftlet/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-swiftlet/tree/v0.1.0
 // A resource's method set is shared by the dispatcher and the Allow header.
 pub fn sw_flag(method: str) -> i64 {
     if method == "GET" { return 1; }

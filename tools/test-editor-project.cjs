@@ -47,6 +47,10 @@ async function main() {
     for (const text of ['// use abc', '/* nested /* */ use thing */', '"use f::x"', "'u'", "reuse unused uses",
       'println!("escaped \\" use");', "πuse", "useful"]) assert.equal(usesModules(text), false, text);
     assert.equal(usesModules("/* /* */ */ use readings::next;"), true);
+    assert.equal(usesModules("use std /* nested /* clock */ */ :: rt; fn main() {}"), false);
+    assert.equal(usesModules("use std::rt;\nuse vendor::sample;"), true);
+    assert.equal(usesModules("use std::rt::other;"), true);
+    assert.equal(usesModules("use std::runtime;"), true);
     const run = commands.get("blyx.run");
     await run();
     assert.deepEqual(errors, [], messages.join(""));

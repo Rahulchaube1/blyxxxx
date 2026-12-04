@@ -2,6 +2,12 @@
 
 All notable changes to the **Blyx Language** extension are documented here.
 
+## 1.7.0
+
+- Run integer ranges, bitwise assignments, negative integer matches, and vector builtins with the bytecode VM used by the browser playground.
+- Programs using `std::rt` can run offline in the editor. Timed waits yield the worker and resume the same program with its variables and execution budget intact.
+- Insert `forrange` or `deadline` from the snippet list. Nested block comments now keep their comment highlighting through the outer closing marker.
+
 ## 1.6.0
 
 - The editor's play button resolves imports from a saved local project in a trusted workspace using the general Blyx CLI. Choose **Blyx: Run in Bundled Interpreter** to run the active buffer with WebAssembly.
