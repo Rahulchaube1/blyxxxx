@@ -75,7 +75,7 @@ retry budget exhausted
 
 ## Language coverage
 
-The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Rahulchaube1/blyx-direct/blob/v0.5.0/examples/packed-reading.blyx)
+The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Blyx-lang-space/blyx-direct/blob/v0.5.0/examples/packed-reading.blyx)
 
 | Area | Supported in this release |
 | --- | --- |
