@@ -5,6 +5,10 @@ use std::process::exit;
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 mod direct_codegen;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod direct_opt;
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod direct_simd;
 mod native;
 use blyx_parser::BlyxParser;
 use blyxc::DEFAULT_MAX_STEPS;
