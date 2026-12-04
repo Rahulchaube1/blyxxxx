@@ -8,6 +8,36 @@ export const metadata = pageMetadata(
 );
 const sections = [
     {
+        heading: "Install the Blyx Language extension",
+        body: "Choose Extensions → Install from VSIX in desktop VS Code. On Windows x64 and Linux x64, the extension also finds the compiler in Blyx Direct. Choose Blyx: Check with Native Compiler to see source-line and column diagnostics for a saved file.",
+        label: "Download Blyx Language " + editorVersion,
+        href: editorVsix,
+    },
+    {
+        heading: "Run the bytecode and timer examples",
+        body: "Blyx Language " + editorVersion + " runs the portable VM in a worker. A timer can suspend execution and resume the same program with its local variables and remaining instruction budget. Try four short deadlines in the playground and compare the output in your editor.",
+        label: "Open the timed samples example",
+        href: "/play?example=timed-samples",
+    },
+    {
+        heading: "Run a file",
+        body: "Open a .blyx file and choose Blyx: Run File. A standalone program runs in the bundled interpreter. For a file that imports project modules, open its folder as a trusted desktop workspace and install the numerical CLI. The command saves the active file and runs the project with its local imports. Choose Blyx: Run in Bundled Interpreter to run the current buffer explicitly.",
+        label: "Editor walkthrough",
+        href: guideLink("editor"),
+    },
+    {
+        heading: "Extension registries",
+        body: "Each registry displays its currently published version. The GitHub download installs version " + editorVersion + " directly.",
+        label: "Visual Studio Marketplace",
+        href: "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-language",
+    },
+    {
+        heading: "Open VSX",
+        body: "Blyx Language also has an Open VSX listing under the RahulChaube namespace.",
+        label: "View Open VSX listing",
+        href: "https://open-vsx.org/extension/RahulChaube/blyx-language",
+    },
+    {
         heading: "Blyx Direct for Windows x64",
         body: "Install this VSIX in desktop VS Code to get the self-hosted native compiler. Open a trusted project folder and follow the included walkthrough to add the check, build and run tasks.",
         label: "Download the Windows x64 native extension",
@@ -42,30 +72,6 @@ const sections = [
         body: "BlyxTorch includes offline CPU training, editable Blyx projects and an optional device host for Vulkan GPUs. Fit a classifier on your own features or train a sensor model from the starter workspace.",
         label: "BlyxTorch editor downloads and projects",
         href: "/packages/blyxtorch#editor",
-    },
-    {
-        heading: "Install the Blyx Language extension",
-        body: "Choose Extensions → Install from VSIX in desktop VS Code. On Windows x64 and Linux x64, the extension also finds the compiler in Blyx Direct. Choose Blyx: Check with Native Compiler to see source-line and column diagnostics for a saved file.",
-        label: "Download Blyx Language " + editorVersion,
-        href: editorVsix,
-    },
-    {
-        heading: "Run a file",
-        body: "Open a .blyx file and choose Blyx: Run File. A standalone program runs in the bundled interpreter. For a file that imports project modules, open its folder as a trusted desktop workspace and install the numerical CLI. The command saves the active file and runs the project with its local imports. Choose Blyx: Run in Bundled Interpreter to run the current buffer explicitly.",
-        label: "Editor walkthrough",
-        href: guideLink("editor"),
-    },
-    {
-        heading: "Extension registries",
-        body: "Each registry displays its currently published version. The GitHub download installs version " + editorVersion + " directly.",
-        label: "Visual Studio Marketplace",
-        href: "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-language",
-    },
-    {
-        heading: "Open VSX",
-        body: "Blyx Language also has an Open VSX listing under the RahulChaube namespace.",
-        label: "View Open VSX listing",
-        href: "https://open-vsx.org/extension/RahulChaube/blyx-language",
     },
 ];
 export default function Page() {

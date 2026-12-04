@@ -7794,11 +7794,11 @@
         "sections": [
             {
                 "heading": "Choose how to run the course",
-                "text": "Every tutorial with an editor can run in the browser. A local installation lets you save source files and invoke the command-line tool blyxc. Building a native executable also requires rustc and a host linker on the machine doing the build."
+                "text": "Use the browser for a single-file lesson or install the hosted CLI for local projects. The CLI runs bytecode on Windows, Linux and macOS. Use the rustc backend and a host linker for floating-point or imported native projects. The self-hosted Direct compiler for Windows x64 and Linux x64 writes supported executables itself."
             },
             {
                 "heading": "Install the compiler written in Blyx",
-                "text": "On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.4.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.",
+                "text": "On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.6.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.",
                 "links": [
                     {
                         "text": "Download Blyx Direct",
@@ -7831,11 +7831,11 @@
             {
                 "heading": "Install with Cargo",
                 "text": "With Rust, Cargo and a host linker installed, build the compiler from crates.io. The version flag selects the same release as this course. Cargo normally places the result in the bin directory under your Cargo home.",
-                "command": "cargo install --locked --version 0.2.3 blyxc"
+                "command": "cargo install --locked --version 0.4.0 blyxc"
             },
             {
                 "heading": "Check your installation",
-                "text": "Open a fresh terminal after a PATH change. The version command should print blyxc 0.2.3. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.",
+                "text": "Open a fresh terminal after a PATH change. The version command should print blyxc 0.4.0. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.",
                 "command": "blyxc --version"
             }
         ],
@@ -7939,7 +7939,7 @@
         "sections": [
             {
                 "heading": "Use the self-hosted native compiler",
-                "text": "Install the Blyx Direct 0.5.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
+                "text": "Install the Blyx Direct 0.6.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
                 "links": [
                     {
                         "text": "Download the native editor",
@@ -7953,7 +7953,13 @@
             },
             {
                 "heading": "Run the active buffer",
-                "text": "For a standalone .blyx program, the play button or Blyx: Run File evaluates the current buffer with the bundled WebAssembly interpreter. Change a printed value before saving and run again. Blyx: Run in Bundled Interpreter also selects this execution mode explicitly."
+                "text": "For a standalone .blyx program, the play button or Blyx: Run File evaluates the current buffer with the bundled WebAssembly interpreter. Change a printed value before saving and run again. Blyx: Run in Bundled Interpreter also selects this execution mode explicitly. A timed program can pause inside a function and resume with the same local variables, output and remaining execution budget.",
+                "links": [
+                    {
+                        "text": "Run the four-deadline example",
+                        "href": "https://www.blyx-lang.space/play?example=timed-samples"
+                    }
+                ]
             },
             {
                 "heading": "Run a project with local imports",
@@ -7975,11 +7981,11 @@
             },
             {
                 "heading": "Use a local extension file",
-                "text": "For an offline installation, download blyx-language-1.6.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file."
+                "text": "For an offline installation, download blyx-language-1.7.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file."
             },
             {
                 "heading": "Check a saved file with Direct",
-                "text": "Install Blyx Language 1.6.0 and the Blyx Direct 0.5.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.",
+                "text": "Install Blyx Language 1.7.0 and the Blyx Direct 0.6.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.",
                 "links": [
                     {
                         "text": "Language and native editor downloads",
@@ -7989,7 +7995,7 @@
             },
             {
                 "heading": "Run an installed framework example",
-                "text": "Install the numerical Blyx CLI, Blyx Language 1.6.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.",
+                "text": "Install the numerical Blyx CLI, Blyx Language 1.7.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.",
                 "links": [
                     {
                         "text": "Browse individually downloadable framework editors",
@@ -8075,13 +8081,13 @@
         "slug": "native-builds",
         "title": "Build a native executable",
         "group": "Local toolchain",
-        "summary": "Compile a multi-file program, iterate over signed integer ranges, and reproduce Blyx Direct 0.5.0 on Windows x64 or Linux x64.",
+        "summary": "Compile a multi-file program, iterate over signed integer ranges, and reproduce Blyx Direct 0.6.0 on Windows x64 or Linux x64.",
         "example": null,
         "sections": [
             {
                 "heading": "Start with the native Blyx compiler",
-                "text": "Download the Direct 0.5.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\\blyxc.exe --version.",
-                "command": "./blyxc --version\n# blyxc direct 0.5.0",
+                "text": "Download the Direct 0.6.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\\blyxc.exe --version.",
+                "command": "./blyxc --version\n# blyxc direct 0.6.0",
                 "links": [
                     {
                         "text": "Windows and Linux downloads",
@@ -8132,26 +8138,32 @@
                 "links": [
                     {
                         "text": "Compiler source and Windows build commands",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.5.0/compiler/blyxc/bootstrap"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.6.0/compiler/blyxc/bootstrap"
                     },
                     {
-                        "text": "Release study and raw measurements",
-                        "href": "https://www.blyx-lang.space/articles/range-windows"
+                        "text": "Three generations of compiler hashes",
+                        "href": "https://www.blyx-lang.space/articles/execution-paths#bootstrap"
                     },
                     {
-                        "text": "Offline Linux rebuild with a Blyx seed and source",
-                        "href": "https://www.blyx-lang.space/articles/range-windows/empty-root.json"
+                        "text": "Isolated Linux rebuild and platform checks",
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/583a0fad6f548c08ddc128eb4d963809868260a6/tools/benchmarks/direct-060"
                     }
                 ]
             },
             {
                 "heading": "Choose a toolchain for numerical code",
-                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.5.0 supports integers, booleans, strings and explicitly named source files."
+                "text": "Use the hosted CLI for floating-point data, numerical vectors and package imports. The separate self-hosted Direct compiler handles scalar programs and explicitly listed Blyx files on Windows x64 and Linux x64. The next commands use the hosted CLI."
             },
             {
-                "heading": "Build with the 0.2.3 toolchain",
-                "text": "Use 0.2.3 for floating-point numbers, vectors, package imports and Apple Silicon macOS. Its build command translates the supported source to Rust and invokes rustc and a host linker. Use the command below with the 0.2.3 driver.",
-                "command": "blyxc build src/main.blyx"
+                "heading": "Choose a backend in the hosted CLI",
+                "text": "Blyx 0.4.0 defaults to auto. On Linux x86-64 it tries the direct ELF backend for supported scalar programs. Choose rustc explicitly for a numerical project using floats, vectors or imports. The rustc backend uses the installed Rust compiler and host linker. The resulting executable launches on its target operating system.",
+                "command": "blyxc build src/main.blyx --backend rustc -o report\n./report",
+                "links": [
+                    {
+                        "text": "Compare the backends on the same source",
+                        "href": "https://www.blyx-lang.space/articles/execution-paths#build"
+                    }
+                ]
             },
             {
                 "heading": "Choose the output location",
@@ -8194,7 +8206,7 @@
         "slug": "language-reference",
         "title": "Syntax, types and operators",
         "group": "Language reference",
-        "summary": "Look up the executable forms, operator order and value types used in Blyx 0.2.3.",
+        "summary": "Look up the executable forms, integer and vector operations, operator order and value types in the hosted Blyx 0.4.0 CLI.",
         "example": "literal-forms",
         "sections": [
             {
@@ -8279,6 +8291,26 @@
                             "2 + 3 * 4 yields 14"
                         ],
                         [
+                            "<< >>",
+                            "Shift the signed integer bit pattern",
+                            "word >> 4"
+                        ],
+                        [
+                            "&",
+                            "Bitwise AND",
+                            "word & 15"
+                        ],
+                        [
+                            "^",
+                            "Bitwise exclusive OR",
+                            "flags ^ 1"
+                        ],
+                        [
+                            "|",
+                            "Bitwise OR",
+                            "flags | 8"
+                        ],
+                        [
                             "< <= > >=",
                             "Order comparisons",
                             "t >= 30.0"
@@ -8299,7 +8331,7 @@
                             "low || high"
                         ],
                         [
-                            "= += -= *= /= %=",
+                            "= += -= *= /= %= &= |= ^= <<= >>=",
                             "Assign to a mutable binding",
                             "count += 1"
                         ]
@@ -8308,7 +8340,7 @@
             },
             {
                 "heading": "Declarations and control flow",
-                "text": "let binds, let mut permits updates and fn introduces a function. if selects a branch, while checks before each pass, and loop repeats unconditionally. break leaves the nearest loop, continue begins its next iteration, and return exits the current function. Nested braces introduce a scope."
+                "text": "let binds, let mut permits updates and fn introduces a function. if selects a branch, while checks before each pass, and loop repeats unconditionally. break leaves the nearest loop, continue begins its next iteration, and return exits the current function. Nested braces introduce a scope. A signed for range uses start..end for an exclusive end or start..=end for an inclusive end. A match can include a negative integer pattern."
             },
             {
                 "heading": "Literal and boundary behavior",
@@ -8341,6 +8373,17 @@
                     {
                         "text": "Build the retry example and reproduce the timings",
                         "href": "https://www.blyx-lang.space/articles/matching-status"
+                    }
+                ]
+            },
+            {
+                "heading": "Read a clock and wait for a deadline",
+                "text": "Import std::rt to read monotonic nanoseconds with clock_ns(), sleep for a number of microseconds with sleep_us(), or wait until an absolute nanosecond target with deadline_wait(). Compute the target from the same clock. Scheduler load and browser timer resolution affect when execution resumes.",
+                "command": "use std::rt;\nfn main() {\n    let target = clock_ns() + 2000000;\n    deadline_wait(target);\n    println!(clock_ns() >= target);\n}",
+                "links": [
+                    {
+                        "text": "See all 64 measured waits",
+                        "href": "https://www.blyx-lang.space/articles/execution-paths#time"
                     }
                 ]
             }
@@ -8528,14 +8571,14 @@
     },
     {
         "slug": "compatibility",
-        "title": "What Blyx 0.2.3 can run",
+        "title": "What Blyx 0.4.0 can run",
         "group": "Language reference",
         "summary": "Choose an execution mode and identify features that are still being developed.",
         "example": null,
         "sections": [
             {
                 "heading": "Choose an execution mode",
-                "text": "Use the CLI interpreter or browser for immediate feedback. Use a native build to distribute a supported typed program to a compatible host. The editor and playground run the interpreter compiled to WebAssembly.",
+                "text": "Use the bytecode VM for a single source buffer. A native build creates an executable for the selected operating system and architecture. Choose the row that matches your source and your build machine.",
                 "table": {
                     "columns": [
                         "Mode",
@@ -8549,14 +8592,24 @@
                             "256 KiB source, 64 KiB output and an eight-second worker deadline."
                         ],
                         [
-                            "CLI interpreter",
+                            "Hosted CLI bytecode VM",
                             "A .blyx file and the blyxc executable",
                             "Default one million evaluation steps and at most 64 simultaneous calls."
                         ],
                         [
-                            "Native build",
-                            "A supported typed program, rustc and a host linker",
-                            "The generated program runs with system resources; interpreter step and call budgets do not apply."
+                            "Hosted direct backend",
+                            "Supported scalar program on Linux x86-64",
+                            "Emits an ELF executable. Choose --backend direct to require this path."
+                        ],
+                        [
+                            "Hosted rustc backend",
+                            "Typed numerical program or project imports, rustc and a host linker",
+                            "Produces a native executable for a compatible host."
+                        ],
+                        [
+                            "Self-hosted Blyx Direct 0.6.0",
+                            "Blyx source and the standalone Windows x64 or Linux x64 compiler",
+                            "Accepts explicitly listed source files. A previous Blyx compiler can rebuild it."
                         ]
                     ]
                 }
@@ -8567,17 +8620,23 @@
             },
             {
                 "heading": "Features under development",
-                "text": "Nest publishes versioned Blyx source archives. Use nest demo to run a reviewed example or nest add to pin a library in your project. Commit the generated nest.lock directory so other developers can restore the same release. The browser and CLI interpreter execute a single source buffer. GPU kernels, a general tensor runtime, asynchronous tasks and actor scheduling remain development work."
+                "text": "Nest publishes versioned Blyx source archives. Use nest demo to run a reviewed example or nest add to pin a dependency. The browser and hosted CLI VM execute one source buffer. The repository contains host-side actor, timer and tensor implementations. GPU kernels, a general language-level tensor API and asynchronous task syntax remain under development."
             },
             {
                 "heading": "Interpret a benchmark",
-                "text": "Measure the same workload, input size and output across the implementations you compare. Separate startup costs from computational work when they answer different questions. The project’s published Fibonacci benchmark includes startup and reports its machine, raw samples and methodology."
+                "text": "Measure the same workload, input size and output across the implementations you compare. Separate startup costs from computational work when they answer different questions. The project’s published Fibonacci benchmark includes startup and reports its machine, raw samples and methodology.",
+                "links": [
+                    {
+                        "text": "Inspect build times, executable bytes and all recorded samples",
+                        "href": "https://www.blyx-lang.space/articles/execution-paths"
+                    }
+                ]
             }
         ],
         "exercise": {
             "prompt": "Decide how to deliver a small numeric utility to a colleague who has no compiler installed. What do you need on each machine?",
             "hint": "Distinguish the machine doing the build from the machine running the result.",
-            "answer": "On a suitable build host use blyxc, rustc and a linker to build the typed source. Deliver the executable for your colleague’s compatible OS and architecture. Try a small known input on the destination machine."
+            "answer": "For a floating-point utility, build with the hosted CLI, rustc and a linker. Deliver the executable for the colleague’s operating system and architecture. For a supported scalar program on x64 you can also choose the corresponding Direct compiler. Run a known input on the destination machine."
         }
     }
 ]

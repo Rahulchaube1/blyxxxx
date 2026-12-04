@@ -1,8 +1,8 @@
 # The Blyx handbook
 
-Blyx Direct 0.4.0 · Numerical toolchain binaries 0.2.3
+Blyx language 0.4.0 · Blyx Language editor 1.7.0 · Direct compiler 0.6.0
 
-Use the native Blyx Direct compiler on Windows x64 or Linux x64. Run blyxc check FILE, then blyxc build FILE -o NEW_EXECUTABLE. You can list multiple source files. The compiler builds from Blyx alone. The separate numerical CLI and browser interpreter support additional language features. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).
+Run a single file with blyxc run FILE or use the playground. The hosted CLI supports numerical vectors and native project builds on Windows x64, Linux x64 and Apple Silicon macOS. For supported scalar programs on Linux x86-64, select --backend direct to produce an ELF executable. The separate Blyx Direct compiler rebuilds itself from Blyx on Windows x64 or Linux x64. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).
 
 [Learn Blyx](https://www.blyx-lang.space/learn) · [Playground](https://www.blyx-lang.space/play) · [Executable subset](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/docs/executable-subset.md) · [Full handbook](https://doc.blyx-lang.space/llms-full.txt)
 
@@ -495,6 +495,20 @@ A while loop checks its condition before executing the body. Each pass replaces 
 #### Explain termination
 
 When y is positive, the new remainder is at least zero and strictly smaller than y. Eventually y reaches zero. The guard prevents taking a remainder with a zero divisor and the final x supplies the answer.
+
+#### Choose an endpoint in Direct
+
+With the self-hosted Direct compiler, use for i in 0..3 to visit 0, 1 and 2. To include 3, write 0..=3. A continue advances to the next index and a break leaves the closest enclosing loop. Use the native build lesson to compile this example; the exercise on this page uses the numerical browser interpreter.
+
+```
+fn main() {
+    for i in 0..=3 {
+        println!(i);
+    }
+}
+```
+
+[Build the range example](https://www.blyx-lang.space/articles/range-windows#ranges)
 
 #### Start with a small test
 
@@ -1576,7 +1590,7 @@ Keep the JSON report from each run. Exit code 0 means the monitor finished witho
 With Blyx 0.2.3, Rust and a host linker installed, clone the tagged release next to your entry file. The training and monitoring packages include their pinned Blyx dependencies. Save the imported program as main.blyx and run blyxc native-run main.blyx. The package catalog has the exact import, function reference, runnable example and source for every package.
 
 ```
-git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-linearfit.git vendor/linearfit
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-linearfit.git vendor/linearfit
 
 # First line of main.blyx
 use vendor::linearfit::linearfit;
@@ -1603,7 +1617,7 @@ linearfit pair-predict fixtures/pairs.txt coefficients.csv 1,0 0,1
 pair-study factors 21
 ```
 
-[LinearFit native downloads](https://github.com/Rahulchaube1/blyx-linearfit/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Rahulchaube1/blyx-linearfit/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
+[LinearFit native downloads](https://github.com/Blyx-lang-space/blyx-linearfit/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Blyx-lang-space/blyx-linearfit/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
 
 #### Worked program
 
@@ -1687,7 +1701,7 @@ pub fn mom_sample_sd_y(s: vector) -> f64 {
     moments_positive_root(at(s, 5) / (at(s, 0) - 1.0))
 }
 
-// https://github.com/Rahulchaube1/blyx-linearfit/blob/v0.1.1/linearfit.blyx
+// https://github.com/Blyx-lang-space/blyx-linearfit/blob/v0.1.1/linearfit.blyx
 fn linearfit_finite(x: f64) -> bool { x - x == 0.0 }
 
 pub fn lf_start() -> vector { mom_empty() }
@@ -1773,7 +1787,7 @@ XOR labels the input pair (0,1) or (1,0) as positive. A single straight-line dec
 
 Install the BlyxTorch extension from your editor’s registry. It installs Blyx Language alongside the trainer. Create a file named sensor.blyx, type bt-sensor, accept the completion, and choose Blyx: Run File. Change the final sensor reading and run it again. An offline install uses the two VSIX files linked from the package page.
 
-[Editor installation and offline downloads](https://www.blyx-lang.space/packages/blyxtorch#editor) · [Download the editable starter workspace](https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.4.0/blyxtorch-projects-0.4.0.zip)
+[Editor installation and offline downloads](https://www.blyx-lang.space/packages/blyxtorch#editor) · [Download the editable starter workspace](https://github.com/Blyx-lang-space/blyxtorch/releases/download/v0.4.0/blyxtorch-projects-0.4.0.zip)
 
 #### Train the released classifier
 
@@ -1785,7 +1799,7 @@ Download and extract the matching archive. From its folder, run the three comman
 ./blyxtorch score xor.bt fixtures/xor.csv
 ```
 
-[Download the native release](https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.4.0) · [Read the framework source](https://github.com/Rahulchaube1/blyxtorch)
+[Download the native release](https://github.com/Blyx-lang-space/blyxtorch/releases/tag/v0.4.0) · [Read the framework source](https://github.com/Blyx-lang-space/blyxtorch)
 
 #### Read the predictions
 
@@ -1851,7 +1865,7 @@ A convolution shares a filter across input positions. A causal transformer combi
 blyxtorch layer-demo
 ```
 
-[Read the layer API and compiler installation instructions](https://github.com/Rahulchaube1/blyxtorch/blob/v0.3.0/LAYERS.md) · [Read and run the causal sensor example](https://github.com/Rahulchaube1/blyxtorch/blob/v0.3.0/sequence_example.blyx)
+[Read the layer API and compiler installation instructions](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.3.0/LAYERS.md) · [Read and run the causal sensor example](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.3.0/sequence_example.blyx)
 
 #### Choose a model size
 
@@ -1861,7 +1875,7 @@ Native layer tests train a 41,728-parameter dense CPU block. Dense tensors must 
 blyxtorch transformer-plan 128 32768 128 131072 128000
 ```
 
-[Compare the timings and measurement boundaries](https://www.blyx-lang.space/benchmarks#blyxtorch) · [Inspect the PyTorch numerical comparisons](https://github.com/Rahulchaube1/blyxtorch/blob/v0.3.0/verification/layer-parity.json)
+[Compare the timings and measurement boundaries](https://www.blyx-lang.space/benchmarks#blyxtorch) · [Inspect the PyTorch numerical comparisons](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.3.0/verification/layer-parity.json)
 
 #### Train on your own features
 
@@ -1873,7 +1887,7 @@ blyxtorch probe-fit initial.bt fixtures/probe-routing.csv 40 0.2 4 > routing.bt
 blyxtorch probe-predict routing.bt 1,0
 ```
 
-[Windows PowerShell commands and CSV format](https://github.com/Rahulchaube1/blyxtorch/blob/v0.4.0/PORTABLE.md)
+[Windows PowerShell commands and CSV format](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.4.0/PORTABLE.md)
 
 #### Move a checkpoint between CPU and GPU
 
@@ -1911,7 +1925,7 @@ blyxtorch q-qasm 2 1 0.3,-0.7,0.2,0.6 > circuit.qasm
 quantum-study adjoint 10 3 4
 ```
 
-[BlyxTorch native downloads](https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.5.0) · [Input formats, compiler revision and API example](https://github.com/Rahulchaube1/blyxtorch/blob/v0.5.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
+[BlyxTorch native downloads](https://github.com/Blyx-lang-space/blyxtorch/releases/tag/v0.5.0) · [Input formats, compiler revision and API example](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.5.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
 
 #### Worked program
 
@@ -2117,12 +2131,24 @@ A method error and a missing route mean different things to an HTTP client. If t
 Pass PATCH and /books/42?preview=yes to the dispatcher. It selects /books/:id and extracts 42. Try the same method on /books/new, an explicitly read-only resource. The CGI example also serves a health check through an existing web server. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swiftlet.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-swiftlet.git
 cd blyx-swiftlet
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-swiftlet/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-swiftlet/releases/tag/v0.2.0)
+[Full project source](https://github.com/Blyx-lang-space/blyx-swiftlet/blob/d2914a62d4e4719443056e325dafddf446d14eef/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/cli-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./swiftlet-demo --batch-file examples/window_sample.tsv
+
+.\swiftlet-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-swiftlet/blob/d2914a62d4e4719443056e325dafddf446d14eef/window_sample.tsv)
 
 #### Use the API
 
@@ -2149,7 +2175,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Swiftlet 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-swiftlet/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-swiftlet/tree/v0.1.0
 // A resource's method set is shared by the dispatcher and the Allow header.
 pub fn sw_flag(method: str) -> i64 {
     if method == "GET" { return 1; }
@@ -2239,12 +2265,24 @@ A keyword ranker and an embedding ranker return scores on different scales. Reci
 A literal-word search and a paraphrase search return different article IDs. The example prints the first three fused results. Article 21 wins because both rankers put it near the top. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-shrike.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-shrike.git
 cd blyx-shrike
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-shrike/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-shrike/releases/tag/v0.2.0)
+[Full project source](https://github.com/Blyx-lang-space/blyx-shrike/blob/355ed50b87affb309348bd9242717ffc04669bb5/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/cli-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./shrike-demo --batch-file examples/window_sample.tsv
+
+.\shrike-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-shrike/blob/355ed50b87affb309348bd9242717ffc04669bb5/window_sample.tsv)
 
 #### Use the API
 
@@ -2270,7 +2308,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Shrike 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-shrike/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-shrike/tree/v0.1.0
 // Document IDs fit exactly in a numeric vector. -1 is the iteration sentinel.
 fn sh_id(id: f64) -> bool {
     id >= 0.0 && id <= 9007199254740991.0 && id % 1.0 == 0.0
@@ -2383,12 +2421,24 @@ A colored chart alone can hide values from people navigating with assistive tech
 Group eight first-reply waits at 5, 10 and 20 minutes. The resulting HTML page opens offline and exposes intervals, counts and shares as a table. Every observation contributes to one row. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bunting.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bunting.git
 cd blyx-bunting
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-bunting/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-bunting/releases/tag/v0.2.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/report.html)
+[Full project source](https://github.com/Blyx-lang-space/blyx-bunting/blob/0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/cli-v0.3.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/report.html)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bunting-demo --batch-file examples/window_sample.tsv
+
+.\bunting-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-bunting/blob/0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8/window_sample.tsv)
 
 #### Use the API
 
@@ -2414,7 +2464,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Bunting 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-bunting/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-bunting/tree/v0.1.0
 fn bu_finite(x: f64) -> bool { x - x == 0.0 }
 pub fn bu_valid(edges: vector) -> bool {
     let mut i = 0;
@@ -2548,12 +2598,24 @@ A test that only prints an error can leave a build green. TAP defines a machine-
 The suite checks a decimal invoice total and a whole-box count, then records an offline printer as a skip. Change the expected box count to see the process exit with status 1. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-wren.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-wren.git
 cd blyx-wren
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-wren/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-wren/releases/tag/v0.2.0)
+[Full project source](https://github.com/Blyx-lang-space/blyx-wren/blob/49e3096109b1c4224b8ebf1c13d38319881e05c2/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-wren/releases/tag/cli-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./wren-demo --batch-file examples/window_sample.tsv
+
+.\wren-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-wren/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-wren/blob/49e3096109b1c4224b8ebf1c13d38319881e05c2/window_sample.tsv)
 
 #### Use the API
 
@@ -2580,7 +2642,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Wren 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-wren/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-wren/tree/v0.1.0
 // Compare finite measurements using the larger of an absolute and relative tolerance.
 pub fn wr_near(actual: f64, expected: f64, absolute: f64, relative: f64) -> bool {
     if actual - actual != 0.0 || expected - expected != 0.0 { return false; }
@@ -2685,12 +2747,24 @@ A grid can draw a tile in one place and dispatch a click to its neighbor if pain
 The example draws five file tiles in three columns. The final row has two items. Use the same geometry for touch or mouse hit testing when embedding the layout in a UI host. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-weaver.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-weaver.git
 cd blyx-weaver
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-weaver/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-weaver/releases/tag/v0.2.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/chooser.svg)
+[Full project source](https://github.com/Blyx-lang-space/blyx-weaver/blob/b979c841d783636f8ca28acc87f1fe4d9a0d6aee/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/cli-v0.3.0) · [Open the generated example](https://www.blyx-lang.space/framework-examples/chooser.svg)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./weaver-demo --batch-file examples/window_sample.tsv
+
+.\weaver-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-weaver/blob/b979c841d783636f8ca28acc87f1fe4d9a0d6aee/window_sample.tsv)
 
 #### Use the API
 
@@ -2716,7 +2790,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Weaver 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-weaver/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-weaver/tree/v0.1.0
 // Integer logical pixels. Layout and hit testing use the same track formula.
 fn we_dimension(v: i64) -> bool { v >= 0 && v <= 1000000 }
 pub fn we_columns(width: i64, inset: i64, gap: i64, minimum: i64, limit: i64) -> i64 {
@@ -2826,12 +2900,24 @@ Splitting each line on commas changes both field contents and record counts when
 The importer preserves a literal quote in the first note and an embedded newline in the second. Give it a UTF-8 CSV file to check its width before reading the note column. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dipper.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-dipper.git
 cd blyx-dipper
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-dipper/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-dipper/releases/tag/v0.2.0)
+[Full project source](https://github.com/Blyx-lang-space/blyx-dipper/blob/11b8324cfcdbf04cd88194eb7b71090adcc61868/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/cli-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./dipper-demo --batch-file examples/window_sample.tsv
+
+.\dipper-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-dipper/blob/11b8324cfcdbf04cd88194eb7b71090adcc61868/window_sample.tsv)
 
 #### Use the API
 
@@ -2858,7 +2944,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Dipper 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-dipper/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-dipper/tree/v0.1.0
 // States: field start (0), bare (1), quoted (2), after closing quote (3).
 // Tokens: nonempty text (0), comma (1), quote (2), record break (3).
 pub fn di_transition(state: i64, token: i64) -> i64 {
@@ -2966,12 +3052,24 @@ Rendering at a changing frame rate can change simulation speed. A long pause can
 Feed the same five frame times into a fixed-step ball simulation. One 100 ms stall exceeds the catch-up limit. The replay reports positions and the number of milliseconds discarded. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-kestrel.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-kestrel.git
 cd blyx-kestrel
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-kestrel/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-kestrel/releases/tag/v0.2.0)
+[Full project source](https://github.com/Blyx-lang-space/blyx-kestrel/blob/56a81a37f1984f416a3d85a3067d4672d2fb3271/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/cli-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./kestrel-demo --batch-file examples/window_sample.tsv
+
+.\kestrel-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-kestrel/blob/56a81a37f1984f416a3d85a3067d4672d2fb3271/window_sample.tsv)
 
 #### Use the API
 
@@ -2997,7 +3095,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Kestrel 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-kestrel/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-kestrel/tree/v0.1.0
 fn ke_time(ms: f64) -> bool {
     ms >= 0.0 && ms <= 1000000000.0 && ms % 1.0 == 0.0
 }
@@ -3099,12 +3197,24 @@ A replayed packet can make an idle sensor appear healthy if every arrival resets
 Replay sequence and local receipt-time pairs. The bundled trace contains a duplicate, a two-ID gap and one out-of-order delivery. You can feed your own two-column headerless trace into the same program. Install Blyx 0.2.3, Rust and a host linker, then run these commands.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-heron.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-heron.git
 cd blyx-heron
 blyxc native-run project.blyx
 ```
 
-[Full project source](https://github.com/Rahulchaube1/blyx-heron/blob/v0.2.0/project.blyx) · [Tagged source and downloads](https://github.com/Rahulchaube1/blyx-heron/releases/tag/v0.2.0)
+[Full project source](https://github.com/Blyx-lang-space/blyx-heron/blob/8e89ae2a5e60f0b666e33d56e593b2c0281b2055/project.blyx) · [Native CLI downloads](https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./heron-demo --batch-file examples/window_sample.tsv
+
+.\heron-demo.exe --batch-file examples\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-heron/blob/8e89ae2a5e60f0b666e33d56e593b2c0281b2055/window_sample.tsv)
 
 #### Use the API
 
@@ -3130,7 +3240,7 @@ blyxc native-run tests.blyx
 
 ```blyx
 // Blyx Heron 0.1.0, MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-heron/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-heron/tree/v0.1.0
 // [last sequence, receipt ms, accepted, duplicates, out of order, skipped IDs].
 pub fn he_start() -> vector { [-1, -1, 0, 0, 0, 0] }
 fn he_integer(n: f64) -> bool { n >= 0.0 && n <= 9007199254740991.0 && n % 1.0 == 0.0 }
@@ -3228,12 +3338,24 @@ A scheduled revision can reach its start time while a second approval is still m
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-oriole.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-oriole.git
 cd blyx-oriole
 blyxc native-run project.blyx -- 12 10 20 "4,4,8" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-oriole/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-oriole/blob/0466eb330b657806ce1a09429e127f02b656a7f8/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/oriole/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/oriole --batch-file examples/oriole/window_sample.tsv
+
+.\bin\oriole.exe --batch-file examples\oriole\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-oriole/blob/0466eb330b657806ce1a09429e127f02b656a7f8/window_sample.tsv)
 
 #### API and return values
 
@@ -3257,7 +3379,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Oriole 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-oriole/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-oriole/tree/v0.1.0
 
 fn releasewindow_finite(values: vector) -> bool {
     let mut i = 0;
@@ -3475,12 +3597,24 @@ Reservations can exhaust a shelf before a reorder calculation runs. Lot-size rou
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-avocet.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-avocet.git
 cd blyx-avocet
 blyxc native-run project.blyx -- 10 "3,4" 8 4
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-avocet/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-avocet/blob/24d33aafc56489b7d42b9c807d78086036440925/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/avocet/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/avocet --batch-file examples/avocet/window_sample.tsv
+
+.\bin\avocet.exe --batch-file examples\avocet\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-avocet/blob/24d33aafc56489b7d42b9c807d78086036440925/window_sample.tsv)
 
 #### API and return values
 
@@ -3503,7 +3637,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Avocet 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-avocet/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-avocet/tree/v0.1.0
 
 fn stockledger_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -3757,12 +3891,24 @@ Partial payments and overpayments must remain distinguishable when an invoice is
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-ibis.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-ibis.git
 cd blyx-ibis
 blyxc native-run project.blyx -- "2,1" "125,50" "200,125"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-ibis/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-ibis/blob/76baee2d85317d98dc4ce3ebf03a79ff612f2455/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/ibis/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/ibis --batch-file examples/ibis/window_sample.tsv
+
+.\bin\ibis.exe --batch-file examples\ibis\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-ibis/blob/76baee2d85317d98dc4ce3ebf03a79ff612f2455/window_sample.tsv)
 
 #### API and return values
 
@@ -3784,7 +3930,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Ibis 0.1.1 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-ibis/tree/v0.1.1
+// https://github.com/Blyx-lang-space/blyx-ibis/tree/v0.1.1
 
 fn lineamount_finite(values: vector) -> bool {
     let mut i = 0;
@@ -4040,12 +4186,24 @@ A batch script can erase an earlier error when the last child exits successfully
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pipit.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pipit.git
 cd blyx-pipit
 blyxc native-run project.blyx -- "0,3,0" 8 2 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-pipit/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-pipit/blob/706a7816e87fc5554fa1699413c5d75b6a1b5c72/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/pipit/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/pipit --batch-file examples/pipit/window_sample.tsv
+
+.\bin\pipit.exe --batch-file examples\pipit\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-pipit/blob/706a7816e87fc5554fa1699413c5d75b6a1b5c72/window_sample.tsv)
 
 #### API and return values
 
@@ -4068,7 +4226,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Pipit 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-pipit/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-pipit/tree/v0.1.0
 
 fn exitpolicy_bytes(values: vector) -> bool {
     let mut i = 0;
@@ -4296,12 +4454,24 @@ After a terminal becomes wider, the old scroll offset can leave an otherwise val
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nuthatch.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-nuthatch.git
 cd blyx-nuthatch
 blyxc native-run project.blyx -- "4,4,4,4" 6 99 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-nuthatch/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-nuthatch/blob/aaaf51cc0eaaa3d98a070d1ac647242f65dcb277/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/nuthatch/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/nuthatch --batch-file examples/nuthatch/window_sample.tsv
+
+.\bin\nuthatch.exe --batch-file examples\nuthatch\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-nuthatch/blob/aaaf51cc0eaaa3d98a070d1ac647242f65dcb277/window_sample.tsv)
 
 #### API and return values
 
@@ -4324,7 +4494,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Nuthatch 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-nuthatch/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-nuthatch/tree/v0.1.0
 
 fn wordrows_finite(values: vector) -> bool {
     let mut i = 0;
@@ -4579,12 +4749,24 @@ A resumed batch can skip the final partial chunk when it treats a repeated ackno
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-turnstone.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-turnstone.git
 cd blyx-turnstone
 blyxc native-run project.blyx -- 10 4 "0,0,1"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-turnstone/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-turnstone/blob/64396b28e2b11681fd0301ade006c90d9940a596/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/turnstone/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/turnstone --batch-file examples/turnstone/window_sample.tsv
+
+.\bin\turnstone.exe --batch-file examples\turnstone\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-turnstone/blob/64396b28e2b11681fd0301ade006c90d9940a596/window_sample.tsv)
 
 #### API and return values
 
@@ -4606,7 +4788,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Turnstone 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-turnstone/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-turnstone/tree/v0.1.0
 
 fn chunkspan_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -4827,12 +5009,24 @@ An out-of-frame detection can change IoU even when the visible pixels agree. Cli
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-osprey.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-osprey.git
 cd blyx-osprey
 blyxc native-run project.blyx -- "-2,0,2,2" "0,0,4,2" 4 4 0.5
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-osprey/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-osprey/blob/61d22c21159e125692c961407b1bd614fae1d85d/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/osprey/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/osprey --batch-file examples/osprey/window_sample.tsv
+
+.\bin\osprey.exe --batch-file examples\osprey\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-osprey/blob/61d22c21159e125692c961407b1bd614fae1d85d/window_sample.tsv)
 
 #### API and return values
 
@@ -4856,7 +5050,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Osprey 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-osprey/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-osprey/tree/v0.1.0
 
 fn boxoverlap_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -5100,12 +5294,24 @@ Identical peak readings can represent a single transient or a sustained overload
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-warbler.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-warbler.git
 cd blyx-warbler
 blyxc native-run project.blyx -- "1,-1,0,0" 1 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-warbler/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-warbler/blob/f1401bea43a91eb81a21854e229a04a572f273a7/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/warbler/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/warbler --batch-file examples/warbler/window_sample.tsv
+
+.\bin\warbler.exe --batch-file examples\warbler\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-warbler/blob/f1401bea43a91eb81a21854e229a04a572f273a7/window_sample.tsv)
 
 #### API and return values
 
@@ -5127,7 +5333,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Warbler 0.1.1 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-warbler/tree/v0.1.1
+// https://github.com/Blyx-lang-space/blyx-warbler/tree/v0.1.1
 
 fn framesignal_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -5341,12 +5547,24 @@ A brief pause inside an utterance can split a segment. Accept a caller-selected 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-linnet.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-linnet.git
 cd blyx-linnet
 blyxc native-run project.blyx -- "0,3,0,3,0,0,3" 1 1 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-linnet/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-linnet/blob/f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/linnet/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/linnet --batch-file examples/linnet/window_sample.tsv
+
+.\bin\linnet.exe --batch-file examples\linnet\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-linnet/blob/f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9/window_sample.tsv)
 
 #### API and return values
 
@@ -5369,7 +5587,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Linnet 0.1.1 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-linnet/tree/v0.1.1
+// https://github.com/Blyx-lang-space/blyx-linnet/tree/v0.1.1
 
 fn activityspan_finite(values: vector) -> bool {
     let mut i = 0;
@@ -5614,12 +5832,24 @@ Truncating a negative coordinate toward zero puts a survey point in the wrong ti
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-curlew.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-curlew.git
 cd blyx-curlew
 blyxc native-run project.blyx -- "-1,4" "1,3" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-curlew/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-curlew/blob/a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/curlew/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/curlew --batch-file examples/curlew/window_sample.tsv
+
+.\bin\curlew.exe --batch-file examples\curlew\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-curlew/blob/a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d/window_sample.tsv)
 
 #### API and return values
 
@@ -5641,7 +5871,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Curlew 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-curlew/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-curlew/tree/v0.1.0
 
 fn geobounds_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -5889,12 +6119,24 @@ Two surveys can have the same species count and very different abundance pattern
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-egret.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-egret.git
 cd blyx-egret
 blyxc native-run project.blyx -- "2,0,2"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-egret/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-egret/blob/f266ecbabea4b98e3582192dfa5465d4f7bf5e65/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/egret/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/egret --batch-file examples/egret/window_sample.tsv
+
+.\bin\egret.exe --batch-file examples\egret\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-egret/blob/f266ecbabea4b98e3582192dfa5465d4f7bf5e65/window_sample.tsv)
 
 #### API and return values
 
@@ -5914,7 +6156,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Egret 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-egret/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-egret/tree/v0.1.0
 
 fn richness_finite(values: vector) -> bool {
     let mut i = 0;
@@ -6138,12 +6380,24 @@ Duplicated edge rows and loops change degree in a multigraph. Surface those coun
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-tanager.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-tanager.git
 cd blyx-tanager
 blyxc native-run project.blyx -- "1,1,2" "2,2,2" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-tanager/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-tanager/blob/53e317f37c8a0af17943026df3d25978d73b93a1/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/tanager/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/tanager --batch-file examples/tanager/window_sample.tsv
+
+.\bin\tanager.exe --batch-file examples\tanager\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-tanager/blob/53e317f37c8a0af17943026df3d25978d73b93a1/window_sample.tsv)
 
 #### API and return values
 
@@ -6165,7 +6419,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Tanager 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-tanager/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-tanager/tree/v0.1.0
 
 fn graphdegree_finite(values: vector) -> bool {
     let mut i = 0;
@@ -6428,12 +6682,24 @@ A recovered account can finish near its starting value while hiding a long under
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-merganser.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-merganser.git
 cd blyx-merganser
 blyxc native-run project.blyx -- "100,80,75,100" 0.25 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-merganser/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-merganser/blob/a8101d4eb0d76773eea8765db2c6109fd64b1dea/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/merganser/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/merganser --batch-file examples/merganser/window_sample.tsv
+
+.\bin\merganser.exe --batch-file examples\merganser\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-merganser/blob/a8101d4eb0d76773eea8765db2c6109fd64b1dea/window_sample.tsv)
 
 #### API and return values
 
@@ -6455,7 +6721,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Merganser 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-merganser/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-merganser/tree/v0.1.0
 
 fn drawdepth_finite(values: vector) -> bool {
     let mut i = 0;
@@ -6710,12 +6976,24 @@ Netting buys against sells can hide turnover in an allocation comparison. Keep g
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pintail.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pintail.git
 cd blyx-pintail
 blyxc native-run project.blyx -- "0.75,0.25" "0.5,0.5" 0.125
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-pintail/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-pintail/blob/f41fe354033728397d2454abc05273a679635838/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/pintail/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/pintail --batch-file examples/pintail/window_sample.tsv
+
+.\bin\pintail.exe --batch-file examples\pintail\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-pintail/blob/f41fe354033728397d2454abc05273a679635838/window_sample.tsv)
 
 #### API and return values
 
@@ -6737,7 +7015,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Pintail 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-pintail/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-pintail/tree/v0.1.0
 
 fn weightdrift_absolute(value: f64) -> f64 {
     if value < 0.0 {
@@ -7004,12 +7282,24 @@ A positive closing balance can conceal a mid-period reserve breach. Replay the s
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-siskin.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-siskin.git
 cd blyx-siskin
 blyxc native-run project.blyx -- 20 "-15,-10,30" 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-siskin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-siskin/blob/5e542dc46d2e4097877854f2226d9b4c202ebda0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/siskin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/siskin --batch-file examples/siskin/window_sample.tsv
+
+.\bin\siskin.exe --batch-file examples\siskin\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-siskin/blob/5e542dc46d2e4097877854f2226d9b4c202ebda0/window_sample.tsv)
 
 #### API and return values
 
@@ -7031,7 +7321,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Siskin 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-siskin/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-siskin/tree/v0.1.0
 
 fn cashladder_absolute(value: f64) -> f64 {
     if value < 0.0 {
@@ -7294,12 +7584,24 @@ Redelivery before a worker's lease expires can duplicate work. Make retry time d
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sandpiper.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-sandpiper.git
 cd blyx-sandpiper
 blyxc native-run project.blyx -- 10 8 19 2 16 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-sandpiper/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-sandpiper/blob/d7204ea2f7582ea09b7ba72ab772b715a346a5bd/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/sandpiper/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/sandpiper --batch-file examples/sandpiper/window_sample.tsv
+
+.\bin\sandpiper.exe --batch-file examples\sandpiper\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-sandpiper/blob/d7204ea2f7582ea09b7ba72ab772b715a346a5bd/window_sample.tsv)
 
 #### API and return values
 
@@ -7324,7 +7626,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Sandpiper 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-sandpiper/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-sandpiper/tree/v0.1.0
 
 fn leaseclock_finite(values: vector) -> bool {
     let mut i = 0;
@@ -7524,12 +7826,24 @@ Charging a delayed request immediately can remove capacity from unrelated work. 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-petrel.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-petrel.git
 cd blyx-petrel
 blyxc native-run project.blyx -- 2 10 2 1 8 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-petrel/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-petrel/blob/293dd3bcc15ba71e48770a71a38114880dc142ab/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/petrel/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/petrel --batch-file examples/petrel/window_sample.tsv
+
+.\bin\petrel.exe --batch-file examples\petrel\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-petrel/blob/293dd3bcc15ba71e48770a71a38114880dc142ab/window_sample.tsv)
 
 #### API and return values
 
@@ -7554,7 +7868,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Petrel 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-petrel/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-petrel/tree/v0.1.0
 
 fn tokenbucket_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -7776,12 +8090,24 @@ Committing the largest acknowledged offset can skip a message that is still in f
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fulmar.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-fulmar.git
 cd blyx-fulmar
 blyxc native-run project.blyx -- "4,6,5,6" "4,6" 4
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-fulmar/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-fulmar/blob/fae834ee6b2496fccea2cebb225129ec9396f50b/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/fulmar/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/fulmar --batch-file examples/fulmar/window_sample.tsv
+
+.\bin\fulmar.exe --batch-file examples\fulmar\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-fulmar/blob/fae834ee6b2496fccea2cebb225129ec9396f50b/window_sample.tsv)
 
 #### API and return values
 
@@ -7803,7 +8129,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Fulmar 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-fulmar/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-fulmar/tree/v0.1.0
 
 fn offsetgap_finite(values: vector) -> bool {
     let mut i = 0;
@@ -8077,12 +8403,24 @@ A flat query can cost more than a deep one when list fields fan out. Evaluate ex
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-waxwing.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-waxwing.git
 cd blyx-waxwing
 blyxc native-run project.blyx -- "1,2,2" "1,3,2" "1,4,2" 3 15
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-waxwing/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-waxwing/blob/a73bc7892922791a15d05ebd7fb5c941c973ede4/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/waxwing/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/waxwing --batch-file examples/waxwing/window_sample.tsv
+
+.\bin\waxwing.exe --batch-file examples\waxwing\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-waxwing/blob/a73bc7892922791a15d05ebd7fb5c941c973ede4/window_sample.tsv)
 
 #### API and return values
 
@@ -8106,7 +8444,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Waxwing 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-waxwing/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-waxwing/tree/v0.1.0
 
 fn querydepth_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -8406,12 +8744,24 @@ Resetting a timeout at each hop lets a retry outlive its caller. Subtract alread
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-martin.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-martin.git
 cd blyx-martin
 blyxc native-run project.blyx -- 100 "20,30" 10 35 14 1 1 3
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-martin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-martin/blob/13a1a2745d0cdca2134addb927271ef59f6a5457/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/martin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/martin --batch-file examples/martin/window_sample.tsv
+
+.\bin\martin.exe --batch-file examples\martin\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-martin/blob/13a1a2745d0cdca2134addb927271ef59f6a5457/window_sample.tsv)
 
 #### API and return values
 
@@ -8438,7 +8788,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Martin 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-martin/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-martin/tree/v0.1.0
 
 fn deadlinepath_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -8693,12 +9043,24 @@ An inclusive last byte becomes a read length with a plus one. Handle suffixes, e
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-kinglet.git
+git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-kinglet.git
 cd blyx-kinglet
 blyxc native-run project.blyx -- 100 1 90 200
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-kinglet/blob/v0.3.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-kinglet/blob/5844950b02c7a8ccd2e89cc7d86b715fed27257c/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/kinglet/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/kinglet --batch-file examples/kinglet/window_sample.tsv
+
+.\bin\kinglet.exe --batch-file examples\kinglet\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-kinglet/blob/5844950b02c7a8ccd2e89cc7d86b715fed27257c/window_sample.tsv)
 
 #### API and return values
 
@@ -8726,13 +9088,13 @@ kinglet range 2199023255552 2 1073741824 1099511627774 5 0
 kinglet range 2199023255552 2 1073741824 1099511627774 5 1
 ```
 
-[Kinglet native downloads](https://github.com/Rahulchaube1/blyx-kinglet/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Rahulchaube1/blyx-kinglet/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
+[Kinglet native downloads](https://github.com/Blyx-lang-space/blyx-kinglet/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Blyx-lang-space/blyx-kinglet/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
 
 #### Worked program
 
 ```blyx
 // Kinglet 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-kinglet/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-kinglet/tree/v0.1.0
 
 fn byterange_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -8952,12 +9314,24 @@ Sorting an export by timestamp can conceal a clock rollback. Audit receipt order
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-barnowl.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-barnowl.git
 cd blyx-barnowl
 blyxc native-run project.blyx -- "40,42,42" "10,14,12"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-barnowl/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-barnowl/blob/0005dd2d4f9099f4c90a876af4c06f0abf091621/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/barnowl/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/barnowl --batch-file examples/barnowl/window_sample.tsv
+
+.\bin\barnowl.exe --batch-file examples\barnowl\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-barnowl/blob/0005dd2d4f9099f4c90a876af4c06f0abf091621/window_sample.tsv)
 
 #### API and return values
 
@@ -8978,7 +9352,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Barnowl 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-barnowl/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-barnowl/tree/v0.1.0
 
 fn eventorder_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -9239,12 +9613,24 @@ A still-valid token can represent an old or insufficiently verified session. App
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-harrier.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-harrier.git
 cd blyx-harrier
 blyxc native-run project.blyx -- 100 90 110 0 2 2 92 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-harrier/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-harrier/blob/36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/harrier/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/harrier --batch-file examples/harrier/window_sample.tsv
+
+.\bin\harrier.exe --batch-file examples\harrier\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-harrier/blob/36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66/window_sample.tsv)
 
 #### API and return values
 
@@ -9271,7 +9657,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Harrier 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-harrier/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-harrier/tree/v0.1.0
 
 fn claimclock_finite(values: vector) -> bool {
     let mut i = 0;
@@ -9481,12 +9867,24 @@ A brief burst or stale long-window average can trigger a noisy alert on its own.
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-plover.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-plover.git
 cd blyx-plover
 blyxc native-run project.blyx -- 2 10 10 100 0.05 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-plover/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-plover/blob/39d4b492aa3a50e9e36cb162c30f97c2d6b94294/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/plover/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/plover --batch-file examples/plover/window_sample.tsv
+
+.\bin\plover.exe --batch-file examples\plover\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-plover/blob/39d4b492aa3a50e9e36cb162c30f97c2d6b94294/window_sample.tsv)
 
 #### API and return values
 
@@ -9511,7 +9909,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Plover 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-plover/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-plover/tree/v0.1.0
 
 fn sloburn_finite(values: vector) -> bool {
     let mut i = 0;
@@ -9703,12 +10101,24 @@ A change in the mix of observed groups can move the pooled rate. Recalculate rat
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-jacana.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-jacana.git
 cd blyx-jacana
 blyxc native-run project.blyx -- "0,6" "2,6" "1,1"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-jacana/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-jacana/blob/f537bc4345debc631d051afcfab27fdadffd6e06/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/jacana/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/jacana --batch-file examples/jacana/window_sample.tsv
+
+.\bin\jacana.exe --batch-file examples\jacana\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-jacana/blob/f537bc4345debc631d051afcfab27fdadffd6e06/window_sample.tsv)
 
 #### API and return values
 
@@ -9730,7 +10140,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Jacana 0.1.1 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-jacana/tree/v0.1.1
+// https://github.com/Blyx-lang-space/blyx-jacana/tree/v0.1.1
 
 fn stratamean_finite(values: vector) -> bool {
     let mut i = 0;
@@ -10008,12 +10418,24 @@ A point estimate alone hides the difference between two observations and two tho
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-redstart.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-redstart.git
 cd blyx-redstart
 blyxc native-run project.blyx -- 1 1 1 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-redstart/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-redstart/blob/087768b04abc75af07464a30d3e4a1a7a84b536f/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/redstart/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/redstart --batch-file examples/redstart/window_sample.tsv
+
+.\bin\redstart.exe --batch-file examples\redstart\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-redstart/blob/087768b04abc75af07464a30d3e4a1a7a84b536f/window_sample.tsv)
 
 #### API and return values
 
@@ -10036,7 +10458,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Redstart 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-redstart/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-redstart/tree/v0.1.0
 
 fn betaupdate_finite(values: vector) -> bool {
     let mut i = 0;
@@ -10214,12 +10636,24 @@ Shot frequencies can differ from circuit predictions. Keep amplitudes through th
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-quail.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-quail.git
 cd blyx-quail
 blyxc native-run project.blyx -- "1,0" "1,2" 2 6
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-quail/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-quail/blob/7fe42b6e99872bb128e6f83a7e13a4af79935226/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/quail/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/quail --batch-file examples/quail/window_sample.tsv
+
+.\bin\quail.exe --batch-file examples\quail\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-quail/blob/7fe42b6e99872bb128e6f83a7e13a4af79935226/window_sample.tsv)
 
 #### API and return values
 
@@ -10242,7 +10676,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Quail 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-quail/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-quail/tree/v0.1.0
 
 fn realqubit_absolute(value: f64) -> f64 {
     if value < 0.0 {
@@ -10477,12 +10911,24 @@ Balanced single-bit frequencies can mask different joint outcomes. Inspect parit
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-skimmer.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-skimmer.git
 cd blyx-skimmer
 blyxc native-run project.blyx -- "4,0,0,4" 1 0.1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-skimmer/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-skimmer/blob/e154b9df336736b2dd416f5095a986cd576967a9/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/skimmer/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/skimmer --batch-file examples/skimmer/window_sample.tsv
+
+.\bin\skimmer.exe --batch-file examples\skimmer\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-skimmer/blob/e154b9df336736b2dd416f5095a986cd576967a9/window_sample.tsv)
 
 #### API and return values
 
@@ -10504,7 +10950,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Skimmer 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-skimmer/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-skimmer/tree/v0.1.0
 
 fn bitparity_finite(values: vector) -> bool {
     let mut i = 0;
@@ -10722,12 +11168,24 @@ An arithmetic average ignores the spacing between measurements. Integrate on the
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-magpie.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-magpie.git
 cd blyx-magpie
 blyxc native-run project.blyx -- "0,1,4" "2,2,2" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-magpie/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-magpie/blob/16195822c6c63d81bdf7636b128a0471ea23ec14/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/magpie/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/magpie --batch-file examples/magpie/window_sample.tsv
+
+.\bin\magpie.exe --batch-file examples\magpie\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-magpie/blob/16195822c6c63d81bdf7636b128a0471ea23ec14/window_sample.tsv)
 
 #### API and return values
 
@@ -10749,7 +11207,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Magpie 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-magpie/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-magpie/tree/v0.1.0
 
 fn trapezoid_finite(values: vector) -> bool {
     let mut i = 0;
@@ -10960,12 +11418,24 @@ A constant series collapses a chart axis; raw decimal steps make labels hard to 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-flamingo.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-flamingo.git
 cd blyx-flamingo
 blyxc native-run project.blyx -- "3,11" 1 4
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-flamingo/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-flamingo/blob/36c15cd860259181e2fc7441cb1b93694ab9023a/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/flamingo/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/flamingo --batch-file examples/flamingo/window_sample.tsv
+
+.\bin\flamingo.exe --batch-file examples\flamingo\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-flamingo/blob/36c15cd860259181e2fc7441cb1b93694ab9023a/window_sample.tsv)
 
 #### API and return values
 
@@ -10987,7 +11457,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Flamingo 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-flamingo/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-flamingo/tree/v0.1.0
 
 fn axisrange_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -11256,12 +11726,24 @@ A version number can match even when a previous migration changed. Check the app
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bittern.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bittern.git
 cd blyx-bittern
 blyxc native-run project.blyx -- "1,2,5" "1,2" "10,20" "10,20" 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-bittern/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-bittern/blob/66d4871a3f1cd5a6e23eba018d6b5c737fa66029/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/bittern/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/bittern --batch-file examples/bittern/window_sample.tsv
+
+.\bin\bittern.exe --batch-file examples\bittern\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-bittern/blob/66d4871a3f1cd5a6e23eba018d6b5c737fa66029/window_sample.tsv)
 
 #### API and return values
 
@@ -11285,7 +11767,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Bittern 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-bittern/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-bittern/tree/v0.1.0
 
 fn versionchain_finite(values: vector) -> bool {
     let mut i = 0;
@@ -11557,12 +12039,24 @@ Offset pagination on changing data can repeat records. Validate the ordered key 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-grebe.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-grebe.git
 cd blyx-grebe
 blyxc native-run project.blyx -- "10,20,30,40" 15 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-grebe/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-grebe/blob/81efe9fb1d489023fe07ae43da6f3a8fc2a98828/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/grebe/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/grebe --batch-file examples/grebe/window_sample.tsv
+
+.\bin\grebe.exe --batch-file examples\grebe\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-grebe/blob/81efe9fb1d489023fe07ae43da6f3a8fc2a98828/window_sample.tsv)
 
 #### API and return values
 
@@ -11584,7 +12078,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Grebe 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-grebe/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-grebe/tree/v0.1.0
 
 fn keyorders_finite(values: vector) -> bool {
     let mut i = 0;
@@ -11852,12 +12346,24 @@ A child reference can look valid while the parent key is duplicated. Check uniqu
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dunlin.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-dunlin.git
 cd blyx-dunlin
 blyxc native-run project.blyx -- "1,1,3" "1,2,2"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-dunlin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-dunlin/blob/39701b67f6329a5f9280dcc2878fe85fbd81ed2c/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/dunlin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/dunlin --batch-file examples/dunlin/window_sample.tsv
+
+.\bin\dunlin.exe --batch-file examples\dunlin\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-dunlin/blob/39701b67f6329a5f9280dcc2878fe85fbd81ed2c/window_sample.tsv)
 
 #### API and return values
 
@@ -11878,7 +12384,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Dunlin 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-dunlin/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-dunlin/tree/v0.1.0
 
 fn keyduplicates_finite(values: vector) -> bool {
     let mut i = 0;
@@ -12124,12 +12630,24 @@ Starting freshness at zero on every cache hop can keep stale content alive. Carr
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sanderling.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-sanderling.git
 cd blyx-sanderling
 blyxc native-run project.blyx -- 8 100 105 10 6 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-sanderling/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-sanderling/blob/84db427be58d4158e87a9d71cfe0f52cfafcce0e/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/sanderling/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/sanderling --batch-file examples/sanderling/window_sample.tsv
+
+.\bin\sanderling.exe --batch-file examples\sanderling\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-sanderling/blob/84db427be58d4158e87a9d71cfe0f52cfafcce0e/window_sample.tsv)
 
 #### API and return values
 
@@ -12154,7 +12672,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Sanderling 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-sanderling/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-sanderling/tree/v0.1.0
 
 fn freshclock_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -12342,12 +12860,24 @@ Absolute one-way delay depends on clock alignment. Changes in transit can still 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-cormorant.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-cormorant.git
 cd blyx-cormorant
 blyxc native-run project.blyx -- "0,16" "100,148" 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-cormorant/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-cormorant/blob/215b6cde2ab506ab381e4181a9af4c47704d52fe/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/cormorant/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/cormorant --batch-file examples/cormorant/window_sample.tsv
+
+.\bin\cormorant.exe --batch-file examples\cormorant\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-cormorant/blob/215b6cde2ab506ab381e4181a9af4c47704d52fe/window_sample.tsv)
 
 #### API and return values
 
@@ -12369,7 +12899,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Cormorant 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-cormorant/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-cormorant/tree/v0.1.0
 
 fn transitspan_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -12625,12 +13155,24 @@ Rejecting unknown fields and enforcing required fields are independent policy ch
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bulbul.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bulbul.git
 cd blyx-bulbul
 blyxc native-run project.blyx -- "1,9" "1,2" "1,2" 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-bulbul/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-bulbul/blob/dd583c55144d466bd0d16b3de2953156d2675aff/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/bulbul/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/bulbul --batch-file examples/bulbul/window_sample.tsv
+
+.\bin\bulbul.exe --batch-file examples\bulbul\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-bulbul/blob/dd583c55144d466bd0d16b3de2953156d2675aff/window_sample.tsv)
 
 #### API and return values
 
@@ -12653,7 +13195,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Bulbul 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-bulbul/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-bulbul/tree/v0.1.0
 
 fn allowfields_hasid(values: vector, key: f64) -> bool {
     let mut i = 0;
@@ -12937,12 +13479,24 @@ Treating zero as an absent setting silently restores older values. Carry a prese
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fantail.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-fantail.git
 cd blyx-fantail
 blyxc native-run project.blyx -- "2,15,0" "1,1,0" 5 0 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-fantail/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-fantail/blob/1c168a2e113953c36bccbdc71212c5d8b65d75d6/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/fantail/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/fantail --batch-file examples/fantail/window_sample.tsv
+
+.\bin\fantail.exe --batch-file examples\fantail\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-fantail/blob/1c168a2e113953c36bccbdc71212c5d8b65d75d6/window_sample.tsv)
 
 #### API and return values
 
@@ -12966,7 +13520,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Fantail 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-fantail/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-fantail/tree/v0.1.0
 
 fn optionlayer_finite(values: vector) -> bool {
     let mut i = 0;
@@ -13215,12 +13769,24 @@ A valid byte offset can point into the wrong serialized record if lengths have d
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swallow.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-swallow.git
 cd blyx-swallow
 blyxc native-run project.blyx -- "1,1" "65,66" 1 12976260
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-swallow/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-swallow/blob/bb0a1ead1c7985a8ef206a248ccf408533619311/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/swallow/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/swallow --batch-file examples/swallow/window_sample.tsv
+
+.\bin\swallow.exe --batch-file examples\swallow\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-swallow/blob/bb0a1ead1c7985a8ef206a248ccf408533619311/window_sample.tsv)
 
 #### API and return values
 
@@ -13243,7 +13809,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Swallow 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-swallow/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-swallow/tree/v0.1.0
 
 fn recordspan_finite(values: vector) -> bool {
     let mut i = 0;
@@ -13521,12 +14087,24 @@ A report can fit in aggregate yet overflow when a paragraph must stay together. 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-lapwing.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-lapwing.git
 cd blyx-lapwing
 blyxc native-run project.blyx -- "4,6,3" 120 10 10 10
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-lapwing/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-lapwing/blob/b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/lapwing/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/lapwing --batch-file examples/lapwing/window_sample.tsv
+
+.\bin\lapwing.exe --batch-file examples\lapwing\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-lapwing/blob/b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a/window_sample.tsv)
 
 #### API and return values
 
@@ -13550,7 +14128,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Lapwing 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-lapwing/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-lapwing/tree/v0.1.0
 
 fn pagebreaks_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -13811,12 +14389,24 @@ Encoded file size gives a poor estimate of decoded thumbnail memory. Account for
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-hoopoe.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-hoopoe.git
 cd blyx-hoopoe
 blyxc native-run project.blyx -- 400 200 100 100 3 4 14000
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-hoopoe/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-hoopoe/blob/e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/hoopoe/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/hoopoe --batch-file examples/hoopoe/window_sample.tsv
+
+.\bin\hoopoe.exe --batch-file examples\hoopoe\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-hoopoe/blob/e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247/window_sample.tsv)
 
 #### API and return values
 
@@ -13842,7 +14432,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Hoopoe 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-hoopoe/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-hoopoe/tree/v0.1.0
 
 fn aspectfit_min2(a: f64, b: f64) -> f64 {
     if a < b {
@@ -14108,12 +14698,24 @@ Two cues touching at one endpoint are consecutive; two cues occupying the same f
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-spoonbill.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-spoonbill.git
 cd blyx-spoonbill
 blyxc native-run project.blyx -- "0,20" "30,60" 1 30 0
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-spoonbill/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-spoonbill/blob/1b8b011dd2d30827f74708dde18f48fab9027dcd/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/spoonbill/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/spoonbill --batch-file examples/spoonbill/window_sample.tsv
+
+.\bin\spoonbill.exe --batch-file examples\spoonbill\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-spoonbill/blob/1b8b011dd2d30827f74708dde18f48fab9027dcd/window_sample.tsv)
 
 #### API and return values
 
@@ -14137,7 +14739,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Spoonbill 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-spoonbill/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-spoonbill/tree/v0.1.0
 
 fn timebase_floorpos(value: f64) -> f64 {
     value - value % 1.0
@@ -14371,12 +14973,24 @@ A burst of low-severity messages can consume all available slots. Quantify how m
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-raven.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-raven.git
 cd blyx-raven
 blyxc native-run project.blyx -- "9,17,9,21,21" 17 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-raven/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-raven/blob/8e54406e9359ac21f89537b0dc29a5b3b86e365f/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/raven/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/raven --batch-file examples/raven/window_sample.tsv
+
+.\bin\raven.exe --batch-file examples\raven\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-raven/blob/8e54406e9359ac21f89537b0dc29a5b3b86e365f/window_sample.tsv)
 
 #### API and return values
 
@@ -14398,7 +15012,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Raven 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-raven/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-raven/tree/v0.1.0
 
 fn eventlevels_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -14628,12 +15242,24 @@ Month lengths and century leap rules affect both date validation and weekday cal
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-robin.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-robin.git
 cd blyx-robin
 blyxc native-run project.blyx -- 1970 1 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-robin/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-robin/blob/eb12201db9a100c58cde3e4261a9446dd97e37b6/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/robin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/robin --batch-file examples/robin/window_sample.tsv
+
+.\bin\robin.exe --batch-file examples\robin\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-robin/blob/eb12201db9a100c58cde3e4261a9446dd97e37b6/window_sample.tsv)
 
 #### API and return values
 
@@ -14655,7 +15281,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Robin 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-robin/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-robin/tree/v0.1.0
 
 fn gregorianday_num(value: i64) -> f64 {
     at([value], 0)
@@ -14850,12 +15476,24 @@ Summing all booking durations double-counts overlap. Measure occupied time separ
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-starling.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-starling.git
 cd blyx-starling
 blyxc native-run project.blyx -- "0,2,4" "4,5,7" 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-starling/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-starling/blob/b569d380fdbe24298f5ab3209c2659257c6ceb74/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/starling/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/starling --batch-file examples/starling/window_sample.tsv
+
+.\bin\starling.exe --batch-file examples\starling\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-starling/blob/b569d380fdbe24298f5ab3209c2659257c6ceb74/window_sample.tsv)
 
 #### API and return values
 
@@ -14877,7 +15515,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Starling 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-starling/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-starling/tree/v0.1.0
 
 fn intervalunion_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -15144,12 +15782,24 @@ One wall time can occur twice during a fall-back transition and disappear entire
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-blackbird.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-blackbird.git
 cd blyx-blackbird
 blyxc native-run project.blyx -- 11000 10000 3600 0 1
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-blackbird/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-blackbird/blob/c5b80b8a2f8150b446fd367ab1d73be1f03397d8/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/blackbird/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/blackbird --batch-file examples/blackbird/window_sample.tsv
+
+.\bin\blackbird.exe --batch-file examples\blackbird\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-blackbird/blob/c5b80b8a2f8150b446fd367ab1d73be1f03397d8/window_sample.tsv)
 
 #### API and return values
 
@@ -15173,7 +15823,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Blackbird 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-blackbird/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-blackbird/tree/v0.1.0
 
 fn civiloffset_absolute(value: f64) -> f64 {
     if value < 0.0 {
@@ -15388,12 +16038,24 @@ A line can have acceptable length but invalid indentation. Preserve both counts 
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-towhee.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-towhee.git
 cd blyx-towhee
 blyxc native-run project.blyx -- "0,4,12" "60,88,70" 4 80
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-towhee/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-towhee/blob/b160eb431ad080db6a41075e16fbc02f93f3af86/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/towhee/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/towhee --batch-file examples/towhee/window_sample.tsv
+
+.\bin\towhee.exe --batch-file examples\towhee\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-towhee/blob/b160eb431ad080db6a41075e16fbc02f93f3af86/window_sample.tsv)
 
 #### API and return values
 
@@ -15416,7 +16078,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Towhee 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-towhee/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-towhee/tree/v0.1.0
 
 fn indentsteps_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -15687,12 +16349,24 @@ String sorting places 1.10 before 1.2. Check numeric ordering and the consumer's
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bowerbird.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bowerbird.git
 cd blyx-bowerbird
 blyxc native-run project.blyx -- "1,2,9" "1,10,0" "1,0,0" "2,0,0"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-bowerbird/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-bowerbird/blob/8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/bowerbird/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/bowerbird --batch-file examples/bowerbird/window_sample.tsv
+
+.\bin\bowerbird.exe --batch-file examples\bowerbird\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-bowerbird/blob/8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1/window_sample.tsv)
 
 #### API and return values
 
@@ -15715,7 +16389,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Bowerbird 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-bowerbird/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-bowerbird/tree/v0.1.0
 
 fn semvercore_finite(values: vector) -> bool {
     let mut i = 0;
@@ -15974,12 +16648,24 @@ Adding workers cannot shorten a serial dependency chain. Compare total work with
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-albatross.git
+git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-albatross.git
 cd blyx-albatross
 blyxc native-run project.blyx -- "-1,0,0,2" "1,3,2,5" 2
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-albatross/blob/v0.3.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-albatross/blob/91881a2f674712a00546d8d8ff7c5b24b2e7b3d9/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/albatross/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/albatross --batch-file examples/albatross/window_sample.tsv
+
+.\bin\albatross.exe --batch-file examples\albatross\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-albatross/blob/91881a2f674712a00546d8d8ff7c5b24b2e7b3d9/window_sample.tsv)
 
 #### API and return values
 
@@ -16006,13 +16692,13 @@ albatross state 2199023255552 512 0 3 2 2 12
 albatross min-ranks 2199023255552 3 2 2 12 85899345920 17179869184 4096
 ```
 
-[Albatross native downloads](https://github.com/Rahulchaube1/blyx-albatross/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Rahulchaube1/blyx-albatross/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
+[Albatross native downloads](https://github.com/Blyx-lang-space/blyx-albatross/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Blyx-lang-space/blyx-albatross/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
 
 #### Worked program
 
 ```blyx
 // Albatross 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-albatross/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-albatross/tree/v0.1.0
 
 fn dagorder_num(value: i64) -> f64 {
     at([value], 0)
@@ -16351,12 +17037,24 @@ A duplicate row should not look like a newly added key. Compare distinct sets an
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-chaffinch.git
+git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-chaffinch.git
 cd blyx-chaffinch
 blyxc native-run project.blyx -- "1,1,2,4" "2,2,3,4"
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-chaffinch/blob/v0.3.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-chaffinch/blob/ecbddf92823514d3101a1bc2ec0f06c25fc47a4d/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/chaffinch/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/chaffinch --batch-file examples/chaffinch/window_sample.tsv
+
+.\bin\chaffinch.exe --batch-file examples\chaffinch\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-chaffinch/blob/ecbddf92823514d3101a1bc2ec0f06c25fc47a4d/window_sample.tsv)
 
 #### API and return values
 
@@ -16381,13 +17079,13 @@ Each worker writes numeric pairs, one coordinate and one summed gradient per CSV
 chaffinch reduce 4 fixtures/worker-a.csv fixtures/worker-b.csv
 ```
 
-[Chaffinch native downloads](https://github.com/Rahulchaube1/blyx-chaffinch/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Rahulchaube1/blyx-chaffinch/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
+[Chaffinch native downloads](https://github.com/Blyx-lang-space/blyx-chaffinch/releases/tag/v0.2.0) · [Input formats, compiler revision and API example](https://github.com/Blyx-lang-space/blyx-chaffinch/blob/v0.2.0/SCALE.md) · [Read the experiment and download measurements](https://www.blyx-lang.space/articles/training-in-factors)
 
 #### Worked program
 
 ```blyx
 // Chaffinch 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-chaffinch/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-chaffinch/tree/v0.1.0
 
 fn sortruns_finite(values: vector) -> bool {
     let mut i = 0;
@@ -16658,12 +17356,24 @@ Merging requests saves seeks but can read unused gap bytes. Report each cost exp
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pelican.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pelican.git
 cd blyx-pelican
 blyxc native-run project.blyx -- "0,5,20" "4,3,2" 1 8
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-pelican/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-pelican/blob/7bc63debd54e095b274762cf54f3826b36f854b6/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/pelican/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/pelican --batch-file examples/pelican/window_sample.tsv
+
+.\bin\pelican.exe --batch-file examples\pelican\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-pelican/blob/7bc63debd54e095b274762cf54f3826b36f854b6/window_sample.tsv)
 
 #### API and return values
 
@@ -16686,7 +17396,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Pelican 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-pelican/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-pelican/tree/v0.1.0
 
 fn blockspan_ceilpos(value: f64) -> f64 {
     let rest = value % 1.0;
@@ -16995,12 +17705,24 @@ Histogram counts identify the bucket containing a percentile, not its exact loca
 Install Blyx 0.2.3 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
-git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nightingale.git
+git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-nightingale.git
 cd blyx-nightingale
 blyxc native-run project.blyx -- "2,6" "0,10,30" 0.5 20
 ```
 
-[Project source](https://github.com/Rahulchaube1/blyx-nightingale/blob/v0.2.0/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0)
+[Project source](https://github.com/Blyx-lang-space/blyx-nightingale/blob/de5f491ef86f13826905f7f113dd0cb2badda86c/project.blyx) · [Native CLI downloads](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0)
+
+#### Run a TSV file with the native command
+
+Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/nightingale/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.
+
+```
+./bin/nightingale --batch-file examples/nightingale/window_sample.tsv
+
+.\bin\nightingale.exe --batch-file examples\nightingale\window_sample.tsv
+```
+
+[Download the tested native command](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) · [Read the sample TSV](https://github.com/Blyx-lang-space/blyx-nightingale/blob/de5f491ef86f13826905f7f113dd0cb2badda86c/window_sample.tsv)
 
 #### API and return values
 
@@ -17023,7 +17745,7 @@ The framework vendors the same library source published in these two repositorie
 
 ```blyx
 // Nightingale 0.1.0 · MIT OR Apache-2.0
-// https://github.com/Rahulchaube1/blyx-nightingale/tree/v0.1.0
+// https://github.com/Blyx-lang-space/blyx-nightingale/tree/v0.1.0
 
 fn histquantile_max2(a: f64, b: f64) -> f64 {
     if a > b {
@@ -17352,11 +18074,11 @@ Choose a binary or package manager, locate the executable, and verify the exact 
 
 #### Choose how to run the course
 
-Every tutorial with an editor can run in the browser. A local installation lets you save source files and invoke the command-line tool blyxc. Building a native executable also requires rustc and a host linker on the machine doing the build.
+Use the browser for a single-file lesson or install the hosted CLI for local projects. The CLI runs bytecode on Windows, Linux and macOS. Use the rustc backend and a host linker for floating-point or imported native projects. The self-hosted Direct compiler for Windows x64 and Linux x64 writes supported executables itself.
 
 #### Install the compiler written in Blyx
 
-On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.4.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.
+On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.6.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.
 
 [Download Blyx Direct](https://www.blyx-lang.space/download#direct) · [Build a two-file program](https://doc.blyx-lang.space/guide/native-builds) · [Blyx Direct packages on Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html)
 
@@ -17387,12 +18109,12 @@ blyxc --version
 With Rust, Cargo and a host linker installed, build the compiler from crates.io. The version flag selects the same release as this course. Cargo normally places the result in the bin directory under your Cargo home.
 
 ```
-cargo install --locked --version 0.2.3 blyxc
+cargo install --locked --version 0.4.0 blyxc
 ```
 
 #### Check your installation
 
-Open a fresh terminal after a PATH change. The version command should print blyxc 0.2.3. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.
+Open a fresh terminal after a PATH change. The version command should print blyxc 0.4.0. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.
 
 ```
 blyxc --version
@@ -17480,6 +18202,17 @@ blyxc native-run vendor/blyxtorch/batch_example.blyx
 
 [BlyxTorch batch example source and output](https://nest.blyx-lang.space/packages/blyxtorch.html#batch)
 
+#### Check a framework’s window example
+
+Install a pinned source package, then run its window_example.blyx in the vendor directory with the numerical CLI. Caption Review demonstrates an overlapping event window, BlyxTorch reads named columns, and AdamW Step checks tensor input and output bytes. Each project ships its expected output next to the example.
+
+```
+nest add caption_review@0.3.0
+blyxc native-run vendor/caption_review/window_example.blyx
+```
+
+[Examples for all three framework families](https://www.blyx-lang.space/articles/range-windows#frameworks)
+
 #### Practice
 
 Make the starter print 21. Run a syntax check first and then execute the saved file.
@@ -17498,7 +18231,7 @@ Run an unsaved editor buffer, read a parser diagnostic and move the same program
 
 #### Use the self-hosted native compiler
 
-Install the Blyx Direct 0.4.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.
+Install the Blyx Direct 0.6.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.
 
 [Download the native editor](https://www.blyx-lang.space/vscode)
 
@@ -17508,7 +18241,15 @@ Install the desktop extension with ID RahulChaube.blyx-language. Open or create 
 
 #### Run the active buffer
 
-Use the play button in the editor title bar or choose Blyx: Run File in the Command Palette. The Blyx output channel shows the output for the current text, including unsaved edits. Paste the first tutorial program and change the string to confirm which version is running.
+For a standalone .blyx program, the play button or Blyx: Run File evaluates the current buffer with the bundled WebAssembly interpreter. Change a printed value before saving and run again. Blyx: Run in Bundled Interpreter also selects this execution mode explicitly. A timed program can pause inside a function and resume with the same local variables, output and remaining execution budget.
+
+[Run the four-deadline example](https://www.blyx-lang.space/play?example=timed-samples)
+
+#### Run a project with local imports
+
+Open a project folder in desktop VS Code, trust the workspace, and install the numerical blyxc CLI with its native build prerequisites. For a file that imports another project module, Blyx: Run File saves the active file and runs it from the workspace. The installed Moments demo prints 3, 12 and 2 on separate lines. To run the same project in a terminal, invoke native-run on its main.blyx file.
+
+[Install Moments](https://nest.blyx-lang.space/packages/moments.html) · [Editor downloads](https://www.blyx-lang.space/vscode)
 
 #### Read a diagnostic
 
@@ -17516,17 +18257,17 @@ Remove the closing brace of main and look in the Problems panel. A parser diagno
 
 #### Use a local extension file
 
-For an offline installation, download blyx-language-1.2.3.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file.
+For an offline installation, download blyx-language-1.7.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file.
 
 #### Check a saved file with Direct
 
-Install Blyx Language 1.5.0 and the Blyx Direct 0.4.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
+Install Blyx Language 1.7.0 and the Blyx Direct 0.6.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
 
 [Language and native editor downloads](https://www.blyx-lang.space/vscode)
 
 #### Run an installed framework example
 
-Install the numerical Blyx CLI, Blyx Language 1.5.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example. Pick the package and example. The command runs a temporary copy and compares its output line by line with the expected text from the extension.
+Install the numerical Blyx CLI, Blyx Language 1.7.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.
 
 [Browse individually downloadable framework editors](https://www.blyx-lang.space/frameworks/editors)
 
@@ -17626,18 +18367,30 @@ false
 
 ### [Build a native executable](https://doc.blyx-lang.space/guide/native-builds)
 
-Build a multi-file program, match response codes, read bit fields and reproduce Blyx Direct 0.4.0 on Windows x64 or Linux x64.
+Compile a multi-file program, iterate over signed integer ranges, and reproduce Blyx Direct 0.6.0 on Windows x64 or Linux x64.
 
 #### Start with the native Blyx compiler
 
-Download the Direct 0.4.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\blyxc.exe --version.
+Download the Direct 0.6.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\blyxc.exe --version.
 
 ```
 ./blyxc --version
-# blyxc direct 0.3.0
+# blyxc direct 0.6.0
 ```
 
 [Windows and Linux downloads](https://www.blyx-lang.space/download#direct)
+
+#### Compile inclusive and half-open ranges
+
+A half-open integer range such as 0..4 visits 0 through 3. Write 0..=4 to visit 4 as well. Direct evaluates each bound once and leaves the index read-only. If the start is greater than the end the body runs zero times. In the training-window example, 16 readings and a width and stride of four produce starts 0, 4, 8 and 12. Its final loop visits the largest signed 64-bit integer exactly once.
+
+```
+./blyxc check examples/range-windows.blyx
+./blyxc build examples/range-windows.blyx -o windows
+./windows
+```
+
+[Read the program and compare loop measurements](https://www.blyx-lang.space/articles/range-windows)
 
 #### Check a program across two files
 
@@ -17685,19 +18438,22 @@ The archive includes compiler.blyx. These Linux commands build two generations a
 cmp blyxc generation2 && cmp generation2 generation3
 ```
 
-[Language coverage and Windows build commands](https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.4.0/compiler/blyxc/bootstrap) · [Release article and compiler benchmarks](https://www.blyx-lang.space/articles/matching-status) · [Evidence from an offline Linux rebuild with only a Blyx seed and source](https://www.blyx-lang.space/articles/matching-status/empty-root.json)
+[Compiler source and Windows build commands](https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.6.0/compiler/blyxc/bootstrap) · [Three generations of compiler hashes](https://www.blyx-lang.space/articles/execution-paths#bootstrap) · [Isolated Linux rebuild and platform checks](https://github.com/Rahulchaube1/blyxxxx/tree/583a0fad6f548c08ddc128eb4d963809868260a6/tools/benchmarks/direct-060)
 
 #### Choose a toolchain for numerical code
 
-The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.4.0 supports integers, booleans, strings and explicitly named source files.
+Use the hosted CLI for floating-point data, numerical vectors and package imports. The separate self-hosted Direct compiler handles scalar programs and explicitly listed Blyx files on Windows x64 and Linux x64. The next commands use the hosted CLI.
 
-#### Build with the 0.2.3 toolchain
+#### Choose a backend in the hosted CLI
 
-Use 0.2.3 for floating-point numbers, vectors, package imports and Apple Silicon macOS. Its build command translates the supported source to Rust and invokes rustc and a host linker. Use the command below with the 0.2.3 driver.
+Blyx 0.4.0 defaults to auto. On Linux x86-64 it tries the direct ELF backend for supported scalar programs. Choose rustc explicitly for a numerical project using floats, vectors or imports. The rustc backend uses the installed Rust compiler and host linker. The resulting executable launches on its target operating system.
 
 ```
-blyxc build src/main.blyx
+blyxc build src/main.blyx --backend rustc -o report
+./report
 ```
+
+[Compare the backends on the same source](https://www.blyx-lang.space/articles/execution-paths#build)
 
 #### Choose the output location
 
@@ -17757,7 +18513,7 @@ The four readings sum to 123.5, two exceed 30, and the empty call prints no read
 
 ### [Syntax, types and operators](https://doc.blyx-lang.space/guide/language-reference)
 
-Look up the executable forms, operator order and value types used in Blyx 0.2.3.
+Look up the executable forms, integer and vector operations, operator order and value types in the hosted Blyx 0.4.0 CLI.
 
 #### Read the shape of a program
 
@@ -17797,15 +18553,19 @@ The rows are ordered from tightest binding to loosest among the operators used b
 | ! and unary - | Boolean negation and numeric negation | !ready, -x |
 | * / % | Multiply, divide, remainder | 7 / 2 yields 3 |
 | + - | Add, subtract | 2 + 3 * 4 yields 14 |
+| << >> | Shift the signed integer bit pattern | word >> 4 |
+| & | Bitwise AND | word & 15 |
+| ^ | Bitwise exclusive OR | flags ^ 1 |
+| \| | Bitwise OR | flags \| 8 |
 | < <= > >= | Order comparisons | t >= 30.0 |
 | == != | Equality and inequality | count != 0 |
 | && | Short-circuit logical AND | ready && valid |
 | \|\| | Short-circuit logical OR | low \|\| high |
-| = += -= *= /= %= | Assign to a mutable binding | count += 1 |
+| = += -= *= /= %= &= \|= ^= <<= >>= | Assign to a mutable binding | count += 1 |
 
 #### Declarations and control flow
 
-let binds, let mut permits updates and fn introduces a function. if selects a branch, while checks before each pass, and loop repeats unconditionally. break leaves the nearest loop, continue begins its next iteration, and return exits the current function. Nested braces introduce a scope.
+let binds, let mut permits updates and fn introduces a function. if selects a branch, while checks before each pass, and loop repeats unconditionally. break leaves the nearest loop, continue begins its next iteration, and return exits the current function. Nested braces introduce a scope. A signed for range uses start..end for an exclusive end or start..=end for an inclusive end. A match can include a negative integer pattern.
 
 #### Literal and boundary behavior
 
@@ -17859,6 +18619,21 @@ fn main() {
 ```
 
 [Build the retry example and reproduce the timings](https://www.blyx-lang.space/articles/matching-status)
+
+#### Read a clock and wait for a deadline
+
+Import std::rt to read monotonic nanoseconds with clock_ns(), sleep for a number of microseconds with sleep_us(), or wait until an absolute nanosecond target with deadline_wait(). Compute the target from the same clock. Scheduler load and browser timer resolution affect when execution resumes.
+
+```
+use std::rt;
+fn main() {
+    let target = clock_ns() + 2000000;
+    deadline_wait(target);
+    println!(clock_ns() >= target);
+}
+```
+
+[See all 64 measured waits](https://www.blyx-lang.space/articles/execution-paths#time)
 
 #### Worked program
 
@@ -18019,19 +18794,21 @@ Solution
 
 Use blyxc check main.blyx, followed on success by blyxc run main.blyx --max-steps 500. A parser success does not guarantee that execution will finish within the budget.
 
-### [What Blyx 0.2.3 can run](https://doc.blyx-lang.space/guide/compatibility)
+### [What Blyx 0.4.0 can run](https://doc.blyx-lang.space/guide/compatibility)
 
 Choose an execution mode and identify features that are still being developed.
 
 #### Choose an execution mode
 
-Use the CLI interpreter or browser for immediate feedback. Use a native build to distribute a supported typed program to a compatible host. The editor and playground run the interpreter compiled to WebAssembly.
+Use the bytecode VM for a single source buffer. A native build creates an executable for the selected operating system and architecture. Choose the row that matches your source and your build machine.
 
 | Mode | Inputs and requirements | Limits to account for |
 | --- | --- | --- |
 | Browser or desktop extension | A complete source buffer with fn main() | 256 KiB source, 64 KiB output and an eight-second worker deadline. |
-| CLI interpreter | A .blyx file and the blyxc executable | Default one million evaluation steps and at most 64 simultaneous calls. |
-| Native build | A supported typed program, rustc and a host linker | The generated program runs with system resources; interpreter step and call budgets do not apply. |
+| Hosted CLI bytecode VM | A .blyx file and the blyxc executable | Default one million evaluation steps and at most 64 simultaneous calls. |
+| Hosted direct backend | Supported scalar program on Linux x86-64 | Emits an ELF executable. Choose --backend direct to require this path. |
+| Hosted rustc backend | Typed numerical program or project imports, rustc and a host linker | Produces a native executable for a compatible host. |
+| Self-hosted Blyx Direct 0.6.0 | Blyx source and the standalone Windows x64 or Linux x64 compiler | Accepts explicitly listed source files. A previous Blyx compiler can rebuild it. |
 
 #### Supported execution
 
@@ -18039,11 +18816,13 @@ The teaching examples use functions, local bindings, scalar arithmetic, loops, r
 
 #### Features under development
 
-Nest publishes versioned Blyx source archives. Use nest demo to run a reviewed example or nest add to pin a library in your project. Commit the generated nest.lock directory so other developers can restore the same release. The browser and CLI interpreter execute a single source buffer. GPU kernels, a general tensor runtime, asynchronous tasks and actor scheduling remain development work.
+Nest publishes versioned Blyx source archives. Use nest demo to run a reviewed example or nest add to pin a dependency. The browser and hosted CLI VM execute one source buffer. The repository contains host-side actor, timer and tensor implementations. GPU kernels, a general language-level tensor API and asynchronous task syntax remain under development.
 
 #### Interpret a benchmark
 
 Measure the same workload, input size and output across the implementations you compare. Separate startup costs from computational work when they answer different questions. The project’s published Fibonacci benchmark includes startup and reports its machine, raw samples and methodology.
+
+[Inspect build times, executable bytes and all recorded samples](https://www.blyx-lang.space/articles/execution-paths)
 
 #### Practice
 
@@ -18055,4 +18834,4 @@ Distinguish the machine doing the build from the machine running the result.
 
 Solution
 
-On a suitable build host use blyxc, rustc and a linker to build the typed source. Deliver the executable for your colleague’s compatible OS and architecture. Try a small known input on the destination machine.
+For a floating-point utility, build with the hosted CLI, rustc and a linker. Deliver the executable for the colleague’s operating system and architecture. For a supported scalar program on x64 you can also choose the corresponding Direct compiler. Run a known input on the destination machine.

@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { directVersion, guideLink, mainLink, repository, website } from "@/lib/site";
+import { cliVersion, directVersion, guideLink, mainLink, repository, website } from "@/lib/site";
 import Runner from "@/components/Runner";
 import samples from "@/lib/samples.json";
 import ResourcePage from "@/components/ResourcePage";
@@ -10,27 +10,27 @@ export const metadata = pageMetadata(
 );
 const sections = [
     {
-        heading: "Compile directly with Blyx",
-        body: "Blyx Direct " + directVersion + " checks explicitly listed .blyx files together and emits a Windows x64 or Linux x64 executable. Its scanner, type checker and machine-code generator are written in Blyx. Use it for integers, booleans, strings, control flow and packed data. The release compiler can rebuild itself from the included source.",
-        label: "Build and verify a program",
-        href: guideLink("native-builds"),
-    },
-    {
         heading: "Parse a source file",
         body: "blyxc check tokenizes the source and parses the Blyx syntax tree. Parser diagnostics point to a line and column. Checking syntax does not evaluate the file.",
         label: "CLI commands",
         href: guideLink("projects"),
     },
     {
-        heading: "Interpret the program",
-        body: "blyxc run starts a parameterless main and evaluates the syntax tree. The browser playground uses this same interpreter compiled to WebAssembly inside a worker.",
+        heading: "Run a program on the bytecode VM",
+        body: "blyxc run compiles the parsed program to bytecode and starts a parameterless main. The browser and editor run the WebAssembly build inside a worker. Local variables use numbered slots, and the execution budget bounds the number of operations.",
         label: "Run a program",
         href: mainLink("/play"),
     },
     {
-        heading: "Build numerical programs with 0.2.3",
-        body: "The 0.2.3 driver builds a wider subset, including floating-point arithmetic, vectors and imported modules. Its native build command generates Rust and uses rustc and the host linker.",
+        heading: "Select a backend in blyxc " + cliVersion,
+        body: "On Linux x86-64, build --backend direct emits a compact ELF executable for supported scalar programs. Choose --backend rustc for vectors, floating-point arithmetic, imported modules and other supported host platforms. The default auto mode selects an available backend for your program.",
         label: "Native build guide",
+        href: guideLink("native-builds"),
+    },
+    {
+        heading: "Build with the self-hosted compiler",
+        body: "Blyx Direct " + directVersion + " checks explicitly listed .blyx files together and emits a Windows x64 or Linux x64 executable. Its scanner, type checker and machine-code generator are written in Blyx. Use it for integers, booleans, strings, control flow and packed data. The release compiler can rebuild itself from the included source.",
+        label: "Build and verify a program",
         href: guideLink("native-builds"),
     },
     {
@@ -47,7 +47,7 @@ export default function Page() {
             intro="Try a program in the interpreter, build an executable, or rebuild the compiler itself. Choose the toolchain that supports your source and platform."
             sections={sections}
         >
-            <p>Compile a range of signed integers, inspect the stack space reserved for 512 blocks and compare loop timings on two systems. <a href="/articles/range-windows">Inside Blyx Direct {directVersion} →</a></p>
+            <p>Run the same recursive program in a VM or as a native executable. <a href="/articles/execution-paths">Read the compiler study and inspect the raw timings →</a></p>
             <section>
                 <h2>Check a program’s syntax</h2>
                 <p className="subtle">

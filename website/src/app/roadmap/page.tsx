@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { repository, website } from "@/lib/site";
+import { cliVersion, directVersion, release, repository, website } from "@/lib/site";
 import ResourcePage from "@/components/ResourcePage";
 export const metadata = pageMetadata(
     "Blyx roadmap",
@@ -8,16 +8,16 @@ export const metadata = pageMetadata(
 );
 const sections = [
     {
-        heading: "Available in Blyx Direct 0.5.0",
-        body: "Iterate over inclusive and half-open integer ranges, match integer, boolean or UTF-8 string values, and build native Windows x64 or Linux x64 executables. The compiler reuses local stack slots when scopes end and rebuilds itself from its Blyx source. Programs using floating-point vectors or package imports use the numerical toolchain.",
+        heading: "Available in Blyx Direct " + directVersion,
+        body: "Build native Windows x64 or Linux x64 executables from Blyx. The self-hosted compiler buffers named output files, emits compact arithmetic and comparison instructions, and preserves the order of inherited output streams.",
         label: "Read the compiler study",
-        href: "/articles/range-windows",
+        href: "/articles/execution-paths",
     },
     {
-        heading: "Available in 0.2.3",
-        body: "Run source on the CLI, in the browser and through the VS Code extension. Build native projects with local module imports, command-line arguments, file access and CPU vector operations.",
+        heading: "Available in the hosted CLI " + cliVersion,
+        body: "Run signed ranges and bitwise operations in the bytecode VM. Choose compact Linux x86-64 ELF output for scalar programs or the rustc backend for numerical vectors, host modules and package imports.",
         label: "Read the release",
-        href: repository + "/releases/tag/v0.2.3",
+        href: release,
     },
     {
         heading: "Compiler development",

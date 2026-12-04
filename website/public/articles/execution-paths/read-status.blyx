@@ -1,0 +1,16 @@
+fn label(code: i64) -> String {
+    match code {
+        -1 => "missing",
+        0 => "ready",
+        _ => "queued",
+    }
+}
+
+fn main() {
+    let mut seen = 0;
+    for code in -1..=2 {
+        println!(label(code));
+        if code >= 0 { seen |= 1 << code; }
+    }
+    println!(seen);
+}

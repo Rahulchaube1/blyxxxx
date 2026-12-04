@@ -11,6 +11,13 @@ export default function Articles() {
             <p>Experiments from the people building Blyx, with the code and data behind each result.</p>
         </header>
         <article className={styles.feature}>
+            <div><p className={styles.byline}><time dateTime="2026-12-05">5 December 2026</time> · Blyx language release</p>
+                <h2><a href="/articles/execution-paths">How Blyx 0.4.0 runs your code</a></h2>
+                <p>Follow one source file through a bytecode VM and two native backends. Inspect the executable sizes, measure a one-millisecond deadline and reproduce the compiler from its own source.</p>
+                <a href="/articles/execution-paths">Read the measurements →</a>
+            </div><img src="/articles/execution-paths/execution-times.png" alt="Individual process timings for the 22nd and 35th Fibonacci numbers on Linux x86-64" />
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}><time dateTime="2026-12-04">4 December 2026</time> · Blyx Direct 0.5.0</p>
                 <h2><a href="/articles/range-windows">Where does the last window end?</a></h2>
                 <p>Find the last valid training window, measure how a compiler allocates a local variable, and check a framework’s tensor budget before export.</p>

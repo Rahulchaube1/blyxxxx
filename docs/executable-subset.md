@@ -1,8 +1,8 @@
 # Executable alpha subset
 
-For Blyx Direct 0.3.0, including multi-file native compilation, integer masks and checked shifts, see the [language coverage and self-hosting test](../compiler/blyxc/bootstrap/README.md) and the [packed-reading example](../examples/direct/packed-reading.blyx). The interpreter and native build described below belong to the numerical toolchain.
+The hosted CLI 0.4.0 runs single-file programs on a bytecode VM and offers two native build backends. Blyx Direct 0.6.0 is a separate self-hosted compiler for Windows x64 and Linux x64. It accepts explicitly listed source files, emits executables and can compile its own source. [Direct language coverage and bootstrap](../compiler/blyxc/bootstrap/README.md) · [Measured comparison](https://www.blyx-lang.space/articles/execution-paths)
 
-The interpreter executes the parsed AST. It is not a native backend, a sandbox, or a hard real-time runtime. No timing or memory-safety guarantees are claimed.
+The VM translates the parsed file to bytecode with numbered local slots and executes it under an instruction budget. Native builds produce a standalone executable for the selected operating system and architecture.
 
 ## Try it
 
@@ -39,15 +39,17 @@ fn main() {
 
 This prints `25` and `42`. Run `examples/basic/loops.blyx` for factorial and loop-result examples (outputs `Factorial(6):`, `720`, `10`).
 
-`let` bindings are immutable; use `let mut` for assignment. Supported assignment operators are `=`, `+=`, `-=`, `*=`, `/=`, `%=` and return unit. They require a variable target and preserve its runtime value kind. Compound assignment reads the old LHS before evaluating the RHS. Inner bindings shadow outer ones; updating an outer mutable binding survives block exit. Parameters are immutable. Initializers are required during execution.
+`let` bindings are immutable. Use `let mut` for assignment. Supported assignment operators include `=`, `+=`, `-=`, `*=`, `/=`, `%=` and the integer operators `&=`, `|=`, `^=`, `<<=` and `>>=`. Assignments return unit, require a variable target and preserve its runtime value kind. Compound assignment reads the old value before evaluating the right operand. Inner bindings shadow outer ones. Parameters are immutable.
 
 `while` requires a boolean condition and evaluates to unit. `loop` repeats until `break` or `return`. `break value` is supported only in `loop`; `continue` starts the next iteration of the nearest loop. A called function cannot break or continue its caller's loop.
 
 A block/function's last expression supplies its value only without a semicolon: `{ 42 }` yields 42, while `{ 42; }` yields unit. Explicit return works with either style.
 
+A signed range such as `for i in 2..5` visits 2, 3 and 4. Write `2..=5` to visit 5 as well. A start greater than the end gives zero iterations. Match arms accept negative integer patterns. [Run a classified-delay example](https://www.blyx-lang.space/play?example=branch-count)
+
 ## Execution limits
 
-Execution defaults to 1,000,000 evaluation steps and at most 64 simultaneous function calls. Steps count expression evaluation, block entry and loop iterations, including empty loops. Exceeding either limit reports a runtime error (exit 4). These are deterministic operation limits, not wall-clock or memory limits. Source parsing is not covered by this budget.
+Execution defaults to a budget of 1,000,000 steps and at most 64 simultaneous function calls. The VM charges VM operations and additional work for vector operations. Exceeding either limit reports a runtime error (exit 4). Parsing happens before execution. Wall-clock duration depends on the host.
 
 ```sh
 blyxc run examples/basic/loops.blyx --max-steps 2000000
@@ -57,7 +59,7 @@ The budget must be a positive u64 integer; malformed/unknown run arguments retur
 
 ## Limits
 
-Type annotations are parsed but not enforced by this interpreter. Runtime value-kind checks are not a static type system. `check` performs syntax validation. For/range loops, labels, general collections, imports, structs, ownership checking, async, GPU and AI operations remain unsupported in this execution path. Non-function declarations are not executed. BIR/native lowering of the new control flow remains separate work.
+The hosted `check` command performs syntax validation. The VM checks value kinds at runtime and runs functions from one parsed source buffer. Host filesystem and CLI imports use the native project path. BIR optimization, actor scheduling and tensor components are available for inspection in the source tree. General user-defined types and GPU execution remain outside the portable VM subset.
 
 ## Next release gates
 
@@ -66,13 +68,15 @@ Type annotations are parsed but not enforced by this interpreter. Runtime value-
 3. Stabilize collections, file/console I/O, package manifests and installation tests.
 4. Expand native build coverage and differential tests.
 
-Performance comparisons with Rust, Python or C require reproducible measurements. This is an experimental interpreter, not language parity.
+The release study records native build times, binary sizes, bytecode execution times and soft deadlines. [Methods, source and raw samples](https://www.blyx-lang.space/articles/execution-paths#reproduce)
 
-## Numeric programs and native builds (0.2.0)
+## Numerical code, clocks and native builds
 
 Decimal literals use f64. Vector literals store contiguous f64 values and share immutable storage across function calls. Integers in vectors convert to f64. The interpreter promotes mixed integer/float arithmetic to f64. Floating-point division follows IEEE 754. Use `len(v)`, `at(v, index)`, `sum(v)` and `dot(left, right)`. Dot requires equal lengths. Indices start at zero. Interpreter reductions spend one step per element.
 
-`blyxc build path.blyx [-o executable]` lowers supported AST nodes to Rust and invokes rustc with optimization and integer overflow checks. Install rustc and a linker on the build machine. The resulting program runs without Blyx or Rust installed. Build accepts synchronous functions, scalar and vector locals, calls, print macros, conditionals and loops. Use explicit return types on value-returning functions and matching scalar operand types in native code. Supported types are i64, f64, bool, str, String, vector and unit. The native executable has no interpreter step or recursion budget. The BIR backend, GPU programs, model serving and a self-hosted compiler remain development work.
+`blyxc build path.blyx [-o executable] [--backend auto|direct|rustc]` defaults to auto. On Linux x86-64 the direct backend emits an ELF executable for supported scalar programs. For floating-point numbers, vectors, local module imports and other supported host platforms, the rustc backend translates the program to Rust and uses the installed compiler and linker. Native code uses explicit return types and matching scalar operand types. The resulting executable runs on a compatible machine independently of the compiler.
+
+Import `std::rt` for `clock_ns()` (monotonic nanoseconds), `sleep_us(duration)` (microseconds) and `deadline_wait(target)` (an absolute reading on the same clock). A wait may return late under load. The browser VM suspends the worker program during a wait and resumes it with its locals and remaining execution budget.
 
 The browser and desktop editor use the same interpreter compiled to WebAssembly. Their workers limit source to 256 KiB, output to 64 KiB and elapsed time to eight seconds.
 
@@ -90,7 +94,7 @@ node tools/test-editor-runtime.mjs
 
 ## Native command-line programs
 
-Build a trusted local program with `blyxc build main.blyx -o mytool`, or compile and execute it once with `blyxc native-run main.blyx -- "hello world"`. Both build commands require Rust and a host linker. An executable produced by `build` can be started directly. The interpreter and browser editor continue to support the portable subset.
+Build a trusted local program with `blyxc build main.blyx -o mytool`, or compile and execute it once with `blyxc native-run main.blyx -- "hello world"`. Programs importing the CLI or filesystem host modules use the rustc backend and host linker. An executable produced by `build` can be started directly.
 
 ```blyx
 use std::cli;
