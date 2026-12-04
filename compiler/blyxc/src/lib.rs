@@ -1,7 +1,7 @@
-pub mod vm;
-mod vector_math;
 #[cfg(not(target_arch = "wasm32"))]
 mod host_clock;
+mod vector_math;
+pub mod vm;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -252,6 +252,23 @@ mod control_flow_tests {
         assert!(vm.run_main().is_err());
         assert_eq!(vm.active_depth(), 0);
         assert_eq!(vm.stack_len(), 0);
+    }
+
+    #[test]
+    fn cosine_similarity_handles_scale_cancellation_and_invalid_inputs() {
+        use super::vector_math::scaled_cosine;
+        let subnormal = f64::from_bits(1);
+        assert_eq!(scaled_cosine(&[subnormal], &[-f64::MAX]), Ok(-1.0));
+        assert_eq!(scaled_cosine(&[f64::MAX, 0.0], &[0.0, subnormal]), Ok(0.0));
+        let score = scaled_cosine(&[1.0, 1e-16, 1.0], &[1.0, 1.0, -1.0]).unwrap();
+        assert!((score - 1e-16 / 6.0_f64.sqrt()).abs() < 1e-30);
+        for source in ["cosine_similarity([], [])", "cosine_similarity([0], [1])"] {
+            assert!(run(&format!("fn main() {{ {source} }}")).unwrap_err().contains("zero vector"));
+        }
+        assert!(scaled_cosine(&[1.0], &[]).unwrap_err().contains("equal length"));
+        for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            assert!(scaled_cosine(&[bad], &[1.0]).unwrap_err().contains("finite"));
+        }
     }
 
     #[test]

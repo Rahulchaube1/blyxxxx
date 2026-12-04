@@ -98,21 +98,21 @@ enum Op {
     ConstStr(u32),
     ConstUnit,
 
-    LoadLocal(u16),
+    LoadLocal(u32),
     /// Initialize or rebind a local slot (for `let` declarations).
-    InitLocal(u16),
+    InitLocal(u32),
     /// Assign to an existing mutable local slot (enforces value-type stability).
-    AssignLocal(u16),
+    AssignLocal(u32),
     /// Fast path for `local += imm` / `local -= imm` on `i64`.
-    AddLocalImm(u16, i64),
+    AddLocalImm(u32, i64),
     /// Fast path for `local - imm` (pushes result).
-    LoadLocalSubImm(u16, i64),
+    LoadLocalSubImm(u32, i64),
     /// Fast path for `local + imm` (pushes result).
-    LoadLocalAddImm(u16, i64),
+    LoadLocalAddImm(u32, i64),
     /// Fused `if local < imm` branch (jumps to target if `!(local < imm)`).
-    JumpIfLocalGeImm(u16, i64, u32),
+    JumpIfLocalGeImm(u32, i64, u32),
     /// Fused `if local < other_local` branch (jumps if `!(a < b)`).
-    JumpIfLocalGeLocal(u16, u16, u32),
+    JumpIfLocalGeLocal(u32, u32, u32),
 
     Pop,
     Dup,
@@ -150,32 +150,32 @@ enum Op {
     MatchEqJumpIfFalse(u32),
 
     /// Saves current stack height into `slot` on loop entry.
-    SaveSp(u16),
+    SaveSp(u32),
     /// Pops break value, truncates stack to saved `sp_slot`, pushes break value, jumps to target.
-    UnwindBreak(u16, u32),
+    UnwindBreak(u32, u32),
     /// Charges 1 step, truncates stack to saved `sp_slot`, jumps to target.
-    UnwindContinue(u16, u32),
+    UnwindContinue(u32, u32),
 
     /// Pops `end`, `start`; initializes `cursor` and `last` slots or jumps to `exit_pc` if empty.
     ForInit {
-        cursor: u16,
-        last: u16,
+        cursor: u32,
+        last: u32,
         inclusive: bool,
         exit_pc: u32,
     },
     /// Advances `cursor` if `cursor < last` and jumps to `body_pc`, charging 1 step.
     ForNext {
-        cursor: u16,
-        last: u16,
+        cursor: u32,
+        last: u32,
         body_pc: u32,
     },
 
     /// Builds a `Vector` from the top `count` stack values.
-    BuildVector(u16),
+    BuildVector(u32),
     /// Direct function call by compiled function index.
-    Call(u16, u16),
+    Call(u32, u32),
     /// Calls a built-in operation with `argc` arguments on the stack.
-    Builtin(Builtin, u8),
+    Builtin(Builtin, u32),
     /// Returns the top-of-stack value from the current function.
     Return,
     /// Emits a lazy runtime error (only triggered if control reaches this instruction).
@@ -185,8 +185,8 @@ enum Op {
 struct CompiledFn {
     #[allow(dead_code)]
     name: String,
-    arity: u16,
-    max_locals: u16,
+    arity: u32,
+    max_locals: u32,
     code: Vec<Op>,
 }
 
@@ -199,32 +199,32 @@ pub struct CompiledProgram {
 
 struct LocalSlot {
     name: String,
-    slot: u16,
+    slot: u32,
     is_mut: bool,
 }
 
 struct LoopContext {
     allow_break_value: bool,
-    sp_slot: u16,
+    sp_slot: u32,
     continue_target: Option<u32>,
     continue_patches: Vec<usize>,
     break_patches: Vec<usize>,
 }
 
 struct FnCompiler<'a> {
-    fn_map: &'a HashMap<String, (u16, usize)>,
+    fn_map: &'a HashMap<String, (u32, usize)>,
     strings: &'a mut Vec<Rc<String>>,
     errors: &'a mut Vec<String>,
     code: Vec<Op>,
     scopes: Vec<Vec<LocalSlot>>,
-    next_slot: u16,
-    max_locals: u16,
+    next_slot: u32,
+    max_locals: u32,
     loops: Vec<LoopContext>,
 }
 
 impl<'a> FnCompiler<'a> {
     fn new(
-        fn_map: &'a HashMap<String, (u16, usize)>,
+        fn_map: &'a HashMap<String, (u32, usize)>,
         strings: &'a mut Vec<Rc<String>>,
         errors: &'a mut Vec<String>,
     ) -> Self {
@@ -281,7 +281,7 @@ impl<'a> FnCompiler<'a> {
         }
     }
 
-    fn alloc_slot(&mut self) -> u16 {
+    fn alloc_slot(&mut self) -> u32 {
         let slot = self.next_slot;
         self.next_slot += 1;
         if self.next_slot > self.max_locals {
@@ -290,13 +290,13 @@ impl<'a> FnCompiler<'a> {
         slot
     }
 
-    fn define_local(&mut self, name: String, is_mut: bool) -> u16 {
+    fn define_local(&mut self, name: String, is_mut: bool) -> u32 {
         let slot = self.alloc_slot();
         self.scopes.last_mut().expect("scope exists").push(LocalSlot { name, slot, is_mut });
         slot
     }
 
-    fn resolve_local(&self, name: &str) -> Option<(u16, bool)> {
+    fn resolve_local(&self, name: &str) -> Option<(u32, bool)> {
         for scope in self.scopes.iter().rev() {
             for local in scope.iter().rev() {
                 if local.name == name {
@@ -562,7 +562,7 @@ impl<'a> FnCompiler<'a> {
                 for item in items {
                     self.compile_expr(item);
                 }
-                self.emit(Op::BuildVector(items.len() as u16));
+                self.emit(Op::BuildVector(items.len() as u32));
             }
             Expr::Neg(inner, _) => {
                 if matches!(inner.as_ref(), Expr::Literal(Lit::Int(v), _) if *v == (1u64 << 63)) {
@@ -946,7 +946,7 @@ impl<'a> FnCompiler<'a> {
                             args.len()
                         ));
                     } else {
-                        self.emit(Op::Call(fn_idx, args.len() as u16));
+                        self.emit(Op::Call(fn_idx, args.len() as u32));
                     }
                     return;
                 }
@@ -969,7 +969,7 @@ impl<'a> FnCompiler<'a> {
                     for arg in args {
                         self.compile_expr(arg);
                     }
-                    self.emit(Op::Builtin(builtin, args.len() as u8));
+                    self.emit(Op::Builtin(builtin, args.len() as u32));
                     return;
                 }
                 self.emit_trap(format!("unknown function '{name}'"));
@@ -1025,10 +1025,10 @@ enum ConstVal {
 impl CompiledProgram {
     pub fn compile(file: &BlyxFile) -> Self {
         let mut fn_defs: Vec<&FnDef> = Vec::new();
-        let mut fn_map: HashMap<String, (u16, usize)> = HashMap::new();
+        let mut fn_map: HashMap<String, (u32, usize)> = HashMap::new();
         for item in &file.items {
             if let Item::Fn(f) | Item::Function(f) = item {
-                let idx = fn_defs.len() as u16;
+                let idx = fn_defs.len() as u32;
                 fn_map.insert(f.name.clone(), (idx, f.params.len()));
                 fn_defs.push(f);
             }
@@ -1051,7 +1051,7 @@ impl CompiledProgram {
             compiler.emit(Op::Return);
             functions.push(CompiledFn {
                 name: f.name.clone(),
-                arity: f.params.len() as u16,
+                arity: f.params.len() as u32,
                 max_locals: compiler.max_locals,
                 code: compiler.code,
             });
@@ -1657,8 +1657,8 @@ impl<'a> Vm<'a> {
                         return Err("cosine_similarity requires vectors of equal length".into());
                     }
                     let n = a.len() as u64;
-                    self.spend(n)?;
                     let res = crate::vector_math::scaled_cosine(a, b)?;
+                    self.spend(n)?;
                     Ok(Value::Float(res))
                 }
                 _ => Err("invalid arguments to vector function 'cosine_similarity'".into()),

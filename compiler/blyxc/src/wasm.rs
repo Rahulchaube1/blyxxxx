@@ -1,4 +1,4 @@
-use super::{vm::Continuation, CompiledProgram, Vm, DEFAULT_MAX_STEPS};
+use super::{CompiledProgram, DEFAULT_MAX_STEPS, Vm, vm::Continuation};
 use blyx_parser::BlyxParser;
 use std::{
     cell::RefCell,

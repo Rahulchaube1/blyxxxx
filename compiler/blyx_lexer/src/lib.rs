@@ -467,7 +467,8 @@ impl<'a> BlyxLexer<'a> {
                 let start = self.pos;
                 self.advance_while(|hex| hex.is_ascii_hexdigit());
                 let digits = &self.input[start..self.pos];
-                let scalar = (1..=6).contains(&digits.len())
+                let scalar = (1..=6)
+                    .contains(&digits.len())
                     .then(|| u32::from_str_radix(digits, 16).ok().and_then(char::from_u32))
                     .flatten();
                 if self.peek() == Some('}') {

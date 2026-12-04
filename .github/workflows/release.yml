@@ -48,7 +48,7 @@ jobs:
         env:
           RUSTFLAGS: ${{ matrix.rustflags }}
         run: |
-          cargo test --locked -p blyxc
+          cargo test --locked --release -p blyx_lexer -p blyx_parser -p blyxc --target ${{ matrix.target }}
           cargo build --locked --release -p blyxc --bin blyxc --target ${{ matrix.target }}
 
       - name: Verify the standalone Windows executable
@@ -71,11 +71,17 @@ jobs:
       - name: Package standalone CLI
         shell: bash
         env:
-          RELEASE_REF: ${{ inputs.source_tag || github.ref_name }}
+          PUSHED_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
         run: |
           mkdir -p dist
+          version=$(tr -d '\r' < compiler/blyxc/Cargo.toml | sed -n 's/^version = "\([^"]*\)"$/\1/p')
+          test -n "$version"
+          if [[ -n "$PUSHED_TAG" && "$PUSHED_TAG" != "v$version" ]]; then
+            echo "Release tag and compiler manifest disagree" >&2
+            exit 1
+          fi
           release_dir="target/${{ matrix.target }}/release"
-          filename="blyx-${RELEASE_REF}-${{ matrix.target }}"
+          filename="blyx-v${version}-${{ matrix.target }}"
           if [[ "${{ runner.os }}" == "Windows" ]]; then
             (cd "$release_dir" && 7z a "$GITHUB_WORKSPACE/dist/$filename.zip" blyxc.exe)
           else
@@ -88,12 +94,30 @@ jobs:
           name: blyx-${{ matrix.target }}
           path: dist/
 
+  wasm:
+    name: Test hosted WebAssembly timers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_tag || github.ref }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cargo build --locked --release -p blyxc --lib --target wasm32-unknown-unknown
+      - if: github.event_name == 'push' || hashFiles('tools/test-wasm-timers.mjs') != ''
+        run: node tools/test-wasm-timers.mjs target/wasm32-unknown-unknown/release/blyxc.wasm
+
   publish:
     name: Publish GitHub release
     permissions:
       contents: write
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [build, wasm]
     runs-on: ubuntu-latest
     steps:
       - name: Download artifacts
@@ -102,22 +126,9 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - uses: actions/checkout@v4
-        with:
-          path: source
-
-      - name: Include the published editor package
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(jq -r .version source/editors/code/package.json)
-          gh release download "editor-v$version" --repo "$GITHUB_REPOSITORY" -p "blyx-language-$version.vsix" -p SHA256SUMS -D editor
-          (cd editor && sha256sum --check --strict SHA256SUMS)
-          cp "editor/blyx-language-$version.vsix" dist/
-
       - name: Generate release checksums
         working-directory: dist
-        run: sha256sum *.tar.gz *.zip *.vsix > SHA256SUMS
+        run: sha256sum *.tar.gz *.zip > SHA256SUMS
 
       - name: Create release
         uses: softprops/action-gh-release@v2

@@ -45,6 +45,7 @@ const ALLOC_REGS: [u8; 5] = [RBX, R12, R13, R14, R15];
 
 // Condition codes for x86-64 Jcc (0x0F 0x80 + cc) and SETcc (0x0F 0x90 + cc)
 const CC_O: u8 = 0x0; // overflow
+const CC_NO: u8 = 0x1; // no overflow
 const CC_AE: u8 = 0x3; // unsigned >=
 const CC_E: u8 = 0x4; // ==
 const CC_NE: u8 = 0x5; // !=
@@ -405,6 +406,8 @@ struct RuntimeSyms {
     print_bool: usize,
     str_eq: usize,
     clock_ns: usize,
+    sleep_us: usize,
+    deadline_wait: usize,
 }
 
 struct DirectCompiler {
@@ -423,6 +426,7 @@ struct FnState {
     next_reg: usize,
     max_regs: usize,
     reg_save_slots: usize,
+    available_regs: usize,
     next_stack_slot: usize,
     max_stack_slots: usize,
     loops: Vec<LoopState>,
@@ -430,13 +434,14 @@ struct FnState {
 }
 
 impl FnState {
-    fn new(ret_type: ValType, reg_save_slots: usize) -> Self {
+    fn new(ret_type: ValType, reg_save_slots: usize, uses_rt: bool) -> Self {
         Self {
             ret_type,
             scopes: vec![Vec::new()],
             next_reg: 0,
             max_regs: 0,
             reg_save_slots,
+            available_regs: ALLOC_REGS.len() - usize::from(uses_rt),
             next_stack_slot: 0,
             max_stack_slots: 0,
             loops: Vec::new(),
@@ -445,7 +450,7 @@ impl FnState {
     }
 
     fn alloc_storage(&mut self) -> Storage {
-        if self.next_reg < ALLOC_REGS.len() {
+        if self.next_reg < self.available_regs {
             let r = ALLOC_REGS[self.next_reg];
             self.next_reg += 1;
             if self.next_reg > self.max_regs {
@@ -499,6 +504,8 @@ impl DirectCompiler {
                 print_bool: 0,
                 str_eq: 0,
                 clock_ns: 0,
+                sleep_us: 0,
+                deadline_wait: 0,
             },
             fns: HashMap::new(),
             call_fixups: Vec::new(),
@@ -519,6 +526,10 @@ impl DirectCompiler {
 
     fn emit_runtime(&mut self) {
         // Entry trampoline: call main; mov edi, 0; mov eax, 60; syscall
+        if self.uses_rt {
+            // R15 holds the first monotonic clock reading across Blyx calls.
+            self.asm.mov_ri(R15, 0);
+        }
         let main_call = self.asm.call_placeholder();
         self.call_fixups.push((main_call, "main".to_string()));
         // exit(0)
@@ -675,18 +686,81 @@ impl DirectCompiler {
         self.asm.mov_ri(RAX, 0);
         self.asm.b(0xC3);
 
-        // clock_ns() -> rax: Linux clock_gettime(CLOCK_MONOTONIC=1, &ts)
+        if self.uses_rt {
+            self.emit_timers();
+        }
+    }
+
+    fn emit_timers(&mut self) {
+        // Linux x86-64 clock_gettime(CLOCK_MONOTONIC, &timespec).
         self.rt.clock_ns = self.asm.pos();
         self.asm.alu_ri(5, RSP, 16); // sub rsp, 16
         self.asm.mov_ri(RDI, 1); // CLOCK_MONOTONIC
         self.asm.mov_rr(RSI, RSP);
         self.asm.mov_ri(RAX, 228); // SYS_clock_gettime
         self.asm.bytes(&[0x0F, 0x05]);
+        self.asm.test_rr(RAX, RAX);
+        self.asm.jcc_to(CC_NE, self.rt.trap);
         // mov rax, [rsp]; imul rax, rax, 1_000_000_000; add rax, [rsp+8]; add rsp, 16; ret
         self.asm.bytes(&[0x48, 0x8B, 0x04, 0x24]);
         self.asm.imul_rri(RAX, RAX, 1_000_000_000);
         self.asm.bytes(&[0x48, 0x03, 0x44, 0x24, 0x08]);
         self.asm.alu_ri(0, RSP, 16);
+        self.asm.test_rr(R15, R15);
+        let has_origin = self.asm.jcc_placeholder(CC_NE);
+        self.asm.mov_rr(R15, RAX);
+        self.asm.patch_rel32(has_origin, self.asm.pos());
+        self.asm.alu_rr(0x29, RAX, R15);
+        self.asm.b(0xC3);
+
+        // RAX seconds and RDX nanoseconds form a Linux timespec. An
+        // interrupted nanosleep writes its remaining time back to this buffer.
+        let nanosleep = self.asm.pos();
+        self.asm.push_reg(RDX);
+        self.asm.push_reg(RAX);
+        let retry = self.asm.pos();
+        self.asm.mov_rr(RDI, RSP);
+        self.asm.mov_rr(RSI, RSP);
+        self.asm.mov_ri(RAX, 35); // SYS_nanosleep
+        self.asm.bytes(&[0x0F, 0x05]);
+        self.asm.alu_ri(7, RAX, -4); // -EINTR
+        self.asm.jcc_to(CC_E, retry);
+        self.asm.test_rr(RAX, RAX);
+        self.asm.jcc_to(CC_NE, self.rt.trap);
+        self.asm.alu_ri(0, RSP, 16);
+        self.asm.b(0xC3);
+
+        self.rt.sleep_us = self.asm.pos();
+        self.asm.test_rr(RDI, RDI);
+        self.asm.jcc_to(CC_L, self.rt.trap);
+        let no_wait = self.asm.jcc_placeholder(CC_E);
+        self.asm.mov_rr(RAX, RDI);
+        self.asm.mov_ri(RDX, 0);
+        self.asm.mov_ri(RCX, 1_000_000);
+        self.asm.bytes(&[0x48, 0xF7, 0xF1]); // div rcx; quotient RAX, remainder RDX
+        self.asm.imul_rri(RDX, RDX, 1000);
+        self.asm.jmp_to(nanosleep);
+        self.asm.patch_rel32(no_wait, self.asm.pos());
+        self.asm.b(0xC3);
+
+        self.rt.deadline_wait = self.asm.pos();
+        self.asm.push_reg(RDI);
+        self.asm.call_to(self.rt.clock_ns);
+        self.asm.pop_reg(RDI);
+        self.asm.alu_rr(0x29, RDI, RAX); // signed slack = target - now
+        let representable = self.asm.jcc_placeholder(CC_NO);
+        self.asm.mov_ri(RDI, i64::MIN);
+        self.asm.patch_rel32(representable, self.asm.pos());
+        self.asm.mov_rr(RAX, RDI);
+        self.asm.test_rr(RAX, RAX);
+        let expired = self.asm.jcc_placeholder(CC_LE);
+        self.asm.push_reg(RAX); // Preserve slack at entry for the return value.
+        self.asm.mov_ri(RDX, 0);
+        self.asm.mov_ri(RCX, 1_000_000_000);
+        self.asm.bytes(&[0x48, 0xF7, 0xF1]); // div rcx
+        self.asm.call_to(nanosleep);
+        self.asm.pop_reg(RAX);
+        self.asm.patch_rel32(expired, self.asm.pos());
         self.asm.b(0xC3);
     }
 
@@ -1571,6 +1645,20 @@ impl DirectCompiler {
                     self.asm.call_to(self.rt.clock_ns);
                     return Ok(ValType::I64);
                 }
+                if self.uses_rt
+                    && args.len() == 1
+                    && matches!(name.as_str(), "sleep_us" | "deadline_wait")
+                {
+                    self.compile_expr(&args[0], st)?.require(ValType::I64)?;
+                    self.asm.mov_rr(RDI, RAX);
+                    let (entry, result) = if name == "sleep_us" {
+                        (self.rt.sleep_us, ValType::Unit)
+                    } else {
+                        (self.rt.deadline_wait, ValType::I64)
+                    };
+                    self.asm.call_to(entry);
+                    return Ok(result);
+                }
                 let Some(sig) = self.fns.get(name).cloned() else {
                     return Err(format!("unknown function '{name}' in direct backend"));
                 };
@@ -1610,7 +1698,7 @@ impl DirectCompiler {
             self.fns.get_mut(&f.name).unwrap().code_offset = fn_start;
 
             let ret_type = ValType::from_ast(&f.return_type)?;
-            let mut st = FnState::new(ret_type, max_regs);
+            let mut st = FnState::new(ret_type, max_regs, self.uses_rt);
             let needs_frame = max_stack_slots > 0 || has_early_return;
             let saved_regs = &ALLOC_REGS[..max_regs];
 
@@ -1674,6 +1762,8 @@ impl DirectCompiler {
                 print_bool: 0,
                 str_eq: 0,
                 clock_ns: 0,
+                sleep_us: 0,
+                deadline_wait: 0,
             },
             fns: self.fns.clone(),
             call_fixups: Vec::new(),
@@ -1682,7 +1772,7 @@ impl DirectCompiler {
             uses_rt: self.uses_rt,
         };
         let ret_type = ValType::from_ast(&f.return_type)?;
-        let mut st = FnState::new(ret_type, 0);
+        let mut st = FnState::new(ret_type, 0, self.uses_rt);
         for p in &f.params {
             let pty = ValType::from_ast(&Some(p.ty.clone()))?;
             let storage = st.alloc_storage();

@@ -1,6 +1,6 @@
 # Blyx compiler
 
-This Cargo package is the Rust-based Blyx driver. The [Blyx Direct compiler](bootstrap/README.md) in this repository is written in Blyx and builds its own source on Windows x64 and Linux x64.
+This Cargo package contains the Rust-hosted Blyx driver. The separate [Blyx Direct compiler](https://github.com/Blyx-lang-space/blyx-direct) is written in Blyx and builds its own source on Windows x64 and Linux x64.
 
 `blyxc` checks, interprets, and compiles programs written in Blyx. Save this program as `main.blyx`.
 
@@ -10,7 +10,24 @@ fn main() {
 }
 ```
 
-Run `blyxc check main.blyx` to check the syntax, then `blyxc run main.blyx` to print `23`. To build a native executable, install Rust and a host linker and run `blyxc build main.blyx`.
+Run `blyxc check main.blyx` to check the syntax, then `blyxc run main.blyx` to print `23`. The run command compiles the program to bytecode and executes it on the built-in virtual machine.
+
+Use `blyxc build main.blyx -o example` for a standalone executable. On x86-64 Linux the driver tries its direct ELF backend for supported integer, control-flow and timing programs. It uses the Rust compiler and host linker for the wider native subset, including this floating-point vector example. Select `--backend direct` or `--backend rustc` to require a specific backend.
+
+## Timing and numeric inputs in 0.4.0
+
+The `std::rt` functions share a monotonic clock. Express deadlines in nanoseconds against `clock_ns()` and sleep durations in microseconds. The operating system schedules the process, so it can wake after a deadline.
+
+```blyx
+use std::rt;
+fn main() {
+    let due = clock_ns() + 1000000;
+    deadline_wait(due);
+    println!(clock_ns() >= due);
+}
+```
+
+Vector literals can contain more than 65,535 elements on the VM. Cosine similarity scales each input before accumulating its norms and inner product, including for very small and very large finite inputs. It reports an error for zero vectors. Nested block comments and Unicode scalar escapes are supported in the language frontend.
 
 [Installation](https://www.blyx-lang.space/download) · [Language guide](https://doc.blyx-lang.space/) · [Playground](https://www.blyx-lang.space/play)
 
