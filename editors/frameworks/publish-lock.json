@@ -28,5 +28,10 @@
   "framework-editors-2026.12.03": {
     "sha256sums": "3e04143d2bb605e9859da9a9a29559b2cbc62830d816c420b7269fec40319ea7",
     "packages": 217
+  },
+  "framework-editors-2026.12.04": {
+    "sha256sums": "6b056523c7ed6e5351420709b98a5e2bb792f1f4bc080f43a913a4db74b09f37",
+    "packages": 217,
+    "previousRelease": "framework-editors-2026.12.03"
   }
 }

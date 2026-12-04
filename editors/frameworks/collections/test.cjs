@@ -41,7 +41,8 @@ async function main() {
     await commands.get(prefix + ".copyVerification")();
     assert.equal(copied, entry.kind === "framework" ? "blyxc native-run vendor/" + entry.nestSlug + "/verify_install.blyx" : undefined);
     if (entry.kind === "framework") {
-      for (const [label, file] of [["Open batch example",entry.batchExample],["Open expected output",entry.expectedOutput]]) {
+      for (const [label, file] of [["Open batch example",entry.batchExample],["Open batch expected output",entry.expectedOutput],
+        ["Open window example",entry.windowExample],["Open window expected output",entry.windowOutput]]) {
         action = label;
         await commands.get(prefix + ".examples")();
         assert.equal(opened,path.join(folder,...file.split("/")));

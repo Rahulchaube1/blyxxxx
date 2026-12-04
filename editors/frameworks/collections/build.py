@@ -23,7 +23,7 @@ def create(which, frameworks, output, vsce, packages=None):
             raise ValueError("Workbench baseline differs from the release")
     else:
         data = (ROOT / "website/public/flightdeck/blyx-flightdeck-0.1.1.vsix").read_bytes()
-    target = "0.2.0"
+    target = "0.3.0"
     files = zip_files(data, "extension/")
     package = json.loads(files["package.json"])
     source_catalog = json.loads(files["catalog.json"])
@@ -51,6 +51,10 @@ def create(which, frameworks, output, vsce, packages=None):
             files[p["source"]] = sources[vendor + row["module"] + ".blyx"]
             files[p["batchExample"]] = sources[vendor + "batch_example.blyx"]
             files[p["expectedOutput"]] = sources[vendor + "batch_example.expected.txt"]
+            p["windowExample"] = f"examples/{slug}/window_example.blyx"
+            p["windowOutput"] = f"examples/{slug}/window_example.expected.txt"
+            files[p["windowExample"]] = sources[vendor + "window_example.blyx"]
+            files[p["windowOutput"]] = sources[vendor + "window_example.expected.txt"]
         else:
             p["version"] = pins[slug]
         for key in ("source","guide","birdIcon"):
@@ -74,7 +78,7 @@ def create(which, frameworks, output, vsce, packages=None):
 Open **{label}Copy versioned Nest install command**, choose a package and paste the command into your terminal. Each entry carries its own Nest slug and release version. For a framework, **{label}Copy framework verification command** copies the check for a flat project using the general Blyx CLI. For a project created by `blyxc new`, run from its `src` directory. Existing offline source browsing remains available.
 """
     section += """
-Choose **Explore framework examples** to open the actual batch program, see its expected output offline, or run the installed individual framework with Blyx Language 1.5.0. If an editor is missing, the command can open its exact extension search result.
+Choose **Explore framework examples** to open the actual batch or window program, see its expected output offline, or run the installed individual framework with Blyx Language 1.6.0. If an editor is missing, the command can open its exact extension search result.
 """
     files["readme.md"] = (title+"\n\n"+section+"\n"+rest.lstrip()).encode()
     output.mkdir(exist_ok=True,parents=True)

@@ -31,11 +31,14 @@ exports.activate = context => {
   }
 
   async function explore(entry) {
-    const options = ["Open batch example", "Open expected output", "Run installed framework example"];
+    const documents = {
+      "Open batch example": entry.batchExample, "Open batch expected output": entry.expectedOutput,
+      "Open window example": entry.windowExample, "Open window expected output": entry.windowOutput
+    };
+    const options = [...Object.keys(documents), "Run installed framework example"];
     const action = await vscode.window.showQuickPick(options, { title: entry.title });
     if (!action) return;
-    if (action === options[0]) return open(entry.batchExample);
-    if (action === options[1]) return open(entry.expectedOutput);
+    if (documents[action]) return open(documents[action]);
     const language = "RahulChaube.blyx-language";
     const hasFramework = vscode.extensions.getExtension(entry.editorId);
     const tool = vscode.extensions.getExtension(language);
