@@ -18,3 +18,5 @@ fn main() {
 If the folder already has a task configuration, merge the task entries and the input from the extension's `tasks.json` into the corresponding arrays. The full-file snippet replaces the content of the current editor.
 
 To try range loops, choose **Blyx Direct: Check bundled range windows**. Build `range-windows.blyx` from the writable starter to see half-open window offsets and the inclusive maximum signed integer.
+
+Choose **Blyx Direct: Check bundled branch counts** to check an example with a counted loop and nested conditions. Build `branch-count.blyx` and run it to print the three count totals, 3, 3 and 2.
