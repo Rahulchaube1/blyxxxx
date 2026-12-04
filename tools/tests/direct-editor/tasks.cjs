@@ -49,6 +49,7 @@ exports.run = async function () {
     assert.equal(await execute('Blyx Direct: Check bundled packed-reading example'), 0);
     assert.equal(await execute('Blyx Direct: Check bundled status policy'), 0);
     assert.equal(await execute('Blyx Direct: Check bundled range windows'), 0);
+    assert.equal(await execute('Blyx Direct: Check bundled branch counts'), 0);
     await vscode.window.showTextDocument(source);
     assert.equal(await execute('Blyx Direct: Check active file'), 0);
     assert.equal(await execute('Blyx Direct: Build active file'), 0);

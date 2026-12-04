@@ -1,10 +1,10 @@
-# Blyx Direct 0.5.0
+# Blyx Direct 0.6.0
 
 Blyx Direct compiles a program to a Windows x64 PE executable or a Linux x64 ELF executable. The scanner, parser, type checker, x86-64 code generator, executable writer and native runtime live in [compiler.blyx](compiler.blyx). One of the programs it compiles is the compiler itself.
 
 ## Check and run the example
 
-Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.5.0). Compare the archive's SHA-256 digest with `SHA256SUMS` on the same release. The executable is called `blyxc` inside the archive. Run the commands in the extracted directory.
+Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.6.0). Compare the archive's SHA-256 digest with `SHA256SUMS` on the same release. The executable is called `blyxc` inside the archive. Run the commands in the extracted directory.
 
 **Linux x64**
 
@@ -24,7 +24,7 @@ Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releas
 .\readings.exe
 ```
 
-The version is `blyxc direct 0.5.0`. The example prints two lines.
+The version is `blyxc direct 0.6.0`. The example prints two lines.
 
 ```text
 Log the reading
@@ -75,7 +75,7 @@ retry budget exhausted
 
 ## Language coverage
 
-The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Blyx-lang-space/blyx-direct/blob/v0.5.0/examples/packed-reading.blyx)
+The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Blyx-lang-space/blyx-direct/blob/v0.6.0/examples/packed-reading.blyx)
 
 | Area | Supported in this release |
 | --- | --- |
@@ -86,6 +86,14 @@ The packed-reading example stores a readiness flag, channel and measurement in o
 | Native services | `print!` and `println!` write output. A source file that imports `std::bootstrap` also has the bounded workspace and byte-stream operations used by the compiler. |
 | Bounds | Up to 128 explicitly supplied source files, 256 KiB of combined source text, 1,024 function definitions and 1 MiB of generated instructions. |
 | Platforms | Windows x86-64 and Linux x86-64. The browser playground and the numerical toolchain have their own runtime and feature coverage. |
+
+## Optimized integer branches and output
+
+Build `examples/branch-count.blyx` to count eight sample delays across three intervals. Run `./blyxc build examples/branch-count.blyx -o counts` and then `./counts` on Linux. On Windows, use `.\blyxc.exe build examples/branch-count.blyx -o counts.exe` and `.\counts.exe`. The counts are 3, 3 and 2.
+
+Direct emits shorter x86-64 instructions when an integer operand is an immediate or a local variable. A comparison feeding an `if` or `while` can branch on the processor flags directly. A comparison used as a value still produces a Blyx boolean. Signed overflow, division by zero and invalid shift counts still exit with status 4.
+
+When a bootstrap program opens a fresh output file with `boot_output`, the runtime collects up to 4,096 bytes per write. Output already written survives a checked trap, and switching files drains the old file first. Individual `boot_write` calls on inherited streams remain visible immediately. The differential suite checks 550 numerical and branch results, 11 trap cases and five stream scenarios on each operating system.
 
 ## Iterating over signed integer ranges
 
@@ -104,7 +112,7 @@ fn main() {
 
 The range-windows example finds the starting rows of complete four-row windows in a 16-row dataset with a stride of four. Run `./blyxc build examples/range-windows.blyx -o windows` and then `./windows` on Linux. On Windows, run `.\blyxc.exe build examples/range-windows.blyx -o windows.exe` and then `.\windows.exe`. It prints 0, 4, 8 and 12, followed by the largest signed endpoint.
 
-This release also reuses space in a function's stack frame as each block goes out of scope. Temporary values from two sequential blocks can occupy the same slot. Nested blocks keep their simultaneously live values in separate slots.
+The compiler reuses space in a function's stack frame as each block goes out of scope. Temporary values from two sequential blocks can occupy the same slot. Nested blocks keep their simultaneously live values in separate slots.
 
 ## Integer literals and arithmetic
 
@@ -132,7 +140,7 @@ In PowerShell on Windows, run the following commands and compare the three diges
 Get-FileHash .\blyxc.exe, .\generation2.exe, .\generation3.exe
 ```
 
-The release workflow starts with the published Direct 0.4.0 executable for the target OS and verifies its archive against a pinned SHA-256 digest. That seed compiles the new source. The resulting compiler compiles the same source twice in succession. The last two executables must match byte for byte before the tests and packaging complete. Rust was used for the historical first seed. Direct 0.5.0 builds from the previous released Blyx executable.
+The release workflow starts with the published Direct 0.5.0 executable for the target OS and verifies its archive against a pinned SHA-256 digest. That seed compiles the new source. The resulting compiler compiles the same source twice in succession. The last two executables must match byte for byte before the tests and packaging complete. Rust was used for the historical first seed. Direct 0.6.0 builds from the previous released Blyx executable.
 
 To rerun the release check from a checkout, pass the previous official executable to `python tools/test-self-host.py /absolute/path/to/seed`. Python launches the processes and checks their outputs. The compiler and the programs it builds run with an empty `PATH`.
 

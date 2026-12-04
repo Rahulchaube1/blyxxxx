@@ -56,6 +56,11 @@ def native_checks(compiler, starters, workspace, version):
     assert command([window_output], env=clean).splitlines() == [
         "0", "4", "8", "12", "9223372036854775807",
     ]
+    counts = starters / "branch-count.blyx"
+    counts_output = workspace / ("branch counts.exe" if os.name == "nt" else "branch counts")
+    command([compiler, "check", counts], env=clean)
+    command([compiler, "build", counts, "-o", counts_output], env=clean)
+    assert command([counts_output], env=clean).splitlines() == ["3", "3", "2"]
 
 
 def desktop_checks(cli, vsix, package, workspace, temp):
@@ -105,7 +110,7 @@ def main():
             if os.name != "nt":
                 assert member.create_system == 3 and member.external_attr >> 16 & 0o111 == 0o111
                 binary.chmod(member.external_attr >> 16 & 0o777)
-            for name in ("reading.blyx", "packed-reading.blyx", "status-policy.blyx", "range-windows.blyx"):
+            for name in ("reading.blyx", "packed-reading.blyx", "status-policy.blyx", "range-windows.blyx", "branch-count.blyx"):
                 (root / name).write_bytes(package.read(f"extension/starter/{name}"))
             version = json.loads(package.read("extension/package.json"))["version"]
             native_checks(binary, root, workspace, version)

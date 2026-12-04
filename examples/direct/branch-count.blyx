@@ -1,0 +1,21 @@
+// Classify eight scheduled samples by their simulated delay in milliseconds.
+fn main() {
+    let mut on_time = 0;
+    let mut late = 0;
+    let mut very_late = 0;
+    for sample in 0..8 {
+        let delay = (sample * 7) % 11;
+        if delay >= 5 {
+            if delay >= 8 {
+                very_late += 1;
+            } else {
+                late += 1;
+            }
+        } else {
+            on_time += 1;
+        }
+    }
+    println!(on_time);
+    println!(late);
+    println!(very_late);
+}

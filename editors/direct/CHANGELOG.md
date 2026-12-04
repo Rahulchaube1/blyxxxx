@@ -1,5 +1,9 @@
 # Blyx Direct editor releases
 
+## 0.6.0
+
+The bundled self-hosted compiler generates compact code for common integer operations and branches. A new starter counts how often eight simulated samples meet two delay thresholds. The check task and writable example use the source shipped with the matching Windows or Linux compiler.
+
 ## 0.5.0
 
 Use the bundled compiler to build integer range loops. The new window-offset starter covers a half-open range and an inclusive range ending at the largest signed 64-bit integer. The range-check task uses the same source shipped in the native compiler archive.

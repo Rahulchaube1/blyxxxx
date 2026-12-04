@@ -2,8 +2,8 @@
 
 Run from the repository root on a Linux x86-64 host with Python 3:
   base=https://github.com/Rahulchaube1/blyxxxx/releases/download
-  curl -fL "$base/direct-v0.4.0/blyxc-direct-linux-x86_64.tar.gz" -o previous.tar.gz
-  curl -fL "$base/direct-v0.5.0/blyxc-direct-linux-x86_64.tar.gz" -o current.tar.gz
+  curl -fL "$base/direct-v0.5.0/blyxc-direct-linux-x86_64.tar.gz" -o previous.tar.gz
+  curl -fL "$base/direct-v0.6.0/blyxc-direct-linux-x86_64.tar.gz" -o current.tar.gz
   sudo unshare --net python3 tools/verify-direct-empty-root.py previous.tar.gz current.tar.gz
 """
 import argparse
@@ -25,6 +25,7 @@ ARCHIVES = {
     "0.3.0": "7c1e4cd3ea9fc759b7292105f47094b7d6ea3fa1d271224af09ab6339560f8a5",
     "0.4.0": "5a7eb602e8ebc905d396947978656d160a04869797d7fa9cafd54047ec67e069",
     "0.5.0": "43a9527477e586d44239ed3d7b682a7f9fa173c0612798b5b613d8f000147f34",
+    "0.6.0": "b32125428e372ce74f492e852985789f3683bf40519dc0d33dd18c66d45bf618",
 }
 EXAMPLE = "examples/reading-labels/"
 UNPRIVILEGED_ID = 65534
@@ -80,6 +81,7 @@ def main():
     samples = [
         ("0.3.0", "packed-reading", "packed", b"ready: true\nchannel: 10\nreading: 300\nready after toggle: false\n"),
         ("0.4.0", "status-policy", "policy", b"accept\nretry\ninvestigate\nretry budget exhausted\n"),
+        ("0.6.0", "branch-count", "branch-count", b"3\n3\n2\n"),
         ("0.5.0", "range-windows", "range-windows", b"0\n4\n8\n12\n9223372036854775807\n"),
     ]
     available = [(name, binary, stdout) for first, name, binary, stdout in samples
