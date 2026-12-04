@@ -133,6 +133,41 @@ def measure(args, temp):
     # Execute a newly built compiler as a compiler, too.
     for key in self_build:
         builder([temp / ("rebuilt-" + key), "build", small], temp / ("checked-" + key), "17711", bare=True)()
+    # Alternate two buffers with operations supported in both releases. Integer-valued
+    # coordinates let an independent arbitrary-precision integer oracle check the checksum.
+    count, passes = 256, 4096
+    initial = [(n % 7) - 3 for n in range(count)]
+    other = [(n % 13) - 6 for n in range(count)]
+    target = [(n % 11) - 5 for n in range(count)]
+    checksum = 0
+    for i in range(passes):
+        values = other if i % 2 == 0 else initial
+        checksum += sum(a * b + (a - b) ** 2 for a, b in zip(values, target))
+    def literal(numbers):
+        return "[" + ", ".join(f"{n}.0" for n in numbers) + "]"
+    vector = temp / "vectors.blyx"
+    vector.write_text(f"""fn main() {{
+    let mut x = {literal(initial)};
+    let mut y = {literal(other)};
+    let target = {literal(target)};
+    let mut acc = 0.0;
+    let mut i = 0;
+    while i < {passes} {{
+        let tmp = x;
+        x = y;
+        y = tmp;
+        acc += dot(x, target) + squared_distance(x, target);
+        i += 1;
+    }}
+    println!(acc);
+}}
+""")
+    native_vectors = {}
+    for key, build_vector in (("previous", [previous, "build"]), ("current", [current, "build", "--backend", "rustc"])):
+        output = temp / ("vectors-" + key)
+        invoke(build_vector + [vector, "-o", output])
+        native_vectors[key] = runner([output], str(checksum))
+    vector_times = sample(native_vectors)
     deadline_text, _ = invoke([current, "run", HERE / "deadlines.blyx"])
     lateness = [int(s) for s in deadline_text.splitlines()]
     require(len(lateness), 64)
@@ -142,8 +177,10 @@ def measure(args, temp):
     cpu = next(line.split(":", 1)[1].strip() for line in cpuinfo.splitlines() if line.startswith("model name"))
     return {
         "schema": 1, "cli_commit": args.cli_commit, "direct_commit": args.direct_commit,
-        "workflow_run": os.environ.get("GITHUB_RUN_ID"), "system": platform.platform(),
-        "cpu": cpu, "python": platform.python_version(), "rustc": invoke(["rustc", "--version"])[0],
+        "workflow_run": os.environ.get("GITHUB_RUN_ID"), "harness_commit": os.environ.get("GITHUB_SHA"),
+        "system": platform.platform(),
+        "cpu": cpu, "cpu_features": [f for f in ("avx2", "fma") if f in cpuinfo.split()],
+        "python": platform.python_version(), "rustc": invoke(["rustc", "--version"])[0],
         "versions": {k: invoke([p, "--version"])[0] for k, p in (
             ("ast_previous", previous), ("bytecode_current", current),
             ("self_previous", previous_direct), ("self_current", current_direct))},
@@ -155,6 +192,7 @@ def measure(args, temp):
         "expected": {"fib22": 17711, "fib35": 9227465},
         "process_fib22": vm, "build_fib22": build_time, "binary_bytes_fib22": sizes,
         "process_fib35": sample(runtime), "rebuild_previous_compiler": bootstrap,
+        "vector": {"width": count, "passes": passes, "exact_checksum": checksum, "process": vector_times},
         "deadline_lateness_ns": lateness,
     }
 
