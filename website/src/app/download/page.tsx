@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import { sourceCollectionArchive, sourceCollectionCount, sourceCollectionVersion } from "@/lib/source-channel";
-import { assets, directAssets, directRelease, directVersion, guideLink, release, website } from "@/lib/site";
+import { assets, cliVersion, directAssets, directRelease, directVersion, guideLink, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Download Blyx",
     "Install the Blyx compiler on Windows, macOS or Linux. Get the release checksums, package manager commands and installation guide.",
@@ -19,28 +19,11 @@ export default function Download() {
                 <p className="file-label">Blyx 2026 edition</p>
                 <h1>Download Blyx</h1>
                 <p>
-                    Get the self-hosted native compiler for Windows x64 or Linux x64. For numerical packages and Apple Silicon, choose the numerical toolchain below.
+                    Install the Blyx language CLI to run .blyx files, work with numerical vectors and compile programs. Choose the archive for your operating system.
                 </p>
             </header>
-            <section className="prose block" id="direct">
-                <h2>Blyx Direct {directVersion}</h2>
-                <p>Build native programs with a compiler written in Blyx. Direct {directVersion} adds signed integer range loops and reuses stack space after a local variable leaves scope. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
-                <div className="actions">
-                    <a className="button" href={directAssets + "blyxc-direct-windows-x86_64.zip"}>Windows x64 ZIP</a>
-                    <a className="button" href={directAssets + "blyxc-direct-linux-x86_64.tar.gz"}>Linux x64 tar.gz</a>
-                    <a href={directAssets + "SHA256SUMS"}>SHA-256 checksums</a>
-                    <a href={guideLink("native-builds")}>Build your first executable</a>
-                    <a href="/articles/range-windows">Build a window iterator and inspect the measurements</a>
-                    <a href="/articles/packed-readings">Decode a packed sensor reading</a>
-                    <a href={directRelease}>Release on GitHub</a>
-                </div>
-                <h3>Install as blyxc-direct</h3>
-                <p>On Linux x64, install from the Blyx Homebrew tap. On Windows x64, add the Blyx Scoop bucket and install the Direct package. Both managers expose the command <code>blyxc-direct</code> so the numerical CLI can be installed alongside it.</p>
-                <pre>{"# Linux x64\nbrew install rahulchaube1/blyx/blyx-direct\n\n# Windows x64 · PowerShell\nscoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx-direct"}</pre>
-                <p>Check the installed version with <code>blyxc-direct --version</code>. <a href="https://nest.blyx-lang.space/tools/blyxc_direct.html">Blyx Direct on Nest →</a></p>
-                <p>The Windows package passed a clean WinGet installation test that ran the bundled examples. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47363326197">Read the 0.5.0 installation result</a> or <a href="https://github.com/microsoft/winget-pkgs/pull/497082">check Microsoft’s catalog review</a>.</p>
-            </section>
-            <h2>Numerical toolchain 0.2.3</h2>
+            <h2 id="language">Blyx {cliVersion} language downloads</h2>
+            <p>Run Blyx bytecode on all three platforms. On Linux x86-64, the CLI also emits native executables for supported scalar programs. The rustc backend builds numerical and multi-module projects.</p>
             <div className="grid">
                 {targets.map(([os, arch, suffix]) => (
                     <article className="card" key={os}>
@@ -48,13 +31,33 @@ export default function Download() {
                         <p>{arch}</p>
                         <a
                             className="button"
-                            href={assets + "blyx-v0.2.3-" + suffix}
+                            href={assets + "blyx-v" + cliVersion + "-" + suffix}
                         >
                             Download for {os}
                         </a>
                     </article>
                 ))}
             </div>
+            <div className="actions"><a href={assets + "SHA256SUMS"}>Verify your download</a><a href="/articles/execution-paths">What changed in Blyx {cliVersion}</a><a href="/vscode">Blyx Language for VS Code</a><a href="https://nest.blyx-lang.space/tools/blyxc.html">Blyx compiler on Nest</a></div>
+            <p>The Windows language CLI passed a clean WinGet installation test. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47412631422">See the installed command and its output</a> · <a href="https://github.com/microsoft/winget-pkgs/pull/497267">Track Microsoft’s catalog review</a>.</p>
+            <section className="prose block" id="direct">
+                <h2>Blyx Direct {directVersion}</h2>
+                <p>Build native programs with a compiler written in Blyx. Direct {directVersion} buffers generated files in 4 KiB blocks and emits shorter instructions for common integer operations and branches. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
+                <div className="actions">
+                    <a className="button" href={directAssets + "blyxc-direct-windows-x86_64.zip"}>Windows x64 ZIP</a>
+                    <a className="button" href={directAssets + "blyxc-direct-linux-x86_64.tar.gz"}>Linux x64 tar.gz</a>
+                    <a href={directAssets + "SHA256SUMS"}>SHA-256 checksums</a>
+                    <a href={guideLink("native-builds")}>Build your first executable</a>
+                    <a href="/articles/execution-paths#bootstrap">Measure a compiler rebuilding itself</a>
+                    <a href="/articles/packed-readings">Decode a packed sensor reading</a>
+                    <a href={directRelease}>Release on GitHub</a>
+                </div>
+                <h3>Install as blyxc-direct</h3>
+                <p>On Linux x64, install from the Blyx Homebrew tap. On Windows x64, add the Blyx Scoop bucket and install the Direct package. Both managers expose the command <code>blyxc-direct</code> so the numerical CLI can be installed alongside it.</p>
+                <pre>{"# Linux x64\nbrew install rahulchaube1/blyx/blyx-direct\n\n# Windows x64 · PowerShell\nscoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx-direct"}</pre>
+                <p>Check the installed version with <code>blyxc-direct --version</code>. <a href="https://nest.blyx-lang.space/tools/blyxc_direct.html">Blyx Direct on Nest →</a></p>
+                <p>The Windows package passed a clean WinGet installation test that ran the bundled examples. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47410745119">Read the 0.6.0 installation result</a> or <a href="https://github.com/microsoft/winget-pkgs/pull/497255">check Microsoft’s catalog review</a>.</p>
+            </section>
             <div className="prose block">
                 <section>
                     <h2>Download Blyx AI tools</h2>
@@ -108,12 +111,12 @@ export default function Download() {
                 <section>
                     <h2>Install the Rust-hosted CLI with Cargo</h2>
                     <p>
-                        The Cargo edition of the numerical CLI adds scale-safe cosine similarity in 0.3.0.
-                        To build it from its published source, install Rust and a host linker.
+                        Install Rust and a host linker to build the hosted CLI from its published source.
+                        The release includes the bytecode VM, vector operations and selectable native backends.
                     </p>
-                    <pre>cargo install --locked --version 0.3.0 blyxc</pre>
+                    <pre>cargo install --locked --version {cliVersion} blyxc</pre>
                     <div className="actions">
-                        <a href="https://crates.io/crates/blyxc/0.3.0">Numerical CLI on crates.io</a>
+                        <a href={"https://crates.io/crates/blyxc/" + cliVersion}>Hosted CLI on crates.io</a>
                         <a href="/articles/blyx-030">Run the cosine similarity example</a>
                         <a href={guideLink("installation")}>Installation guide →</a>
                     </div>

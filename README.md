@@ -2,22 +2,14 @@
 
 # Blyx programming language
 
-Blyx is an open-source programming language. Its self-hosted compiler, Blyx Direct, reads `.blyx` source and writes native executables for Windows x64 and Linux x64. The project also ships a browser interpreter and a separate numerical toolchain for vectors, datasets and machine-learning packages.
+Blyx is an open-source programming language. Run a `.blyx` file on the bytecode VM, work with numerical vectors, or build a native executable. The language CLI ships for Windows x64, Linux x64 and Apple Silicon macOS. The playground runs the same portable VM in a browser.
 
 [Try the playground](https://www.blyx-lang.space/play) · [Read the language guide](https://doc.blyx-lang.space/) · [Download Blyx](https://www.blyx-lang.space/download) · [Project website](https://www.blyx-lang.space/)
 
 <!-- blyx-repository-traffic -->
 [![Blyx repository traffic for the last 14 days](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxxxx.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxxxx)
 
-Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nearest-center example](https://www.blyx-lang.space/play?example=nearest-centroid) or [read the measurements and reproduce the benchmark](https://www.blyx-lang.space/articles/vector-distance).
-
-## Self-hosted compiler
-
-Direct 0.6.0 compiles Blyx to standalone Windows x64 and Linux x64 executables. The new release specializes checked integer operations and can branch directly on a comparison. It writes output files in 4 KiB blocks and preserves immediate writes to inherited streams. Build the bundled branch-count example to classify eight delays into groups of 3, 3 and 2. The compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.6.0](https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.6.0) · [Build a program and reproduce the checks](compiler/blyxc/bootstrap/README.md)
-
-Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
-
-Homebrew on Linux x64 installs Direct with `brew install rahulchaube1/blyx/blyx-direct`. On Windows x64, add the Blyx Scoop bucket shown below and run `scoop install blyx/blyx-direct`. Both expose the executable as `blyxc-direct`. [Package files and platform downloads on Blyx Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html) · [Native VS Code downloads](https://www.blyx-lang.space/vscode)
+Blyx 0.4.0 adds a bytecode VM, monotonic deadlines and a Linux x86-64 backend that writes ELF executables directly. Run a single file immediately or select a backend for a native project. [Try the four-deadline example](https://www.blyx-lang.space/play?example=timed-samples) · [Read the release study and reproduce its graphs](https://www.blyx-lang.space/articles/execution-paths)
 
 ## Learn Blyx
 
@@ -28,7 +20,7 @@ nest add blyxtorch@0.7.0
 blyxc native-run vendor/blyxtorch/batch_example.blyx
 ```
 
-The 100 Workbench frameworks can replay overlapping windows of an immutable event stream from a saved cursor. The 65 standalone frameworks bind tab-separated columns by name. The 50 Flightdeck frameworks report tensor input and output bytes before export. In Blyx Language 1.6.0, **Run File** opens imported project modules through the numerical CLI in a trusted desktop workspace. [Browse frameworks on Nest](https://nest.blyx-lang.space/) · [Download framework editors and check store versions](https://www.blyx-lang.space/frameworks/editors) · [Install the Conda source collection](https://rahulchaube1.github.io/blyx-packages/)
+The 100 Workbench frameworks can replay overlapping windows of an immutable event stream from a saved cursor. The 65 standalone frameworks bind tab-separated columns by name. The 50 Flightdeck frameworks report tensor input and output bytes before export. In Blyx Language 1.7.0, **Run File** opens imported project modules through the numerical CLI in a trusted desktop workspace. [Browse frameworks on Nest](https://nest.blyx-lang.space/) · [Download framework editors and check store versions](https://www.blyx-lang.space/frameworks/editors) · [Install the Conda source collection](https://rahulchaube1.github.io/blyx-packages/)
 
 Start with a greeting you can run in your browser. The handbook takes you through decisions, functions, vectors, numerical models, tests, and a sensor-report project. Each chapter includes practice and a worked answer. [Begin the course](https://www.blyx-lang.space/learn) · [Build the sensor report](https://doc.blyx-lang.space/guide/sensor-report) · [Language reference](https://doc.blyx-lang.space/guide/language-reference) · [Plain-text handbook](https://doc.blyx-lang.space/llms-full.txt)
 
@@ -63,13 +55,13 @@ On Apple Silicon macOS and x86-64 Linux, install the compiler with Homebrew.
 brew install rahulchaube1/blyx/blyx
 ```
 
-The Cargo edition of the numerical CLI adds `cosine_similarity` in 0.3.0. With Rust and a host linker installed, build that version from its published source. [Numerical CLI on crates.io](https://crates.io/crates/blyxc/0.3.0)
+With Rust and a host linker installed, build the hosted CLI from its published source. It includes the bytecode VM, direct Linux ELF emitter, rustc backend and numerical routines including scale-safe cosine similarity. [Hosted CLI on crates.io](https://crates.io/crates/blyxc/0.4.0)
 
 ```sh
-cargo install --locked --version 0.3.0 blyxc
+cargo install --locked --version 0.4.0 blyxc
 ```
 
-Download the **Blyx 0.2.3** archive for Windows x86-64, Linux x86-64, or macOS on Apple Silicon. Verify it against the release’s `SHA256SUMS`, extract the archive, and put the directory containing `blyxc` on your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.2.3)
+Download the **Blyx 0.4.0** archive for Windows x86-64, Linux x86-64, or macOS on Apple Silicon. Verify its SHA-256 digest against the release, extract it and add the directory containing `blyxc` to your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.4.0)
 
 ```sh
 blyxc --version
@@ -163,14 +155,22 @@ The [forecast monitoring example](examples/ml/forecast-monitor) imports LinearFi
 
 [Package catalog](https://www.blyx-lang.space/packages) · [Training and monitoring tutorial](https://doc.blyx-lang.space/guide/training-and-monitoring) · [Evaluation tutorial](https://doc.blyx-lang.space/guide/ai-packages) · [Machine-readable catalog](https://www.blyx-lang.space/packages.json) · [Contribute a package](docs/ecosystem-packages.md)
 
+## Self-hosted compiler
+
+Direct 0.6.0 compiles Blyx to standalone Windows x64 and Linux x64 executables. The new release specializes checked integer operations and can branch directly on a comparison. It writes output files in 4 KiB blocks and preserves immediate writes to inherited streams. Build the bundled branch-count example to classify eight delays into groups of 3, 3 and 2. The compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.6.0](https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.6.0) · [Build a program and reproduce the checks](compiler/blyxc/bootstrap/README.md)
+
+Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
+
+Homebrew on Linux x64 installs Direct with `brew install rahulchaube1/blyx/blyx-direct`. On Windows x64, add the Blyx Scoop bucket shown below and run `scoop install blyx/blyx-direct`. Both expose the executable as `blyxc-direct`. [Package files and platform downloads on Blyx Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html) · [Native VS Code downloads](https://www.blyx-lang.space/vscode)
+
 ## Execution paths
 
 | Component | What you can use today |
 | --- | --- |
 | Language | Functions and recursion, block scope, mutable bindings, conditionals, loops, checked `i64` arithmetic, `f64`, and numeric vectors with `len`, `at`, `sum`, and `dot`. |
-| 0.2.3 CLI | Create a project with `blyxc new hello`, check syntax, run source and compile numerical or multi-file programs through the Rust backend. |
+| Hosted CLI 0.4.0 | Run single files on the bytecode VM, build supported scalar programs directly on Linux x86-64, or select the rustc backend for numerical and multi-file projects. |
 | Blyx Direct | Check and compile one or more Blyx files, including the compiler itself, to a Windows x64 or Linux x64 executable. |
-| Browser and editor | The playground and desktop extension run single files in a WebAssembly interpreter. Blyx Language 1.6.0 can also run a project with local imports using the numerical CLI in a trusted desktop workspace. |
+| Browser and editor | The playground and Blyx Language 1.7.0 run single files on the WebAssembly VM. Timed programs suspend and resume in the worker. Trusted desktop workspaces can run local module imports through the installed CLI. |
 
 Blyx has its own lexer, parser and interpreter. Nest hosts versioned source packages. For device execution, Flightdeck exports numerical graphs. The release study records the results for 50 workflows on a CPU and an Intel Vulkan GPU. [Package registry](https://nest.blyx-lang.space/) · [Device measurements](https://www.blyx-lang.space/articles/range-windows#frameworks) · [Execution support by toolchain](https://doc.blyx-lang.space/guide/compatibility) · [Roadmap](ROADMAP_PUBLIC.md)
 
@@ -191,7 +191,7 @@ The editor test checks the browser examples against their source files and expec
 
 **Regression training.** The LinearFit benchmark fits one ridge model on 100,000 rows and checks every result against exact rational arithmetic. It times two Blyx releases, standard-library Python, NumPy reading a CSV, and NumPy with arrays already loaded. [Benchmark harness](tools/bench_linearfit.py) · [Raw samples and executable hashes](website/public/data/linearfit-benchmark.json) · [Timing boundaries and results](https://www.blyx-lang.space/benchmarks#linearfit)
 
-**Performance evidence.** The published benchmark measures recursive Fibonacci(22) on one Windows host. Across nine runs after two warm-ups, the median was **7.777 ms** for a native Blyx executable and **27.522 ms** for the Blyx interpreter. Each timing includes process startup. The raw report includes the Rust and CPython baselines, toolchain versions, individual samples, and executable sizes. [Benchmark harness](tools/bench_fibonacci.py) · [Raw results](website/public/data/benchmarks.json) · [Benchmark report](https://www.blyx-lang.space/benchmarks)
+**Language measurements.** On a Linux x86-64 runner, Blyx 0.4.0 ran recursive Fibonacci(22) in a median of **2.96 ms**, compared with **13.42 ms** for the published 0.3.0 interpreter. Each timing includes startup. For Fibonacci(35), the hosted direct executable took **73.79 ms** and the rustc-backed executable took **49.19 ms**. Every sample checked the expected answer. The same study measures compiler self-builds, vector reductions and 64 short deadlines. [Benchmark harness](tools/benchmarks/execution-paths) · [Raw observations](website/public/articles/execution-paths/linux-x64.json) · [Article and graphs](https://www.blyx-lang.space/articles/execution-paths)
 
 ## Community projects and GitHub language recognition
 
