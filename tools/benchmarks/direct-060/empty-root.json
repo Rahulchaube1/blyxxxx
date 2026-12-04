@@ -1,0 +1,274 @@
+{
+  "host_kernel": "6.18.33.1-microsoft-standard-WSL2",
+  "architecture": "x86_64",
+  "uid": 65534,
+  "gid": 65534,
+  "path": "",
+  "network_interfaces": [
+    "lo"
+  ],
+  "archive_sha256": {
+    "0.5.0": "43a9527477e586d44239ed3d7b682a7f9fa173c0612798b5b613d8f000147f34",
+    "0.6.0": "b32125428e372ce74f492e852985789f3683bf40519dc0d33dd18c66d45bf618"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/seed",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "blyxc direct 0.5.0\n"
+    },
+    {
+      "argv": [
+        "/seed",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage1"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage1",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage2"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage2",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage3"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "blyxc direct 0.6.0\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "check",
+        "/scratch/main.blyx",
+        "/scratch/labels.blyx"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/main.blyx",
+        "/scratch/labels.blyx",
+        "-o",
+        "/scratch/reading-labels"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/reading-labels"
+      ],
+      "exit": 0,
+      "stdout": "Log the reading\nReview the change\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/packed-reading.blyx",
+        "-o",
+        "/scratch/packed"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/packed"
+      ],
+      "exit": 0,
+      "stdout": "ready: true\nchannel: 10\nreading: 300\nready after toggle: false\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/status-policy.blyx",
+        "-o",
+        "/scratch/policy"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/policy"
+      ],
+      "exit": 0,
+      "stdout": "accept\nretry\ninvestigate\nretry budget exhausted\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/branch-count.blyx",
+        "-o",
+        "/scratch/branch-count"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/branch-count"
+      ],
+      "exit": 0,
+      "stdout": "3\n3\n2\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/range-windows.blyx",
+        "-o",
+        "/scratch/range-windows"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/range-windows"
+      ],
+      "exit": 0,
+      "stdout": "0\n4\n8\n12\n9223372036854775807\n"
+    }
+  ],
+  "initial_inventory": {
+    "/compiler.blyx": {
+      "bytes": 56062,
+      "sha256": "d1d654ceefee51e04cca8e414456a2a62acb989cb61a7a15ec918ba515d1322a"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/seed": {
+      "bytes": 58529,
+      "sha256": "88a7cea7b95f34c8070ff7b8cdc5e3a3faa80c47cff3463aea9334cb5fbf56c3"
+    }
+  },
+  "published_compiler_sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13",
+  "inventory_after_self_build": {
+    "/compiler.blyx": {
+      "bytes": 56062,
+      "sha256": "d1d654ceefee51e04cca8e414456a2a62acb989cb61a7a15ec918ba515d1322a"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/scratch/stage1": {
+      "bytes": 68522,
+      "sha256": "c5d98daab00271abd3ac106ac3803ab67ad93130367e09b056084189284d5598"
+    },
+    "/scratch/stage2": {
+      "bytes": 61307,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13"
+    },
+    "/scratch/stage3": {
+      "bytes": 61307,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13"
+    },
+    "/seed": {
+      "bytes": 58529,
+      "sha256": "88a7cea7b95f34c8070ff7b8cdc5e3a3faa80c47cff3463aea9334cb5fbf56c3"
+    }
+  },
+  "final_inventory": {
+    "/compiler.blyx": {
+      "bytes": 56062,
+      "sha256": "d1d654ceefee51e04cca8e414456a2a62acb989cb61a7a15ec918ba515d1322a"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/scratch/branch-count": {
+      "bytes": 5337,
+      "sha256": "712bd29b7acb9341d6df44dbf05fddecada3f269ec0a338a1d0ea78f517d3f1d"
+    },
+    "/scratch/branch-count.blyx": {
+      "bytes": 503,
+      "sha256": "c71ca6159fa8af483b7c270f52142c3a3eec6eea10e9a2cdd2bca9947029da38"
+    },
+    "/scratch/labels.blyx": {
+      "bytes": 156,
+      "sha256": "afe7271f5c373ef59288e39e0acd87986a3873cbc45b113da3468a28e5238015"
+    },
+    "/scratch/main.blyx": {
+      "bytes": 163,
+      "sha256": "36b9e2ec5c5c93cdb45f0035da291dca5a9c6d5126a9bb115c93383bce6faa0d"
+    },
+    "/scratch/packed": {
+      "bytes": 5489,
+      "sha256": "e63f70dc28605b676ff6dd8033ecf379917acf95852d3250e6d917b05da196cd"
+    },
+    "/scratch/packed-reading.blyx": {
+      "bytes": 564,
+      "sha256": "0c1c3a1d2a3ec99363985b1e7629bc0a48f5e8e8ce9d1c35268b1e5fac208aba"
+    },
+    "/scratch/policy": {
+      "bytes": 5459,
+      "sha256": "362e0385570fab357688ff91f59ce361b0ca9bf8e811624582beb39d5f4f66e0"
+    },
+    "/scratch/range-windows": {
+      "bytes": 5405,
+      "sha256": "b4cb40cfb69fa0e32f76cf0c79845f7c23516905cfef0c4d36a8cb6422b34f8f"
+    },
+    "/scratch/range-windows.blyx": {
+      "bytes": 433,
+      "sha256": "8fbacddc3d75476b8823fb7ab681340568a2006ce8c22178886f90d59144561c"
+    },
+    "/scratch/reading-labels": {
+      "bytes": 5355,
+      "sha256": "fc118bf932eb17f174f09a2f4812a829f7e4c19409bb65fd554c283546e1bbc7"
+    },
+    "/scratch/stage1": {
+      "bytes": 68522,
+      "sha256": "c5d98daab00271abd3ac106ac3803ab67ad93130367e09b056084189284d5598"
+    },
+    "/scratch/stage2": {
+      "bytes": 61307,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13"
+    },
+    "/scratch/stage3": {
+      "bytes": 61307,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13"
+    },
+    "/scratch/status-policy.blyx": {
+      "bytes": 393,
+      "sha256": "b35d4267b53eb02c91b3188271266527d6f1cdc6cd11e2fda2066beaf0fd3a4e"
+    },
+    "/seed": {
+      "bytes": 58529,
+      "sha256": "88a7cea7b95f34c8070ff7b8cdc5e3a3faa80c47cff3463aea9334cb5fbf56c3"
+    }
+  }
+}
