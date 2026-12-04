@@ -1,0 +1,64 @@
+name: Measure Blyx execution paths
+run-name: Measure Blyx engines at ${{ inputs.cli_commit }} and ${{ inputs.direct_commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      cli_commit:
+        description: Full Git commit for the hosted compiler
+        required: true
+        type: string
+      direct_commit:
+        description: Full Git commit for the self-hosted compiler source
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: study
+          sparse-checkout: tools/benchmarks/execution-paths
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.cli_commit }}
+          persist-credentials: false
+          path: candidate
+          sparse-checkout: |
+            compiler
+            library
+            tools
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.direct_commit }}
+          persist-credentials: false
+          path: direct
+          sparse-checkout: compiler/blyxc/bootstrap
+      - name: Build the published baseline and candidate in release mode
+        env:
+          EXPECTED_CLI: ${{ inputs.cli_commit }}
+          EXPECTED_DIRECT: ${{ inputs.direct_commit }}
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = "$EXPECTED_CLI"
+          test "$(git -C direct rev-parse HEAD)" = "$EXPECTED_DIRECT"
+          cargo install --locked blyxc --version '=0.3.0' --root "$RUNNER_TEMP/previous"
+          cargo build --manifest-path candidate/Cargo.toml --locked --release -p blyxc
+      - name: Measure and check every program
+        env:
+          CLI_COMMIT: ${{ inputs.cli_commit }}
+          DIRECT_COMMIT: ${{ inputs.direct_commit }}
+        run: |
+          python3 study/tools/benchmarks/execution-paths/measure.py \
+            --previous-cli "$RUNNER_TEMP/previous/bin/blyxc" \
+            --candidate-cli candidate/target/release/blyxc \
+            --direct-source direct/compiler/blyxc/bootstrap/compiler.blyx \
+            --cli-commit "$CLI_COMMIT" --direct-commit "$DIRECT_COMMIT" --output linux-x64.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: language-engine-measurements
+          path: linux-x64.json
+          if-no-files-found: error

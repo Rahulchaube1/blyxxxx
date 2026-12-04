@@ -1,0 +1,11 @@
+use std::rt;
+
+fn main() {
+    let mut i = 0;
+    while i < 64 {
+        let target = clock_ns() + 1000000;
+        deadline_wait(target);
+        println!(clock_ns() - target);
+        i += 1;
+    }
+}
