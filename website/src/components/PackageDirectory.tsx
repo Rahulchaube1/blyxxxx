@@ -1,7 +1,7 @@
 import PackageCatalog from "./PackageCatalog";
 import { directoryFor, packageDirectories, type PackageCategory } from "@/lib/package-categories";
 import { packageDirectory } from "@/lib/package-directory";
-import { repository } from "@/lib/site";
+import { workflowRelease } from "@/lib/site";
 import { sourceCollectionArchive } from "@/lib/source-channel";
 
 export default function PackageDirectory({ category }: { category: PackageCategory }) {
@@ -14,7 +14,7 @@ export default function PackageDirectory({ category }: { category: PackageCatego
                 <p>{directory.description}</p>
                 <div className="actions">
                     {category === "framework"
-                        ? <a href={repository + "/releases/tag/ecosystem-v0.1.0"}>Original 51 workflow CLIs (v0.1.0)</a>
+                        ? <a href={workflowRelease}>Download the 51 native workflow commands</a>
                         : <a href="/packages/framesignal#import">See how to import a library</a>}
                     {category === "framework" && <a href="/frameworks/flightdeck">50 Flightdeck GPU training workflows</a>}
                     {category === "framework" && <a href="/frameworks/editors">Framework editor downloads and store versions</a>}

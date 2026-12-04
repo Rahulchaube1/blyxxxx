@@ -252,7 +252,7 @@
   "blyxtorch": {
     "version": "0.7.0",
     "commit": "d306e82304024bdd1cff9390aed7723759c42bca",
-    "repository": "https://github.com/Rahulchaube1/blyxtorch",
+    "repository": "https://github.com/Blyx-lang-space/blyxtorch",
     "module": "blyxtorch",
     "sourceDir": "editor/starter/vendor/blyxtorch",
     "installCheck": "vendor/blyxtorch/verify_install.blyx",
@@ -849,7 +849,7 @@
   "fd_adadelta_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "adadelta_step",
     "sourceDir": "packages/fd_adadelta_step",
     "installCheck": "vendor/fd_adadelta_step/verify_install.blyx",
@@ -865,7 +865,7 @@
   "fd_adagrad_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "adagrad_step",
     "sourceDir": "packages/fd_adagrad_step",
     "installCheck": "vendor/fd_adagrad_step/verify_install.blyx",
@@ -881,7 +881,7 @@
   "fd_adamw_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "adamw_step",
     "sourceDir": "packages/fd_adamw_step",
     "installCheck": "vendor/fd_adamw_step/verify_install.blyx",
@@ -897,7 +897,7 @@
   "fd_adaptive_clip": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "adaptive_clip",
     "sourceDir": "packages/fd_adaptive_clip",
     "installCheck": "vendor/fd_adaptive_clip/verify_install.blyx",
@@ -913,7 +913,7 @@
   "fd_affine_quantize": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "affine_quantize",
     "sourceDir": "packages/fd_affine_quantize",
     "installCheck": "vendor/fd_affine_quantize/verify_install.blyx",
@@ -929,7 +929,7 @@
   "fd_amsgrad_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "amsgrad_step",
     "sourceDir": "packages/fd_amsgrad_step",
     "installCheck": "vendor/fd_amsgrad_step/verify_install.blyx",
@@ -945,7 +945,7 @@
   "fd_brier_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "brier_fit",
     "sourceDir": "packages/fd_brier_fit",
     "installCheck": "vendor/fd_brier_fit/verify_install.blyx",
@@ -961,7 +961,7 @@
   "fd_cauchy_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "cauchy_fit",
     "sourceDir": "packages/fd_cauchy_fit",
     "installCheck": "vendor/fd_cauchy_fit/verify_install.blyx",
@@ -977,7 +977,7 @@
   "fd_centralize_grad": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "centralize_grad",
     "sourceDir": "packages/fd_centralize_grad",
     "installCheck": "vendor/fd_centralize_grad/verify_install.blyx",
@@ -993,7 +993,7 @@
   "fd_clip_row_grad": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "clip_row_grad",
     "sourceDir": "packages/fd_clip_row_grad",
     "installCheck": "vendor/fd_clip_row_grad/verify_install.blyx",
@@ -1009,7 +1009,7 @@
   "fd_cosine_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "cosine_fit",
     "sourceDir": "packages/fd_cosine_fit",
     "installCheck": "vendor/fd_cosine_fit/verify_install.blyx",
@@ -1025,7 +1025,7 @@
   "fd_dice_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "dice_fit",
     "sourceDir": "packages/fd_dice_fit",
     "installCheck": "vendor/fd_dice_fit/verify_install.blyx",
@@ -1041,7 +1041,7 @@
   "fd_error_feedback": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "error_feedback",
     "sourceDir": "packages/fd_error_feedback",
     "installCheck": "vendor/fd_error_feedback/verify_install.blyx",
@@ -1057,7 +1057,7 @@
   "fd_geglu_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "geglu_backward",
     "sourceDir": "packages/fd_geglu_backward",
     "installCheck": "vendor/fd_geglu_backward/verify_install.blyx",
@@ -1073,7 +1073,7 @@
   "fd_glu_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "glu_backward",
     "sourceDir": "packages/fd_glu_backward",
     "installCheck": "vendor/fd_glu_backward/verify_install.blyx",
@@ -1089,7 +1089,7 @@
   "fd_gradient_conflict": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "gradient_conflict",
     "sourceDir": "packages/fd_gradient_conflict",
     "installCheck": "vendor/fd_gradient_conflict/verify_install.blyx",
@@ -1105,7 +1105,7 @@
   "fd_guidance_mix": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "guidance_mix",
     "sourceDir": "packages/fd_guidance_mix",
     "installCheck": "vendor/fd_guidance_mix/verify_install.blyx",
@@ -1121,7 +1121,7 @@
   "fd_huber_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "huber_fit",
     "sourceDir": "packages/fd_huber_fit",
     "installCheck": "vendor/fd_huber_fit/verify_install.blyx",
@@ -1137,7 +1137,7 @@
   "fd_int8_roundtrip": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "int8_roundtrip",
     "sourceDir": "packages/fd_int8_roundtrip",
     "installCheck": "vendor/fd_int8_roundtrip/verify_install.blyx",
@@ -1153,7 +1153,7 @@
   "fd_lars_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "lars_step",
     "sourceDir": "packages/fd_lars_step",
     "installCheck": "vendor/fd_lars_step/verify_install.blyx",
@@ -1169,7 +1169,7 @@
   "fd_layernorm_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "layernorm_backward",
     "sourceDir": "packages/fd_layernorm_backward",
     "installCheck": "vendor/fd_layernorm_backward/verify_install.blyx",
@@ -1185,7 +1185,7 @@
   "fd_lion_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "lion_step",
     "sourceDir": "packages/fd_lion_step",
     "installCheck": "vendor/fd_lion_step/verify_install.blyx",
@@ -1201,7 +1201,7 @@
   "fd_listwise_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "listwise_fit",
     "sourceDir": "packages/fd_listwise_fit",
     "installCheck": "vendor/fd_listwise_fit/verify_install.blyx",
@@ -1217,7 +1217,7 @@
   "fd_log_cosh": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "log_cosh",
     "sourceDir": "packages/fd_log_cosh",
     "installCheck": "vendor/fd_log_cosh/verify_install.blyx",
@@ -1233,7 +1233,7 @@
   "fd_logistic_loss": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "logistic_loss",
     "sourceDir": "packages/fd_logistic_loss",
     "installCheck": "vendor/fd_logistic_loss/verify_install.blyx",
@@ -1249,7 +1249,7 @@
   "fd_logit_ensemble": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "logit_ensemble",
     "sourceDir": "packages/fd_logit_ensemble",
     "installCheck": "vendor/fd_logit_ensemble/verify_install.blyx",
@@ -1265,7 +1265,7 @@
   "fd_logsoftmax_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "logsoftmax_backward",
     "sourceDir": "packages/fd_logsoftmax_backward",
     "installCheck": "vendor/fd_logsoftmax_backward/verify_install.blyx",
@@ -1281,7 +1281,7 @@
   "fd_lookahead_sync": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "lookahead_sync",
     "sourceDir": "packages/fd_lookahead_sync",
     "installCheck": "vendor/fd_lookahead_sync/verify_install.blyx",
@@ -1297,7 +1297,7 @@
   "fd_masked_attention": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "masked_attention",
     "sourceDir": "packages/fd_masked_attention",
     "installCheck": "vendor/fd_masked_attention/verify_install.blyx",
@@ -1313,7 +1313,7 @@
   "fd_momentum_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "momentum_step",
     "sourceDir": "packages/fd_momentum_step",
     "installCheck": "vendor/fd_momentum_step/verify_install.blyx",
@@ -1329,7 +1329,7 @@
   "fd_nesterov_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "nesterov_step",
     "sourceDir": "packages/fd_nesterov_step",
     "installCheck": "vendor/fd_nesterov_step/verify_install.blyx",
@@ -1345,7 +1345,7 @@
   "fd_pairwise_rank": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "pairwise_rank",
     "sourceDir": "packages/fd_pairwise_rank",
     "installCheck": "vendor/fd_pairwise_rank/verify_install.blyx",
@@ -1361,7 +1361,7 @@
   "fd_poisson_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "poisson_fit",
     "sourceDir": "packages/fd_poisson_fit",
     "installCheck": "vendor/fd_poisson_fit/verify_install.blyx",
@@ -1377,7 +1377,7 @@
   "fd_policy_ratio": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "policy_ratio",
     "sourceDir": "packages/fd_policy_ratio",
     "installCheck": "vendor/fd_policy_ratio/verify_install.blyx",
@@ -1393,7 +1393,7 @@
   "fd_preference_dpo": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "preference_dpo",
     "sourceDir": "packages/fd_preference_dpo",
     "installCheck": "vendor/fd_preference_dpo/verify_install.blyx",
@@ -1409,7 +1409,7 @@
   "fd_pseudo_huber": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "pseudo_huber",
     "sourceDir": "packages/fd_pseudo_huber",
     "installCheck": "vendor/fd_pseudo_huber/verify_install.blyx",
@@ -1425,7 +1425,7 @@
   "fd_quantile_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "quantile_fit",
     "sourceDir": "packages/fd_quantile_fit",
     "installCheck": "vendor/fd_quantile_fit/verify_install.blyx",
@@ -1441,7 +1441,7 @@
   "fd_reglu_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "reglu_backward",
     "sourceDir": "packages/fd_reglu_backward",
     "installCheck": "vendor/fd_reglu_backward/verify_install.blyx",
@@ -1457,7 +1457,7 @@
   "fd_residual_rms": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "residual_rms",
     "sourceDir": "packages/fd_residual_rms",
     "installCheck": "vendor/fd_residual_rms/verify_install.blyx",
@@ -1473,7 +1473,7 @@
   "fd_rmsnorm_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "rmsnorm_backward",
     "sourceDir": "packages/fd_rmsnorm_backward",
     "installCheck": "vendor/fd_rmsnorm_backward/verify_install.blyx",
@@ -1489,7 +1489,7 @@
   "fd_rmsprop_step": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "rmsprop_step",
     "sourceDir": "packages/fd_rmsprop_step",
     "installCheck": "vendor/fd_rmsprop_step/verify_install.blyx",
@@ -1505,7 +1505,7 @@
   "fd_rope_pairs": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "rope_pairs",
     "sourceDir": "packages/fd_rope_pairs",
     "installCheck": "vendor/fd_rope_pairs/verify_install.blyx",
@@ -1521,7 +1521,7 @@
   "fd_softmax_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "softmax_backward",
     "sourceDir": "packages/fd_softmax_backward",
     "installCheck": "vendor/fd_softmax_backward/verify_install.blyx",
@@ -1537,7 +1537,7 @@
   "fd_squared_hinge": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "squared_hinge",
     "sourceDir": "packages/fd_squared_hinge",
     "installCheck": "vendor/fd_squared_hinge/verify_install.blyx",
@@ -1553,7 +1553,7 @@
   "fd_swiglu_backward": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "swiglu_backward",
     "sourceDir": "packages/fd_swiglu_backward",
     "installCheck": "vendor/fd_swiglu_backward/verify_install.blyx",
@@ -1569,7 +1569,7 @@
   "fd_teacher_ema": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "teacher_ema",
     "sourceDir": "packages/fd_teacher_ema",
     "installCheck": "vendor/fd_teacher_ema/verify_install.blyx",
@@ -1585,7 +1585,7 @@
   "fd_teacher_fit": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "teacher_fit",
     "sourceDir": "packages/fd_teacher_fit",
     "installCheck": "vendor/fd_teacher_fit/verify_install.blyx",
@@ -1601,7 +1601,7 @@
   "fd_ternary_compress": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "ternary_compress",
     "sourceDir": "packages/fd_ternary_compress",
     "installCheck": "vendor/fd_ternary_compress/verify_install.blyx",
@@ -1617,7 +1617,7 @@
   "fd_unit_embeddings": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "unit_embeddings",
     "sourceDir": "packages/fd_unit_embeddings",
     "installCheck": "vendor/fd_unit_embeddings/verify_install.blyx",
@@ -1633,7 +1633,7 @@
   "fd_weighted_accumulation": {
     "version": "0.3.0",
     "commit": "53ad491fbd682d00007388409a4f203b2502217d",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "module": "weighted_accumulation",
     "sourceDir": "packages/fd_weighted_accumulation",
     "installCheck": "vendor/fd_weighted_accumulation/verify_install.blyx",

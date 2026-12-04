@@ -5,7 +5,7 @@ import StructuredData from "@/components/StructuredData";
 import { LiveActivity } from "@/components/LiveActivity";
 import { ecosystemDownloads } from "@/lib/ecosystem-downloads";
 import GuideIndex from "@/components/GuideIndex";
-import { bookEdition, buyMeACoffee, docs, githubSponsors, guideLink, playLink, repository, website } from "@/lib/site";
+import { bookEdition, buyMeACoffee, docs, githubSponsors, guideLink, playLink, website, workflowRelease } from "@/lib/site";
 import samples from "@/lib/samples.json";
 const home = (bookEdition ? docs : website) + "/";
 const name = bookEdition ? handbookSiteName : languageSiteName;
@@ -115,7 +115,7 @@ export default async function Home() {
                         })}
                     </div>
                     <div className="actions">
-                        <a href={repository + "/releases/tag/ecosystem-v0.1.0"}>Download the 51 native workflow commands</a>
+                        <a href={workflowRelease}>Download the 51 native workflow commands</a>
                     </div>
                 </section>
                 <section className="prose block">

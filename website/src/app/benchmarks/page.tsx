@@ -62,9 +62,9 @@ export default function Benchmarks() {
                 <p>{blyxtorch.framework} · CPU PyTorch {blyxtorch.torch} · CPython {blyxtorch.python} · NumPy {blyxtorch.numpy}</p>
                 <div className="actions">
                     <a href="/packages/blyxtorch">Get BlyxTorch</a>
-                    <a href="https://github.com/Rahulchaube1/blyxtorch/blob/v0.1.0/verification/bench_score.py">Benchmark source</a>
+                    <a href="https://github.com/Blyx-lang-space/blyxtorch/blob/v0.1.0/verification/bench_score.py">Benchmark source</a>
                     <a href="/data/blyxtorch-benchmark.json">Raw measurements and input hash</a>
-                    <a href="https://github.com/Rahulchaube1/blyxtorch/blob/v0.1.0/verification/parity.json">PyTorch gradient checks</a>
+                    <a href="https://github.com/Blyx-lang-space/blyxtorch/blob/v0.1.0/verification/parity.json">PyTorch gradient checks</a>
                 </div>
             </section>
             <section id="linearfit" className="prose">

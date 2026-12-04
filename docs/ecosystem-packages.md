@@ -6,7 +6,7 @@ The [framework directory](https://www.blyx-lang.space/frameworks) lists packages
 
 Use [Blyx Nest](https://nest.blyx-lang.space/) to install a native Blyx framework or library. After [installing the Nest CLI](https://nest.blyx-lang.space/install.html), run `nest add moments@0.1.0` in your project. Commit the generated `nest.lock/` directory so another developer can restore the same versions and checksums with `nest install`. Authors can submit a new release through the [registry publishing guide](https://nest.blyx-lang.space/publish.html).
 
-The [Blyx Conda channel](https://rahulchaube1.github.io/blyx-packages/) distributes each framework and library as a versioned source package. For example, run the commands below in a new project directory with Conda, Blyx 0.2.1, Rust and a host linker installed.
+The [Blyx Conda channel](https://rahulchaube1.github.io/blyx-packages/) distributes each framework and library as a versioned source package. Run the following commands in a new project directory with Conda, the numerical Blyx CLI, Rust and a host linker installed.
 
 ```sh
 conda create -y --prefix ./blyx-env --override-channels -c https://rahulchaube1.github.io/blyx-packages blyx-moments=0.1.0
@@ -19,7 +19,9 @@ For a package with a matching release in the full collection, the JSON catalog's
 
 ## Use the original 0.1.0 workflow collection
 
-The [collection release](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0) includes 51 ready-to-run commands for Windows x64, Linux x64 and Apple Silicon macOS. Download the ZIP for your operating system, verify it against the release’s `SHA256SUMS` and extract it. In PowerShell, run `.\bin\warbler.exe --help`. On Linux or macOS, run `./bin/warbler --help`. Running any command without arguments prints its example result.
+The [collection release](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) includes 51 ready-to-run commands for Windows x64, Linux x64 and Apple Silicon macOS. Download the ZIP for your operating system, verify it against the release’s `SHA256SUMS` and extract it. Running any command without arguments prints its example result.
+
+To process a file, run `.\bin\warbler.exe --batch-file examples\warbler\window_sample.tsv` in PowerShell or `./bin/warbler --batch-file examples/warbler/window_sample.tsv` on Linux or macOS. Compare the output with `examples/warbler/batch.expected.tsv`. A row with an error gets its own receipt and processing continues. The final exit status is 1 when any row failed, or 2 when the command could not read the file or bind its header.
 
 For a Blyx application, extract the [source ZIP](https://www.blyx-lang.space/downloads/blyx-ecosystem-source.zip) in your project directory. Each of the 153 packages lives in `vendor/<module>/`. The top-level `manifest.json` records the version, module SHA-256 and logo SHA-256 of every package. The package directories include the source, licenses, regression tests and worked examples. Framework directories also contain their two library dependencies and CLI.
 
@@ -34,7 +36,7 @@ fn main() {
 }
 ```
 
-With Blyx 0.2.1, Rust and a host linker installed, run `blyxc native-run main.blyx`. It prints `0.5`. To try the full audio workflow from source, run `blyxc native-run vendor/warbler/project.blyx -- "1,-1,0,0" 1 1`. For each command, its package page documents the order and units of its outputs. The standalone CLIs accept up to 16 entries per vector argument. Import the module to pass longer vectors.
+With the numerical Blyx CLI, Rust and a host linker installed, run `blyxc native-run main.blyx`. It prints `0.5`. To try the full audio workflow from source, run `blyxc native-run vendor/warbler/project.blyx -- "1,-1,0,0" 1 1`. Each package page documents the order and units of its outputs. The standalone CLIs accept up to 16 entries per positional vector argument. Import the module to pass longer vectors.
 
 From a checkout of the language repository, run the following to test every package and build the collection for your machine.
 

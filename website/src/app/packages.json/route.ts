@@ -1,6 +1,6 @@
 import { condaSource, sourceCollectionArchive } from "@/lib/source-channel";
 import catalog from "@/lib/packages.json";
-import { nestRegistry, website } from "@/lib/site";
+import { nestRegistry, website, workflowSourceArchive, workflowVersion } from "@/lib/site";
 import { frameworkReleases, frameworkSource, nestArchive } from "@/lib/framework-release";
 import { editorManifest, frameworkEditors } from "@/lib/framework-editors";
 import { packageDirectory } from "@/lib/package-directory";
@@ -44,8 +44,8 @@ export function GET() {
                     family: p.collection.family,
                     libraries: p.collection.libraries.map((lib) => lib.slug),
                     sourceDownload: nestArchive(p.slug, framework?.version ?? p.version),
-                    sourceBundle: website + "/downloads/blyx-ecosystem-source.zip",
-                    sourceBundleVersion: "0.1.0",
+                    sourceBundle: workflowSourceArchive,
+                    sourceBundleVersion: workflowVersion,
                 }),
                 logo: website + p.logo,
                 ...(p.workflow && {
@@ -53,6 +53,7 @@ export function GET() {
                     downloads: p.workflow.downloads,
                     binaryVersion: p.workflow.binaryVersion,
                     checksums: p.workflow.checksums,
+                    ...(p.workflow.fileBatch && { fileBatch: p.workflow.fileBatch }),
                 }),
                 ...(p.native && { downloads: p.native.downloads, binaryVersion: p.version, checksums: p.native.checksums }),
                 ...(p.editor && { editor: { ...p.editor, ...(frameworkEditors[p.slug] && {

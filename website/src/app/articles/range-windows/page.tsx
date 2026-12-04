@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import StructuredData from "@/components/StructuredData";
 import { pageMetadata } from "@/lib/metadata";
-import { guideLink, repository, website } from "@/lib/site";
+import { guideLink, repository, website, workflowRelease } from "@/lib/site";
 import styles from "../articles.module.css";
 
 const path = "/articles/range-windows";
@@ -51,6 +51,10 @@ export default function Article() {
         <h2 id="frameworks">Three places where the boundary matters</h2>
         <p><strong>Replay after a restart.</strong> A Workbench application can checkpoint its next event offset along with its state. The Caption Review example accepts a report and records offset 1. The producer then sends a six-event window starting at zero. The framework skips the accepted report, processes five new events and records offset 6. Sending the whole window again leaves the offset at 6 and the action at <code>deliver_track</code>. This assumes the stream’s contents are immutable. A gap produces an explicit status so the caller can fetch the missing events. Keep separate cursors for independent streams.</p>
         <p><strong>Read a file after its columns move.</strong> A standalone framework can bind a tab-separated header once and project later records into the required field order. A producer can add a trace column or reorder its fields while the application reads them by name. The binding checks required columns and row width before passing a record to the existing calculation.</p>
+        <p>Try it with Avocet, which calculates how much stock to reorder. The first sample row has ten units on hand and reservations for three and four. That leaves three units. To reach a target of eight when the supplier sells lots of four, order eight units. The projected stock after delivery is eleven. The second row changes both the reservations and the lot size. Run the sample from the extracted workflow collection.</p>
+        <pre><code>{"./bin/avocet --batch-file examples/avocet/window_sample.tsv\n\n" + read("avocet-output.tsv").trimEnd()}</code></pre>
+        <p>Read the output as the input line number, row status, available stock, unfilled reservations, order quantity and projected stock. Zero in the second column means the row passed. The 51 collection commands and eight standalone demos use this same named-column input convention. A malformed row gets a receipt and the command continues with the next row.</p>
+        <div className="actions"><a href={asset("avocet-input.tsv")} download>Avocet input TSV</a><a href={asset("avocet-output.tsv")} download>Expected output TSV</a><a href={workflowRelease}>Native workflow downloads</a><a href={guideLink("avocet")}>Run Avocet on Windows or Linux and macOS</a></div>
         <p><strong>Check a tensor shape before export.</strong> Each Flightdeck framework calculates its graph’s declared input and output bytes. For a 2 × 3 AdamW step, the eight float32 inputs occupy 192 bytes and three float32 outputs occupy 72 bytes. A caller can budget those 264 bytes before exporting a bundle of shapes. Device allocator overhead, intermediate activations and compiler workspace still need their own measurements.</p>
         <p>The device test exported budget-checked bundles from all 50 Flightdeck packages. It ran each graph for shapes 2 × 3 and 1 × 4 with two input seeds. The LLVM CPU backend and a Vulkan device each made 200 invocations. On each backend, 2,360 scalar results agreed with an independent NumPy reference to a maximum absolute error of 0.000007475. <a href={asset("flightdeck-devices.json")}>Device test counts and tolerances</a>.</p>
         <p>BlyxTorch 0.7.0 also exposes a derivative for each logit in weighted binary cross-entropy. Try logits <code>[0, 0]</code>, labels <code>[0, 1]</code> and weights <code>[1, 3]</code>. Both predicted probabilities are one half. The derivatives are <code>[0.125, -0.375]</code> after weighting each residual and dividing by four, the total example weight. The package test compares the result with finite differences.</p>
@@ -60,6 +64,8 @@ export default function Article() {
             {[["Caption Review", "caption_review"], ["BlyxTorch", "blyxtorch"], ["AdamW Step", "fd_adamw_step"]].map(([title, slug]) =>
                 <tr key={slug}><th scope="row">{title}</th><td><a href={asset(slug + ".blyx")}>Download source</a></td><td><a href={asset(slug + ".expected.txt")}>Read output</a></td></tr>)}
         </tbody></table></div>
+        <p>We installed each of the 215 framework updates on Windows and Linux and ran its example from a consumer project. To reproduce a result, download the versioned Nest archive, verify its SHA-256, and compare your program’s output with the expected file in the package. The verification index records the archive checksum, source revision and expected-output checksum for every framework.</p>
+        <a href={asset("framework-checks.json")} download>Download the 215-framework verification index (JSON)</a>
         <div className="actions"><a href="https://nest.blyx-lang.space/packages/caption_review.html">Caption Review</a><a href="https://nest.blyx-lang.space/packages/blyxtorch.html">BlyxTorch</a><a href="https://nest.blyx-lang.space/packages/fd_adamw_step.html">AdamW Step</a><a href="/frameworks">All frameworks</a></div>
     </article></main>;
 }

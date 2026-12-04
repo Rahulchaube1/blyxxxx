@@ -1,0 +1,2162 @@
+{
+  "releaseDate": "2026-12-04",
+  "algorithm": "SHA-256",
+  "registryRevision": "383c689ccf4bfc6e19da27f0072ad11a9f1ac9a0",
+  "frameworks": 215,
+  "installedConsumerTests": {
+    "Windows": 215,
+    "Linux": 215
+  },
+  "packages": [
+    {
+      "name": "accessible_images",
+      "version": "0.3.0",
+      "commit": "021d6153602597324777da7f1273d94e31a8b71f",
+      "files": "https://nest.blyx-lang.space/releases/accessible_images/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/accessible_images/0.3.0.zip",
+      "archiveSha256": "585422e0f55e77508b67a29eb91eea6b913bf31c3a8f58788d86de7a4ce1a2cf",
+      "expectedOutputFile": "vendor/accessible_images/window_example.expected.txt",
+      "expectedOutputSha256": "cb30879e167cbf9ae5547ddf6f477990791b006c5dd18f276b7ef6dd8dd131a4"
+    },
+    {
+      "name": "albatross",
+      "version": "0.4.0",
+      "commit": "91881a2f674712a00546d8d8ff7c5b24b2e7b3d9",
+      "files": "https://nest.blyx-lang.space/releases/albatross/0.4.0.html",
+      "archive": "https://nest.blyx-lang.space/files/albatross/0.4.0.zip",
+      "archiveSha256": "72c4ef53532f374aa8a1e322054ed7cab93da2aff1ca105c695e4e106fb5cc8f",
+      "expectedOutputFile": "vendor/albatross/window_example.expected.txt",
+      "expectedOutputSha256": "2b5bcdb472bc7daea797e3d20a02c9c4930dd937521e49d79626f3849bc2fad5"
+    },
+    {
+      "name": "alias_cutover",
+      "version": "0.3.0",
+      "commit": "745f28f90d4466c79d2bb6073ef77def556b9212",
+      "files": "https://nest.blyx-lang.space/releases/alias_cutover/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/alias_cutover/0.3.0.zip",
+      "archiveSha256": "d911048d82b6b836d94f4401daab219796ce0782c0e250b1da0be9e5cc4c1cd5",
+      "expectedOutputFile": "vendor/alias_cutover/window_example.expected.txt",
+      "expectedOutputSha256": "c5509b94f8cf98a216700fb84ba0ff2ee327ba181e4fe7c989cc34d28176a2c0"
+    },
+    {
+      "name": "animation_scrub",
+      "version": "0.3.0",
+      "commit": "021b7866ec70582fd044b8371b624e7c5f659755",
+      "files": "https://nest.blyx-lang.space/releases/animation_scrub/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/animation_scrub/0.3.0.zip",
+      "archiveSha256": "3670788b22e585bcabb349d56d7b9b64a0e1ea69cb72e4c4600a10fc46ff8527",
+      "expectedOutputFile": "vendor/animation_scrub/window_example.expected.txt",
+      "expectedOutputSha256": "b23e9782b1bf2ec4bd812b864d281ad2c69d8229fde36416366c09db88c8b9d6"
+    },
+    {
+      "name": "annotation_budget",
+      "version": "0.3.0",
+      "commit": "931612db4f4dce6c7f452f6fbecbd477187f3646",
+      "files": "https://nest.blyx-lang.space/releases/annotation_budget/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/annotation_budget/0.3.0.zip",
+      "archiveSha256": "2283e197d3a6d713907cf191976f8489f07a99650ae939986c88280432c0804b",
+      "expectedOutputFile": "vendor/annotation_budget/window_example.expected.txt",
+      "expectedOutputSha256": "84c82aa5cb4383a3b05845bc270294ea310465d7f7a75a8695a17b0d30bbe1fa"
+    },
+    {
+      "name": "archive_verify",
+      "version": "0.3.0",
+      "commit": "b665bbddf5e3b8e51ccc6d523457264a6f873319",
+      "files": "https://nest.blyx-lang.space/releases/archive_verify/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/archive_verify/0.3.0.zip",
+      "archiveSha256": "5949a198ff3f3f84ca939f486f9a4a0fd1d8d1917f6b865c01639f7eabc156f6",
+      "expectedOutputFile": "vendor/archive_verify/window_example.expected.txt",
+      "expectedOutputSha256": "80b6804a3e9e36ad39d8107dba73bf4af95bede8b3c791ae093644b3db5611ab"
+    },
+    {
+      "name": "artifact_promote",
+      "version": "0.3.0",
+      "commit": "0bae0bb8343a702ed0d0f9c89e87919341b00ea4",
+      "files": "https://nest.blyx-lang.space/releases/artifact_promote/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/artifact_promote/0.3.0.zip",
+      "archiveSha256": "9fecde1c16e6fba390d10910eb10e9164c9cfcbdaffb7ca04f1484e97ce37483",
+      "expectedOutputFile": "vendor/artifact_promote/window_example.expected.txt",
+      "expectedOutputSha256": "321c3c625b8ee879fd628874be31fd61b99798bf87c678f2cd0cf8a5b8a95d57"
+    },
+    {
+      "name": "auction_close",
+      "version": "0.3.0",
+      "commit": "4416f6322206bd9ce5a9ce9c83b2829d7d446444",
+      "files": "https://nest.blyx-lang.space/releases/auction_close/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/auction_close/0.3.0.zip",
+      "archiveSha256": "d4adf63a390f345080d690ea667c7e570b68e18c1efeb0858dd9e51f6fb8fc2c",
+      "expectedOutputFile": "vendor/auction_close/window_example.expected.txt",
+      "expectedOutputSha256": "730b3ec8e605a78f7cb0087ce533013ccdde387aa8ddb8b235bc369a6dfd9da1"
+    },
+    {
+      "name": "audio_preroll",
+      "version": "0.3.0",
+      "commit": "a3dbaedf6b5ba5a1a8a6f6d582a128e266c73b84",
+      "files": "https://nest.blyx-lang.space/releases/audio_preroll/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/audio_preroll/0.3.0.zip",
+      "archiveSha256": "2d2cbab8374cd2f72c6c39086315a27278169106a92811969fac15ebd5a86d12",
+      "expectedOutputFile": "vendor/audio_preroll/window_example.expected.txt",
+      "expectedOutputSha256": "4e4e0674430ca994a3de3e9cdc6f06c7f6ffac0d75d96146b1969801ce32a1b5"
+    },
+    {
+      "name": "avocet",
+      "version": "0.3.0",
+      "commit": "24d33aafc56489b7d42b9c807d78086036440925",
+      "files": "https://nest.blyx-lang.space/releases/avocet/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/avocet/0.3.0.zip",
+      "archiveSha256": "f132914123e1d40e59999e560896fe2d23a67b002e4a92d6162a19e55a35aa21",
+      "expectedOutputFile": "vendor/avocet/window_example.expected.txt",
+      "expectedOutputSha256": "89b09d2bb9d2c9883666fc138e576b89037b48ce2b1702573cc31c5ee00c63a9"
+    },
+    {
+      "name": "backorder_fill",
+      "version": "0.3.0",
+      "commit": "651ff9dcc7464e533cfd82fabb63adebc6ce0d0b",
+      "files": "https://nest.blyx-lang.space/releases/backorder_fill/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/backorder_fill/0.3.0.zip",
+      "archiveSha256": "7f4ad7cd6cc90ff1dc534028e4627ea9cb31141c389be55d50e76af24eab5053",
+      "expectedOutputFile": "vendor/backorder_fill/window_example.expected.txt",
+      "expectedOutputSha256": "4386d3c92db373c4c4edd38e1894fa8117916057ee6ecb8e316ff5b8bd882ce1"
+    },
+    {
+      "name": "backtest",
+      "version": "0.3.0",
+      "commit": "e1e17e08467b6dd2fbf3c1601053e1a4f933325b",
+      "files": "https://nest.blyx-lang.space/releases/backtest/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/backtest/0.3.0.zip",
+      "archiveSha256": "6164b652f02b5bb51824752d0c161620fc8af895bc64216004620497c2dd48a4",
+      "expectedOutputFile": "vendor/backtest/window_example.expected.txt",
+      "expectedOutputSha256": "2898c90b786fefedffa2ddfdee1b579cfa979dfaa982cc9d0f4f2ba37fe90c35"
+    },
+    {
+      "name": "backup_chain",
+      "version": "0.3.0",
+      "commit": "8ddc94c70d5cd23e514ab5da190062fca05c5969",
+      "files": "https://nest.blyx-lang.space/releases/backup_chain/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/backup_chain/0.3.0.zip",
+      "archiveSha256": "b8e32772dbea50a38fe8430bdd26e322eed54944853a2edbe296ff72dc49d7b2",
+      "expectedOutputFile": "vendor/backup_chain/window_example.expected.txt",
+      "expectedOutputSha256": "b15e7b47edd094e987fcd06458a27fa5e3a0e559e602a694e1f3dfcef6cafcef"
+    },
+    {
+      "name": "barnowl",
+      "version": "0.3.0",
+      "commit": "0005dd2d4f9099f4c90a876af4c06f0abf091621",
+      "files": "https://nest.blyx-lang.space/releases/barnowl/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/barnowl/0.3.0.zip",
+      "archiveSha256": "2da90814fb64d848f922d659fcefdb169344129c17ec1b7096b7733a0619f6b3",
+      "expectedOutputFile": "vendor/barnowl/window_example.expected.txt",
+      "expectedOutputSha256": "104ca043f719ad6456ca26fc65f6c5fa2ad1612c17ec5a0e9fee952c3b9cc3e4"
+    },
+    {
+      "name": "bittern",
+      "version": "0.3.0",
+      "commit": "66d4871a3f1cd5a6e23eba018d6b5c737fa66029",
+      "files": "https://nest.blyx-lang.space/releases/bittern/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/bittern/0.3.0.zip",
+      "archiveSha256": "7178b9946fe4cb4dedd4232da8718f577d719928bb112bbcc56ae44cf98b8811",
+      "expectedOutputFile": "vendor/bittern/window_example.expected.txt",
+      "expectedOutputSha256": "7f5212e8d0040988bacc61be9ffe309ff7df815092b32cc879a22e4a100aaf97"
+    },
+    {
+      "name": "blackbird",
+      "version": "0.3.0",
+      "commit": "c5b80b8a2f8150b446fd367ab1d73be1f03397d8",
+      "files": "https://nest.blyx-lang.space/releases/blackbird/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/blackbird/0.3.0.zip",
+      "archiveSha256": "7935bf975012d3014c658a1f1a7a164ef76422ae03d56dc5a2eac6136bad3c58",
+      "expectedOutputFile": "vendor/blackbird/window_example.expected.txt",
+      "expectedOutputSha256": "64e9eafe0d3e3ad9ca9747ea278ea4d37c27fc462d6736a1a50077875d76e097"
+    },
+    {
+      "name": "blyxtorch",
+      "version": "0.7.0",
+      "commit": "d306e82304024bdd1cff9390aed7723759c42bca",
+      "files": "https://nest.blyx-lang.space/releases/blyxtorch/0.7.0.html",
+      "archive": "https://nest.blyx-lang.space/files/blyxtorch/0.7.0.zip",
+      "archiveSha256": "a8fc1b81171971c552b9b78928fbd3f575445d8b55e2012af9da81dd96f644e5",
+      "expectedOutputFile": "vendor/blyxtorch/window_example.expected.txt",
+      "expectedOutputSha256": "3f8115b5a322157e5fc8d0978b716261c67e9105f5ce94561013084ffc597968"
+    },
+    {
+      "name": "bowerbird",
+      "version": "0.3.0",
+      "commit": "8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1",
+      "files": "https://nest.blyx-lang.space/releases/bowerbird/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/bowerbird/0.3.0.zip",
+      "archiveSha256": "a8b15a8c1bf96f860c86a1336ddb98d2cc69d8a5e9b6429197e981b6e79b688c",
+      "expectedOutputFile": "vendor/bowerbird/window_example.expected.txt",
+      "expectedOutputSha256": "14b3b1815b155a426fc9cd0d79e4c55f3407b4e1a525bdf7a616807d841efbe9"
+    },
+    {
+      "name": "breaker_probe",
+      "version": "0.3.0",
+      "commit": "200b86a28939da1b61186e6cfd7eb434dee18558",
+      "files": "https://nest.blyx-lang.space/releases/breaker_probe/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/breaker_probe/0.3.0.zip",
+      "archiveSha256": "87087b537a4fc03ca81e556c05ee50224018859bdc20e7d7c25ba4e1ef3b848c",
+      "expectedOutputFile": "vendor/breaker_probe/window_example.expected.txt",
+      "expectedOutputSha256": "de6bbafa716f871cd8b6240dde873e71553e0edb23a528ddb6d552e45cbae4af"
+    },
+    {
+      "name": "bulbul",
+      "version": "0.3.0",
+      "commit": "dd583c55144d466bd0d16b3de2953156d2675aff",
+      "files": "https://nest.blyx-lang.space/releases/bulbul/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/bulbul/0.3.0.zip",
+      "archiveSha256": "0e825db604b96cbba5e65811b0046e951a5101bbe1385be51f1735e9c198ade1",
+      "expectedOutputFile": "vendor/bulbul/window_example.expected.txt",
+      "expectedOutputSha256": "49a78caba402aef15e6b0f428f2da4b4c799912027a1d8b559988817fcf57ecd"
+    },
+    {
+      "name": "bunting",
+      "version": "0.3.0",
+      "commit": "0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8",
+      "files": "https://nest.blyx-lang.space/releases/bunting/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/bunting/0.3.0.zip",
+      "archiveSha256": "696315100edaea0887b1576be23b54c67907879e6ae9f9bba42b2d144c6a6a14",
+      "expectedOutputFile": "vendor/bunting/window_example.expected.txt",
+      "expectedOutputSha256": "8c3221febacc6bbe3ebcc9006880f7ee22e4a0dddc7b07f6b449c12916263c42"
+    },
+    {
+      "name": "canary_traffic",
+      "version": "0.3.0",
+      "commit": "85e66dec5e28c089f29de5801a1a5438f13c55fd",
+      "files": "https://nest.blyx-lang.space/releases/canary_traffic/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/canary_traffic/0.3.0.zip",
+      "archiveSha256": "44146767975634d4dc0ec5a8e2406a1a93655d49b98b3485c1b8aed4a052246d",
+      "expectedOutputFile": "vendor/canary_traffic/window_example.expected.txt",
+      "expectedOutputSha256": "06a1d6372553292bc8712f4de4484249f885bf1fd3b18a14cf9713c01b0d5247"
+    },
+    {
+      "name": "caption_review",
+      "version": "0.3.0",
+      "commit": "7f21e19e340471eb478fdd6b8b0a755c60f75771",
+      "files": "https://nest.blyx-lang.space/releases/caption_review/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/caption_review/0.3.0.zip",
+      "archiveSha256": "41b30cd6d5073dcd6665f24d789fcf32e20d5c6e752050b21ab4fd4aa9db9641",
+      "expectedOutputFile": "vendor/caption_review/window_example.expected.txt",
+      "expectedOutputSha256": "6ad0ffbfba5212ed25f7c2d75c35a18d1186d275808db892cc7c18c3ef72b83c"
+    },
+    {
+      "name": "cart_reserve",
+      "version": "0.3.0",
+      "commit": "ff63fb52c5b83e56c05f6e797b148061768ab7be",
+      "files": "https://nest.blyx-lang.space/releases/cart_reserve/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/cart_reserve/0.3.0.zip",
+      "archiveSha256": "329ffd2ed3feed302b8f6b499ce9135785230690da17830e4cdfcb59fb3c23af",
+      "expectedOutputFile": "vendor/cart_reserve/window_example.expected.txt",
+      "expectedOutputSha256": "945ab1f67266efd3f40cfe302a33a89ab758571d945c803f34542b9d78140fb8"
+    },
+    {
+      "name": "chaffinch",
+      "version": "0.4.0",
+      "commit": "ecbddf92823514d3101a1bc2ec0f06c25fc47a4d",
+      "files": "https://nest.blyx-lang.space/releases/chaffinch/0.4.0.html",
+      "archive": "https://nest.blyx-lang.space/files/chaffinch/0.4.0.zip",
+      "archiveSha256": "fd54fbb759c1c25a7cd5e2dc0f6f702d6c31efae7f5e0164eba190421695fb59",
+      "expectedOutputFile": "vendor/chaffinch/window_example.expected.txt",
+      "expectedOutputSha256": "bfaf4a99973481a355ca73eee4f45d6b92697c85efcb395d03cf10d767bff72d"
+    },
+    {
+      "name": "chapter_lock",
+      "version": "0.3.0",
+      "commit": "fa4ea336a945ab9e0297f7aa2b4dc97420c3b831",
+      "files": "https://nest.blyx-lang.space/releases/chapter_lock/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/chapter_lock/0.3.0.zip",
+      "archiveSha256": "c00c7eb5970912a91cdd05e7f6d45bd4f86ff094fdcfc6aa6b5837ac945f21e6",
+      "expectedOutputFile": "vendor/chapter_lock/window_example.expected.txt",
+      "expectedOutputSha256": "8758005767430f0e1c83e41a7d856e2ccbfdd9e2ea72c00b541b63322946c6db"
+    },
+    {
+      "name": "charge_session",
+      "version": "0.3.0",
+      "commit": "3288791518826f63f9ded4eeb413d2d72a28836f",
+      "files": "https://nest.blyx-lang.space/releases/charge_session/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/charge_session/0.3.0.zip",
+      "archiveSha256": "d1c7bdd28c4553ca4a0c47107d0a2dd5a2f3d65509899f272ff6ee9f3a8e491b",
+      "expectedOutputFile": "vendor/charge_session/window_example.expected.txt",
+      "expectedOutputSha256": "83247e177a0647153b367e94d56e0a76dcc1946689b86283afb2dc2013406f81"
+    },
+    {
+      "name": "checkpoint_elect",
+      "version": "0.3.0",
+      "commit": "eb677b0259902e4610776a084076fa7133a70e32",
+      "files": "https://nest.blyx-lang.space/releases/checkpoint_elect/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/checkpoint_elect/0.3.0.zip",
+      "archiveSha256": "724631399e7e72205899a344760712bacb9a133958844c7a3b2fbe950a13f8b1",
+      "expectedOutputFile": "vendor/checkpoint_elect/window_example.expected.txt",
+      "expectedOutputSha256": "e4e147fd00df5900cb005a2920ac3ae2c3fbced13f4eca34d9d20dd7fcf56385"
+    },
+    {
+      "name": "comment_appeals",
+      "version": "0.3.0",
+      "commit": "11abf8fc7a7577a7ab18e310446b560852d989db",
+      "files": "https://nest.blyx-lang.space/releases/comment_appeals/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/comment_appeals/0.3.0.zip",
+      "archiveSha256": "335814277d74c5c13f4bd1658cd49f2d1974b1267a46b271e8e45391e653eeff",
+      "expectedOutputFile": "vendor/comment_appeals/window_example.expected.txt",
+      "expectedOutputSha256": "ae0debf8efd1f53ab6d295968fa8ffc6bfe6bcd48072a15ccdf22c36245af47f"
+    },
+    {
+      "name": "compaction_swap",
+      "version": "0.3.0",
+      "commit": "73ad11e54c46da7c53c10421ae24edf245581ea8",
+      "files": "https://nest.blyx-lang.space/releases/compaction_swap/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/compaction_swap/0.3.0.zip",
+      "archiveSha256": "04fc5900de8d1dd3b09021d5da25d5bf86c0f2443d5322b377b9042014ee754f",
+      "expectedOutputFile": "vendor/compaction_swap/window_example.expected.txt",
+      "expectedOutputSha256": "e56d56a8d6f7478b782249cf0db0b8134e7ec1a6e5364cb81ff00d1c6f614d1e"
+    },
+    {
+      "name": "conformal",
+      "version": "0.3.0",
+      "commit": "4b7c196cc7265dc55f30e896e1ac65afaa740342",
+      "files": "https://nest.blyx-lang.space/releases/conformal/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/conformal/0.3.0.zip",
+      "archiveSha256": "79c24c60cb3a9a2740fd05dd89dd6ed91d2cdfe2adf906b3228910446fa6e5e1",
+      "expectedOutputFile": "vendor/conformal/window_example.expected.txt",
+      "expectedOutputSha256": "8ab3b616fbb5fab44ff926e6d2eb57402cc289edb891162ce43f9e52152c6d1c"
+    },
+    {
+      "name": "cormorant",
+      "version": "0.3.0",
+      "commit": "215b6cde2ab506ab381e4181a9af4c47704d52fe",
+      "files": "https://nest.blyx-lang.space/releases/cormorant/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/cormorant/0.3.0.zip",
+      "archiveSha256": "cf91def9517e88486af412444ce566dff4d7a3faf8aa1d303acb4d67c57954e6",
+      "expectedOutputFile": "vendor/cormorant/window_example.expected.txt",
+      "expectedOutputSha256": "deca9c79044b95da8429017b2591df95c9d701d9da3340015fe37ecc67503875"
+    },
+    {
+      "name": "coupon_pool",
+      "version": "0.3.0",
+      "commit": "8d59fa0c781b6147ada1e994fe640e419bd43f32",
+      "files": "https://nest.blyx-lang.space/releases/coupon_pool/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/coupon_pool/0.3.0.zip",
+      "archiveSha256": "d74c686e46f2bc1e909eea1498b4d58d47ca41a4441e08d360aafd4d853932eb",
+      "expectedOutputFile": "vendor/coupon_pool/window_example.expected.txt",
+      "expectedOutputSha256": "5808801a797f20439471d775f3cb36ecb561396a1d0255c61b02833ba5443a4b"
+    },
+    {
+      "name": "crs_handoff",
+      "version": "0.3.0",
+      "commit": "124ffc11d92bd5d644c4760954620ffdd42d7482",
+      "files": "https://nest.blyx-lang.space/releases/crs_handoff/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/crs_handoff/0.3.0.zip",
+      "archiveSha256": "37d53de8bf40e6099c9a40247b9ccd578289858a5417e59889ff3b6757016d34",
+      "expectedOutputFile": "vendor/crs_handoff/window_example.expected.txt",
+      "expectedOutputSha256": "a926e9d0ddce38b56c717652d7efb0d06a0df0a02ce72b2d8412f41f6d010720"
+    },
+    {
+      "name": "curlew",
+      "version": "0.3.0",
+      "commit": "a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d",
+      "files": "https://nest.blyx-lang.space/releases/curlew/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/curlew/0.3.0.zip",
+      "archiveSha256": "b6716de95734864d5f14f2cc952de53123f083edc6a33fc02c687dfc7ec1355a",
+      "expectedOutputFile": "vendor/curlew/window_example.expected.txt",
+      "expectedOutputSha256": "22f24ab5f46ef244fe646af5e3fc753c504aae5886e21abe809f31a43720d526"
+    },
+    {
+      "name": "cycle_count",
+      "version": "0.3.0",
+      "commit": "4ef105c9b2cd671ff54fb8703c7b5bdb1c85f6b9",
+      "files": "https://nest.blyx-lang.space/releases/cycle_count/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/cycle_count/0.3.0.zip",
+      "archiveSha256": "3b4bfac82b581ef79bdb05d684120e7d369c5e8189fca865f2e3b58a8c52f50b",
+      "expectedOutputFile": "vendor/cycle_count/window_example.expected.txt",
+      "expectedOutputSha256": "5f738073fb0bc79b178a0574a1a11c8eaf1f1e546bfd049065ed1f713b4b0d00"
+    },
+    {
+      "name": "dark_frame_stack",
+      "version": "0.3.0",
+      "commit": "6a71c4ee1df67123e011916a6dc2b303d49b0023",
+      "files": "https://nest.blyx-lang.space/releases/dark_frame_stack/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/dark_frame_stack/0.3.0.zip",
+      "archiveSha256": "4cada8dd415fe671b2082dd8e544a95ac994fef5d257dc518b24e4b798133793",
+      "expectedOutputFile": "vendor/dark_frame_stack/window_example.expected.txt",
+      "expectedOutputSha256": "dd43bfe3465fd07c441097db2e14efc7188ee3f150b401f77ee242780e28871b"
+    },
+    {
+      "name": "deadletter_replay",
+      "version": "0.3.0",
+      "commit": "062fe86ca0a4434ad0e085cdf86e108da56fc109",
+      "files": "https://nest.blyx-lang.space/releases/deadletter_replay/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/deadletter_replay/0.3.0.zip",
+      "archiveSha256": "b7101cbe525e8ce18fc2a5487dad902641f3a0c61294e8c30549fa467322d2ac",
+      "expectedOutputFile": "vendor/deadletter_replay/window_example.expected.txt",
+      "expectedOutputSha256": "e38b3968870e30c95308970155cd13507c357c9a7028646754efca05acd9762a"
+    },
+    {
+      "name": "device_pairing",
+      "version": "0.3.0",
+      "commit": "435dc8900ae48f09bb42a54e0129c25e2df1784a",
+      "files": "https://nest.blyx-lang.space/releases/device_pairing/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/device_pairing/0.3.0.zip",
+      "archiveSha256": "80e3cacaa953903c2cfaada446b41ecbdd8157b49299f723aa828c91c1eba279",
+      "expectedOutputFile": "vendor/device_pairing/window_example.expected.txt",
+      "expectedOutputSha256": "6e35b96d8b0e2a844dfefd6b09acf52e2ffc248238bb03e68b247d7d8a70ddd8"
+    },
+    {
+      "name": "dipper",
+      "version": "0.3.0",
+      "commit": "11b8324cfcdbf04cd88194eb7b71090adcc61868",
+      "files": "https://nest.blyx-lang.space/releases/dipper/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/dipper/0.3.0.zip",
+      "archiveSha256": "7d1dfc0d72c4420be520e87ead3d6389c10a74ac0461f32277f46338a5f347aa",
+      "expectedOutputFile": "vendor/dipper/window_example.expected.txt",
+      "expectedOutputSha256": "aedd8997013b98fcee577d997093c3539a76a2090993e949fa6ef1563b55e448"
+    },
+    {
+      "name": "dispatch_manifest",
+      "version": "0.3.0",
+      "commit": "ac0b498ead68754d2fea9d77e920eb80fb9cef6a",
+      "files": "https://nest.blyx-lang.space/releases/dispatch_manifest/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/dispatch_manifest/0.3.0.zip",
+      "archiveSha256": "5d0ebc4e505b43d3f442d2453fa40d4bae340aa663e7286e6d554e59a0219b5a",
+      "expectedOutputFile": "vendor/dispatch_manifest/window_example.expected.txt",
+      "expectedOutputSha256": "d7c041e48f06c8419a4e9f55871f16ea178c41b20224362d7a5e10572e7e8eee"
+    },
+    {
+      "name": "distill_cache",
+      "version": "0.3.0",
+      "commit": "d66b23bee9b59196e4950b48be6ea6ee84cbc7c6",
+      "files": "https://nest.blyx-lang.space/releases/distill_cache/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/distill_cache/0.3.0.zip",
+      "archiveSha256": "d12270b34d23522d10c8c6bc1211099b12713db7a4a4d5c268783420e4457991",
+      "expectedOutputFile": "vendor/distill_cache/window_example.expected.txt",
+      "expectedOutputSha256": "a325e3da4716f106b4d4e116f907b57a63f3c7a966a7c6fb7fc80c6cdceeaca7"
+    },
+    {
+      "name": "dock_appointments",
+      "version": "0.3.0",
+      "commit": "a2e91db01809d454c2bf909209e01ed2783cdc55",
+      "files": "https://nest.blyx-lang.space/releases/dock_appointments/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/dock_appointments/0.3.0.zip",
+      "archiveSha256": "9649f2e3c8c0ba8f52046033b868893637984606a2caed6612f79f49be305a8e",
+      "expectedOutputFile": "vendor/dock_appointments/window_example.expected.txt",
+      "expectedOutputSha256": "33b197139ca535fa19d4096e88c7751a6f4b69e82702680d86d092ffcf1cd1e4"
+    },
+    {
+      "name": "drag_capture",
+      "version": "0.3.0",
+      "commit": "52c22c749e536a695558439c4ebe84b8b3c99c22",
+      "files": "https://nest.blyx-lang.space/releases/drag_capture/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/drag_capture/0.3.0.zip",
+      "archiveSha256": "da4c44c36a65510a51d31fae7e46ede5560b565d4effc5114d80b0b619cce31a",
+      "expectedOutputFile": "vendor/drag_capture/window_example.expected.txt",
+      "expectedOutputSha256": "e4fdee70ee3e13ea1f5b1d176755ef215880a2e9882b35c5e6db7f70028ead45"
+    },
+    {
+      "name": "drain_workers",
+      "version": "0.3.0",
+      "commit": "251bc67e46742d90623be1452e55585ca92026de",
+      "files": "https://nest.blyx-lang.space/releases/drain_workers/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/drain_workers/0.3.0.zip",
+      "archiveSha256": "bd6a818b47e7078eca82402ebe7ee50efe2ff280d29fc290b2f3b3e0f7ffb721",
+      "expectedOutputFile": "vendor/drain_workers/window_example.expected.txt",
+      "expectedOutputSha256": "725b2e4b345da685025db5eed8d7559930a0ed2524fe15d6014fab26c11c768d"
+    },
+    {
+      "name": "dunlin",
+      "version": "0.3.0",
+      "commit": "39701b67f6329a5f9280dcc2878fe85fbd81ed2c",
+      "files": "https://nest.blyx-lang.space/releases/dunlin/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/dunlin/0.3.0.zip",
+      "archiveSha256": "1b42533f402c741f3fd1088c871adf312d3e105cc19b375894d6bb36fe640221",
+      "expectedOutputFile": "vendor/dunlin/window_example.expected.txt",
+      "expectedOutputSha256": "bb56c271b08aa1c79afaba8138549378992f73bb76199101b76c5355cb75825a"
+    },
+    {
+      "name": "early_plateau",
+      "version": "0.3.0",
+      "commit": "6d290af7f698e8223cdf967ab423f0ca8442c96f",
+      "files": "https://nest.blyx-lang.space/releases/early_plateau/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/early_plateau/0.3.0.zip",
+      "archiveSha256": "38360ab409bbdd56729fc0e5420e6116c5fb702b659b7dad905c8c98ddf9303b",
+      "expectedOutputFile": "vendor/early_plateau/window_example.expected.txt",
+      "expectedOutputSha256": "85c5f2acc5a9ef24da710ed5c98fa5c694076583ff832f11fb3f7f3aaecf9cfb"
+    },
+    {
+      "name": "edit_lease",
+      "version": "0.3.0",
+      "commit": "435147c1725418ea8e8bf5ed50b5c9a6b65007ac",
+      "files": "https://nest.blyx-lang.space/releases/edit_lease/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/edit_lease/0.3.0.zip",
+      "archiveSha256": "983abaa092facdf0aaf77af19795d802c57045f810cd71d3a19334ce4136d234",
+      "expectedOutputFile": "vendor/edit_lease/window_example.expected.txt",
+      "expectedOutputSha256": "5f1245aa6ba4b1a989789c8c75e1fc36923651bacd8dc4b0046fb2eb66975358"
+    },
+    {
+      "name": "edition_review",
+      "version": "0.3.0",
+      "commit": "8e122d10f53f2cfe9a7ec3875803c72932d5633e",
+      "files": "https://nest.blyx-lang.space/releases/edition_review/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/edition_review/0.3.0.zip",
+      "archiveSha256": "642075d5817669eb7ad912ab9f2ce21daf36ca9b997d3518ae65cbc01cbfa315",
+      "expectedOutputFile": "vendor/edition_review/window_example.expected.txt",
+      "expectedOutputSha256": "574fdb8d71e2cfed371fd8035c1416da98d8b397cb5ef3f5bfb089c0bc1c90d3"
+    },
+    {
+      "name": "egret",
+      "version": "0.3.0",
+      "commit": "f266ecbabea4b98e3582192dfa5465d4f7bf5e65",
+      "files": "https://nest.blyx-lang.space/releases/egret/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/egret/0.3.0.zip",
+      "archiveSha256": "23c50170e2f5720713cfab9621b009f60e08b931bfb72b1795e96570a97f6e26",
+      "expectedOutputFile": "vendor/egret/window_example.expected.txt",
+      "expectedOutputSha256": "6cc68719ee0c79181c0c1f9a9caafef67f809b5369dc8559a8de4d477d6db63c"
+    },
+    {
+      "name": "embargo_clock",
+      "version": "0.3.0",
+      "commit": "f1810d6721d030ca766766af1f1ec1e47038bad1",
+      "files": "https://nest.blyx-lang.space/releases/embargo_clock/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/embargo_clock/0.3.0.zip",
+      "archiveSha256": "5a0cc496d8218624ca7588e01ce7af7fb0c1e43dadc683add7220144c95aa048",
+      "expectedOutputFile": "vendor/embargo_clock/window_example.expected.txt",
+      "expectedOutputSha256": "83f8e2c0c6a5dde161f278ddfce4bc340256a320de38779d513a4510797f79b2"
+    },
+    {
+      "name": "embedding_reindex",
+      "version": "0.3.0",
+      "commit": "3444e5968105b6e330d6f0852ad551f7e7f4c7f1",
+      "files": "https://nest.blyx-lang.space/releases/embedding_reindex/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/embedding_reindex/0.3.0.zip",
+      "archiveSha256": "86cc261855abcf90905ae9208cc114fc8c96625ff1e74f81fa600699e96838f7",
+      "expectedOutputFile": "vendor/embedding_reindex/window_example.expected.txt",
+      "expectedOutputSha256": "924db5fa80446347c4926c18d893f5abb5feffab58dca390a9e6c70019b63cc1"
+    },
+    {
+      "name": "exchange_stock",
+      "version": "0.3.0",
+      "commit": "c1f3328c7221ae3b5e30a62fca2d4dc20392dc63",
+      "files": "https://nest.blyx-lang.space/releases/exchange_stock/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/exchange_stock/0.3.0.zip",
+      "archiveSha256": "7fdb3325007b39657ee70c4cef57168009b8498cd83ac6dd0aa74ba4e998bf8b",
+      "expectedOutputFile": "vendor/exchange_stock/window_example.expected.txt",
+      "expectedOutputSha256": "0212a0f5ae4dd06f08c96066fc94cc4603a5512712be8198381b5d176a329b14"
+    },
+    {
+      "name": "fantail",
+      "version": "0.3.0",
+      "commit": "1c168a2e113953c36bccbdc71212c5d8b65d75d6",
+      "files": "https://nest.blyx-lang.space/releases/fantail/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fantail/0.3.0.zip",
+      "archiveSha256": "e05922d2d923d772869a36245381b265fb291de557fb55332fdac0defb63e06d",
+      "expectedOutputFile": "vendor/fantail/window_example.expected.txt",
+      "expectedOutputSha256": "88345091921a4623ec3d77cd6377031664d38a1dd0e17c7c4a87e17015a59c16"
+    },
+    {
+      "name": "fd_adadelta_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_adadelta_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_adadelta_step/0.3.0.zip",
+      "archiveSha256": "1471e1fb4e94e2873952ccc6a246aa6078e4ea39acd1c14c57b7228c67bdc799",
+      "expectedOutputFile": "vendor/fd_adadelta_step/window_example.expected.txt",
+      "expectedOutputSha256": "8dfb3fcd9dbfed2010c68f4134068ef9f28d20ddb7ef555fb5991efee2ba734d"
+    },
+    {
+      "name": "fd_adagrad_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_adagrad_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_adagrad_step/0.3.0.zip",
+      "archiveSha256": "00f7539f682a88cd51671521b71b912a19237178746e8a6bb30e0f27c9a04a8b",
+      "expectedOutputFile": "vendor/fd_adagrad_step/window_example.expected.txt",
+      "expectedOutputSha256": "e3dfb293670dbbe7ce278c8815f22ab9c6c1b21eb5b81b515ce3bd3253ff6393"
+    },
+    {
+      "name": "fd_adamw_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_adamw_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_adamw_step/0.3.0.zip",
+      "archiveSha256": "c29cbb060db9819962acb8d77b3630052eff9d16dabe1c2a81c332a8aae027f8",
+      "expectedOutputFile": "vendor/fd_adamw_step/window_example.expected.txt",
+      "expectedOutputSha256": "1f95ddf1ebc30fa38a293ccf13ebe2636605c7ac3f9a02a3a886b04001922e39"
+    },
+    {
+      "name": "fd_adaptive_clip",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_adaptive_clip/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_adaptive_clip/0.3.0.zip",
+      "archiveSha256": "878734d97053cd524816f1f1aea0febd4eaf11bb0d9d6d31824af85b0ab4333f",
+      "expectedOutputFile": "vendor/fd_adaptive_clip/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_affine_quantize",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_affine_quantize/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_affine_quantize/0.3.0.zip",
+      "archiveSha256": "68bf11695d1d660317f16ad0c4550b858be6dbbf2569b34836523f7df13361c5",
+      "expectedOutputFile": "vendor/fd_affine_quantize/window_example.expected.txt",
+      "expectedOutputSha256": "146644bed08b4bd820bb5ea7864ade2dc454cfa3d0b8e309454badb43369b4c6"
+    },
+    {
+      "name": "fd_amsgrad_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_amsgrad_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_amsgrad_step/0.3.0.zip",
+      "archiveSha256": "d77b0532c09040f7b9413bcc0321a190c9022f04399b61b31bfb6f124d586d7c",
+      "expectedOutputFile": "vendor/fd_amsgrad_step/window_example.expected.txt",
+      "expectedOutputSha256": "a842c755d17806dd8833d917a1ce86fb58755f20d1d04f22aa1d32fc5e444296"
+    },
+    {
+      "name": "fd_brier_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_brier_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_brier_fit/0.3.0.zip",
+      "archiveSha256": "3a70b0a44e90e7cb2e6d649d38e7f5446ee79c6c53062dff19cb44a17cfe5200",
+      "expectedOutputFile": "vendor/fd_brier_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_cauchy_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_cauchy_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_cauchy_fit/0.3.0.zip",
+      "archiveSha256": "3b4b948c0d9135e442f3797bd216d149d1237dcd69e0c5108c5e864a179c87dc",
+      "expectedOutputFile": "vendor/fd_cauchy_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_centralize_grad",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_centralize_grad/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_centralize_grad/0.3.0.zip",
+      "archiveSha256": "91b0a3bbe79bae6c439f34dd56cfb16ac1bac6abf5cfbfb7761e777e0250a9fe",
+      "expectedOutputFile": "vendor/fd_centralize_grad/window_example.expected.txt",
+      "expectedOutputSha256": "35975736843dbd27ff05ce877277dea6d073198f38ea1f003b1d62ff146fc6cb"
+    },
+    {
+      "name": "fd_clip_row_grad",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_clip_row_grad/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_clip_row_grad/0.3.0.zip",
+      "archiveSha256": "4f0bf83dfe88732d68757069a440cf5d40d07ffe6f6c3705de3c383a7bb5212d",
+      "expectedOutputFile": "vendor/fd_clip_row_grad/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_cosine_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_cosine_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_cosine_fit/0.3.0.zip",
+      "archiveSha256": "afca63c0fbf9b292e178f6e50ddb324704e1a5d091dcac5825427e518401a7ff",
+      "expectedOutputFile": "vendor/fd_cosine_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_dice_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_dice_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_dice_fit/0.3.0.zip",
+      "archiveSha256": "52665af72f1efabb6c7315843f63e869720407ada9fee0473b3b052e985ee960",
+      "expectedOutputFile": "vendor/fd_dice_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_error_feedback",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_error_feedback/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_error_feedback/0.3.0.zip",
+      "archiveSha256": "8da8509444313805c9d7a585b99b9eabacfc7140dc546f73414bdc0d412a8787",
+      "expectedOutputFile": "vendor/fd_error_feedback/window_example.expected.txt",
+      "expectedOutputSha256": "de0edeeda427ffd3ffe3a7ef6ea9fc7444d330e8f6902d4760e6b49807443343"
+    },
+    {
+      "name": "fd_geglu_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_geglu_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_geglu_backward/0.3.0.zip",
+      "archiveSha256": "34d2daeff10386ae6584290d0cc549a057c6d2314c3deed34ebd289c6aa86245",
+      "expectedOutputFile": "vendor/fd_geglu_backward/window_example.expected.txt",
+      "expectedOutputSha256": "76dc56d5653fbe7f172ff44e881e8465ba99c889e05d3a914c39933e5f8784ab"
+    },
+    {
+      "name": "fd_glu_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_glu_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_glu_backward/0.3.0.zip",
+      "archiveSha256": "4554177eb870fb1fc8d4e0ed4a84412f3a89810b86fefc94383d2a88751bca33",
+      "expectedOutputFile": "vendor/fd_glu_backward/window_example.expected.txt",
+      "expectedOutputSha256": "76dc56d5653fbe7f172ff44e881e8465ba99c889e05d3a914c39933e5f8784ab"
+    },
+    {
+      "name": "fd_gradient_conflict",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_gradient_conflict/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_gradient_conflict/0.3.0.zip",
+      "archiveSha256": "84bd8b8120235ab7cf28659d0fe418270f0ddbb7e5707240116bcb8c27333829",
+      "expectedOutputFile": "vendor/fd_gradient_conflict/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_guidance_mix",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_guidance_mix/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_guidance_mix/0.3.0.zip",
+      "archiveSha256": "7c4671746800d94943c1aa5475d13685f53aabb75654ba7a528c2ee5c08ad895",
+      "expectedOutputFile": "vendor/fd_guidance_mix/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_huber_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_huber_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_huber_fit/0.3.0.zip",
+      "archiveSha256": "007723b42c8c09104668a16fc284cee970f8654676bc6df42179460b7694fc05",
+      "expectedOutputFile": "vendor/fd_huber_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_int8_roundtrip",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_int8_roundtrip/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_int8_roundtrip/0.3.0.zip",
+      "archiveSha256": "a0612fe4a5de1be6b8b14dfd29ea28009f588355b3b13d3cea44c42347ad0e5a",
+      "expectedOutputFile": "vendor/fd_int8_roundtrip/window_example.expected.txt",
+      "expectedOutputSha256": "703f1583e3650bd66b7f44a62c7cc80f4ee603f8cedc39b01779dce33ffef807"
+    },
+    {
+      "name": "fd_lars_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_lars_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_lars_step/0.3.0.zip",
+      "archiveSha256": "26363405bd88980bde1256bebefd9d329c6b85e213793e3f4b685e613cc86676",
+      "expectedOutputFile": "vendor/fd_lars_step/window_example.expected.txt",
+      "expectedOutputSha256": "e3dfb293670dbbe7ce278c8815f22ab9c6c1b21eb5b81b515ce3bd3253ff6393"
+    },
+    {
+      "name": "fd_layernorm_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_layernorm_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_layernorm_backward/0.3.0.zip",
+      "archiveSha256": "569bdb9183851f33d0637c7e0f5017ee39d3761483b208735a5fdc2d52d14ea3",
+      "expectedOutputFile": "vendor/fd_layernorm_backward/window_example.expected.txt",
+      "expectedOutputSha256": "ad150a72173597b82f7437a4014d721cb541ce01fd18ba0d38b9fa4175ff528c"
+    },
+    {
+      "name": "fd_lion_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_lion_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_lion_step/0.3.0.zip",
+      "archiveSha256": "956a05e50c4de3e1dcfbd86eef96442e7ad2748d9f467623aa1b795213559980",
+      "expectedOutputFile": "vendor/fd_lion_step/window_example.expected.txt",
+      "expectedOutputSha256": "e14e95b634651cde8a2fdb42d8c4cda4f04ca81b601575dbc46e8741912c1f4a"
+    },
+    {
+      "name": "fd_listwise_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_listwise_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_listwise_fit/0.3.0.zip",
+      "archiveSha256": "349c07a263b9d08aef7862d3c687e4244b6ce055286d6bb52dd09812cc4c4c06",
+      "expectedOutputFile": "vendor/fd_listwise_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_log_cosh",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_log_cosh/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_log_cosh/0.3.0.zip",
+      "archiveSha256": "1984a48d76ec48b730bc78b9cbe2e9035afa121cb48c5898cc674d8619dc0769",
+      "expectedOutputFile": "vendor/fd_log_cosh/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_logistic_loss",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_logistic_loss/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_logistic_loss/0.3.0.zip",
+      "archiveSha256": "568a5a995a8061b3615528cae5775a73d6de02a18acc18a92bafb535321eb5f8",
+      "expectedOutputFile": "vendor/fd_logistic_loss/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_logit_ensemble",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_logit_ensemble/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_logit_ensemble/0.3.0.zip",
+      "archiveSha256": "4eba4b07fca3b0bc5e603b749cdbce5ff34db2f3786dfff2d64b763cf64e88e7",
+      "expectedOutputFile": "vendor/fd_logit_ensemble/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_logsoftmax_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_logsoftmax_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_logsoftmax_backward/0.3.0.zip",
+      "archiveSha256": "56e46fce6e0d10b8e1520e5986693e3bb8af86bb6687ad82987a1deab4d1374d",
+      "expectedOutputFile": "vendor/fd_logsoftmax_backward/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_lookahead_sync",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_lookahead_sync/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_lookahead_sync/0.3.0.zip",
+      "archiveSha256": "4b6437456b19c57ebcf39a218e2c808a954cd67b1c1aaf443a4d4b2c7aa68333",
+      "expectedOutputFile": "vendor/fd_lookahead_sync/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_masked_attention",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_masked_attention/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_masked_attention/0.3.0.zip",
+      "archiveSha256": "0b7a7ff301a856bc5c09b1aa05df7dfdb5848c9c61145131b766eceaeb231e9d",
+      "expectedOutputFile": "vendor/fd_masked_attention/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_momentum_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_momentum_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_momentum_step/0.3.0.zip",
+      "archiveSha256": "a1bdc4e8daf96496e2d9779eafb723e760c72b6f6be9d73b58d8d97f2d8d5289",
+      "expectedOutputFile": "vendor/fd_momentum_step/window_example.expected.txt",
+      "expectedOutputSha256": "e3dfb293670dbbe7ce278c8815f22ab9c6c1b21eb5b81b515ce3bd3253ff6393"
+    },
+    {
+      "name": "fd_nesterov_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_nesterov_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_nesterov_step/0.3.0.zip",
+      "archiveSha256": "36f2232d78e609e9a74a8fd1428e965018c8b7a12a5fa4d6df8fe63efdfaa1e1",
+      "expectedOutputFile": "vendor/fd_nesterov_step/window_example.expected.txt",
+      "expectedOutputSha256": "e3dfb293670dbbe7ce278c8815f22ab9c6c1b21eb5b81b515ce3bd3253ff6393"
+    },
+    {
+      "name": "fd_pairwise_rank",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_pairwise_rank/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_pairwise_rank/0.3.0.zip",
+      "archiveSha256": "0a1ece08022d5e4a790b6ad5a1ffe6c75348c27b551d89d97c8a5d146f320c8e",
+      "expectedOutputFile": "vendor/fd_pairwise_rank/window_example.expected.txt",
+      "expectedOutputSha256": "de0edeeda427ffd3ffe3a7ef6ea9fc7444d330e8f6902d4760e6b49807443343"
+    },
+    {
+      "name": "fd_poisson_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_poisson_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_poisson_fit/0.3.0.zip",
+      "archiveSha256": "53957321ad278dcdeb40563cfa5427411e06414db649b394f7e2a9e6aa9da033",
+      "expectedOutputFile": "vendor/fd_poisson_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_policy_ratio",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_policy_ratio/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_policy_ratio/0.3.0.zip",
+      "archiveSha256": "808d0e861e3a83fc32b7899319aace681240e286687d360caf3a567f5b61fa47",
+      "expectedOutputFile": "vendor/fd_policy_ratio/window_example.expected.txt",
+      "expectedOutputSha256": "e3dfb293670dbbe7ce278c8815f22ab9c6c1b21eb5b81b515ce3bd3253ff6393"
+    },
+    {
+      "name": "fd_preference_dpo",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_preference_dpo/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_preference_dpo/0.3.0.zip",
+      "archiveSha256": "f0c0d8b83d6fd9ff402de715d741c47bd501b7462f9a1b8263988528c8974409",
+      "expectedOutputFile": "vendor/fd_preference_dpo/window_example.expected.txt",
+      "expectedOutputSha256": "e14e95b634651cde8a2fdb42d8c4cda4f04ca81b601575dbc46e8741912c1f4a"
+    },
+    {
+      "name": "fd_pseudo_huber",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_pseudo_huber/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_pseudo_huber/0.3.0.zip",
+      "archiveSha256": "b2940ee48b2024aef3a1b91ebac802362e63c60d65ca1df33265082c05e2523a",
+      "expectedOutputFile": "vendor/fd_pseudo_huber/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_quantile_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_quantile_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_quantile_fit/0.3.0.zip",
+      "archiveSha256": "ddd1a218d508c358183bd9659c9f3b1ee3cdc717f0fe26320c293f2a496ef2fa",
+      "expectedOutputFile": "vendor/fd_quantile_fit/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_reglu_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_reglu_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_reglu_backward/0.3.0.zip",
+      "archiveSha256": "f36d9467126bc267a43600bec126d8631d366608b871fd967ffb97ab601adda2",
+      "expectedOutputFile": "vendor/fd_reglu_backward/window_example.expected.txt",
+      "expectedOutputSha256": "76dc56d5653fbe7f172ff44e881e8465ba99c889e05d3a914c39933e5f8784ab"
+    },
+    {
+      "name": "fd_residual_rms",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_residual_rms/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_residual_rms/0.3.0.zip",
+      "archiveSha256": "2463a9279c49e3f07f05f46c06be18c5aaa508f13e005d06b1ef8ef6059446c4",
+      "expectedOutputFile": "vendor/fd_residual_rms/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_rmsnorm_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_rmsnorm_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_rmsnorm_backward/0.3.0.zip",
+      "archiveSha256": "6f286b6025b897cb69e4ac7472cfad64a8923715b0c4eff2b397d6937356fdaf",
+      "expectedOutputFile": "vendor/fd_rmsnorm_backward/window_example.expected.txt",
+      "expectedOutputSha256": "76dc56d5653fbe7f172ff44e881e8465ba99c889e05d3a914c39933e5f8784ab"
+    },
+    {
+      "name": "fd_rmsprop_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_rmsprop_step/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_rmsprop_step/0.3.0.zip",
+      "archiveSha256": "dbfafbfb9c43287fa6bc17f00ae63155eb34b5c166aab338eab37e7430a921cc",
+      "expectedOutputFile": "vendor/fd_rmsprop_step/window_example.expected.txt",
+      "expectedOutputSha256": "e3dfb293670dbbe7ce278c8815f22ab9c6c1b21eb5b81b515ce3bd3253ff6393"
+    },
+    {
+      "name": "fd_rope_pairs",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_rope_pairs/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_rope_pairs/0.3.0.zip",
+      "archiveSha256": "e76cb84f6e3848ab450e9ea165216ec83010f92b6b2221f86582189ad615d7f7",
+      "expectedOutputFile": "vendor/fd_rope_pairs/window_example.expected.txt",
+      "expectedOutputSha256": "bebe4ae33b46bbe6214e1eae8abcf059af9234eeef7603e26e4d5a4b47ae39c1"
+    },
+    {
+      "name": "fd_softmax_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_softmax_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_softmax_backward/0.3.0.zip",
+      "archiveSha256": "bf2d548ba27aa486fe20bbeec92d5f42dbc7a1b344875e22c0ac2b7192235ec5",
+      "expectedOutputFile": "vendor/fd_softmax_backward/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_squared_hinge",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_squared_hinge/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_squared_hinge/0.3.0.zip",
+      "archiveSha256": "df1d7239bf353f67ac4791612625691f17829b6ce8f1cfaba37b9f30b02c991a",
+      "expectedOutputFile": "vendor/fd_squared_hinge/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_swiglu_backward",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_swiglu_backward/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_swiglu_backward/0.3.0.zip",
+      "archiveSha256": "992babac66b930d068f6f6a4740a365f07859233bf51b8f7db4ea6150306e85c",
+      "expectedOutputFile": "vendor/fd_swiglu_backward/window_example.expected.txt",
+      "expectedOutputSha256": "76dc56d5653fbe7f172ff44e881e8465ba99c889e05d3a914c39933e5f8784ab"
+    },
+    {
+      "name": "fd_teacher_ema",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_teacher_ema/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_teacher_ema/0.3.0.zip",
+      "archiveSha256": "1384c0e0d649f40cfeeb981931118739a56cd3fec79c046177c473be5d070a70",
+      "expectedOutputFile": "vendor/fd_teacher_ema/window_example.expected.txt",
+      "expectedOutputSha256": "26f36939dae7005a1c8ed615aa3f87848de51bea125eec5cb6913b1db5333fb4"
+    },
+    {
+      "name": "fd_teacher_fit",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_teacher_fit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_teacher_fit/0.3.0.zip",
+      "archiveSha256": "9d0a4515d12aae1437f094fc09320a365ff14beee339be9b8f0b79866eaf9257",
+      "expectedOutputFile": "vendor/fd_teacher_fit/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_ternary_compress",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_ternary_compress/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_ternary_compress/0.3.0.zip",
+      "archiveSha256": "c816b0035219081b19e2dd3b9cfed88f331b4b7b01943328f744016083aacbd8",
+      "expectedOutputFile": "vendor/fd_ternary_compress/window_example.expected.txt",
+      "expectedOutputSha256": "de0edeeda427ffd3ffe3a7ef6ea9fc7444d330e8f6902d4760e6b49807443343"
+    },
+    {
+      "name": "fd_unit_embeddings",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_unit_embeddings/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_unit_embeddings/0.3.0.zip",
+      "archiveSha256": "e4155b9d707747c1d2d60717816be4968db07be32857ca5b63f5d866b9762a7c",
+      "expectedOutputFile": "vendor/fd_unit_embeddings/window_example.expected.txt",
+      "expectedOutputSha256": "ce23c6d3cfdeb138a093b3fdc3c3d80140ab3ca34af906911138b5d03ed44c36"
+    },
+    {
+      "name": "fd_weighted_accumulation",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "files": "https://nest.blyx-lang.space/releases/fd_weighted_accumulation/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fd_weighted_accumulation/0.3.0.zip",
+      "archiveSha256": "144124b9a488ae14093f2c0ea6fdd0f2b4f8fe81ac968f917e8beb72bc1b1555",
+      "expectedOutputFile": "vendor/fd_weighted_accumulation/window_example.expected.txt",
+      "expectedOutputSha256": "e3dfb293670dbbe7ce278c8815f22ab9c6c1b21eb5b81b515ce3bd3253ff6393"
+    },
+    {
+      "name": "feature_freeze",
+      "version": "0.3.0",
+      "commit": "364c6bbddab9b9e4b1af34d24c50bc00a4847a0a",
+      "files": "https://nest.blyx-lang.space/releases/feature_freeze/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/feature_freeze/0.3.0.zip",
+      "archiveSha256": "df962602c45a00e6132d8f67ce4e747ae623d0f05f69ca8ff1f98e65f6b6046f",
+      "expectedOutputFile": "vendor/feature_freeze/window_example.expected.txt",
+      "expectedOutputSha256": "49264f4b5f6ee7279ed14b238cd2a82b90939167c374ba0c07ac626c2b4c6567"
+    },
+    {
+      "name": "flamingo",
+      "version": "0.3.0",
+      "commit": "36c15cd860259181e2fc7441cb1b93694ab9023a",
+      "files": "https://nest.blyx-lang.space/releases/flamingo/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/flamingo/0.3.0.zip",
+      "archiveSha256": "dc2c4aa63cc27c79268ff524555d99af8effcdb363c29d23a87f3c65aeb32801",
+      "expectedOutputFile": "vendor/flamingo/window_example.expected.txt",
+      "expectedOutputSha256": "d2287f0ac020770794190421758b6ca47e698e2c7427d1f71dc5e5a4ef6c355e"
+    },
+    {
+      "name": "focus_trap",
+      "version": "0.3.0",
+      "commit": "3fe0dd545bbcd5e925e644b818a42bfe08196c2f",
+      "files": "https://nest.blyx-lang.space/releases/focus_trap/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/focus_trap/0.3.0.zip",
+      "archiveSha256": "281b12638344d9c5e53af1a4fda8d7cfbf8059417046e96afd0cdbe67d470810",
+      "expectedOutputFile": "vendor/focus_trap/window_example.expected.txt",
+      "expectedOutputSha256": "1065d5d80eced7a4fb6fbdd046f9f3a7fcbaa61c93873b6e4c9744c4dc7a79e2"
+    },
+    {
+      "name": "fold_holdout",
+      "version": "0.3.0",
+      "commit": "7b114b940c7d240442e41028e7408c5018a9000e",
+      "files": "https://nest.blyx-lang.space/releases/fold_holdout/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fold_holdout/0.3.0.zip",
+      "archiveSha256": "49d5252f7b44deac8b464e6a37fb9ec00b1ca7f2ff290cebcd16cf474cb96b2e",
+      "expectedOutputFile": "vendor/fold_holdout/window_example.expected.txt",
+      "expectedOutputSha256": "8add621e574cff3efb92f038a28d45d9e1493c93e79ea71849cc991338497599"
+    },
+    {
+      "name": "footnote_bind",
+      "version": "0.3.0",
+      "commit": "94a43803d68021734ac61cb1bbf72dbe1066e014",
+      "files": "https://nest.blyx-lang.space/releases/footnote_bind/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/footnote_bind/0.3.0.zip",
+      "archiveSha256": "12dd727ead15fb6e0fa45f6768052ea5b449edbaecf134ead3dda11787be2267",
+      "expectedOutputFile": "vendor/footnote_bind/window_example.expected.txt",
+      "expectedOutputSha256": "310ef575f28334887426e80f1a12246bbad523780a040bbf8bae282f77fb975b"
+    },
+    {
+      "name": "frame_reorder",
+      "version": "0.3.0",
+      "commit": "49ef855a50e83efd265f377ff975e96da4922ea4",
+      "files": "https://nest.blyx-lang.space/releases/frame_reorder/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/frame_reorder/0.3.0.zip",
+      "archiveSha256": "3c1140b3eceee986245a09b3556d6993788e45db5ce8b912c3dbcb9e71422616",
+      "expectedOutputFile": "vendor/frame_reorder/window_example.expected.txt",
+      "expectedOutputSha256": "aeb9a6449888ff584642bc3d5c6351518e09a910bddbe542d2ba8647790f8300"
+    },
+    {
+      "name": "fulmar",
+      "version": "0.3.0",
+      "commit": "fae834ee6b2496fccea2cebb225129ec9396f50b",
+      "files": "https://nest.blyx-lang.space/releases/fulmar/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/fulmar/0.3.0.zip",
+      "archiveSha256": "7a065ec8ddb288cb0f9ece95fda8e15a7b3dd96b15add0314e7ea7bfd4773083",
+      "expectedOutputFile": "vendor/fulmar/window_example.expected.txt",
+      "expectedOutputSha256": "dbce607569000ef96aeb9279d35bd4ae3c3fea6594782a428a2ccf26189a8e8b"
+    },
+    {
+      "name": "game_rounds",
+      "version": "0.3.0",
+      "commit": "ef39cbc05370a844d5d39c2210a2e62bbfd6ab67",
+      "files": "https://nest.blyx-lang.space/releases/game_rounds/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/game_rounds/0.3.0.zip",
+      "archiveSha256": "f30ebc46236d0698e7fce39d491daf8914283eb83acf1766907615267aa6e101",
+      "expectedOutputFile": "vendor/game_rounds/window_example.expected.txt",
+      "expectedOutputSha256": "36fa273f46e77123b6efad60e787d9df8cfc5ea5d44e752ec241507f1414988c"
+    },
+    {
+      "name": "gauge_hysteresis",
+      "version": "0.3.0",
+      "commit": "ba06d3fb6f6555b2d653472a502f19afea1ed2ea",
+      "files": "https://nest.blyx-lang.space/releases/gauge_hysteresis/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/gauge_hysteresis/0.3.0.zip",
+      "archiveSha256": "e0ef72ae1554e91c78e987c6d9849dfc7cdb97d34cd5f44901eb6f7d6c8837a7",
+      "expectedOutputFile": "vendor/gauge_hysteresis/window_example.expected.txt",
+      "expectedOutputSha256": "782961342b55d4342a538f060f7b02dc4836bc0a283327e7389ce0636be13dc5"
+    },
+    {
+      "name": "gesture_hold",
+      "version": "0.3.0",
+      "commit": "36b737fe9eebb85c34f3ddad3f4502b0b0baff88",
+      "files": "https://nest.blyx-lang.space/releases/gesture_hold/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/gesture_hold/0.3.0.zip",
+      "archiveSha256": "329cce1226e3bd5a76a14d4e3cabf7a5c1fb52a43b166b5b5de6fd0d4d04a76e",
+      "expectedOutputFile": "vendor/gesture_hold/window_example.expected.txt",
+      "expectedOutputSha256": "5733ac184f793848adbb425f98b24488c0e5c9df4e8ca1d9d2d15b314c9c0dc4"
+    },
+    {
+      "name": "gift_balance",
+      "version": "0.3.0",
+      "commit": "8ed6ff45c9bf3b05b5c50478c5a4586b94e83cd5",
+      "files": "https://nest.blyx-lang.space/releases/gift_balance/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/gift_balance/0.3.0.zip",
+      "archiveSha256": "ccf60f51713cf193e5d15816358bdd1124783ec3a1a9d741bdfa16cadbe22b2b",
+      "expectedOutputFile": "vendor/gift_balance/window_example.expected.txt",
+      "expectedOutputSha256": "c90da92647fdd16d5883de2f1d6ca2a6acce0d915ba3101df89c650cae3017d9"
+    },
+    {
+      "name": "gradient_barrier",
+      "version": "0.3.0",
+      "commit": "4b06cfcb5258e60d4c1f9e6c44db1d887988bff3",
+      "files": "https://nest.blyx-lang.space/releases/gradient_barrier/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/gradient_barrier/0.3.0.zip",
+      "archiveSha256": "ea8ccd22060466dfedd2854b162d6f1e33a3717a0c92e2da9f23b33e23deb0de",
+      "expectedOutputFile": "vendor/gradient_barrier/window_example.expected.txt",
+      "expectedOutputSha256": "87fd8796c9a13d454bbe3870c19e12e8d6d1013da4e4a3a17f8c4be8a1f0a9f1"
+    },
+    {
+      "name": "grebe",
+      "version": "0.3.0",
+      "commit": "81efe9fb1d489023fe07ae43da6f3a8fc2a98828",
+      "files": "https://nest.blyx-lang.space/releases/grebe/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/grebe/0.3.0.zip",
+      "archiveSha256": "58c5454a5a1799352a3dd5fc4c3c954795386430ae4a86c7fb1be1533b606c02",
+      "expectedOutputFile": "vendor/grebe/window_example.expected.txt",
+      "expectedOutputSha256": "f52b81a37cff6042e68c5eb9db029f3332bdee07acedd717764ed523418de9d5"
+    },
+    {
+      "name": "grid_resample",
+      "version": "0.3.0",
+      "commit": "aaa064efa2b6a812dac8efd1832fe964ced7f214",
+      "files": "https://nest.blyx-lang.space/releases/grid_resample/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/grid_resample/0.3.0.zip",
+      "archiveSha256": "626e23c9e0591fcea003331dac57dfcaecc08768acd56118d6175fde8d8ba363",
+      "expectedOutputFile": "vendor/grid_resample/window_example.expected.txt",
+      "expectedOutputSha256": "0aa89e7f11ca8c05b2eb0afa166726162d662eb04ce97b607d36683b0ad94b20"
+    },
+    {
+      "name": "harrier",
+      "version": "0.3.0",
+      "commit": "36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66",
+      "files": "https://nest.blyx-lang.space/releases/harrier/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/harrier/0.3.0.zip",
+      "archiveSha256": "afe2ccd3e583dfe01a4efe6382002eee602cd2ebf0ef40b58c44ba4041448773",
+      "expectedOutputFile": "vendor/harrier/window_example.expected.txt",
+      "expectedOutputSha256": "7f3ec3dcbc938d20f99ff4e10c76fc974c406d80e0711744fed6d0ddb8e85d46"
+    },
+    {
+      "name": "heron",
+      "version": "0.3.0",
+      "commit": "8e89ae2a5e60f0b666e33d56e593b2c0281b2055",
+      "files": "https://nest.blyx-lang.space/releases/heron/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/heron/0.3.0.zip",
+      "archiveSha256": "3749e26beba466b85a0dd734c28e773947c9b1f60f42bf9724f7c33eeb06da36",
+      "expectedOutputFile": "vendor/heron/window_example.expected.txt",
+      "expectedOutputSha256": "c5da1086febc2f0d4478a52a17659063863940fd2971a3f7d2a7018561e6a663"
+    },
+    {
+      "name": "hoopoe",
+      "version": "0.3.0",
+      "commit": "e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247",
+      "files": "https://nest.blyx-lang.space/releases/hoopoe/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/hoopoe/0.3.0.zip",
+      "archiveSha256": "5232ee307e759f5f45000899bf23f3d2b4d096b8528140b8c0ed64621083c572",
+      "expectedOutputFile": "vendor/hoopoe/window_example.expected.txt",
+      "expectedOutputSha256": "374b84505961185a506a6e3f84da01a424470a5185f9570e018c7369bde3cb20"
+    },
+    {
+      "name": "ibis",
+      "version": "0.3.0",
+      "commit": "76baee2d85317d98dc4ce3ebf03a79ff612f2455",
+      "files": "https://nest.blyx-lang.space/releases/ibis/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/ibis/0.3.0.zip",
+      "archiveSha256": "0f8e2705161bb969d3242b5e6fe7e4ccaac36b7d90b4bd1be54ae2ef386dafe2",
+      "expectedOutputFile": "vendor/ibis/window_example.expected.txt",
+      "expectedOutputSha256": "7363accb1b6e34ea92d50467906d711bf671d9c0f446bdd63d52a2b3ae7fe159"
+    },
+    {
+      "name": "incident_silence",
+      "version": "0.3.0",
+      "commit": "703faf25411b3e3b8a00d0f4ba6352c6f06b7a58",
+      "files": "https://nest.blyx-lang.space/releases/incident_silence/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/incident_silence/0.3.0.zip",
+      "archiveSha256": "6dc61339ce1ac3973c74f896771ba30c724333951f6fe1934c7d2dba454d0b81",
+      "expectedOutputFile": "vendor/incident_silence/window_example.expected.txt",
+      "expectedOutputSha256": "59bd51c44c3e65f7a89206e36f4a322415d73d8cb385fb762da39e376e84a4b1"
+    },
+    {
+      "name": "inference_batch",
+      "version": "0.3.0",
+      "commit": "29ff80d36f3d92654111d7ed7055f1dba52b4da6",
+      "files": "https://nest.blyx-lang.space/releases/inference_batch/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/inference_batch/0.3.0.zip",
+      "archiveSha256": "ff59b6bd91f329b9ec735fd633e72f0bb19688564fd324fce904f83016a78514",
+      "expectedOutputFile": "vendor/inference_batch/window_example.expected.txt",
+      "expectedOutputSha256": "c7aeaad88ac56715f7eb9211630ba8d53a170fda4bb0591a61c492bbd6007f1e"
+    },
+    {
+      "name": "inspection_lot",
+      "version": "0.3.0",
+      "commit": "6431d3810aaf3de8a4834b8cf13863d06a0c3dd8",
+      "files": "https://nest.blyx-lang.space/releases/inspection_lot/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/inspection_lot/0.3.0.zip",
+      "archiveSha256": "fc8b2918587bef0f96df3f7cedd8193065c75bcb8773036d2b6fb2088577ff62",
+      "expectedOutputFile": "vendor/inspection_lot/window_example.expected.txt",
+      "expectedOutputSha256": "a3b8dc7cab27a70e46b760f2a67fc03bf757719cb71d3ea27f99f1525e993627"
+    },
+    {
+      "name": "instrument_zero",
+      "version": "0.3.0",
+      "commit": "1e3b2e83ff6a2fb5f2337240a23230c1c6771af5",
+      "files": "https://nest.blyx-lang.space/releases/instrument_zero/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/instrument_zero/0.3.0.zip",
+      "archiveSha256": "bd204d08b155878826257f26d41a55c0c6fbd17f250145a93306abab177af7ea",
+      "expectedOutputFile": "vendor/instrument_zero/window_example.expected.txt",
+      "expectedOutputSha256": "493fbc6be4f82670e72c6f18c9e1d18356c72ea7843a26ad9f19969029224f84"
+    },
+    {
+      "name": "jacana",
+      "version": "0.3.0",
+      "commit": "f537bc4345debc631d051afcfab27fdadffd6e06",
+      "files": "https://nest.blyx-lang.space/releases/jacana/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/jacana/0.3.0.zip",
+      "archiveSha256": "d427cf357b7b9eb2ede272f2f042ec11418c96179eb504e571c4c0eaf5624c73",
+      "expectedOutputFile": "vendor/jacana/window_example.expected.txt",
+      "expectedOutputSha256": "79a6204030ec5ce40e6dc0256125da52149b2f7183a51d5ff5faaa75b0cef02a"
+    },
+    {
+      "name": "kestrel",
+      "version": "0.3.0",
+      "commit": "56a81a37f1984f416a3d85a3067d4672d2fb3271",
+      "files": "https://nest.blyx-lang.space/releases/kestrel/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/kestrel/0.3.0.zip",
+      "archiveSha256": "8afc62d0176bf28eb49964bc501754bfb26945d39f922097d10925703d4f7f78",
+      "expectedOutputFile": "vendor/kestrel/window_example.expected.txt",
+      "expectedOutputSha256": "c5da1086febc2f0d4478a52a17659063863940fd2971a3f7d2a7018561e6a663"
+    },
+    {
+      "name": "kinglet",
+      "version": "0.4.0",
+      "commit": "5844950b02c7a8ccd2e89cc7d86b715fed27257c",
+      "files": "https://nest.blyx-lang.space/releases/kinglet/0.4.0.html",
+      "archive": "https://nest.blyx-lang.space/files/kinglet/0.4.0.zip",
+      "archiveSha256": "295d879c64c09304a3edea0d7ef65e95f9bace20154e39b1e676a3b11a3a7dba",
+      "expectedOutputFile": "vendor/kinglet/window_example.expected.txt",
+      "expectedOutputSha256": "0c375e25910c604f579962ef304139767aca3d7475bf0215c1f1ea32a0a79aab"
+    },
+    {
+      "name": "kit_assembly",
+      "version": "0.3.0",
+      "commit": "a6715a197234f851e614586c6f433d2b44f3031d",
+      "files": "https://nest.blyx-lang.space/releases/kit_assembly/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/kit_assembly/0.3.0.zip",
+      "archiveSha256": "25514914bfe439ff47e1737942e3eac409bfd76edd2433633915eb7952224510",
+      "expectedOutputFile": "vendor/kit_assembly/window_example.expected.txt",
+      "expectedOutputSha256": "88e98a03ce503ecc5afe1369efde9b96ae29c210d7b817ec18c8bb77eecd954d"
+    },
+    {
+      "name": "label_consensus",
+      "version": "0.3.0",
+      "commit": "a9d4f6610b518a8475422c28abe28a16d7b62793",
+      "files": "https://nest.blyx-lang.space/releases/label_consensus/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/label_consensus/0.3.0.zip",
+      "archiveSha256": "c6395bb7fc382d96a7b5bd072ef873263f5f5d19bfd3ea4248acfef9e4b49137",
+      "expectedOutputFile": "vendor/label_consensus/window_example.expected.txt",
+      "expectedOutputSha256": "30bd235fe87c25bb7a09e53d4412f64e5c17a167c7dfea1e478575bea19a7f4a"
+    },
+    {
+      "name": "lapwing",
+      "version": "0.3.0",
+      "commit": "b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a",
+      "files": "https://nest.blyx-lang.space/releases/lapwing/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/lapwing/0.3.0.zip",
+      "archiveSha256": "f469d1d5d537126d02d3fbe661a8d351beed4f6533cc387c3db3b460e7b8b7e7",
+      "expectedOutputFile": "vendor/lapwing/window_example.expected.txt",
+      "expectedOutputSha256": "ed8b9ab32cc38d650fd7bfc70202b32771a6b5a55e2f145930ed539a3a7f835f"
+    },
+    {
+      "name": "level_checkpoint",
+      "version": "0.3.0",
+      "commit": "eb154f22279f7c0a3ea985c222a05c76fc73002a",
+      "files": "https://nest.blyx-lang.space/releases/level_checkpoint/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/level_checkpoint/0.3.0.zip",
+      "archiveSha256": "86b29a9adae3035d388536eefb6429ed2eaa3dbc0336a15fa7993dde1afd7ce4",
+      "expectedOutputFile": "vendor/level_checkpoint/window_example.expected.txt",
+      "expectedOutputSha256": "c68cb06dde8974974694db4c1673bcdf610719119b78ef13acd3e703318cfc72"
+    },
+    {
+      "name": "linearfit",
+      "version": "0.4.0",
+      "commit": "301ebcac257bc392a9c2b5ff2dbe68246d97c7fe",
+      "files": "https://nest.blyx-lang.space/releases/linearfit/0.4.0.html",
+      "archive": "https://nest.blyx-lang.space/files/linearfit/0.4.0.zip",
+      "archiveSha256": "f5d86e8c52b0eee0e86c48277ea618bf59c945b75a2e153d985e71ee6b31bc3a",
+      "expectedOutputFile": "vendor/linearfit/window_example.expected.txt",
+      "expectedOutputSha256": "ef30e6d5fe4e0b6fef5f7937fc8ee16707f2b9679fbc7bb4fe6f1d498e5cf611"
+    },
+    {
+      "name": "linnet",
+      "version": "0.3.0",
+      "commit": "f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9",
+      "files": "https://nest.blyx-lang.space/releases/linnet/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/linnet/0.3.0.zip",
+      "archiveSha256": "4f6b64855379ff909c94ac5269d7c4bd416e1db5842614f385cf484b2744ecc4",
+      "expectedOutputFile": "vendor/linnet/window_example.expected.txt",
+      "expectedOutputSha256": "bc8abd99bed24e828abc3293d89443df098c94fd8562b80ea8236f28ee952ef0"
+    },
+    {
+      "name": "locale_bundle",
+      "version": "0.3.0",
+      "commit": "1b8c258099e6a2a339fa77bb93b3b832587c68ae",
+      "files": "https://nest.blyx-lang.space/releases/locale_bundle/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/locale_bundle/0.3.0.zip",
+      "archiveSha256": "f9f9344a6da73da40e6889588d383c77d9b4f535e4d87aba1dd5bd843800d8fd",
+      "expectedOutputFile": "vendor/locale_bundle/window_example.expected.txt",
+      "expectedOutputSha256": "90e7e995e3e4b1aa474ebc085719be8eeee70015fab57cd312a10209082873e1"
+    },
+    {
+      "name": "loudness_pass",
+      "version": "0.3.0",
+      "commit": "23aa153759fdda2b0d8ae158e21edff743c657fe",
+      "files": "https://nest.blyx-lang.space/releases/loudness_pass/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/loudness_pass/0.3.0.zip",
+      "archiveSha256": "d69457fe0c2b8dba76eca702f0ed7d1fa80a9b67de0535ca63f74fe8348a47e2",
+      "expectedOutputFile": "vendor/loudness_pass/window_example.expected.txt",
+      "expectedOutputSha256": "a43247760075c4319a33ec32237df8a8c9dd535bb354276e0d028ad976421114"
+    },
+    {
+      "name": "magpie",
+      "version": "0.3.0",
+      "commit": "16195822c6c63d81bdf7636b128a0471ea23ec14",
+      "files": "https://nest.blyx-lang.space/releases/magpie/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/magpie/0.3.0.zip",
+      "archiveSha256": "92471634bbf10d225ef5b2566b51a5c0e756743ebd8f7a05388ed04b14740b4d",
+      "expectedOutputFile": "vendor/magpie/window_example.expected.txt",
+      "expectedOutputSha256": "4ff1df1a8c058695094904a742d658f7d7ee45536b3826734503254249a2ae9b"
+    },
+    {
+      "name": "mail_merge_batch",
+      "version": "0.3.0",
+      "commit": "b5230c64693ae1dd2f8177c309696ca31ed438b2",
+      "files": "https://nest.blyx-lang.space/releases/mail_merge_batch/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/mail_merge_batch/0.3.0.zip",
+      "archiveSha256": "39c90f5d41aeed9a5ba59a263844942d23413482cb2ca39aae7186c1e755e087",
+      "expectedOutputFile": "vendor/mail_merge_batch/window_example.expected.txt",
+      "expectedOutputSha256": "eb593e5f6e7f65f1644eeaef83912480d15617c3a2ace6a503f81b9cc957e307"
+    },
+    {
+      "name": "maintenance_slot",
+      "version": "0.3.0",
+      "commit": "0f1df12bd9aa732f8966d2c9a7f62004faa5942e",
+      "files": "https://nest.blyx-lang.space/releases/maintenance_slot/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/maintenance_slot/0.3.0.zip",
+      "archiveSha256": "8dae40f234140465ee2c6ca4f00b14718f397c4106e040ccc582dde45d201e23",
+      "expectedOutputFile": "vendor/maintenance_slot/window_example.expected.txt",
+      "expectedOutputSha256": "ecf3997635ca32fb64e8101fa4ce2ee5902b2f90013a6ab41b4b8937f1a576fe"
+    },
+    {
+      "name": "martin",
+      "version": "0.3.0",
+      "commit": "13a1a2745d0cdca2134addb927271ef59f6a5457",
+      "files": "https://nest.blyx-lang.space/releases/martin/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/martin/0.3.0.zip",
+      "archiveSha256": "2434a83d03a8bf976783e1482fa08eb098e7c3856617d1f42fe4998651e31325",
+      "expectedOutputFile": "vendor/martin/window_example.expected.txt",
+      "expectedOutputSha256": "398dfeb187e81ed380fe0dc80c5678d5354dec3bcb50d215ee1d561f91c54d0d"
+    },
+    {
+      "name": "media_rights",
+      "version": "0.3.0",
+      "commit": "1168f410cd173787d96c818c1fd4113cd219d363",
+      "files": "https://nest.blyx-lang.space/releases/media_rights/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/media_rights/0.3.0.zip",
+      "archiveSha256": "8d4d7f2fab10153115bf51afcadf62085f9ee6dc74d650b4617b6ae8423d0215",
+      "expectedOutputFile": "vendor/media_rights/window_example.expected.txt",
+      "expectedOutputSha256": "0085267a8c9332f2fb57ebd595d5572af84886bca3316277a5897305d4a0157c"
+    },
+    {
+      "name": "merganser",
+      "version": "0.3.0",
+      "commit": "a8101d4eb0d76773eea8765db2c6109fd64b1dea",
+      "files": "https://nest.blyx-lang.space/releases/merganser/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/merganser/0.3.0.zip",
+      "archiveSha256": "978a12c5ce2393705fa860ed30d8e4424627ac48cf28f472d3d6d2882316bb2d",
+      "expectedOutputFile": "vendor/merganser/window_example.expected.txt",
+      "expectedOutputSha256": "f5122c58a9f76b640f8b081b685624b41507582030ebeae4219f2ce448e94cbc"
+    },
+    {
+      "name": "meter_rollover",
+      "version": "0.3.0",
+      "commit": "c17105ae0804b704025201c3711b3061c9e50343",
+      "files": "https://nest.blyx-lang.space/releases/meter_rollover/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/meter_rollover/0.3.0.zip",
+      "archiveSha256": "9eb5b3d396c9e3bb8427f904c5ba37a398fa3629d2ae2064b5cbfd245c7094b0",
+      "expectedOutputFile": "vendor/meter_rollover/window_example.expected.txt",
+      "expectedOutputSha256": "e69ca3721b55c84497e0fdc4f1d3f12b3f8ed841aa6f91cccb27777a171a519c"
+    },
+    {
+      "name": "microbatch_seal",
+      "version": "0.3.0",
+      "commit": "3c9fca8a15ae1417fc8ae1628b3256deea519270",
+      "files": "https://nest.blyx-lang.space/releases/microbatch_seal/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/microbatch_seal/0.3.0.zip",
+      "archiveSha256": "276514832f2efcdd6b87d164206b5fdc8813bb78d7c1ca1de27c221001e6a698",
+      "expectedOutputFile": "vendor/microbatch_seal/window_example.expected.txt",
+      "expectedOutputSha256": "db87c4514ee575e734b65bdc0f4b711e1f7f7c0b8fe8b71382a5ebc6adaf560f"
+    },
+    {
+      "name": "mirror_repair",
+      "version": "0.3.0",
+      "commit": "b14e4c81fed2146e4e21b17ea833e4e0ea924aec",
+      "files": "https://nest.blyx-lang.space/releases/mirror_repair/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/mirror_repair/0.3.0.zip",
+      "archiveSha256": "a42b86171ac449b987e99f74971afec6fce1c5a10b0691a34d5545b9849a5746",
+      "expectedOutputFile": "vendor/mirror_repair/window_example.expected.txt",
+      "expectedOutputSha256": "bd91dd81d8e3855b830f21dbc3106728f545f8a7353d7399921a8c338f7328bd"
+    },
+    {
+      "name": "modelgate",
+      "version": "0.3.0",
+      "commit": "f15ce65f701a2540760affd142c8dca1aba4ab73",
+      "files": "https://nest.blyx-lang.space/releases/modelgate/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/modelgate/0.3.0.zip",
+      "archiveSha256": "0abca7c0a347d211a7d3d343494458b62f66a94b3117a3f23dc7fe1ae61aecbd",
+      "expectedOutputFile": "vendor/modelgate/window_example.expected.txt",
+      "expectedOutputSha256": "8c3221febacc6bbe3ebcc9006880f7ee22e4a0dddc7b07f6b449c12916263c42"
+    },
+    {
+      "name": "newsletter_proof",
+      "version": "0.3.0",
+      "commit": "c53138d615aae10d2202f3b86e31b1b136b98fb9",
+      "files": "https://nest.blyx-lang.space/releases/newsletter_proof/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/newsletter_proof/0.3.0.zip",
+      "archiveSha256": "1d204326250ea5abbe2d01d8da2183b769e5b774eb0d2d3285f3dc178a70e725",
+      "expectedOutputFile": "vendor/newsletter_proof/window_example.expected.txt",
+      "expectedOutputSha256": "80180390c059e3754911d04129a8c545340e11a23347b606c53313415658805c"
+    },
+    {
+      "name": "nightingale",
+      "version": "0.3.0",
+      "commit": "de5f491ef86f13826905f7f113dd0cb2badda86c",
+      "files": "https://nest.blyx-lang.space/releases/nightingale/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/nightingale/0.3.0.zip",
+      "archiveSha256": "8d32345cac8ac2f7081052d42c8f27223d77c75d42273623da7ce68087c263f4",
+      "expectedOutputFile": "vendor/nightingale/window_example.expected.txt",
+      "expectedOutputSha256": "2da467eb26ab0f9b11a68bc27278c36d61d14cd5abe17324b3b3099adb458138"
+    },
+    {
+      "name": "nuthatch",
+      "version": "0.3.0",
+      "commit": "aaaf51cc0eaaa3d98a070d1ac647242f65dcb277",
+      "files": "https://nest.blyx-lang.space/releases/nuthatch/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/nuthatch/0.3.0.zip",
+      "archiveSha256": "d4f2886e238c7702f8dcb8418695234a6cd2b268adfc56120e59834a63a3b984",
+      "expectedOutputFile": "vendor/nuthatch/window_example.expected.txt",
+      "expectedOutputSha256": "429c5926855a466d4a27f4f6ac024029d07048624960ac73101d739ba6340627"
+    },
+    {
+      "name": "ocr_review",
+      "version": "0.3.0",
+      "commit": "33d4f91b31aec661a8a87445d3c76523abf5bcfa",
+      "files": "https://nest.blyx-lang.space/releases/ocr_review/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/ocr_review/0.3.0.zip",
+      "archiveSha256": "254993ca55dab454b0964e92358eef5ad7e5c3b20d0916a7a835040ede4a5a1e",
+      "expectedOutputFile": "vendor/ocr_review/window_example.expected.txt",
+      "expectedOutputSha256": "d3fb4478ae610c84250941971f49389a22864f467eb404797d2003ab0d2482c9"
+    },
+    {
+      "name": "offline_drafts",
+      "version": "0.3.0",
+      "commit": "8f84b98277b6c53993763c893b91646eb4ea9b59",
+      "files": "https://nest.blyx-lang.space/releases/offline_drafts/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/offline_drafts/0.3.0.zip",
+      "archiveSha256": "05542330c4444ce61c6673d1f370fe30a60e6ade87760ae75098bab243613e94",
+      "expectedOutputFile": "vendor/offline_drafts/window_example.expected.txt",
+      "expectedOutputSha256": "c41c56e486999ff3a6362ad9ee0a9116edd0b6476638a750423ddac760610609"
+    },
+    {
+      "name": "oriole",
+      "version": "0.3.0",
+      "commit": "0466eb330b657806ce1a09429e127f02b656a7f8",
+      "files": "https://nest.blyx-lang.space/releases/oriole/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/oriole/0.3.0.zip",
+      "archiveSha256": "a1ab81a6cf87b25869eb6d162e0392337808ea89922130547ad3cce030de67e3",
+      "expectedOutputFile": "vendor/oriole/window_example.expected.txt",
+      "expectedOutputSha256": "4ac75b2fa5d8c788dc4b2e9760fbfcee87147b74ba97c19d25afc76c8573e0df"
+    },
+    {
+      "name": "osprey",
+      "version": "0.3.0",
+      "commit": "61d22c21159e125692c961407b1bd614fae1d85d",
+      "files": "https://nest.blyx-lang.space/releases/osprey/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/osprey/0.3.0.zip",
+      "archiveSha256": "4d45ddc6158f6e955549aa913320b8edbcfbf5a7d0dc6ede92d9be0a3f9df0bc",
+      "expectedOutputFile": "vendor/osprey/window_example.expected.txt",
+      "expectedOutputSha256": "0499e974003bd510fc36ec3da73b439f87cf8952f29a8780d352e17bd99f5d4e"
+    },
+    {
+      "name": "outbox_delivery",
+      "version": "0.3.0",
+      "commit": "0975a1a7d1be3f343bff5bf8d90a5834d4d79126",
+      "files": "https://nest.blyx-lang.space/releases/outbox_delivery/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/outbox_delivery/0.3.0.zip",
+      "archiveSha256": "d59923136ae6fcf1fb4cbadbd4dc79a8fef706b3c005263444da06a64d503c08",
+      "expectedOutputFile": "vendor/outbox_delivery/window_example.expected.txt",
+      "expectedOutputSha256": "8a50892c8e7aff0f4fe17ba0b1aa3ef987d502c33ef287156d46145400284c11"
+    },
+    {
+      "name": "outline_depth",
+      "version": "0.3.0",
+      "commit": "a23bcb728484d5f459e6df5f73ecacd02555c7c3",
+      "files": "https://nest.blyx-lang.space/releases/outline_depth/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/outline_depth/0.3.0.zip",
+      "archiveSha256": "5e6e27138d3ae0c3030b2733a60c4dcf1b47f94c94b16c79f18eb86c06cfcce6",
+      "expectedOutputFile": "vendor/outline_depth/window_example.expected.txt",
+      "expectedOutputSha256": "d72c57323094327b40e68981d8981a743a98b78cdbe280fb3844110bc2e1e6d4"
+    },
+    {
+      "name": "pallet_break",
+      "version": "0.3.0",
+      "commit": "7955ac64827d33467776dae503065f124c0631e4",
+      "files": "https://nest.blyx-lang.space/releases/pallet_break/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/pallet_break/0.3.0.zip",
+      "archiveSha256": "866a4c5faf8bd9be18949e1a3c5496cdeb8540c0b96ac496f6a7e4d3beef9a3f",
+      "expectedOutputFile": "vendor/pallet_break/window_example.expected.txt",
+      "expectedOutputSha256": "3ca346c0140f8a56207e26a607a2b79cc637dc97b185236949248abfe2f173ef"
+    },
+    {
+      "name": "panorama_stitch",
+      "version": "0.3.0",
+      "commit": "ff8dfc52a733f3cab98c1aac265d9e44fc589e16",
+      "files": "https://nest.blyx-lang.space/releases/panorama_stitch/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/panorama_stitch/0.3.0.zip",
+      "archiveSha256": "dcdb95eff3eddf96abd7b9d401fcc1b763bd991207a1d051d804964a9faa23b7",
+      "expectedOutputFile": "vendor/panorama_stitch/window_example.expected.txt",
+      "expectedOutputSha256": "0fdb4362d0992ad55a02ef94dad283ee33e689a24e9e305e728d86f0aebf3521"
+    },
+    {
+      "name": "parcel_claim",
+      "version": "0.3.0",
+      "commit": "1776f9ad3ef7fe78d560dc89a5efaaad370033f7",
+      "files": "https://nest.blyx-lang.space/releases/parcel_claim/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/parcel_claim/0.3.0.zip",
+      "archiveSha256": "e3699c3e8184fd65dc92d9a9b03602011b4e8a40fe9106f0f2b96c9f64c4611e",
+      "expectedOutputFile": "vendor/parcel_claim/window_example.expected.txt",
+      "expectedOutputSha256": "a7163cf4649181e61f82db485fc042849e694ebbab8c95e7595204470c021c4e"
+    },
+    {
+      "name": "pdf_signature_set",
+      "version": "0.3.0",
+      "commit": "3800846619d96789018db2d7c845b6b56ad8943a",
+      "files": "https://nest.blyx-lang.space/releases/pdf_signature_set/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/pdf_signature_set/0.3.0.zip",
+      "archiveSha256": "fc0147bb0c43ed92d24e02ec608e599867f08e79e97e0ca4b180ade46405acff",
+      "expectedOutputFile": "vendor/pdf_signature_set/window_example.expected.txt",
+      "expectedOutputSha256": "5ff8811ae94a1fc901f69e1d3313a8f2029e23d9b4108e7f24c91244b08d1fb1"
+    },
+    {
+      "name": "pelican",
+      "version": "0.3.0",
+      "commit": "7bc63debd54e095b274762cf54f3826b36f854b6",
+      "files": "https://nest.blyx-lang.space/releases/pelican/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/pelican/0.3.0.zip",
+      "archiveSha256": "8d33e635455282cdf254610d8fb6394bec72783da028b43a37f2e508357d5615",
+      "expectedOutputFile": "vendor/pelican/window_example.expected.txt",
+      "expectedOutputSha256": "0ba90bf0b51b3f479d1e43b662ed5a4038be0d3417825a99a0a1b813bd2e42da"
+    },
+    {
+      "name": "petrel",
+      "version": "0.3.0",
+      "commit": "293dd3bcc15ba71e48770a71a38114880dc142ab",
+      "files": "https://nest.blyx-lang.space/releases/petrel/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/petrel/0.3.0.zip",
+      "archiveSha256": "8b7b2d9292078040be4aa023c340426a49d988356ab05e6c35c8916bfec1de58",
+      "expectedOutputFile": "vendor/petrel/window_example.expected.txt",
+      "expectedOutputSha256": "6871a6347a99e227ddfea42a32f654fd8cf713770c1d309480461743ce100272"
+    },
+    {
+      "name": "pintail",
+      "version": "0.3.0",
+      "commit": "f41fe354033728397d2454abc05273a679635838",
+      "files": "https://nest.blyx-lang.space/releases/pintail/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/pintail/0.3.0.zip",
+      "archiveSha256": "83cbebd9daeabaa3bcca5f0b1ed858be968e98d5dc0eafafc723280f1cf9a8d3",
+      "expectedOutputFile": "vendor/pintail/window_example.expected.txt",
+      "expectedOutputSha256": "77f0883460747e057778dd8e4a85e6184767946572869ae18524dfcd46814756"
+    },
+    {
+      "name": "pipit",
+      "version": "0.3.0",
+      "commit": "706a7816e87fc5554fa1699413c5d75b6a1b5c72",
+      "files": "https://nest.blyx-lang.space/releases/pipit/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/pipit/0.3.0.zip",
+      "archiveSha256": "95437a2289c6a4a2211c22de0e53413ed95c4a61ccb2eb256a8ddc0e041d33f0",
+      "expectedOutputFile": "vendor/pipit/window_example.expected.txt",
+      "expectedOutputSha256": "b33f3c5c7f24b541d41259f64e501ddde439402a38f92bab896b3a89b09e8396"
+    },
+    {
+      "name": "plover",
+      "version": "0.3.0",
+      "commit": "39d4b492aa3a50e9e36cb162c30f97c2d6b94294",
+      "files": "https://nest.blyx-lang.space/releases/plover/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/plover/0.3.0.zip",
+      "archiveSha256": "fa02bc817446bef112cb279067b346f21042828bffa772bad8ea998220ea64e2",
+      "expectedOutputFile": "vendor/plover/window_example.expected.txt",
+      "expectedOutputSha256": "a1fd87fd5bac2e6d6dd4d19b5cbf3fdc79dfd9002d6b097ce877320ed2b16b67"
+    },
+    {
+      "name": "print_imposition",
+      "version": "0.3.0",
+      "commit": "193842ea3777f42db78aa2fe11ad0bbd6dca7d91",
+      "files": "https://nest.blyx-lang.space/releases/print_imposition/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/print_imposition/0.3.0.zip",
+      "archiveSha256": "3461d6c034bd005fd5c8714424a23f293d9c7df3a5af5d8b47c7b2b7f50453af",
+      "expectedOutputFile": "vendor/print_imposition/window_example.expected.txt",
+      "expectedOutputSha256": "ba2e6df9c7b634d814f240508b6261de0383a55011b5b78f5df33bc9329577a6"
+    },
+    {
+      "name": "proxy_encode",
+      "version": "0.3.0",
+      "commit": "ec57fd7eef6895a7a60c94f83effcdd1008e3413",
+      "files": "https://nest.blyx-lang.space/releases/proxy_encode/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/proxy_encode/0.3.0.zip",
+      "archiveSha256": "2194aaeb8750b46d6b044ffa7613b38480b2e3bcc1c748a5d813cf700a580d6a",
+      "expectedOutputFile": "vendor/proxy_encode/window_example.expected.txt",
+      "expectedOutputSha256": "7c91857baf2e6c0ba9d2b52af2f24e53636137ffd05216dda867c52ebd8f4359"
+    },
+    {
+      "name": "quail",
+      "version": "0.3.0",
+      "commit": "7fe42b6e99872bb128e6f83a7e13a4af79935226",
+      "files": "https://nest.blyx-lang.space/releases/quail/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/quail/0.3.0.zip",
+      "archiveSha256": "2366a256718d74b03d3d1cac129be13b0a738f9874fe4e46e39ef613c7be7e33",
+      "expectedOutputFile": "vendor/quail/window_example.expected.txt",
+      "expectedOutputSha256": "f206a38762d10b50a01a91a1e55f9bbd63ec001c5eb6a542427d14e0cce93f96"
+    },
+    {
+      "name": "raven",
+      "version": "0.3.0",
+      "commit": "8e54406e9359ac21f89537b0dc29a5b3b86e365f",
+      "files": "https://nest.blyx-lang.space/releases/raven/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/raven/0.3.0.zip",
+      "archiveSha256": "15074e693c323c46a2415ad0232c0eb573377d3cb4f23995a8a6c80df833add1",
+      "expectedOutputFile": "vendor/raven/window_example.expected.txt",
+      "expectedOutputSha256": "23d9790ee83f0daec7cda49bb2eafb2f7bcee04b0a73f53f1d4efa0772174f93"
+    },
+    {
+      "name": "reboot_ring",
+      "version": "0.3.0",
+      "commit": "ec559d036a9c8f2ad464b54020ed2e63868831f1",
+      "files": "https://nest.blyx-lang.space/releases/reboot_ring/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/reboot_ring/0.3.0.zip",
+      "archiveSha256": "296d50e65f8e19cd7579b8a5dfe8592111433abd6890e70556dfcdd67861ca20",
+      "expectedOutputFile": "vendor/reboot_ring/window_example.expected.txt",
+      "expectedOutputSha256": "f27bcd48c7d45303b05dc698a8c286e3040df776aca8c9db95e57cfbeeb1ad02"
+    },
+    {
+      "name": "redstart",
+      "version": "0.3.0",
+      "commit": "087768b04abc75af07464a30d3e4a1a7a84b536f",
+      "files": "https://nest.blyx-lang.space/releases/redstart/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/redstart/0.3.0.zip",
+      "archiveSha256": "42df78a530e011bda071b5ab801e7e8568e7770d93c7ff2f96569b16d0c4a0a1",
+      "expectedOutputFile": "vendor/redstart/window_example.expected.txt",
+      "expectedOutputSha256": "f8dcbabee8fc9967244cc6bd757f1f353b962af8e6c263325dc8d3ad852512c7"
+    },
+    {
+      "name": "rental_turnaround",
+      "version": "0.3.0",
+      "commit": "a23abffba5f147cce8ef76ab0db87a2f86ac2212",
+      "files": "https://nest.blyx-lang.space/releases/rental_turnaround/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/rental_turnaround/0.3.0.zip",
+      "archiveSha256": "03fdf6ca176ba70d2314e656d3a465728d726578152ee4d35fe0fa99f44ef4b3",
+      "expectedOutputFile": "vendor/rental_turnaround/window_example.expected.txt",
+      "expectedOutputSha256": "8186bf73f2c191be75c334b6ea1f21c89bd00cb075e3ca2490d7a27f4ba37dfc"
+    },
+    {
+      "name": "replica_promote",
+      "version": "0.3.0",
+      "commit": "53948c492352b382c943f55499a6b4c1339bb919",
+      "files": "https://nest.blyx-lang.space/releases/replica_promote/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/replica_promote/0.3.0.zip",
+      "archiveSha256": "93a9e6e067882f61e4d372efbd282885249bf5ea3da975744170447973f09523",
+      "expectedOutputFile": "vendor/replica_promote/window_example.expected.txt",
+      "expectedOutputSha256": "b7c9e7d713f0faf257faea472ed1a680996ccedd0f02192e8740dea97a26b7af"
+    },
+    {
+      "name": "residualwatch",
+      "version": "0.3.0",
+      "commit": "b22cfe31e7c6c7a3dd1bb11a56637c91d6070985",
+      "files": "https://nest.blyx-lang.space/releases/residualwatch/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/residualwatch/0.3.0.zip",
+      "archiveSha256": "0c008a138d98dd5a74307dce7a981efe1549a702147764d997a1fcf737a08b2b",
+      "expectedOutputFile": "vendor/residualwatch/window_example.expected.txt",
+      "expectedOutputSha256": "ddb930085fe3d1621d94ef200a8089bed3e89de5f91d8571e3b5818ff6facd56"
+    },
+    {
+      "name": "restore_drill",
+      "version": "0.3.0",
+      "commit": "52eea7438fdaaef5c587ede3e9eb8b653d8b41de",
+      "files": "https://nest.blyx-lang.space/releases/restore_drill/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/restore_drill/0.3.0.zip",
+      "archiveSha256": "f1c9410f6418d5ae2d35ef0ccc705c7f628e9961e4af7d24f51d96b004a14389",
+      "expectedOutputFile": "vendor/restore_drill/window_example.expected.txt",
+      "expectedOutputSha256": "01c096e2f018d92e6c73dcefc35dc51d706301082d6c3f8303bae4094c6565bd"
+    },
+    {
+      "name": "return_triage",
+      "version": "0.3.0",
+      "commit": "fb0972352a47fa02824466e07bff9355519f5e9d",
+      "files": "https://nest.blyx-lang.space/releases/return_triage/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/return_triage/0.3.0.zip",
+      "archiveSha256": "2c5b33b9c273e876233fd0909556e01a31e2884f238da566220dd42f79675e2b",
+      "expectedOutputFile": "vendor/return_triage/window_example.expected.txt",
+      "expectedOutputSha256": "58ee4a63d3bcedec7db62a9c542d59a0411df2cbdffc702cdf840f2f5cf2e644"
+    },
+    {
+      "name": "robin",
+      "version": "0.3.0",
+      "commit": "eb12201db9a100c58cde3e4261a9446dd97e37b6",
+      "files": "https://nest.blyx-lang.space/releases/robin/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/robin/0.3.0.zip",
+      "archiveSha256": "6d05c8aecaa026d1080be7c00a03c6e9ecbbe1851c00e0a738cbd6d59a931d71",
+      "expectedOutputFile": "vendor/robin/window_example.expected.txt",
+      "expectedOutputSha256": "949c5f3154f17da713216f51c7e2af00cf43fb2690f2a58b8ed2b440cf2fad49"
+    },
+    {
+      "name": "sample_custody",
+      "version": "0.3.0",
+      "commit": "db09b331fbd62d538d5d761d1b88a586221525da",
+      "files": "https://nest.blyx-lang.space/releases/sample_custody/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/sample_custody/0.3.0.zip",
+      "archiveSha256": "54fa1571dfe346dd02d366f423a9cbabc048d4f330cc71a5af3ac73624b12d85",
+      "expectedOutputFile": "vendor/sample_custody/window_example.expected.txt",
+      "expectedOutputSha256": "275f958d73cfc3de9750e6dca3b190e8dfd8ecf5997d7c493c773be73e809713"
+    },
+    {
+      "name": "sanderling",
+      "version": "0.3.0",
+      "commit": "84db427be58d4158e87a9d71cfe0f52cfafcce0e",
+      "files": "https://nest.blyx-lang.space/releases/sanderling/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/sanderling/0.3.0.zip",
+      "archiveSha256": "f3b14086bbe5c1e4c03089bb9fb6a4dda05209a5841603da445121844a3fb39b",
+      "expectedOutputFile": "vendor/sanderling/window_example.expected.txt",
+      "expectedOutputSha256": "c6236b3e2fc2ba632faf81494fac3b501c8fb1e6e36276be2d596c1467aad223"
+    },
+    {
+      "name": "sandpiper",
+      "version": "0.3.0",
+      "commit": "d7204ea2f7582ea09b7ba72ab772b715a346a5bd",
+      "files": "https://nest.blyx-lang.space/releases/sandpiper/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/sandpiper/0.3.0.zip",
+      "archiveSha256": "6363eee1787542fff6c0355e998e6c0d5cc7ba352f5b583a3d2227558cb30cd6",
+      "expectedOutputFile": "vendor/sandpiper/window_example.expected.txt",
+      "expectedOutputSha256": "76a5b9908c6dd36e17c146f88650250008e47324da7bcf5a39824e57bf0b8f31"
+    },
+    {
+      "name": "savepoint_batch",
+      "version": "0.3.0",
+      "commit": "b3df14a3b835d93e537f4b461c85d9265add0f00",
+      "files": "https://nest.blyx-lang.space/releases/savepoint_batch/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/savepoint_batch/0.3.0.zip",
+      "archiveSha256": "8399e07d8578941d68e9600a437189e6144c3693906162e891e1279e0d5c0225",
+      "expectedOutputFile": "vendor/savepoint_batch/window_example.expected.txt",
+      "expectedOutputSha256": "194c7febd8410c60d79c11d4f8dc46703d03bd7fe243f29ff86b91623ae00e92"
+    },
+    {
+      "name": "scene_stream",
+      "version": "0.3.0",
+      "commit": "0de2e0701185a4e587bbc0ec3436d477ae8b6be5",
+      "files": "https://nest.blyx-lang.space/releases/scene_stream/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/scene_stream/0.3.0.zip",
+      "archiveSha256": "6123c19514d912c3b704d94135bb09bfb744df74d23710fbfbecfdc12caa0571",
+      "expectedOutputFile": "vendor/scene_stream/window_example.expected.txt",
+      "expectedOutputSha256": "91ab65a2603903d3df2321183e5124f7cd1fa34b6ab6640688ce2249c09296cb"
+    },
+    {
+      "name": "schema_shadow",
+      "version": "0.3.0",
+      "commit": "dda358ca6536aea82d083381370a22c545350599",
+      "files": "https://nest.blyx-lang.space/releases/schema_shadow/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/schema_shadow/0.3.0.zip",
+      "archiveSha256": "be9c4412b1b89ef0320f7125eecdc727702e4596fc962c9033f8f5e647c2302d",
+      "expectedOutputFile": "vendor/schema_shadow/window_example.expected.txt",
+      "expectedOutputSha256": "d8dfc92d655f4085a4ee397aa17d0640b9363a697bdb244eb072801c07949168"
+    },
+    {
+      "name": "segment_roll",
+      "version": "0.3.0",
+      "commit": "0750936ba74f03c7f85d81ae4223b1a68ffbcaca",
+      "files": "https://nest.blyx-lang.space/releases/segment_roll/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/segment_roll/0.3.0.zip",
+      "archiveSha256": "c203868f515108ae20e4a86ece21daf3870b9f6e984ded34baeacef002400ca5",
+      "expectedOutputFile": "vendor/segment_roll/window_example.expected.txt",
+      "expectedOutputSha256": "f729a9a39c7610236b1ef2cfbaf0accc411d48e5235c22f87ab6e62e99fcd363"
+    },
+    {
+      "name": "sensor_warmup",
+      "version": "0.3.0",
+      "commit": "2c3401bdd42413b4dbcaca9b3f95281037d7fadc",
+      "files": "https://nest.blyx-lang.space/releases/sensor_warmup/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/sensor_warmup/0.3.0.zip",
+      "archiveSha256": "8f2eeafc2ed2a156e4eb79a0e90a399b48a0ac7a0a808534e794a3682ad10a6b",
+      "expectedOutputFile": "vendor/sensor_warmup/window_example.expected.txt",
+      "expectedOutputSha256": "6578af8d908d1889937a0b550bcb2525c7f9825b63aebb640cad0e090ad2f3eb"
+    },
+    {
+      "name": "sheet_recalc",
+      "version": "0.3.0",
+      "commit": "939dff868de2a892f8f4bf8c58ba76d165964286",
+      "files": "https://nest.blyx-lang.space/releases/sheet_recalc/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/sheet_recalc/0.3.0.zip",
+      "archiveSha256": "c03cd28720d1cf40a4b613ad070559e21ea69c3ad1af1fad1909dfc44d17cefd",
+      "expectedOutputFile": "vendor/sheet_recalc/window_example.expected.txt",
+      "expectedOutputSha256": "c5ec461c962b5065dc341b3b7fc53e230a9c6e62829267b0071117c02aa0d1b5"
+    },
+    {
+      "name": "shrike",
+      "version": "0.3.0",
+      "commit": "355ed50b87affb309348bd9242717ffc04669bb5",
+      "files": "https://nest.blyx-lang.space/releases/shrike/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/shrike/0.3.0.zip",
+      "archiveSha256": "1ae5d0a55de4dc209420a841660e1166ca4cd18544e0ad4559ab62b4fac5d8f8",
+      "expectedOutputFile": "vendor/shrike/window_example.expected.txt",
+      "expectedOutputSha256": "143b950ceaaeda59764bedc8b1e78d6d06e080ef0234e3c5153483306e9d0d22"
+    },
+    {
+      "name": "silence_gate",
+      "version": "0.3.0",
+      "commit": "ec5b02ec86d377a45f3ee99a353202708fa949dc",
+      "files": "https://nest.blyx-lang.space/releases/silence_gate/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/silence_gate/0.3.0.zip",
+      "archiveSha256": "6b3a48ce1eae077c9a02ad99a82f2462407e68cd3ac6b95d99f7ed6981ebab8c",
+      "expectedOutputFile": "vendor/silence_gate/window_example.expected.txt",
+      "expectedOutputSha256": "a1e3a2e64562a455ef9343c8b772b9964e31168975ea71b444363dd337bcbc93"
+    },
+    {
+      "name": "siskin",
+      "version": "0.3.0",
+      "commit": "5e542dc46d2e4097877854f2226d9b4c202ebda0",
+      "files": "https://nest.blyx-lang.space/releases/siskin/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/siskin/0.3.0.zip",
+      "archiveSha256": "9bd577132a1d0d8be57d1a8c5d6b7de5485f96c683d043d5be3a8e0b8b7a1a04",
+      "expectedOutputFile": "vendor/siskin/window_example.expected.txt",
+      "expectedOutputSha256": "60854e5905831bf3a81b331ee75ef09c29152a78471c855809ee5d5544cef599"
+    },
+    {
+      "name": "skimmer",
+      "version": "0.3.0",
+      "commit": "e154b9df336736b2dd416f5095a986cd576967a9",
+      "files": "https://nest.blyx-lang.space/releases/skimmer/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/skimmer/0.3.0.zip",
+      "archiveSha256": "3876fd38f485fe92142f3ca220e91b9e7b7ea1de3668509963d8567ecf7115ba",
+      "expectedOutputFile": "vendor/skimmer/window_example.expected.txt",
+      "expectedOutputSha256": "146e1ec20781e3930c6596e915ef430da9560c4b5e2b3627b082476f4867875c"
+    },
+    {
+      "name": "snapshot_fence",
+      "version": "0.3.0",
+      "commit": "c01f807a0484a1f4a7bb15258cddbaf1a0067c8b",
+      "files": "https://nest.blyx-lang.space/releases/snapshot_fence/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/snapshot_fence/0.3.0.zip",
+      "archiveSha256": "cdd377960abc2634e6f039d485bd1f20a5f28bb64151ea2246f8465b1ed1d25a",
+      "expectedOutputFile": "vendor/snapshot_fence/window_example.expected.txt",
+      "expectedOutputSha256": "e739f8925f407a7cd7819d3fb5a0b1ea8e5b89a9d816cd37cf1ee77100267c7c"
+    },
+    {
+      "name": "split_tender",
+      "version": "0.3.0",
+      "commit": "1cdb7553dc92a3916605a549b6e9a902555913c0",
+      "files": "https://nest.blyx-lang.space/releases/split_tender/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/split_tender/0.3.0.zip",
+      "archiveSha256": "4ee52524fbb5b552b2c3fe45aea6c459d849001ffa5b975ada7d3f9d95159792",
+      "expectedOutputFile": "vendor/split_tender/window_example.expected.txt",
+      "expectedOutputSha256": "70ba4d936650dc9b3281d8c4ab29a18375d027b3faa60f9da78f0c25282ce0ac"
+    },
+    {
+      "name": "spoonbill",
+      "version": "0.3.0",
+      "commit": "1b8b011dd2d30827f74708dde18f48fab9027dcd",
+      "files": "https://nest.blyx-lang.space/releases/spoonbill/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/spoonbill/0.3.0.zip",
+      "archiveSha256": "0fe11a05a776e715ad064e9b6ca51c097279414f19145a3d7d07b885fdcd8aff",
+      "expectedOutputFile": "vendor/spoonbill/window_example.expected.txt",
+      "expectedOutputSha256": "49a78caba402aef15e6b0f428f2da4b4c799912027a1d8b559988817fcf57ecd"
+    },
+    {
+      "name": "sprite_sheet",
+      "version": "0.3.0",
+      "commit": "ab33a2b0bf9960614ce8629e7b4e73064cdc1c63",
+      "files": "https://nest.blyx-lang.space/releases/sprite_sheet/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/sprite_sheet/0.3.0.zip",
+      "archiveSha256": "33c1a864566f3dfde0ef0d365310bbc2b345764d4ad09024bef0158a5b29f623",
+      "expectedOutputFile": "vendor/sprite_sheet/window_example.expected.txt",
+      "expectedOutputSha256": "5b96e4652c34e2f88e0ad7860ba561b42013499b10b4309025ac9d7f3aa33905"
+    },
+    {
+      "name": "starling",
+      "version": "0.3.0",
+      "commit": "b569d380fdbe24298f5ab3209c2659257c6ceb74",
+      "files": "https://nest.blyx-lang.space/releases/starling/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/starling/0.3.0.zip",
+      "archiveSha256": "5acc3ed9dd8a6ea25f6676915b829ef8d111a237cad80939666dfed38b079f91",
+      "expectedOutputFile": "vendor/starling/window_example.expected.txt",
+      "expectedOutputSha256": "37d4fba630fe68cdd608fd36d8beaca5eb515a3f7b22d0dca30f881db6b4a1dd"
+    },
+    {
+      "name": "stream_watermark",
+      "version": "0.3.0",
+      "commit": "329e487b03a39142fd8d1c74f872c682c0a79d99",
+      "files": "https://nest.blyx-lang.space/releases/stream_watermark/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/stream_watermark/0.3.0.zip",
+      "archiveSha256": "17c48fb3884660847ee022dadd186b4bc94dc45915601c85f881338eeb582658",
+      "expectedOutputFile": "vendor/stream_watermark/window_example.expected.txt",
+      "expectedOutputSha256": "afe42f3606b3c13d76ba8e2199a107573d337b7d31c4e0c7e1ccae2bb8fd5f41"
+    },
+    {
+      "name": "subscription_grace",
+      "version": "0.3.0",
+      "commit": "3073f8e722f9a2fbf2da9aee649a1ecd5bedeb74",
+      "files": "https://nest.blyx-lang.space/releases/subscription_grace/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/subscription_grace/0.3.0.zip",
+      "archiveSha256": "6be8115123524be90a44ed35a5a1c5399cfadb2f05d2a2ad7104e84d3782da5c",
+      "expectedOutputFile": "vendor/subscription_grace/window_example.expected.txt",
+      "expectedOutputSha256": "c2969ba516bb236491a423ab93e69400d64c18ad40f5e81fa838e475d9967d39"
+    },
+    {
+      "name": "subtitle_clock",
+      "version": "0.3.0",
+      "commit": "c85763a7a1fef7eab20401eaac8ebef5b7b52db8",
+      "files": "https://nest.blyx-lang.space/releases/subtitle_clock/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/subtitle_clock/0.3.0.zip",
+      "archiveSha256": "377bf17bf5ac7df9cbd5c151e849fa62aadeec30fab52f91e612267dee44ce76",
+      "expectedOutputFile": "vendor/subtitle_clock/window_example.expected.txt",
+      "expectedOutputSha256": "cba205b737b179ef0eafa3aa957885e44369418383d7201782a394bccd19c4f8"
+    },
+    {
+      "name": "survey_closure",
+      "version": "0.3.0",
+      "commit": "fffafab3cf288e15f84272047735b1c26cb2c549",
+      "files": "https://nest.blyx-lang.space/releases/survey_closure/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/survey_closure/0.3.0.zip",
+      "archiveSha256": "e1d93a77dd7b0fc632699e7b68b0d15672ad4275921d086fc633a93e96aa634b",
+      "expectedOutputFile": "vendor/survey_closure/window_example.expected.txt",
+      "expectedOutputSha256": "4af9da6fee1dd1fb8f9bdada70d60584cf310e281f5a05984c12ed5ca04b35fb"
+    },
+    {
+      "name": "survey_transect",
+      "version": "0.3.0",
+      "commit": "1d38d9a600b652fc785abdd5c9619df30384f1c0",
+      "files": "https://nest.blyx-lang.space/releases/survey_transect/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/survey_transect/0.3.0.zip",
+      "archiveSha256": "9fc32b79b389d08cec77f20c6179077b13fa167f1306d129ece4141c0e79784a",
+      "expectedOutputFile": "vendor/survey_transect/window_example.expected.txt",
+      "expectedOutputSha256": "c31e1f7b6b43529d66ec6b228a1304b09cd53d81fb401a337fc94a6be36a4d6a"
+    },
+    {
+      "name": "swallow",
+      "version": "0.3.0",
+      "commit": "bb0a1ead1c7985a8ef206a248ccf408533619311",
+      "files": "https://nest.blyx-lang.space/releases/swallow/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/swallow/0.3.0.zip",
+      "archiveSha256": "304d3fd6fb67422c2b243dde3346d60ebfbfd4df0b6b2d4357130d72d49e0062",
+      "expectedOutputFile": "vendor/swallow/window_example.expected.txt",
+      "expectedOutputSha256": "0040b48cd3b2cee88962c787126ef6d1f00db403787b54cbb0c7bba0a4160451"
+    },
+    {
+      "name": "swiftlet",
+      "version": "0.3.0",
+      "commit": "d2914a62d4e4719443056e325dafddf446d14eef",
+      "files": "https://nest.blyx-lang.space/releases/swiftlet/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/swiftlet/0.3.0.zip",
+      "archiveSha256": "64af414fae12ec76f36b8427ec0384963cf99b8b1581279146721f78b795b26c",
+      "expectedOutputFile": "vendor/swiftlet/window_example.expected.txt",
+      "expectedOutputSha256": "9de20afefffceacb83bcc36d2d979ea02f1e326f44d666809f0e58352034fb9a"
+    },
+    {
+      "name": "take_punch",
+      "version": "0.3.0",
+      "commit": "edb6e3cdb3d6e151d55f0254e8a5e66cb5ac7cfe",
+      "files": "https://nest.blyx-lang.space/releases/take_punch/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/take_punch/0.3.0.zip",
+      "archiveSha256": "6e4a13c5a1cb9a0d9c2db6a51e35316438659cbc5d43d48e4f973dac57f217cd",
+      "expectedOutputFile": "vendor/take_punch/window_example.expected.txt",
+      "expectedOutputSha256": "6f4d8137b033a7f37747b8bb8d6fe5a89d1f4e0459ab5b51864e99d77a77f7c9"
+    },
+    {
+      "name": "tanager",
+      "version": "0.3.0",
+      "commit": "53e317f37c8a0af17943026df3d25978d73b93a1",
+      "files": "https://nest.blyx-lang.space/releases/tanager/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/tanager/0.3.0.zip",
+      "archiveSha256": "e9c8069af1f75d173833942ca690581f3879821c01241f29a48536c45953cb81",
+      "expectedOutputFile": "vendor/tanager/window_example.expected.txt",
+      "expectedOutputSha256": "2d822c64d6b2635ee597acbd9e7260176c16fa86d0c973f08783456031f2ae35"
+    },
+    {
+      "name": "tank_replenish",
+      "version": "0.3.0",
+      "commit": "ba42badc2ebf812f1a7e1c94d1a73385c11efe59",
+      "files": "https://nest.blyx-lang.space/releases/tank_replenish/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/tank_replenish/0.3.0.zip",
+      "archiveSha256": "a3611f0c77eddc83a2bf8bb8c54f94ef686f929f1623d30ddc94d2f396ca1506",
+      "expectedOutputFile": "vendor/tank_replenish/window_example.expected.txt",
+      "expectedOutputSha256": "3330370085b8fc962719565ba9836c316b75d383a06b99fdde87c224c33385a9"
+    },
+    {
+      "name": "tile_pyramid",
+      "version": "0.3.0",
+      "commit": "bbd1c0e6580e9cfe5649ef4e47b262ee7c709c44",
+      "files": "https://nest.blyx-lang.space/releases/tile_pyramid/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/tile_pyramid/0.3.0.zip",
+      "archiveSha256": "d70f7f5d72668d90353e33cdf88d577cdbb1b6c945ee025e15f065659c2a1aec",
+      "expectedOutputFile": "vendor/tile_pyramid/window_example.expected.txt",
+      "expectedOutputSha256": "b2459913c4bebc934be08ef441deee622afe6d23790eb1c1f756b297b43019ac"
+    },
+    {
+      "name": "towhee",
+      "version": "0.3.0",
+      "commit": "b160eb431ad080db6a41075e16fbc02f93f3af86",
+      "files": "https://nest.blyx-lang.space/releases/towhee/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/towhee/0.3.0.zip",
+      "archiveSha256": "8df530b686de27184317355b433ae663a67be9c44c62f1eacdc5102f268b4144",
+      "expectedOutputFile": "vendor/towhee/window_example.expected.txt",
+      "expectedOutputSha256": "60d6288c6ea215a8737d25f0ceb3dc2c8eb3db4c1377876e13f8292001104cc7"
+    },
+    {
+      "name": "translation_memory",
+      "version": "0.3.0",
+      "commit": "71c273b4e35d6258af28c7628594c950f582cb47",
+      "files": "https://nest.blyx-lang.space/releases/translation_memory/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/translation_memory/0.3.0.zip",
+      "archiveSha256": "7eac804dadb192ae7f304b129540ef0b0c121937d1fb1ff6700915c6259a5d52",
+      "expectedOutputFile": "vendor/translation_memory/window_example.expected.txt",
+      "expectedOutputSha256": "f804f3c849e2dd4921d2697c780475f81b58a89304df1037633298a3b21c6e48"
+    },
+    {
+      "name": "turnstone",
+      "version": "0.3.0",
+      "commit": "64396b28e2b11681fd0301ade006c90d9940a596",
+      "files": "https://nest.blyx-lang.space/releases/turnstone/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/turnstone/0.3.0.zip",
+      "archiveSha256": "ea63da317c509a7de45cc235225e06fe89c9673e30cf8b96be03ee387ab38876",
+      "expectedOutputFile": "vendor/turnstone/window_example.expected.txt",
+      "expectedOutputSha256": "02b70185cf53215abf0c4e67249457d6462d449a63638d3cabdaec1e80a1c44d"
+    },
+    {
+      "name": "undo_cursor",
+      "version": "0.3.0",
+      "commit": "07e5469db4b1b3163a4c016135ec89cc35dba24d",
+      "files": "https://nest.blyx-lang.space/releases/undo_cursor/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/undo_cursor/0.3.0.zip",
+      "archiveSha256": "4d98deb803423d65347c567ef1be775f8f195c034135840038376bab0e324c59",
+      "expectedOutputFile": "vendor/undo_cursor/window_example.expected.txt",
+      "expectedOutputSha256": "bf32db7867a9dd88de1456e68af3f417a47fd0072b5c72b63b065ec4f27c5bc9"
+    },
+    {
+      "name": "video_keycut",
+      "version": "0.3.0",
+      "commit": "5a5c79692707623d9aa34058cae1a5ec0a2906cb",
+      "files": "https://nest.blyx-lang.space/releases/video_keycut/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/video_keycut/0.3.0.zip",
+      "archiveSha256": "a9e5dd7508a36dce1ce82d301c45b62530f6bf29c48bdfa8e302a19daaf2c642",
+      "expectedOutputFile": "vendor/video_keycut/window_example.expected.txt",
+      "expectedOutputSha256": "8562cddd68a60666bc4925f657dd2626cb453511988e35451b1b4dde6d99f104"
+    },
+    {
+      "name": "warbler",
+      "version": "0.3.0",
+      "commit": "f1401bea43a91eb81a21854e229a04a572f273a7",
+      "files": "https://nest.blyx-lang.space/releases/warbler/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/warbler/0.3.0.zip",
+      "archiveSha256": "7beacaa0d601ad7fc7e1e61e3cba61fe709d70347ab9ad2c76f4b6bbbfb26a92",
+      "expectedOutputFile": "vendor/warbler/window_example.expected.txt",
+      "expectedOutputSha256": "fbdc3e56bf21d3fea7b2b5e4e2b5247cc925ac7aa619a7fe90c07f4283284bce"
+    },
+    {
+      "name": "waxwing",
+      "version": "0.3.0",
+      "commit": "a73bc7892922791a15d05ebd7fb5c941c973ede4",
+      "files": "https://nest.blyx-lang.space/releases/waxwing/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/waxwing/0.3.0.zip",
+      "archiveSha256": "dc8877e300871107748f59c076e0656358b9adb0db460705f66fc3a79d423728",
+      "expectedOutputFile": "vendor/waxwing/window_example.expected.txt",
+      "expectedOutputSha256": "860aadff6b01b1a789f88e1c7bcffaac1d7dd7b98893bebe0cb1875c987e4ee5"
+    },
+    {
+      "name": "weaver",
+      "version": "0.3.0",
+      "commit": "b979c841d783636f8ca28acc87f1fe4d9a0d6aee",
+      "files": "https://nest.blyx-lang.space/releases/weaver/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/weaver/0.3.0.zip",
+      "archiveSha256": "fe9f713ef4f59637b3d24be2f37748f6183d28e8a864a7a1e6694fcc18adb259",
+      "expectedOutputFile": "vendor/weaver/window_example.expected.txt",
+      "expectedOutputSha256": "4ad9fd0c38d0f7966309adb39ea3965d6e8b1e5ebc86b4c428355750aca07409"
+    },
+    {
+      "name": "wren",
+      "version": "0.3.0",
+      "commit": "49e3096109b1c4224b8ebf1c13d38319881e05c2",
+      "files": "https://nest.blyx-lang.space/releases/wren/0.3.0.html",
+      "archive": "https://nest.blyx-lang.space/files/wren/0.3.0.zip",
+      "archiveSha256": "450829206df4482d751463bd5f77e30387e1ad20a2c113c633cb539b6daa5c40",
+      "expectedOutputFile": "vendor/wren/window_example.expected.txt",
+      "expectedOutputSha256": "8c3221febacc6bbe3ebcc9006880f7ee22e4a0dddc7b07f6b449c12916263c42"
+    }
+  ]
+}

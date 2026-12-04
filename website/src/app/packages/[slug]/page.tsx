@@ -35,6 +35,8 @@ export default async function Package({ params }: Props) {
     const directory = directoryFor(p.category);
     const framework = frameworkReleases[slug];
     const edition = frameworkEditors[slug];
+    const marketplace = edition ? edition.marketplace.url : p.editor?.marketplace;
+    const openVsx = edition ? edition.openVsx.url : p.editor?.openVsx;
     const version = framework?.version ?? p.version;
     const packaged = condaSource({ slug, version, commit: framework?.commit ?? p.commit });
     const install = framework ? "nest add " + slug + "@" + version
@@ -123,6 +125,16 @@ export default async function Package({ params }: Props) {
                             {p.workflow.downloads.map((download) => <a href={download.url} key={download.platform}>{download.platform}</a>)}
                             <a href={p.workflow.checksums}>SHA-256 checksums</a>
                         </div>
+                        {p.workflow.fileBatch && <>
+                            <h3>Process a TSV file</h3>
+                            <p>Extract the native {p.workflow.fileBatch.version} workflow download. Run the sample command for your system from the extracted directory. Compare the numbered results with <code>{p.workflow.fileBatch.expectedFile}</code> in the archive.</p>
+                            <div className="actions">
+                                <a href={p.workflow.fileBatch.release}>File-processing CLI downloads</a>
+                                <a href={p.workflow.fileBatch.sample}>View the sample TSV</a>
+                            </div>
+                            <h4>Linux and macOS</h4><pre>{p.workflow.fileBatch.posix}</pre>
+                            <h4>Windows PowerShell</h4><pre>{p.workflow.fileBatch.windows}</pre>
+                        </>}
                         <h3>Build from source</h3>
                         <p>Use the <a href="/download">Blyx numerical CLI {catalog.compiler}</a> with a Rust toolchain and a host linker to build and run this project from its tagged source.</p>
                         <pre>{p.workflow.command}</pre>
@@ -143,8 +155,8 @@ export default async function Package({ params }: Props) {
                             ? <p>The extension includes native trainers for Windows x64, Linux x64 and Apple Silicon macOS, plus editable classical and quantum projects. CPU training runs offline. The optional device host can train feature models on a compatible Vulkan GPU.</p>
                             : <p>The extension includes a runnable Blyx example, function completions and the framework source. For the modular project, extract the starter, open its folder and run <code>blyxc native-run main.blyx</code> with the native toolchain installed.</p>}
                         <div className="actions">
-                            {p.editor.marketplace && <a className="button" href={p.editor.marketplace}>Visual Studio Marketplace</a>}
-                            {p.editor.openVsx && <a href={p.editor.openVsx}>Open VSX</a>}
+                            {marketplace && <a href={marketplace}>Visual Studio Marketplace{edition?.marketplace.version && " · " + edition.marketplace.version}</a>}
+                            {openVsx && <a href={openVsx}>Open VSX{edition?.openVsx.version && " · " + edition.openVsx.version}</a>}
                             <a href={edition?.vsix ?? p.editor.vsix}>Download VSIX {edition?.version ?? p.editor.version}</a>
                             {edition && <a href={"/frameworks/editors#" + slug}>Check store versions and SHA-256</a>}
                             {slug !== "blyxtorch" && <a href={framework ? nestArchive(slug, version) : p.editor.starter}>Download the starter ZIP</a>}

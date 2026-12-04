@@ -13,7 +13,7 @@ Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nea
 
 ## Self-hosted compiler
 
-**Blyx Direct 0.5.0** compiles Blyx to standalone Windows x64 and Linux x64 executables. Use `for i in lo..hi` for a half-open range or `lo..=hi` to include the last value. The compiler reuses a local variable’s stack slot after its scope ends. In the 512-block reference program, that reduced the function’s stack reservation from 4,104 bytes to 16 on both platforms. The scanner, type checker, native runtime and machine-code generator are written in Blyx. The released compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.5.0](https://github.com/Rahulchaube1/blyx-direct/releases/tag/v0.5.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Reproduce the measurements](https://www.blyx-lang.space/articles/range-windows)
+**Blyx Direct 0.5.0** compiles Blyx to standalone Windows x64 and Linux x64 executables. Use `for i in lo..hi` for a half-open range or `lo..=hi` to include the last value. The compiler reuses a local variable’s stack slot after its scope ends. In the 512-block reference program, that reduced the function’s stack reservation from 4,104 bytes to 16 on both platforms. The scanner, type checker, native runtime and machine-code generator are written in Blyx. The released compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.5.0](https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.5.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Reproduce the measurements](https://www.blyx-lang.space/articles/range-windows)
 
 Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
 
@@ -109,7 +109,7 @@ The first line of output is `2`, the fitted slope. The second is `10`, the predi
 
 [Browse the framework directory](https://www.blyx-lang.space/frameworks) for the project walkthroughs, versioned downloads and input contracts.
 
-The [workflow collection 0.1.0](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.1.0) adds **51 frameworks and 102 reusable libraries**. Each framework combines two libraries to solve a specific problem. [Avocet](https://www.blyx-lang.space/packages/avocet) calculates how much stock to buy after reservations. [Fulmar](https://www.blyx-lang.space/packages/fulmar) finds the offset a consumer can commit when deliveries finish out of order. [Blackbird](https://doc.blyx-lang.space/guide/blackbird) selects the intended occurrence of a repeated local time.
+The [workflow collection 0.3.0](https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0) includes **51 native commands and 102 reusable source libraries**. Each command accepts its original arguments or a TSV file with named columns. [Avocet](https://www.blyx-lang.space/packages/avocet) calculates how much stock to buy after reservations. [Fulmar](https://www.blyx-lang.space/packages/fulmar) finds the offset a consumer can commit when deliveries finish out of order. [Blackbird](https://doc.blyx-lang.space/guide/blackbird) selects the intended occurrence of a repeated local time.
 
 To try [Warbler](https://www.blyx-lang.space/packages/warbler), extract the native ZIP for your platform and pass four audio samples, a clipping threshold of one and an allowance of one consecutive clipped sample.
 
@@ -125,14 +125,14 @@ Other Blyx frameworks offer these project walkthroughs.
 
 | Framework | Example project |
 | --- | --- |
-| <img src="website/public/packages/swiftlet.png" width="32" alt=""> [Swiftlet](https://github.com/Rahulchaube1/blyx-swiftlet) | Route a book catalog request. [Run the example](https://www.blyx-lang.space/play?example=package-swiftlet) |
-| <img src="website/public/packages/shrike.png" width="32" alt=""> [Shrike](https://github.com/Rahulchaube1/blyx-shrike) | Merge two help-center searches. [Run the example](https://www.blyx-lang.space/play?example=package-shrike) |
-| <img src="website/public/packages/bunting.png" width="32" alt=""> [Bunting](https://github.com/Rahulchaube1/blyx-bunting) | Publish a support-queue report. [Run the example](https://www.blyx-lang.space/play?example=package-bunting) |
-| <img src="website/public/packages/wren.png" width="32" alt=""> [Wren](https://github.com/Rahulchaube1/blyx-wren) | Test an invoice and packing calculation. [Run the example](https://www.blyx-lang.space/play?example=package-wren) |
-| <img src="website/public/packages/weaver.png" width="32" alt=""> [Weaver](https://github.com/Rahulchaube1/blyx-weaver) | Render a file chooser as SVG. [Run the example](https://www.blyx-lang.space/play?example=package-weaver) |
-| <img src="website/public/packages/dipper.png" width="32" alt=""> [Dipper](https://github.com/Rahulchaube1/blyx-dipper) | Import a two-column notes file. [Run the example](https://www.blyx-lang.space/play?example=package-dipper) |
-| <img src="website/public/packages/kestrel.png" width="32" alt=""> [Kestrel](https://github.com/Rahulchaube1/blyx-kestrel) | Replay a bouncing ball across a stalled frame. [Run the example](https://www.blyx-lang.space/play?example=package-kestrel) |
-| <img src="website/public/packages/heron.png" width="32" alt=""> [Heron](https://github.com/Rahulchaube1/blyx-heron) | Audit a sensor heartbeat trace. [Run the example](https://www.blyx-lang.space/play?example=package-heron) |
+| <img src="website/public/packages/swiftlet.png" width="32" alt=""> [Swiftlet](https://github.com/Blyx-lang-space/blyx-swiftlet) | Route a book catalog request. [Run the example](https://www.blyx-lang.space/play?example=package-swiftlet) |
+| <img src="website/public/packages/shrike.png" width="32" alt=""> [Shrike](https://github.com/Blyx-lang-space/blyx-shrike) | Merge two help-center searches. [Run the example](https://www.blyx-lang.space/play?example=package-shrike) |
+| <img src="website/public/packages/bunting.png" width="32" alt=""> [Bunting](https://github.com/Blyx-lang-space/blyx-bunting) | Publish a support-queue report. [Run the example](https://www.blyx-lang.space/play?example=package-bunting) |
+| <img src="website/public/packages/wren.png" width="32" alt=""> [Wren](https://github.com/Blyx-lang-space/blyx-wren) | Test an invoice and packing calculation. [Run the example](https://www.blyx-lang.space/play?example=package-wren) |
+| <img src="website/public/packages/weaver.png" width="32" alt=""> [Weaver](https://github.com/Blyx-lang-space/blyx-weaver) | Render a file chooser as SVG. [Run the example](https://www.blyx-lang.space/play?example=package-weaver) |
+| <img src="website/public/packages/dipper.png" width="32" alt=""> [Dipper](https://github.com/Blyx-lang-space/blyx-dipper) | Import a two-column notes file. [Run the example](https://www.blyx-lang.space/play?example=package-dipper) |
+| <img src="website/public/packages/kestrel.png" width="32" alt=""> [Kestrel](https://github.com/Blyx-lang-space/blyx-kestrel) | Replay a bouncing ball across a stalled frame. [Run the example](https://www.blyx-lang.space/play?example=package-kestrel) |
+| <img src="website/public/packages/heron.png" width="32" alt=""> [Heron](https://github.com/Blyx-lang-space/blyx-heron) | Audit a sensor heartbeat trace. [Run the example](https://www.blyx-lang.space/play?example=package-heron) |
 
 ## Train and evaluate models with Blyx packages
 
@@ -140,17 +140,17 @@ Fit a regression model from a CSV, estimate prediction intervals on held-out exa
 
 | Package | What it does |
 | --- | --- |
-| <img src="website/public/packages/blyxtorch.png" width="32" alt=""> [BlyxTorch 0.2.0](https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.2.0) | Train dense CPU networks with automatic differentiation, mini-batch SGD and Adam, then deploy a standalone native model. [Editor and projects](https://www.blyx-lang.space/packages/blyxtorch#editor) · [Tutorial](https://doc.blyx-lang.space/guide/blyxtorch) |
-| <img src="website/public/packages/linearfit.png" width="32" height="32" alt=""> [LinearFit 0.1.1](https://github.com/Rahulchaube1/blyx-linearfit/releases/tag/v0.1.1) | Train, merge and deploy a single-feature least-squares or ridge regression with an unpenalized intercept. |
-| <img src="website/public/packages/conformal.png" width="32" height="32" alt=""> [Conformal 0.1.0](https://github.com/Rahulchaube1/blyx-conformal/releases/tag/v0.1.0) | Calibrate a regression interval from held-out errors and measure coverage on a separate test set. |
+| <img src="website/public/packages/blyxtorch.png" width="32" alt=""> [BlyxTorch 0.7.0](https://github.com/Blyx-lang-space/blyxtorch/releases/tag/v0.7.0) | Train dense CPU networks with automatic differentiation, mini-batch SGD and Adam, then deploy a standalone native model. [Editor and projects](https://www.blyx-lang.space/packages/blyxtorch#editor) · [Tutorial](https://doc.blyx-lang.space/guide/blyxtorch) |
+| <img src="website/public/packages/linearfit.png" width="32" height="32" alt=""> [LinearFit 0.4.0](https://github.com/Blyx-lang-space/blyx-linearfit/releases/tag/v0.4.0) | Train, merge and deploy a single-feature least-squares or ridge regression with an unpenalized intercept. |
+| <img src="website/public/packages/conformal.png" width="32" height="32" alt=""> [Conformal 0.3.0](https://github.com/Blyx-lang-space/blyx-conformal/releases/tag/v0.3.0) | Calibrate a regression interval from held-out errors and measure coverage on a separate test set. |
 | <img src="website/public/packages/moments.png" width="32" height="32" alt=""> [Moments 0.1.0](https://github.com/Rahulchaube1/blyx-moments/releases/tag/v0.1.0) | Summarize paired observations as they arrive and merge statistics from independent batches. |
-| <img src="website/public/packages/residualwatch.png" width="32" height="32" alt=""> [ResidualWatch 0.1.0](https://github.com/Rahulchaube1/blyx-residualwatch/releases/tag/v0.1.0) | Freeze a reference distribution and monitor later prediction errors for sustained upward or downward shifts. |
+| <img src="website/public/packages/residualwatch.png" width="32" height="32" alt=""> [ResidualWatch 0.3.0](https://github.com/Blyx-lang-space/blyx-residualwatch/releases/tag/v0.3.0) | Freeze a reference distribution and monitor later prediction errors for sustained upward or downward shifts. |
 | <img src="website/public/packages/cusum.png" width="32" height="32" alt=""> [CUSUM 0.1.0](https://github.com/Rahulchaube1/blyx-cusum/releases/tag/v0.1.0) | Detect persistent shifts in a sequence of standardized observations with a two-sided cumulative sum. |
-| <img src="website/public/packages/modelgate.png" width="32" height="32" alt=""> [ModelGate 0.1.2](https://github.com/Rahulchaube1/blyx-modelgate/releases/tag/v0.1.2) | Compare two binary classifiers on the same observations and stop a release when mistake costs or Brier score regress. |
+| <img src="website/public/packages/modelgate.png" width="32" height="32" alt=""> [ModelGate 0.3.0](https://github.com/Blyx-lang-space/blyx-modelgate/releases/tag/v0.3.0) | Compare two binary classifiers on the same observations and stop a release when mistake costs or Brier score regress. |
 | <img src="website/public/packages/classification.png" width="32" height="32" alt=""> [Classification 0.1.1](https://github.com/Rahulchaube1/blyx-classification/releases/tag/v0.1.1) | Measure threshold decisions, false alarms, missed positives and their costs. |
 | <img src="website/public/packages/calibration.png" width="32" height="32" alt=""> [Calibration 0.1.1](https://github.com/Rahulchaube1/blyx-calibration/releases/tag/v0.1.1) | Check agreement between predicted probabilities and observed outcomes. |
 | <img src="website/public/packages/retrieval.png" width="32" height="32" alt=""> [Retrieval 0.1.1](https://github.com/Rahulchaube1/blyx-retrieval/releases/tag/v0.1.1) | Score ranked search or RAG results without giving repeated document IDs extra credit. |
-| <img src="website/public/packages/backtest.png" width="32" height="32" alt=""> [Backtest 0.1.1](https://github.com/Rahulchaube1/blyx-backtest/releases/tag/v0.1.1) | Evaluate forecasts in time order with a gap for delayed observations and disjoint test windows. |
+| <img src="website/public/packages/backtest.png" width="32" height="32" alt=""> [Backtest 0.3.0](https://github.com/Blyx-lang-space/blyx-backtest/releases/tag/v0.3.0) | Evaluate forecasts in time order with a gap for delayed observations and disjoint test windows. |
 
 The LinearFit fixture learns a slope of 2 and predicts 11 at x = 5. In the ResidualWatch shift fixture the first alert is data row 5. Download the archives, extract each one and run its command in that directory. In PowerShell use `.\linearfit.exe` or `.\residualwatch.exe`.
 
@@ -163,16 +163,16 @@ The [forecast monitoring example](examples/ml/forecast-monitor) imports LinearFi
 
 [Package catalog](https://www.blyx-lang.space/packages) · [Training and monitoring tutorial](https://doc.blyx-lang.space/guide/training-and-monitoring) · [Evaluation tutorial](https://doc.blyx-lang.space/guide/ai-packages) · [Machine-readable catalog](https://www.blyx-lang.space/packages.json) · [Contribute a package](docs/ecosystem-packages.md)
 
-## What ships in 0.2.3
+## Execution paths
 
 | Component | What you can use today |
 | --- | --- |
 | Language | Functions and recursion, block scope, mutable bindings, conditionals, loops, checked `i64` arithmetic, `f64`, and numeric vectors with `len`, `at`, `sum`, and `dot`. |
 | 0.2.3 CLI | Create a project with `blyxc new hello`, check syntax, run source and compile numerical or multi-file programs through the Rust backend. |
 | Blyx Direct | Check and compile one or more Blyx files, including the compiler itself, to a Windows x64 or Linux x64 executable. |
-| Browser and editor | The playground and desktop extension run the Blyx interpreter compiled to WebAssembly. The editor can run an unsaved buffer and show parser errors while you type. |
+| Browser and editor | The playground and desktop extension run single files in a WebAssembly interpreter. Blyx Language 1.6.0 can also run a project with local imports using the numerical CLI in a trusted desktop workspace. |
 
-Blyx has its own lexer, parser, and interpreter. GPU execution, a general-purpose tensor runtime, actor scheduling, and a public dependency registry remain development work. The executable subset is the reference for supported behavior. [Executable subset](docs/executable-subset.md) · [Release capabilities](https://doc.blyx-lang.space/guide/compatibility) · [Roadmap](ROADMAP_PUBLIC.md)
+Blyx has its own lexer, parser and interpreter. Nest hosts versioned source packages. For device execution, Flightdeck exports numerical graphs. The release study records the results for 50 workflows on a CPU and an Intel Vulkan GPU. [Package registry](https://nest.blyx-lang.space/) · [Device measurements](https://www.blyx-lang.space/articles/range-windows#frameworks) · [Execution support by toolchain](https://doc.blyx-lang.space/guide/compatibility) · [Roadmap](ROADMAP_PUBLIC.md)
 
 ## Reproduce the results
 

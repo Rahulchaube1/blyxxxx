@@ -7,7 +7,7 @@ import Browser from "./browser";
 
 export const metadata = pageMetadata("Flightdeck training workflows", "Find 50 Blyx workflows for training objectives, optimizers, transformer gradients, compression and inference on CPU and Vulkan GPU.", website + "/frameworks/flightdeck");
 const exporterVersion = "0.3.0";
-const release = "https://github.com/Rahulchaube1/blyx-flightdeck/releases/tag/v" + exporterVersion;
+const release = "https://github.com/Blyx-lang-space/blyx-flightdeck/releases/tag/v" + exporterVersion;
 export default function Flightdeck() {
     const workflows = tools.map((tool) => {
         const release = flightdeckRelease(tool.slug);
