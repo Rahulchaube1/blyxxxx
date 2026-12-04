@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-03T20:03:03.252196+00:00",
-  "packagesVerified": 75,
+  "verifiedAt": "2026-12-04T14:56:16.258850+00:00",
+  "packagesVerified": 81,
   "packagesExpected": 220,
   "packages": [
     {
@@ -29,6 +29,60 @@
       "sha256": "8cfbd347608bd3c55b7dcc2601c83bae2fca9ae8814af1c6093df59c695528f8",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-alias-cutover-0.2.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-alias-cutover/0.2.0/1796327625550/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-animation-scrub",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 95805,
+      "sha256": "9d89fc0aa6d94b5bd1bcc0ad4df20f737cfdf3fb81611715af857130c44d973e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-animation-scrub-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-animation-scrub/0.2.0/1796396096586/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-annotation-budget",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 101836,
+      "sha256": "b610d1937bed77c573e3d7a5b8ba088052e21008de67948b03589d239c07097b",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-annotation-budget-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-annotation-budget/0.2.0/1796396099336/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-archive-verify",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 108054,
+      "sha256": "72b81b89e3c1664ff28988683c523913f29c76c460ccfd03b8a0bbbe4d5742c0",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-archive-verify-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-archive-verify/0.2.0/1796396101153/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-artifact-promote",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 79101,
+      "sha256": "2afe2b22ae8e2fd5e450fc062612e64bb4f283b1ab81b574b7974f54a9436467",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-artifact-promote-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-artifact-promote/0.2.0/1796396102871/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-auction-close",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 89332,
+      "sha256": "e2a703de3323df10776ca6b4232c68e7968c979f0d70d72a5f246fca3f804471",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-auction-close-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-auction-close/0.2.0/1796396104859/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-audio-preroll",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 65870,
+      "sha256": "53544731edd6e7c8ad4f287cb756016667c3849c898aabfad5cfa54d961d422f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-audio-preroll-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-audio-preroll/0.2.0/1796396106814/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-avocet",
