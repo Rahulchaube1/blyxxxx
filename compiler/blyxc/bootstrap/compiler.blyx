@@ -951,7 +951,7 @@ fn metadata_ptr() {
     hex("4c8d15"); boot_set(1570200+i,pos()); little(0,4); boot_set(20,i+1);
 }
 // The launcher owns 64 bytes of metadata, including u32 input cursor/count at +16/+20
-// and u32 output count at +24. Bootstrap programs reserve 4 KiB read (+64) and write (+4160) buffers.
+// and u32 output count/file flag at +24/+28. Bootstrap programs reserve 4 KiB per buffer.
 fn workspace_start() -> i64 { if boot_get(13)!=0 { return 8256; } return 64; }
 fn fix_memory(arena: i64) {
     let mut i=0;
@@ -970,9 +970,11 @@ fn arg_ptr(offset: i64) {
     hex("48ffc0 4885c0"); trap_if("0f8e"); hex("493b02"); trap_if("0f83");
     hex("498b5208 488b0cc2");
 }
-// EAX is the boolean result of installing the new stdin. A failed open keeps unread bytes.
-fn switched_input() {
-    hex("85c0"); let failed=branch("0f84"); metadata_ptr(); hex("49c7421000000000"); resolve(failed,pos());
+// EAX holds the result of installing the handle. A failed switch preserves the active stream.
+fn switched_stream(input: bool) {
+    hex("85c0"); let failed=branch("0f84"); metadata_ptr();
+    if input { hex("49c7421000000000"); } else { hex("41c7421c01000000"); }
+    resolve(failed,pos());
 }
 fn open_arg(input: bool) {
     if !input && boot_get(13)!=0 { invoke_builtin(18); }
@@ -983,13 +985,13 @@ fn open_arg(input: bool) {
         hex("4531c9 48c7442420"); little(if input {3} else {1},4);
         hex("48c744242880000000 48c744243000000000"); win_api(6);
         hex("4883f8ff"); let fail = branch("0f84"); hex("4889c2 b9"); little(if input {-10} else {-11},4);
-        win_api(7); hex("85c0 0f95c0 0fb6c0"); if input { switched_input(); }
+        win_api(7); hex("85c0 0f95c0 0fb6c0"); switched_stream(input);
         hex("c9c3"); resolve(fail,pos()); hex("31c0 c9c3");
     } else {
         hex("4889cf be"); little(if input {0} else {193},4);
         hex("bae9010000 b802000000 0f05 4885c0"); let fail=branch("0f88");
         hex("4889c7 be"); little(if input {0} else {1},4);
-        hex("b821000000 0f05 4885c0 0f99c0 0fb6c0"); if input { switched_input(); }
+        hex("b821000000 0f05 4885c0 0f99c0 0fb6c0"); switched_stream(input);
         emit(195); resolve(fail,pos()); hex("31c0 c3");
     }
 }
@@ -1064,11 +1066,17 @@ fn buffered_read() {
 fn byte_write(id: i64) {
     boot_set(40+id,pos()); hex("48817c2408 ff000000"); trap_if("0f87");
     if id == 6 && boot_get(13)!=0 {
-        metadata_ptr(); hex("418b4218 3d00100000"); let space=branch("0f82");
+        // Interactive and inherited streams preserve the immediate one-byte write contract.
+        // boot_output opens a new file exclusively. Only that handle uses the bulk buffer.
+        metadata_ptr(); hex("41837a1c00"); let streaming=branch("0f84");
+        hex("418b4218 3d00100000"); let space=branch("0f82");
         invoke_builtin(18); metadata_ptr(); hex("31c0");
         resolve(space,pos());
         hex("8a4c2408 41888c0240100000 ffc0 41894218 c3");
-        return;
+        resolve(streaming,pos());
+    }
+    if id == 7 && boot_get(13)!=0 {
+        invoke_builtin(18);
     }
     if windows_target() {
         hex("55 4889e5 4883e4f0 4883ec40 b9");
@@ -1120,9 +1128,14 @@ fn runtime() {
     let unequal = branch("0f85");
     hex("488d7608 488d7f08 fc f3a6 0f94c0 0fb6c0 c3");
     resolve(unequal,pos()); hex("31c0 c3");
-    boot_set(40,pos()); literal(4); exit_code();
+    boot_set(40,pos());
+    let mut trap_flush = -1;
+    if boot_get(13)!=0 { trap_flush = branch("e8"); }
+    literal(4); exit_code();
     write_buf();
-    if boot_get(13)!=0 { flush_out(); resolve(boot_get(30),boot_get(58)); }
+    if boot_get(13)!=0 {
+        flush_out(); resolve(boot_get(30),boot_get(58)); resolve(trap_flush,boot_get(58));
+    }
     let mut id = 1;
     while id <= 2 {
         boot_set(40+id,pos()); hex("488b4424"); emit(id*8);
@@ -1228,7 +1241,7 @@ fn load_inputs(count: i64, named: bool) {
 }
 fn main() {
     let args = boot_argc();
-    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.5.0"); return; }
+    if args == 1 && boot_flag(0,"--version") { println!("blyxc direct 0.6.0"); return; }
     if args == 1 && boot_flag(0,"--help") {
         println!("blyxc check [INPUT.blyx ...]");
         println!("blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");

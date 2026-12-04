@@ -56,7 +56,11 @@ jobs:
             $offsets = Join-Path $env:RUNNER_TEMP 'Blyx Direct offsets.exe'
             & $compiler build $ranges -o $offsets
             if ((@(& $offsets) -join ',') -ne '0,4,8,12,9223372036854775807') { throw 'Unexpected range output' }
-            Write-Host "$version compiled the sensor decoder, status policy and range windows."
+            $branches = (Resolve-Path 'examples/direct/branch-count.blyx').Path
+            $counts = Join-Path $env:RUNNER_TEMP 'Blyx Direct counts.exe'
+            & $compiler build $branches -o $counts
+            if ((@(& $counts) -join ',') -ne '3,3,2') { throw 'Unexpected branch counts' }
+            Write-Host "$version compiled the sensor decoder, status policy, range windows and branch counts."
           } finally {
             $env:PATH = $originalPath
           }

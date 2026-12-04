@@ -13,7 +13,7 @@ Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nea
 
 ## Self-hosted compiler
 
-**Blyx Direct 0.5.0** compiles Blyx to standalone Windows x64 and Linux x64 executables. Use `for i in lo..hi` for a half-open range or `lo..=hi` to include the last value. The compiler reuses a local variable’s stack slot after its scope ends. In the 512-block reference program, that reduced the function’s stack reservation from 4,104 bytes to 16 on both platforms. The scanner, type checker, native runtime and machine-code generator are written in Blyx. The released compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.5.0](https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.5.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Reproduce the measurements](https://www.blyx-lang.space/articles/range-windows)
+Direct 0.6.0 compiles Blyx to standalone Windows x64 and Linux x64 executables. The new release specializes checked integer operations and can branch directly on a comparison. It writes output files in 4 KiB blocks and preserves immediate writes to inherited streams. Build the bundled branch-count example to classify eight delays into groups of 3, 3 and 2. The compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.6.0](https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.6.0) · [Build a program and reproduce the checks](compiler/blyxc/bootstrap/README.md)
 
 Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
 

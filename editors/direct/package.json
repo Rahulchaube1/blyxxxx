@@ -2,7 +2,7 @@
   "name": "blyx-direct",
   "displayName": "Blyx Direct",
   "description": "Check Blyx source and build standalone executables with the bundled self-hosted native compiler.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "RahulChaube",
   "license": "MIT",
   "icon": "blyx.png",
@@ -19,7 +19,7 @@
   "extensionKind": ["workspace"],
   "files": [
     "LICENSE", "CHANGELOG.md", "blyx.png", "tasks.json", "walkthrough.md", "bin/**", "compiler/**",
-    "snippets/tasks.json", "starter/reading.blyx", "starter/packed-reading.blyx", "starter/status-policy.blyx", "starter/range-windows.blyx", "starter/.vscode/tasks.json"
+    "snippets/tasks.json", "starter/reading.blyx", "starter/packed-reading.blyx", "starter/status-policy.blyx", "starter/range-windows.blyx", "starter/branch-count.blyx", "starter/.vscode/tasks.json"
   ],
   "capabilities": {
     "untrustedWorkspaces": { "supported": false },

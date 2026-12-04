@@ -1,0 +1,38 @@
+{
+  "platform": "linux-x86_64",
+  "source": "d1d654ceefee51e04cca8e414456a2a62acb989cb61a7a15ec918ba515d1322a",
+  "seed": "88a7cea7b95f34c8070ff7b8cdc5e3a3faa80c47cff3463aea9334cb5fbf56c3",
+  "version": "blyxc direct 0.6.0",
+  "generations": [
+    {
+      "generation": 1,
+      "sha256": "c5d98daab00271abd3ac106ac3803ab67ad93130367e09b056084189284d5598",
+      "bytes": 68522
+    },
+    {
+      "generation": 2,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13",
+      "bytes": 61307
+    },
+    {
+      "generation": 3,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13",
+      "bytes": 61307
+    }
+  ],
+  "checks": {
+    "test-self-host": "PASS: identical stages 2/3 (61307 bytes), execution, overflow and diagnostic checks with empty PATH",
+    "test-direct-input": "PASS: binary input, exact and partial buffers, file switching, read errors and open pipes",
+    "test-direct-integers": "PASS: 200 integer oracle comparisons, 10 shift traps, 12 source locations, 4 type errors and 2 programs",
+    "test-direct-match": "PASS: pattern dispatch, 12 diagnostic locations, lexical scope and late loop exits",
+    "test-direct-ranges": "PASS: 112 intervals, nine diagnostics, branch control, nested storage and a 16-byte sibling frame",
+    "test-direct-codegen": "blyxc: 550 numerical or branch results, 11 traps and 5 output scenarios passed\nblyxc: 550 numerical or branch results, 11 traps and 5 output scenarios passed",
+    "counts": {
+      "bytes": 6
+    },
+    "article": {
+      "bytes": 10575
+    }
+  },
+  "release_url": "https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.6.0"
+}

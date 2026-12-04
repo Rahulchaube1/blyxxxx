@@ -14,6 +14,7 @@ on:
       - 'tools/test-direct-integers.py'
       - 'tools/test-direct-match.py'
       - 'tools/test-direct-ranges.py'
+      - 'tools/test-direct-codegen.py'
       - 'website/public/articles/direct-compiler-02/**'
       - '.github/workflows/direct-compiler.yml'
   push:
@@ -32,11 +33,11 @@ jobs:
           - os: ubuntu-latest
             platform: linux-x86_64
             archive: blyxc-direct-linux-x86_64.tar.gz
-            sha256: 5a7eb602e8ebc905d396947978656d160a04869797d7fa9cafd54047ec67e069
+            sha256: 43a9527477e586d44239ed3d7b682a7f9fa173c0612798b5b613d8f000147f34
           - os: windows-latest
             platform: windows-x86_64
             archive: blyxc-direct-windows-x86_64.zip
-            sha256: 176509c7b4995da5c83886f175ab4358a2130eb4470d4a985205f2932d9850e0
+            sha256: 345cddcbf43e9e6184e639fb72fbfd4250099da36b349ba6abc2c19c776672f0
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +49,7 @@ jobs:
         run: |
           mkdir -p target/direct-seed
           cd target/direct-seed
-          curl --fail --location --retry 3 --silent --show-error --output "$ARCHIVE" "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.4.0/$ARCHIVE"
+          curl --fail --location --retry 3 --silent --show-error --output "$ARCHIVE" "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.5.0/$ARCHIVE"
           echo "$SHA256  $ARCHIVE" | sha256sum --check --strict
           suffix=""
           if [[ "$RUNNER_OS" == "Windows" ]]; then
@@ -63,6 +64,7 @@ jobs:
           python tools/test-direct-integers.py "target/direct-package/blyxc$suffix"
           python tools/test-direct-match.py "target/direct-package/blyxc$suffix"
           python tools/test-direct-ranges.py "target/direct-package/blyxc$suffix"
+          python tools/test-direct-codegen.py "target/direct-seed/blyxc$suffix" "target/direct-package/blyxc$suffix"
           article=website/public/articles/direct-compiler-02
           "target/direct-package/blyxc$suffix" build "$article/report.blyx" "$article/results.blyx" -o "target/report$suffix"
           "target/report$suffix" > target/body.html
@@ -80,7 +82,7 @@ jobs:
           mkdir -p target/direct-package/examples
           cp -R examples/direct/reading-labels target/direct-package/examples/
           cp examples/basic/annotated_readings.blyx target/direct-package/examples/
-          cp examples/direct/{packed-reading,status-policy,range-windows}.blyx target/direct-package/examples/
+          cp examples/direct/{packed-reading,status-policy,range-windows,branch-count}.blyx target/direct-package/examples/
           mkdir dist
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             (cd target/direct-package && 7z a "../../dist/blyxc-direct-$PLATFORM.zip" blyxc.exe compiler.blyx README.md LICENSE-MIT LICENSE-APACHE examples)
@@ -124,4 +126,4 @@ jobs:
         run: |
           cd dist
           sha256sum *.zip *.tar.gz *.vsix > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Blyx Direct ${GITHUB_REF_NAME#direct-v}" --notes "Self-hosted native compiler for Windows x64 and Linux x64. Native for loops traverse signed 64-bit half-open and inclusive ranges, including the largest i64 endpoint. Generated functions reuse stack slots when a lexical scope ends. Each archive includes the compiler, its complete Blyx source, runnable examples and the build guide. The matching VSIX packages contain the same compilers for desktop VS Code. The previous Blyx release built this version. Two successive self-builds produced identical executable bytes on each target. See [the native build guide](https://doc.blyx-lang.space/guide/native-builds) for language coverage and reproduction commands." *.zip *.tar.gz *.vsix SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Blyx Direct ${GITHUB_REF_NAME#direct-v}" --notes "Self-hosted native compiler for Windows x64 and Linux x64. The generator specializes common integer operands and branches directly on comparisons. Bootstrap file output uses a 4 KiB buffer. Inherited byte streams preserve write order and pending bytes survive checked traps. Both targets passed 550 numerical and branch results, 11 checked traps and five output scenarios against the previous compiler. Each archive includes the compiler, its complete Blyx source, runnable examples and the build guide. The matching VSIX packages contain the same compilers for desktop VS Code. The previous Blyx release built this version. Two successive self-builds produced identical executable bytes on each target. See [the native build guide](https://doc.blyx-lang.space/guide/native-builds) for language coverage and reproduction commands." *.zip *.tar.gz *.vsix SHA256SUMS
