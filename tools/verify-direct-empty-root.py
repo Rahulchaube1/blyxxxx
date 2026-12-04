@@ -78,13 +78,13 @@ def main():
     previous = release_files(previous_version, args.previous, ["blyxc"])
     names = ["blyxc", "compiler.blyx", EXAMPLE + "main.blyx", EXAMPLE + "labels.blyx"]
     samples = [
-        ("0.3.0", "packed-reading", b"ready: true\nchannel: 10\nreading: 300\nready after toggle: false\n"),
-        ("0.4.0", "status-policy", b"accept\nretry\ninvestigate\nretry budget exhausted\n"),
-        ("0.5.0", "range-windows", b"0\n4\n8\n12\n9223372036854775807\n"),
+        ("0.3.0", "packed-reading", "packed", b"ready: true\nchannel: 10\nreading: 300\nready after toggle: false\n"),
+        ("0.4.0", "status-policy", "policy", b"accept\nretry\ninvestigate\nretry budget exhausted\n"),
+        ("0.5.0", "range-windows", "range-windows", b"0\n4\n8\n12\n9223372036854775807\n"),
     ]
-    available = [(name, stdout) for first, name, stdout in samples
+    available = [(name, binary, stdout) for first, name, binary, stdout in samples
                  if releases.index(first) <= releases.index(current_version)]
-    names.extend(f"examples/{name}.blyx" for name, _ in available)
+    names.extend(f"examples/{name}.blyx" for name, _, _ in available)
     current = release_files(current_version, args.current, names)
     report = {"host_kernel": platform.release(), "architecture": platform.machine(),
               "uid": UNPRIVILEGED_ID, "gid": UNPRIVILEGED_ID, "path": "",
@@ -142,12 +142,12 @@ def main():
         run(compiler, "check", *sources)
         run(compiler, "build", *sources, "-o", "/scratch/reading-labels")
         run("/scratch/reading-labels", expected=b"Log the reading\nReview the change\n")
-        for name, expected in available:
+        for name, binary, expected in available:
             source = scratch / (name + ".blyx")
             source.write_bytes(current["examples/" + source.name])
             source.chmod(0o444)
-            run(compiler, "build", "/scratch/" + source.name, "-o", "/scratch/" + name)
-            run("/scratch/" + name, expected=expected)
+            run(compiler, "build", "/scratch/" + source.name, "-o", "/scratch/" + binary)
+            run("/scratch/" + binary, expected=expected)
         report["final_inventory"] = inventory(root)
     print(json.dumps(report, indent=2))
 
