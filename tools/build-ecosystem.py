@@ -30,7 +30,7 @@ def extract_source(source, destination):
     return json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
 
 
-def build(source, out, compiler):
+def build(source, out, compiler, selected=None):
     out.mkdir(parents=True, exist_ok=True)
     systems = {"Windows": "windows", "Linux": "linux", "Darwin": "macos"}
     machines = {"amd64": "x64", "x86_64": "x64", "aarch64": "arm64", "arm64": "arm64"}
@@ -42,6 +42,11 @@ def build(source, out, compiler):
         compiler_version = run(compiler, "--version", cwd=root).strip()
         if compiler_version != "blyxc " + manifest["compiler"]:
             raise ValueError(f"Bundle needs blyxc {manifest['compiler']}, found {compiler_version}")
+        if manifest.get("format") == "blyx-workflow-demos-2":
+            from workflow_demos import build_workflows
+            return build_workflows(root, manifest, out, compiler, target, selected)
+        if selected:
+            raise ValueError("Per-project checks require the workflow demo bundle")
         dist = root / "distribution"
         binary_dir = dist / "bin"
         binary_dir.mkdir(parents=True)
@@ -95,5 +100,6 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--compiler", default="blyxc")
+    parser.add_argument("--only", nargs="+", help="Run selected workflow checks without writing a release archive")
     args = parser.parse_args()
-    build(args.source.resolve(), args.out.resolve(), args.compiler)
+    build(args.source.resolve(), args.out.resolve(), args.compiler, args.only)

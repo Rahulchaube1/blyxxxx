@@ -1,0 +1,11 @@
+fn main() {
+    let inputs = cli_args();
+    if args_len(inputs) > 0 && args_at(inputs, 0) == "--batch-file" {
+        if args_len(inputs) != 2 {
+            stderr_line("Usage: workflow --batch-file FILE.tsv");
+            process_exit(2);
+        }
+        process_exit(workflow_batch_file(args_at(inputs, 1)));
+    }
+    original_workflow_command();
+}
