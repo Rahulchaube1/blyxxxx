@@ -26,6 +26,7 @@ export function GET() {
         })),
         packages: catalog.packages.map((p) => {
             const framework = frameworkReleases[p.slug];
+            const edition = frameworkEditors[p.slug];
             const conda = condaSource({ slug: p.slug, version: framework?.version ?? p.version, commit: framework?.commit ?? p.commit });
             return {
                 name: p.name ?? "blyx-" + p.slug,
@@ -56,9 +57,10 @@ export function GET() {
                     ...(p.workflow.fileBatch && { fileBatch: p.workflow.fileBatch }),
                 }),
                 ...(p.native && { downloads: p.native.downloads, binaryVersion: p.version, checksums: p.native.checksums }),
-                ...(p.editor && { editor: { ...p.editor, ...(frameworkEditors[p.slug] && {
-                    version: frameworkEditors[p.slug].version, vsix: frameworkEditors[p.slug].vsix,
-                    sha256: frameworkEditors[p.slug].sha256,
+                ...(p.editor && { editor: { ...p.editor, ...(edition && {
+                    version: edition.version, vsix: edition.vsix, sha256: edition.sha256,
+                    marketplace: edition.marketplace.url, openVsx: edition.openVsx.url,
+                    stores: { marketplace: edition.marketplace, openVsx: edition.openVsx },
                 }) } }),
                 ...(p.projects && { projects: p.projects.map((project) => ({
                     title: project.title, source: project.source, playground: website + "/play?example=" + project.id,

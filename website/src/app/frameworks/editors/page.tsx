@@ -7,12 +7,14 @@ import marketplaceData from "../../../../public/downloads/marketplace-2026.12.04
 import openVsxData from "../../../../public/downloads/open-vsx-2026.12.04.json";
 
 type RegistryReceipt = {
+    verifiedAt: string;
     packagesExpected: number;
     packagesVerified: number;
     packages: { name: string; version: string }[];
 };
 const marketplace: RegistryReceipt = marketplaceData;
 const openVsx: RegistryReceipt = openVsxData;
+const checkedTime = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 
 export const metadata = pageMetadata("Blyx framework editors", "Download individual VSIX packages and compare the versions listed on Visual Studio Marketplace and Open VSX.", website + "/frameworks/editors");
 
@@ -30,6 +32,7 @@ export default function FrameworkEditors() {
             <p>Download a framework’s VSIX and choose <strong>Extensions: Install from VSIX</strong> in your editor. Select the framework name for its Blyx source and Nest installation command.</p>
             <p>The December 4 release has {rows.length} individual framework editors and two collections. The Blyx Language extension and the Windows and Linux builds of Blyx Direct bring the total to {marketplace.packagesExpected} downloadable files.</p>
             <p>All {marketplace.packagesExpected} files are available for direct installation from GitHub. Release checks verified <strong>{marketplace.packagesVerified} of {marketplace.packagesExpected}</strong> files on Visual Studio Marketplace and <strong>{openVsx.packagesVerified} of {marketplace.packagesExpected}</strong> on Open VSX. Each verified download matched the SHA-256 checksum of its GitHub release.</p>
+            <p>Marketplace checked <time dateTime={marketplace.verifiedAt}>{checkedTime.format(new Date(marketplace.verifiedAt))} UTC</time>. Open VSX checked <time dateTime={openVsx.verifiedAt}>{checkedTime.format(new Date(openVsx.verifiedAt))} UTC</time>.</p>
             <div className="actions"><a href="/downloads/github-2026.12.04.json">All GitHub downloads and checksums</a><a href="/downloads/marketplace-2026.12.04.json">Verified Marketplace downloads</a><a href="/downloads/open-vsx-2026.12.04.json">Verified Open VSX downloads</a><a href={editorManifest}>Individual framework versions</a><a href="/vscode">Language and compiler extensions</a><a href="/frameworks/editors/2026-12-03">December 3 release and remaining Marketplace listings</a></div>
             <p>The table includes {rows.filter(row => row.marketplace.verified).length} verified individual framework editors on Marketplace and {rows.filter(row => row.openVsx.verified).length} on Open VSX. Select <strong>Check stores now</strong> to check the current versions and verify their files. If a store still serves an earlier version, its version number is shown. A pending entry had no public listing at the last check.</p>
         </header><FrameworkEditorTable rows={rows} />
