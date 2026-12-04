@@ -1,193 +1,257 @@
 {
   "accessible_images": {
-    "version": "0.2.0",
-    "commit": "29747c0d7147dfb87b9915468c7ab98c0ae4565a",
-    "repository": "https://github.com/Rahulchaube1/blyx-accessible-images",
+    "version": "0.3.0",
+    "commit": "021d6153602597324777da7f1273d94e31a8b71f",
+    "repository": "https://github.com/Blyx-lang-space/blyx-accessible-images",
     "module": "accessible_images",
     "sourceDir": "vendor/accessible_images",
     "installCheck": "vendor/accessible_images/verify_install.blyx",
     "batchExample": {
       "source": "vendor/accessible_images/batch_example.blyx",
       "expected": "vendor/accessible_images/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/accessible_images/window_example.blyx",
+      "expected": "vendor/accessible_images/window_example.expected.txt"
     }
   },
   "albatross": {
-    "version": "0.3.0",
-    "commit": "92726d18a1afef21129c68ca671784e81eec51be",
-    "repository": "https://github.com/Rahulchaube1/blyx-albatross",
+    "version": "0.4.0",
+    "commit": "91881a2f674712a00546d8d8ff7c5b24b2e7b3d9",
+    "repository": "https://github.com/Blyx-lang-space/blyx-albatross",
     "module": "albatross",
     "installCheck": "vendor/albatross/verify_install.blyx",
     "batchExample": {
       "source": "vendor/albatross/batch_example.blyx",
       "expected": "vendor/albatross/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/albatross/window_example.blyx",
+      "expected": "vendor/albatross/window_example.expected.txt"
     }
   },
   "alias_cutover": {
-    "version": "0.2.0",
-    "commit": "9adc36fa61ca6da4826a9a9c0c12e9937d4a83cc",
-    "repository": "https://github.com/Rahulchaube1/blyx-alias-cutover",
+    "version": "0.3.0",
+    "commit": "745f28f90d4466c79d2bb6073ef77def556b9212",
+    "repository": "https://github.com/Blyx-lang-space/blyx-alias-cutover",
     "module": "alias_cutover",
     "sourceDir": "vendor/alias_cutover",
     "installCheck": "vendor/alias_cutover/verify_install.blyx",
     "batchExample": {
       "source": "vendor/alias_cutover/batch_example.blyx",
       "expected": "vendor/alias_cutover/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/alias_cutover/window_example.blyx",
+      "expected": "vendor/alias_cutover/window_example.expected.txt"
     }
   },
   "animation_scrub": {
-    "version": "0.2.0",
-    "commit": "0ee1b1e950fdf364fff0e296216df8cdb1e9b90a",
-    "repository": "https://github.com/Rahulchaube1/blyx-animation-scrub",
+    "version": "0.3.0",
+    "commit": "021b7866ec70582fd044b8371b624e7c5f659755",
+    "repository": "https://github.com/Blyx-lang-space/blyx-animation-scrub",
     "module": "animation_scrub",
     "sourceDir": "vendor/animation_scrub",
     "installCheck": "vendor/animation_scrub/verify_install.blyx",
     "batchExample": {
       "source": "vendor/animation_scrub/batch_example.blyx",
       "expected": "vendor/animation_scrub/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/animation_scrub/window_example.blyx",
+      "expected": "vendor/animation_scrub/window_example.expected.txt"
     }
   },
   "annotation_budget": {
-    "version": "0.2.0",
-    "commit": "686f1d18c3a0379ae62b83b95195f84557f85db8",
-    "repository": "https://github.com/Rahulchaube1/blyx-annotation-budget",
+    "version": "0.3.0",
+    "commit": "931612db4f4dce6c7f452f6fbecbd477187f3646",
+    "repository": "https://github.com/Blyx-lang-space/blyx-annotation-budget",
     "module": "annotation_budget",
     "sourceDir": "vendor/annotation_budget",
     "installCheck": "vendor/annotation_budget/verify_install.blyx",
     "batchExample": {
       "source": "vendor/annotation_budget/batch_example.blyx",
       "expected": "vendor/annotation_budget/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/annotation_budget/window_example.blyx",
+      "expected": "vendor/annotation_budget/window_example.expected.txt"
     }
   },
   "archive_verify": {
-    "version": "0.2.0",
-    "commit": "9773f563b9485ce414131782adc7d7280081ceef",
-    "repository": "https://github.com/Rahulchaube1/blyx-archive-verify",
+    "version": "0.3.0",
+    "commit": "b665bbddf5e3b8e51ccc6d523457264a6f873319",
+    "repository": "https://github.com/Blyx-lang-space/blyx-archive-verify",
     "module": "archive_verify",
     "sourceDir": "vendor/archive_verify",
     "installCheck": "vendor/archive_verify/verify_install.blyx",
     "batchExample": {
       "source": "vendor/archive_verify/batch_example.blyx",
       "expected": "vendor/archive_verify/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/archive_verify/window_example.blyx",
+      "expected": "vendor/archive_verify/window_example.expected.txt"
     }
   },
   "artifact_promote": {
-    "version": "0.2.0",
-    "commit": "976ca94432936700fbee94c5143cb951d6573c1a",
-    "repository": "https://github.com/Rahulchaube1/blyx-artifact-promote",
+    "version": "0.3.0",
+    "commit": "0bae0bb8343a702ed0d0f9c89e87919341b00ea4",
+    "repository": "https://github.com/Blyx-lang-space/blyx-artifact-promote",
     "module": "artifact_promote",
     "sourceDir": "vendor/artifact_promote",
     "installCheck": "vendor/artifact_promote/verify_install.blyx",
     "batchExample": {
       "source": "vendor/artifact_promote/batch_example.blyx",
       "expected": "vendor/artifact_promote/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/artifact_promote/window_example.blyx",
+      "expected": "vendor/artifact_promote/window_example.expected.txt"
     }
   },
   "auction_close": {
-    "version": "0.2.0",
-    "commit": "a8845424b2df50d9933f61c5f0d4cae358d8d52a",
-    "repository": "https://github.com/Rahulchaube1/blyx-auction-close",
+    "version": "0.3.0",
+    "commit": "4416f6322206bd9ce5a9ce9c83b2829d7d446444",
+    "repository": "https://github.com/Blyx-lang-space/blyx-auction-close",
     "module": "auction_close",
     "sourceDir": "vendor/auction_close",
     "installCheck": "vendor/auction_close/verify_install.blyx",
     "batchExample": {
       "source": "vendor/auction_close/batch_example.blyx",
       "expected": "vendor/auction_close/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/auction_close/window_example.blyx",
+      "expected": "vendor/auction_close/window_example.expected.txt"
     }
   },
   "audio_preroll": {
-    "version": "0.2.0",
-    "commit": "aa4f741710be03c433c7736edc299662e93aa855",
-    "repository": "https://github.com/Rahulchaube1/blyx-audio-preroll",
+    "version": "0.3.0",
+    "commit": "a3dbaedf6b5ba5a1a8a6f6d582a128e266c73b84",
+    "repository": "https://github.com/Blyx-lang-space/blyx-audio-preroll",
     "module": "audio_preroll",
     "sourceDir": "vendor/audio_preroll",
     "installCheck": "vendor/audio_preroll/verify_install.blyx",
     "batchExample": {
       "source": "vendor/audio_preroll/batch_example.blyx",
       "expected": "vendor/audio_preroll/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/audio_preroll/window_example.blyx",
+      "expected": "vendor/audio_preroll/window_example.expected.txt"
     }
   },
   "avocet": {
-    "version": "0.2.0",
-    "commit": "a8b19d6fcf258fbbafb01b48f7f03d62dbbefbf2",
-    "repository": "https://github.com/Rahulchaube1/blyx-avocet",
+    "version": "0.3.0",
+    "commit": "24d33aafc56489b7d42b9c807d78086036440925",
+    "repository": "https://github.com/Blyx-lang-space/blyx-avocet",
     "module": "avocet",
     "installCheck": "vendor/avocet/verify_install.blyx",
     "batchExample": {
       "source": "vendor/avocet/batch_example.blyx",
       "expected": "vendor/avocet/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/avocet/window_example.blyx",
+      "expected": "vendor/avocet/window_example.expected.txt"
     }
   },
   "backorder_fill": {
-    "version": "0.2.0",
-    "commit": "07be0f9e7c048623392e8aceaf95e20339906591",
-    "repository": "https://github.com/Rahulchaube1/blyx-backorder-fill",
+    "version": "0.3.0",
+    "commit": "651ff9dcc7464e533cfd82fabb63adebc6ce0d0b",
+    "repository": "https://github.com/Blyx-lang-space/blyx-backorder-fill",
     "module": "backorder_fill",
     "sourceDir": "vendor/backorder_fill",
     "installCheck": "vendor/backorder_fill/verify_install.blyx",
     "batchExample": {
       "source": "vendor/backorder_fill/batch_example.blyx",
       "expected": "vendor/backorder_fill/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/backorder_fill/window_example.blyx",
+      "expected": "vendor/backorder_fill/window_example.expected.txt"
     }
   },
   "backtest": {
-    "version": "0.2.0",
-    "commit": "76ec2f6031f8c2dc5ffda8e1f154b820d9af2a1f",
-    "repository": "https://github.com/Rahulchaube1/blyx-backtest",
+    "version": "0.3.0",
+    "commit": "e1e17e08467b6dd2fbf3c1601053e1a4f933325b",
+    "repository": "https://github.com/Blyx-lang-space/blyx-backtest",
     "module": "backtest",
     "installCheck": "vendor/backtest/verify_install.blyx",
     "batchExample": {
       "source": "vendor/backtest/batch_example.blyx",
       "expected": "vendor/backtest/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/backtest/window_example.blyx",
+      "expected": "vendor/backtest/window_example.expected.txt"
     }
   },
   "backup_chain": {
-    "version": "0.2.0",
-    "commit": "034bc54de767c9a6d87b35451c8e8b16fcddde48",
-    "repository": "https://github.com/Rahulchaube1/blyx-backup-chain",
+    "version": "0.3.0",
+    "commit": "8ddc94c70d5cd23e514ab5da190062fca05c5969",
+    "repository": "https://github.com/Blyx-lang-space/blyx-backup-chain",
     "module": "backup_chain",
     "sourceDir": "vendor/backup_chain",
     "installCheck": "vendor/backup_chain/verify_install.blyx",
     "batchExample": {
       "source": "vendor/backup_chain/batch_example.blyx",
       "expected": "vendor/backup_chain/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/backup_chain/window_example.blyx",
+      "expected": "vendor/backup_chain/window_example.expected.txt"
     }
   },
   "barnowl": {
-    "version": "0.2.0",
-    "commit": "284520989e1164966f68b12f517a7454d7f2cfb4",
-    "repository": "https://github.com/Rahulchaube1/blyx-barnowl",
+    "version": "0.3.0",
+    "commit": "0005dd2d4f9099f4c90a876af4c06f0abf091621",
+    "repository": "https://github.com/Blyx-lang-space/blyx-barnowl",
     "module": "barnowl",
     "installCheck": "vendor/barnowl/verify_install.blyx",
     "batchExample": {
       "source": "vendor/barnowl/batch_example.blyx",
       "expected": "vendor/barnowl/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/barnowl/window_example.blyx",
+      "expected": "vendor/barnowl/window_example.expected.txt"
     }
   },
   "bittern": {
-    "version": "0.2.0",
-    "commit": "2bb8439b52f03c758c7cfd87894fca24aabe9e12",
-    "repository": "https://github.com/Rahulchaube1/blyx-bittern",
+    "version": "0.3.0",
+    "commit": "66d4871a3f1cd5a6e23eba018d6b5c737fa66029",
+    "repository": "https://github.com/Blyx-lang-space/blyx-bittern",
     "module": "bittern",
     "installCheck": "vendor/bittern/verify_install.blyx",
     "batchExample": {
       "source": "vendor/bittern/batch_example.blyx",
       "expected": "vendor/bittern/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/bittern/window_example.blyx",
+      "expected": "vendor/bittern/window_example.expected.txt"
     }
   },
   "blackbird": {
-    "version": "0.2.0",
-    "commit": "85b1c2688b11ffc6265ffabd2af34bf33db9a115",
-    "repository": "https://github.com/Rahulchaube1/blyx-blackbird",
+    "version": "0.3.0",
+    "commit": "c5b80b8a2f8150b446fd367ab1d73be1f03397d8",
+    "repository": "https://github.com/Blyx-lang-space/blyx-blackbird",
     "module": "blackbird",
     "installCheck": "vendor/blackbird/verify_install.blyx",
     "batchExample": {
       "source": "vendor/blackbird/batch_example.blyx",
       "expected": "vendor/blackbird/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/blackbird/window_example.blyx",
+      "expected": "vendor/blackbird/window_example.expected.txt"
     }
   },
   "blyxtorch": {
-    "version": "0.6.0",
-    "commit": "5cb6bb3a17f51c94459f6c67e6d874611086d2a9",
+    "version": "0.7.0",
+    "commit": "d306e82304024bdd1cff9390aed7723759c42bca",
     "repository": "https://github.com/Rahulchaube1/blyxtorch",
     "module": "blyxtorch",
     "sourceDir": "editor/starter/vendor/blyxtorch",
@@ -195,444 +259,596 @@
     "batchExample": {
       "source": "vendor/blyxtorch/batch_example.blyx",
       "expected": "vendor/blyxtorch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/blyxtorch/window_example.blyx",
+      "expected": "vendor/blyxtorch/window_example.expected.txt"
     }
   },
   "bowerbird": {
-    "version": "0.2.0",
-    "commit": "760934c5238777a4295888fbf47f75a60f574d22",
-    "repository": "https://github.com/Rahulchaube1/blyx-bowerbird",
+    "version": "0.3.0",
+    "commit": "8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1",
+    "repository": "https://github.com/Blyx-lang-space/blyx-bowerbird",
     "module": "bowerbird",
     "installCheck": "vendor/bowerbird/verify_install.blyx",
     "batchExample": {
       "source": "vendor/bowerbird/batch_example.blyx",
       "expected": "vendor/bowerbird/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/bowerbird/window_example.blyx",
+      "expected": "vendor/bowerbird/window_example.expected.txt"
     }
   },
   "breaker_probe": {
-    "version": "0.2.0",
-    "commit": "1512020e9f4d2c46e7482b63938442aca47f56b5",
-    "repository": "https://github.com/Rahulchaube1/blyx-breaker-probe",
+    "version": "0.3.0",
+    "commit": "200b86a28939da1b61186e6cfd7eb434dee18558",
+    "repository": "https://github.com/Blyx-lang-space/blyx-breaker-probe",
     "module": "breaker_probe",
     "sourceDir": "vendor/breaker_probe",
     "installCheck": "vendor/breaker_probe/verify_install.blyx",
     "batchExample": {
       "source": "vendor/breaker_probe/batch_example.blyx",
       "expected": "vendor/breaker_probe/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/breaker_probe/window_example.blyx",
+      "expected": "vendor/breaker_probe/window_example.expected.txt"
     }
   },
   "bulbul": {
-    "version": "0.2.0",
-    "commit": "776d9be16147ee67e4216ae576eed8ba66452f82",
-    "repository": "https://github.com/Rahulchaube1/blyx-bulbul",
+    "version": "0.3.0",
+    "commit": "dd583c55144d466bd0d16b3de2953156d2675aff",
+    "repository": "https://github.com/Blyx-lang-space/blyx-bulbul",
     "module": "bulbul",
     "installCheck": "vendor/bulbul/verify_install.blyx",
     "batchExample": {
       "source": "vendor/bulbul/batch_example.blyx",
       "expected": "vendor/bulbul/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/bulbul/window_example.blyx",
+      "expected": "vendor/bulbul/window_example.expected.txt"
     }
   },
   "bunting": {
-    "version": "0.2.0",
-    "commit": "496db880a95ce896fc1391efce378ce7e8fa89b3",
-    "repository": "https://github.com/Rahulchaube1/blyx-bunting",
+    "version": "0.3.0",
+    "commit": "0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8",
+    "repository": "https://github.com/Blyx-lang-space/blyx-bunting",
     "module": "bunting",
     "installCheck": "vendor/bunting/verify_install.blyx",
     "batchExample": {
       "source": "vendor/bunting/batch_example.blyx",
       "expected": "vendor/bunting/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/bunting/window_example.blyx",
+      "expected": "vendor/bunting/window_example.expected.txt"
     }
   },
   "canary_traffic": {
-    "version": "0.2.0",
-    "commit": "765f08492537eed4cee12637c0f5055bf9a6613c",
-    "repository": "https://github.com/Rahulchaube1/blyx-canary-traffic",
+    "version": "0.3.0",
+    "commit": "85e66dec5e28c089f29de5801a1a5438f13c55fd",
+    "repository": "https://github.com/Blyx-lang-space/blyx-canary-traffic",
     "module": "canary_traffic",
     "sourceDir": "vendor/canary_traffic",
     "installCheck": "vendor/canary_traffic/verify_install.blyx",
     "batchExample": {
       "source": "vendor/canary_traffic/batch_example.blyx",
       "expected": "vendor/canary_traffic/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/canary_traffic/window_example.blyx",
+      "expected": "vendor/canary_traffic/window_example.expected.txt"
     }
   },
   "caption_review": {
-    "version": "0.2.0",
-    "commit": "8e49336cf46bec3742800a91decac58aaca52d5b",
-    "repository": "https://github.com/Rahulchaube1/blyx-caption-review",
+    "version": "0.3.0",
+    "commit": "7f21e19e340471eb478fdd6b8b0a755c60f75771",
+    "repository": "https://github.com/Blyx-lang-space/blyx-caption-review",
     "module": "caption_review",
     "sourceDir": "vendor/caption_review",
     "installCheck": "vendor/caption_review/verify_install.blyx",
     "batchExample": {
       "source": "vendor/caption_review/batch_example.blyx",
       "expected": "vendor/caption_review/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/caption_review/window_example.blyx",
+      "expected": "vendor/caption_review/window_example.expected.txt"
     }
   },
   "cart_reserve": {
-    "version": "0.2.0",
-    "commit": "205373904380d777d2cd6481d74be8aed8cfe058",
-    "repository": "https://github.com/Rahulchaube1/blyx-cart-reserve",
+    "version": "0.3.0",
+    "commit": "ff63fb52c5b83e56c05f6e797b148061768ab7be",
+    "repository": "https://github.com/Blyx-lang-space/blyx-cart-reserve",
     "module": "cart_reserve",
     "sourceDir": "vendor/cart_reserve",
     "installCheck": "vendor/cart_reserve/verify_install.blyx",
     "batchExample": {
       "source": "vendor/cart_reserve/batch_example.blyx",
       "expected": "vendor/cart_reserve/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/cart_reserve/window_example.blyx",
+      "expected": "vendor/cart_reserve/window_example.expected.txt"
     }
   },
   "chaffinch": {
-    "version": "0.3.0",
-    "commit": "9abfd981efba0e17e1244961101145e2a21bc2e0",
-    "repository": "https://github.com/Rahulchaube1/blyx-chaffinch",
+    "version": "0.4.0",
+    "commit": "ecbddf92823514d3101a1bc2ec0f06c25fc47a4d",
+    "repository": "https://github.com/Blyx-lang-space/blyx-chaffinch",
     "module": "chaffinch",
     "installCheck": "vendor/chaffinch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/chaffinch/batch_example.blyx",
       "expected": "vendor/chaffinch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/chaffinch/window_example.blyx",
+      "expected": "vendor/chaffinch/window_example.expected.txt"
     }
   },
   "chapter_lock": {
-    "version": "0.2.0",
-    "commit": "56e5a582068b1f5cbed82377e2d470642a7e0b63",
-    "repository": "https://github.com/Rahulchaube1/blyx-chapter-lock",
+    "version": "0.3.0",
+    "commit": "fa4ea336a945ab9e0297f7aa2b4dc97420c3b831",
+    "repository": "https://github.com/Blyx-lang-space/blyx-chapter-lock",
     "module": "chapter_lock",
     "sourceDir": "vendor/chapter_lock",
     "installCheck": "vendor/chapter_lock/verify_install.blyx",
     "batchExample": {
       "source": "vendor/chapter_lock/batch_example.blyx",
       "expected": "vendor/chapter_lock/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/chapter_lock/window_example.blyx",
+      "expected": "vendor/chapter_lock/window_example.expected.txt"
     }
   },
   "charge_session": {
-    "version": "0.2.0",
-    "commit": "2570c2465cb502cca54daf3a92c4a02549f369e1",
-    "repository": "https://github.com/Rahulchaube1/blyx-charge-session",
+    "version": "0.3.0",
+    "commit": "3288791518826f63f9ded4eeb413d2d72a28836f",
+    "repository": "https://github.com/Blyx-lang-space/blyx-charge-session",
     "module": "charge_session",
     "sourceDir": "vendor/charge_session",
     "installCheck": "vendor/charge_session/verify_install.blyx",
     "batchExample": {
       "source": "vendor/charge_session/batch_example.blyx",
       "expected": "vendor/charge_session/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/charge_session/window_example.blyx",
+      "expected": "vendor/charge_session/window_example.expected.txt"
     }
   },
   "checkpoint_elect": {
-    "version": "0.2.0",
-    "commit": "16e61c99fed06ed3368e37b5dbfd8fdacbc0c15a",
-    "repository": "https://github.com/Rahulchaube1/blyx-checkpoint-elect",
+    "version": "0.3.0",
+    "commit": "eb677b0259902e4610776a084076fa7133a70e32",
+    "repository": "https://github.com/Blyx-lang-space/blyx-checkpoint-elect",
     "module": "checkpoint_elect",
     "sourceDir": "vendor/checkpoint_elect",
     "installCheck": "vendor/checkpoint_elect/verify_install.blyx",
     "batchExample": {
       "source": "vendor/checkpoint_elect/batch_example.blyx",
       "expected": "vendor/checkpoint_elect/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/checkpoint_elect/window_example.blyx",
+      "expected": "vendor/checkpoint_elect/window_example.expected.txt"
     }
   },
   "comment_appeals": {
-    "version": "0.2.0",
-    "commit": "79de90d1fde09c8cf7dad20ac4c394a632b6b53e",
-    "repository": "https://github.com/Rahulchaube1/blyx-comment-appeals",
+    "version": "0.3.0",
+    "commit": "11abf8fc7a7577a7ab18e310446b560852d989db",
+    "repository": "https://github.com/Blyx-lang-space/blyx-comment-appeals",
     "module": "comment_appeals",
     "sourceDir": "vendor/comment_appeals",
     "installCheck": "vendor/comment_appeals/verify_install.blyx",
     "batchExample": {
       "source": "vendor/comment_appeals/batch_example.blyx",
       "expected": "vendor/comment_appeals/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/comment_appeals/window_example.blyx",
+      "expected": "vendor/comment_appeals/window_example.expected.txt"
     }
   },
   "compaction_swap": {
-    "version": "0.2.0",
-    "commit": "a0e9f5b5cf049579d70b7bf489bee66b1cb7f889",
-    "repository": "https://github.com/Rahulchaube1/blyx-compaction-swap",
+    "version": "0.3.0",
+    "commit": "73ad11e54c46da7c53c10421ae24edf245581ea8",
+    "repository": "https://github.com/Blyx-lang-space/blyx-compaction-swap",
     "module": "compaction_swap",
     "sourceDir": "vendor/compaction_swap",
     "installCheck": "vendor/compaction_swap/verify_install.blyx",
     "batchExample": {
       "source": "vendor/compaction_swap/batch_example.blyx",
       "expected": "vendor/compaction_swap/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/compaction_swap/window_example.blyx",
+      "expected": "vendor/compaction_swap/window_example.expected.txt"
     }
   },
   "conformal": {
-    "version": "0.2.0",
-    "commit": "23d06ed3af3b4dc21424a3e1d47f589d67591796",
-    "repository": "https://github.com/Rahulchaube1/blyx-conformal",
+    "version": "0.3.0",
+    "commit": "4b7c196cc7265dc55f30e896e1ac65afaa740342",
+    "repository": "https://github.com/Blyx-lang-space/blyx-conformal",
     "module": "conformal",
     "installCheck": "vendor/conformal/verify_install.blyx",
     "batchExample": {
       "source": "vendor/conformal/batch_example.blyx",
       "expected": "vendor/conformal/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/conformal/window_example.blyx",
+      "expected": "vendor/conformal/window_example.expected.txt"
     }
   },
   "cormorant": {
-    "version": "0.2.0",
-    "commit": "2c305af35b969a2aac8a5d8aaab8d75b6f5ce63b",
-    "repository": "https://github.com/Rahulchaube1/blyx-cormorant",
+    "version": "0.3.0",
+    "commit": "215b6cde2ab506ab381e4181a9af4c47704d52fe",
+    "repository": "https://github.com/Blyx-lang-space/blyx-cormorant",
     "module": "cormorant",
     "installCheck": "vendor/cormorant/verify_install.blyx",
     "batchExample": {
       "source": "vendor/cormorant/batch_example.blyx",
       "expected": "vendor/cormorant/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/cormorant/window_example.blyx",
+      "expected": "vendor/cormorant/window_example.expected.txt"
     }
   },
   "coupon_pool": {
-    "version": "0.2.0",
-    "commit": "8474a129d71df135aa4bfe0b17feda722e9520fc",
-    "repository": "https://github.com/Rahulchaube1/blyx-coupon-pool",
+    "version": "0.3.0",
+    "commit": "8d59fa0c781b6147ada1e994fe640e419bd43f32",
+    "repository": "https://github.com/Blyx-lang-space/blyx-coupon-pool",
     "module": "coupon_pool",
     "sourceDir": "vendor/coupon_pool",
     "installCheck": "vendor/coupon_pool/verify_install.blyx",
     "batchExample": {
       "source": "vendor/coupon_pool/batch_example.blyx",
       "expected": "vendor/coupon_pool/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/coupon_pool/window_example.blyx",
+      "expected": "vendor/coupon_pool/window_example.expected.txt"
     }
   },
   "crs_handoff": {
-    "version": "0.2.0",
-    "commit": "99d27a7e9d7d1b4c7c77951c498c9252ab0be11a",
-    "repository": "https://github.com/Rahulchaube1/blyx-crs-handoff",
+    "version": "0.3.0",
+    "commit": "124ffc11d92bd5d644c4760954620ffdd42d7482",
+    "repository": "https://github.com/Blyx-lang-space/blyx-crs-handoff",
     "module": "crs_handoff",
     "sourceDir": "vendor/crs_handoff",
     "installCheck": "vendor/crs_handoff/verify_install.blyx",
     "batchExample": {
       "source": "vendor/crs_handoff/batch_example.blyx",
       "expected": "vendor/crs_handoff/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/crs_handoff/window_example.blyx",
+      "expected": "vendor/crs_handoff/window_example.expected.txt"
     }
   },
   "curlew": {
-    "version": "0.2.0",
-    "commit": "337efebf58ee5f1a4e4287f86fff25b8b4833f48",
-    "repository": "https://github.com/Rahulchaube1/blyx-curlew",
+    "version": "0.3.0",
+    "commit": "a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d",
+    "repository": "https://github.com/Blyx-lang-space/blyx-curlew",
     "module": "curlew",
     "installCheck": "vendor/curlew/verify_install.blyx",
     "batchExample": {
       "source": "vendor/curlew/batch_example.blyx",
       "expected": "vendor/curlew/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/curlew/window_example.blyx",
+      "expected": "vendor/curlew/window_example.expected.txt"
     }
   },
   "cycle_count": {
-    "version": "0.2.0",
-    "commit": "921e62d942008149a9521b4920109fbd6a604a7b",
-    "repository": "https://github.com/Rahulchaube1/blyx-cycle-count",
+    "version": "0.3.0",
+    "commit": "4ef105c9b2cd671ff54fb8703c7b5bdb1c85f6b9",
+    "repository": "https://github.com/Blyx-lang-space/blyx-cycle-count",
     "module": "cycle_count",
     "sourceDir": "vendor/cycle_count",
     "installCheck": "vendor/cycle_count/verify_install.blyx",
     "batchExample": {
       "source": "vendor/cycle_count/batch_example.blyx",
       "expected": "vendor/cycle_count/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/cycle_count/window_example.blyx",
+      "expected": "vendor/cycle_count/window_example.expected.txt"
     }
   },
   "dark_frame_stack": {
-    "version": "0.2.0",
-    "commit": "b6cb8d3a7453936dff7c63ea4f0ae0e15766a10c",
-    "repository": "https://github.com/Rahulchaube1/blyx-dark-frame-stack",
+    "version": "0.3.0",
+    "commit": "6a71c4ee1df67123e011916a6dc2b303d49b0023",
+    "repository": "https://github.com/Blyx-lang-space/blyx-dark-frame-stack",
     "module": "dark_frame_stack",
     "sourceDir": "vendor/dark_frame_stack",
     "installCheck": "vendor/dark_frame_stack/verify_install.blyx",
     "batchExample": {
       "source": "vendor/dark_frame_stack/batch_example.blyx",
       "expected": "vendor/dark_frame_stack/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/dark_frame_stack/window_example.blyx",
+      "expected": "vendor/dark_frame_stack/window_example.expected.txt"
     }
   },
   "deadletter_replay": {
-    "version": "0.2.0",
-    "commit": "bbd1a9f1369e2b6c095478a2da425a18920c1fc2",
-    "repository": "https://github.com/Rahulchaube1/blyx-deadletter-replay",
+    "version": "0.3.0",
+    "commit": "062fe86ca0a4434ad0e085cdf86e108da56fc109",
+    "repository": "https://github.com/Blyx-lang-space/blyx-deadletter-replay",
     "module": "deadletter_replay",
     "sourceDir": "vendor/deadletter_replay",
     "installCheck": "vendor/deadletter_replay/verify_install.blyx",
     "batchExample": {
       "source": "vendor/deadletter_replay/batch_example.blyx",
       "expected": "vendor/deadletter_replay/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/deadletter_replay/window_example.blyx",
+      "expected": "vendor/deadletter_replay/window_example.expected.txt"
     }
   },
   "device_pairing": {
-    "version": "0.2.0",
-    "commit": "177db31a359810ee655289734b4dada90c9e8168",
-    "repository": "https://github.com/Rahulchaube1/blyx-device-pairing",
+    "version": "0.3.0",
+    "commit": "435dc8900ae48f09bb42a54e0129c25e2df1784a",
+    "repository": "https://github.com/Blyx-lang-space/blyx-device-pairing",
     "module": "device_pairing",
     "sourceDir": "vendor/device_pairing",
     "installCheck": "vendor/device_pairing/verify_install.blyx",
     "batchExample": {
       "source": "vendor/device_pairing/batch_example.blyx",
       "expected": "vendor/device_pairing/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/device_pairing/window_example.blyx",
+      "expected": "vendor/device_pairing/window_example.expected.txt"
     }
   },
   "dipper": {
-    "version": "0.2.0",
-    "commit": "7328a749a5f4f65cf8336f8a184281de994739c4",
-    "repository": "https://github.com/Rahulchaube1/blyx-dipper",
+    "version": "0.3.0",
+    "commit": "11b8324cfcdbf04cd88194eb7b71090adcc61868",
+    "repository": "https://github.com/Blyx-lang-space/blyx-dipper",
     "module": "dipper",
     "installCheck": "vendor/dipper/verify_install.blyx",
     "batchExample": {
       "source": "vendor/dipper/batch_example.blyx",
       "expected": "vendor/dipper/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/dipper/window_example.blyx",
+      "expected": "vendor/dipper/window_example.expected.txt"
     }
   },
   "dispatch_manifest": {
-    "version": "0.2.0",
-    "commit": "69993fcae5f8d34ea099ef0749af1a449251ddcf",
-    "repository": "https://github.com/Rahulchaube1/blyx-dispatch-manifest",
+    "version": "0.3.0",
+    "commit": "ac0b498ead68754d2fea9d77e920eb80fb9cef6a",
+    "repository": "https://github.com/Blyx-lang-space/blyx-dispatch-manifest",
     "module": "dispatch_manifest",
     "sourceDir": "vendor/dispatch_manifest",
     "installCheck": "vendor/dispatch_manifest/verify_install.blyx",
     "batchExample": {
       "source": "vendor/dispatch_manifest/batch_example.blyx",
       "expected": "vendor/dispatch_manifest/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/dispatch_manifest/window_example.blyx",
+      "expected": "vendor/dispatch_manifest/window_example.expected.txt"
     }
   },
   "distill_cache": {
-    "version": "0.2.0",
-    "commit": "01d3a3f269e772558e0c008c197bbfd0bda9c68d",
-    "repository": "https://github.com/Rahulchaube1/blyx-distill-cache",
+    "version": "0.3.0",
+    "commit": "d66b23bee9b59196e4950b48be6ea6ee84cbc7c6",
+    "repository": "https://github.com/Blyx-lang-space/blyx-distill-cache",
     "module": "distill_cache",
     "sourceDir": "vendor/distill_cache",
     "installCheck": "vendor/distill_cache/verify_install.blyx",
     "batchExample": {
       "source": "vendor/distill_cache/batch_example.blyx",
       "expected": "vendor/distill_cache/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/distill_cache/window_example.blyx",
+      "expected": "vendor/distill_cache/window_example.expected.txt"
     }
   },
   "dock_appointments": {
-    "version": "0.2.0",
-    "commit": "6151ddadcd6db0fc1dd58d5df3e3f1abd4a20008",
-    "repository": "https://github.com/Rahulchaube1/blyx-dock-appointments",
+    "version": "0.3.0",
+    "commit": "a2e91db01809d454c2bf909209e01ed2783cdc55",
+    "repository": "https://github.com/Blyx-lang-space/blyx-dock-appointments",
     "module": "dock_appointments",
     "sourceDir": "vendor/dock_appointments",
     "installCheck": "vendor/dock_appointments/verify_install.blyx",
     "batchExample": {
       "source": "vendor/dock_appointments/batch_example.blyx",
       "expected": "vendor/dock_appointments/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/dock_appointments/window_example.blyx",
+      "expected": "vendor/dock_appointments/window_example.expected.txt"
     }
   },
   "drag_capture": {
-    "version": "0.2.0",
-    "commit": "f0829817f6d6bb3e6ccdf471711b21b332ebfdd8",
-    "repository": "https://github.com/Rahulchaube1/blyx-drag-capture",
+    "version": "0.3.0",
+    "commit": "52c22c749e536a695558439c4ebe84b8b3c99c22",
+    "repository": "https://github.com/Blyx-lang-space/blyx-drag-capture",
     "module": "drag_capture",
     "sourceDir": "vendor/drag_capture",
     "installCheck": "vendor/drag_capture/verify_install.blyx",
     "batchExample": {
       "source": "vendor/drag_capture/batch_example.blyx",
       "expected": "vendor/drag_capture/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/drag_capture/window_example.blyx",
+      "expected": "vendor/drag_capture/window_example.expected.txt"
     }
   },
   "drain_workers": {
-    "version": "0.2.0",
-    "commit": "834471299120d3171f13313c5e87a0990e23a6c4",
-    "repository": "https://github.com/Rahulchaube1/blyx-drain-workers",
+    "version": "0.3.0",
+    "commit": "251bc67e46742d90623be1452e55585ca92026de",
+    "repository": "https://github.com/Blyx-lang-space/blyx-drain-workers",
     "module": "drain_workers",
     "sourceDir": "vendor/drain_workers",
     "installCheck": "vendor/drain_workers/verify_install.blyx",
     "batchExample": {
       "source": "vendor/drain_workers/batch_example.blyx",
       "expected": "vendor/drain_workers/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/drain_workers/window_example.blyx",
+      "expected": "vendor/drain_workers/window_example.expected.txt"
     }
   },
   "dunlin": {
-    "version": "0.2.0",
-    "commit": "05201f5735217ae479d2d861b973bbd3bc007491",
-    "repository": "https://github.com/Rahulchaube1/blyx-dunlin",
+    "version": "0.3.0",
+    "commit": "39701b67f6329a5f9280dcc2878fe85fbd81ed2c",
+    "repository": "https://github.com/Blyx-lang-space/blyx-dunlin",
     "module": "dunlin",
     "installCheck": "vendor/dunlin/verify_install.blyx",
     "batchExample": {
       "source": "vendor/dunlin/batch_example.blyx",
       "expected": "vendor/dunlin/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/dunlin/window_example.blyx",
+      "expected": "vendor/dunlin/window_example.expected.txt"
     }
   },
   "early_plateau": {
-    "version": "0.2.0",
-    "commit": "0f5d90ce7fbcdb82903bd55d7d5b6322a4f4e030",
-    "repository": "https://github.com/Rahulchaube1/blyx-early-plateau",
+    "version": "0.3.0",
+    "commit": "6d290af7f698e8223cdf967ab423f0ca8442c96f",
+    "repository": "https://github.com/Blyx-lang-space/blyx-early-plateau",
     "module": "early_plateau",
     "sourceDir": "vendor/early_plateau",
     "installCheck": "vendor/early_plateau/verify_install.blyx",
     "batchExample": {
       "source": "vendor/early_plateau/batch_example.blyx",
       "expected": "vendor/early_plateau/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/early_plateau/window_example.blyx",
+      "expected": "vendor/early_plateau/window_example.expected.txt"
     }
   },
   "edit_lease": {
-    "version": "0.2.0",
-    "commit": "1bda51c20c5560440eb0bc649df1dbff21108079",
-    "repository": "https://github.com/Rahulchaube1/blyx-edit-lease",
+    "version": "0.3.0",
+    "commit": "435147c1725418ea8e8bf5ed50b5c9a6b65007ac",
+    "repository": "https://github.com/Blyx-lang-space/blyx-edit-lease",
     "module": "edit_lease",
     "sourceDir": "vendor/edit_lease",
     "installCheck": "vendor/edit_lease/verify_install.blyx",
     "batchExample": {
       "source": "vendor/edit_lease/batch_example.blyx",
       "expected": "vendor/edit_lease/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/edit_lease/window_example.blyx",
+      "expected": "vendor/edit_lease/window_example.expected.txt"
     }
   },
   "edition_review": {
-    "version": "0.2.0",
-    "commit": "9174a1d8164a1282559e951ff3256ecdea74f80e",
-    "repository": "https://github.com/Rahulchaube1/blyx-edition-review",
+    "version": "0.3.0",
+    "commit": "8e122d10f53f2cfe9a7ec3875803c72932d5633e",
+    "repository": "https://github.com/Blyx-lang-space/blyx-edition-review",
     "module": "edition_review",
     "sourceDir": "vendor/edition_review",
     "installCheck": "vendor/edition_review/verify_install.blyx",
     "batchExample": {
       "source": "vendor/edition_review/batch_example.blyx",
       "expected": "vendor/edition_review/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/edition_review/window_example.blyx",
+      "expected": "vendor/edition_review/window_example.expected.txt"
     }
   },
   "egret": {
-    "version": "0.2.0",
-    "commit": "3e7c15d2797967b60349798ac52c723d5f52f18b",
-    "repository": "https://github.com/Rahulchaube1/blyx-egret",
+    "version": "0.3.0",
+    "commit": "f266ecbabea4b98e3582192dfa5465d4f7bf5e65",
+    "repository": "https://github.com/Blyx-lang-space/blyx-egret",
     "module": "egret",
     "installCheck": "vendor/egret/verify_install.blyx",
     "batchExample": {
       "source": "vendor/egret/batch_example.blyx",
       "expected": "vendor/egret/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/egret/window_example.blyx",
+      "expected": "vendor/egret/window_example.expected.txt"
     }
   },
   "embargo_clock": {
-    "version": "0.2.0",
-    "commit": "29950e34b47b6396b130b805e514354f82675166",
-    "repository": "https://github.com/Rahulchaube1/blyx-embargo-clock",
+    "version": "0.3.0",
+    "commit": "f1810d6721d030ca766766af1f1ec1e47038bad1",
+    "repository": "https://github.com/Blyx-lang-space/blyx-embargo-clock",
     "module": "embargo_clock",
     "sourceDir": "vendor/embargo_clock",
     "installCheck": "vendor/embargo_clock/verify_install.blyx",
     "batchExample": {
       "source": "vendor/embargo_clock/batch_example.blyx",
       "expected": "vendor/embargo_clock/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/embargo_clock/window_example.blyx",
+      "expected": "vendor/embargo_clock/window_example.expected.txt"
     }
   },
   "embedding_reindex": {
-    "version": "0.2.0",
-    "commit": "27f77f9abd66ee3327ea20c6d10493a4ee33209d",
-    "repository": "https://github.com/Rahulchaube1/blyx-embedding-reindex",
+    "version": "0.3.0",
+    "commit": "3444e5968105b6e330d6f0852ad551f7e7f4c7f1",
+    "repository": "https://github.com/Blyx-lang-space/blyx-embedding-reindex",
     "module": "embedding_reindex",
     "sourceDir": "vendor/embedding_reindex",
     "installCheck": "vendor/embedding_reindex/verify_install.blyx",
     "batchExample": {
       "source": "vendor/embedding_reindex/batch_example.blyx",
       "expected": "vendor/embedding_reindex/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/embedding_reindex/window_example.blyx",
+      "expected": "vendor/embedding_reindex/window_example.expected.txt"
     }
   },
   "exchange_stock": {
-    "version": "0.2.0",
-    "commit": "736519798f453bb9b483171d63e8ee741ec18961",
-    "repository": "https://github.com/Rahulchaube1/blyx-exchange-stock",
+    "version": "0.3.0",
+    "commit": "c1f3328c7221ae3b5e30a62fca2d4dc20392dc63",
+    "repository": "https://github.com/Blyx-lang-space/blyx-exchange-stock",
     "module": "exchange_stock",
     "sourceDir": "vendor/exchange_stock",
     "installCheck": "vendor/exchange_stock/verify_install.blyx",
     "batchExample": {
       "source": "vendor/exchange_stock/batch_example.blyx",
       "expected": "vendor/exchange_stock/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/exchange_stock/window_example.blyx",
+      "expected": "vendor/exchange_stock/window_example.expected.txt"
     }
   },
   "fantail": {
-    "version": "0.2.0",
-    "commit": "73c92d0529aac441fd9561581b2eb51cb4d80431",
-    "repository": "https://github.com/Rahulchaube1/blyx-fantail",
+    "version": "0.3.0",
+    "commit": "1c168a2e113953c36bccbdc71212c5d8b65d75d6",
+    "repository": "https://github.com/Blyx-lang-space/blyx-fantail",
     "module": "fantail",
     "installCheck": "vendor/fantail/verify_install.blyx",
     "batchExample": {
       "source": "vendor/fantail/batch_example.blyx",
       "expected": "vendor/fantail/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fantail/window_example.blyx",
+      "expected": "vendor/fantail/window_example.expected.txt"
     }
   },
   "fd_adadelta_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "adadelta_step",
     "sourceDir": "packages/fd_adadelta_step",
@@ -640,11 +856,15 @@
     "batchExample": {
       "source": "vendor/fd_adadelta_step/batch_example.blyx",
       "expected": "vendor/fd_adadelta_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_adadelta_step/window_example.blyx",
+      "expected": "vendor/fd_adadelta_step/window_example.expected.txt"
     }
   },
   "fd_adagrad_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "adagrad_step",
     "sourceDir": "packages/fd_adagrad_step",
@@ -652,11 +872,15 @@
     "batchExample": {
       "source": "vendor/fd_adagrad_step/batch_example.blyx",
       "expected": "vendor/fd_adagrad_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_adagrad_step/window_example.blyx",
+      "expected": "vendor/fd_adagrad_step/window_example.expected.txt"
     }
   },
   "fd_adamw_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "adamw_step",
     "sourceDir": "packages/fd_adamw_step",
@@ -664,11 +888,15 @@
     "batchExample": {
       "source": "vendor/fd_adamw_step/batch_example.blyx",
       "expected": "vendor/fd_adamw_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_adamw_step/window_example.blyx",
+      "expected": "vendor/fd_adamw_step/window_example.expected.txt"
     }
   },
   "fd_adaptive_clip": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "adaptive_clip",
     "sourceDir": "packages/fd_adaptive_clip",
@@ -676,11 +904,15 @@
     "batchExample": {
       "source": "vendor/fd_adaptive_clip/batch_example.blyx",
       "expected": "vendor/fd_adaptive_clip/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_adaptive_clip/window_example.blyx",
+      "expected": "vendor/fd_adaptive_clip/window_example.expected.txt"
     }
   },
   "fd_affine_quantize": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "affine_quantize",
     "sourceDir": "packages/fd_affine_quantize",
@@ -688,11 +920,15 @@
     "batchExample": {
       "source": "vendor/fd_affine_quantize/batch_example.blyx",
       "expected": "vendor/fd_affine_quantize/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_affine_quantize/window_example.blyx",
+      "expected": "vendor/fd_affine_quantize/window_example.expected.txt"
     }
   },
   "fd_amsgrad_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "amsgrad_step",
     "sourceDir": "packages/fd_amsgrad_step",
@@ -700,11 +936,15 @@
     "batchExample": {
       "source": "vendor/fd_amsgrad_step/batch_example.blyx",
       "expected": "vendor/fd_amsgrad_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_amsgrad_step/window_example.blyx",
+      "expected": "vendor/fd_amsgrad_step/window_example.expected.txt"
     }
   },
   "fd_brier_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "brier_fit",
     "sourceDir": "packages/fd_brier_fit",
@@ -712,11 +952,15 @@
     "batchExample": {
       "source": "vendor/fd_brier_fit/batch_example.blyx",
       "expected": "vendor/fd_brier_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_brier_fit/window_example.blyx",
+      "expected": "vendor/fd_brier_fit/window_example.expected.txt"
     }
   },
   "fd_cauchy_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "cauchy_fit",
     "sourceDir": "packages/fd_cauchy_fit",
@@ -724,11 +968,15 @@
     "batchExample": {
       "source": "vendor/fd_cauchy_fit/batch_example.blyx",
       "expected": "vendor/fd_cauchy_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_cauchy_fit/window_example.blyx",
+      "expected": "vendor/fd_cauchy_fit/window_example.expected.txt"
     }
   },
   "fd_centralize_grad": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "centralize_grad",
     "sourceDir": "packages/fd_centralize_grad",
@@ -736,11 +984,15 @@
     "batchExample": {
       "source": "vendor/fd_centralize_grad/batch_example.blyx",
       "expected": "vendor/fd_centralize_grad/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_centralize_grad/window_example.blyx",
+      "expected": "vendor/fd_centralize_grad/window_example.expected.txt"
     }
   },
   "fd_clip_row_grad": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "clip_row_grad",
     "sourceDir": "packages/fd_clip_row_grad",
@@ -748,11 +1000,15 @@
     "batchExample": {
       "source": "vendor/fd_clip_row_grad/batch_example.blyx",
       "expected": "vendor/fd_clip_row_grad/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_clip_row_grad/window_example.blyx",
+      "expected": "vendor/fd_clip_row_grad/window_example.expected.txt"
     }
   },
   "fd_cosine_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "cosine_fit",
     "sourceDir": "packages/fd_cosine_fit",
@@ -760,11 +1016,15 @@
     "batchExample": {
       "source": "vendor/fd_cosine_fit/batch_example.blyx",
       "expected": "vendor/fd_cosine_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_cosine_fit/window_example.blyx",
+      "expected": "vendor/fd_cosine_fit/window_example.expected.txt"
     }
   },
   "fd_dice_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "dice_fit",
     "sourceDir": "packages/fd_dice_fit",
@@ -772,11 +1032,15 @@
     "batchExample": {
       "source": "vendor/fd_dice_fit/batch_example.blyx",
       "expected": "vendor/fd_dice_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_dice_fit/window_example.blyx",
+      "expected": "vendor/fd_dice_fit/window_example.expected.txt"
     }
   },
   "fd_error_feedback": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "error_feedback",
     "sourceDir": "packages/fd_error_feedback",
@@ -784,11 +1048,15 @@
     "batchExample": {
       "source": "vendor/fd_error_feedback/batch_example.blyx",
       "expected": "vendor/fd_error_feedback/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_error_feedback/window_example.blyx",
+      "expected": "vendor/fd_error_feedback/window_example.expected.txt"
     }
   },
   "fd_geglu_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "geglu_backward",
     "sourceDir": "packages/fd_geglu_backward",
@@ -796,11 +1064,15 @@
     "batchExample": {
       "source": "vendor/fd_geglu_backward/batch_example.blyx",
       "expected": "vendor/fd_geglu_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_geglu_backward/window_example.blyx",
+      "expected": "vendor/fd_geglu_backward/window_example.expected.txt"
     }
   },
   "fd_glu_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "glu_backward",
     "sourceDir": "packages/fd_glu_backward",
@@ -808,11 +1080,15 @@
     "batchExample": {
       "source": "vendor/fd_glu_backward/batch_example.blyx",
       "expected": "vendor/fd_glu_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_glu_backward/window_example.blyx",
+      "expected": "vendor/fd_glu_backward/window_example.expected.txt"
     }
   },
   "fd_gradient_conflict": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "gradient_conflict",
     "sourceDir": "packages/fd_gradient_conflict",
@@ -820,11 +1096,15 @@
     "batchExample": {
       "source": "vendor/fd_gradient_conflict/batch_example.blyx",
       "expected": "vendor/fd_gradient_conflict/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_gradient_conflict/window_example.blyx",
+      "expected": "vendor/fd_gradient_conflict/window_example.expected.txt"
     }
   },
   "fd_guidance_mix": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "guidance_mix",
     "sourceDir": "packages/fd_guidance_mix",
@@ -832,11 +1112,15 @@
     "batchExample": {
       "source": "vendor/fd_guidance_mix/batch_example.blyx",
       "expected": "vendor/fd_guidance_mix/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_guidance_mix/window_example.blyx",
+      "expected": "vendor/fd_guidance_mix/window_example.expected.txt"
     }
   },
   "fd_huber_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "huber_fit",
     "sourceDir": "packages/fd_huber_fit",
@@ -844,11 +1128,15 @@
     "batchExample": {
       "source": "vendor/fd_huber_fit/batch_example.blyx",
       "expected": "vendor/fd_huber_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_huber_fit/window_example.blyx",
+      "expected": "vendor/fd_huber_fit/window_example.expected.txt"
     }
   },
   "fd_int8_roundtrip": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "int8_roundtrip",
     "sourceDir": "packages/fd_int8_roundtrip",
@@ -856,11 +1144,15 @@
     "batchExample": {
       "source": "vendor/fd_int8_roundtrip/batch_example.blyx",
       "expected": "vendor/fd_int8_roundtrip/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_int8_roundtrip/window_example.blyx",
+      "expected": "vendor/fd_int8_roundtrip/window_example.expected.txt"
     }
   },
   "fd_lars_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "lars_step",
     "sourceDir": "packages/fd_lars_step",
@@ -868,11 +1160,15 @@
     "batchExample": {
       "source": "vendor/fd_lars_step/batch_example.blyx",
       "expected": "vendor/fd_lars_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_lars_step/window_example.blyx",
+      "expected": "vendor/fd_lars_step/window_example.expected.txt"
     }
   },
   "fd_layernorm_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "layernorm_backward",
     "sourceDir": "packages/fd_layernorm_backward",
@@ -880,11 +1176,15 @@
     "batchExample": {
       "source": "vendor/fd_layernorm_backward/batch_example.blyx",
       "expected": "vendor/fd_layernorm_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_layernorm_backward/window_example.blyx",
+      "expected": "vendor/fd_layernorm_backward/window_example.expected.txt"
     }
   },
   "fd_lion_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "lion_step",
     "sourceDir": "packages/fd_lion_step",
@@ -892,11 +1192,15 @@
     "batchExample": {
       "source": "vendor/fd_lion_step/batch_example.blyx",
       "expected": "vendor/fd_lion_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_lion_step/window_example.blyx",
+      "expected": "vendor/fd_lion_step/window_example.expected.txt"
     }
   },
   "fd_listwise_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "listwise_fit",
     "sourceDir": "packages/fd_listwise_fit",
@@ -904,11 +1208,15 @@
     "batchExample": {
       "source": "vendor/fd_listwise_fit/batch_example.blyx",
       "expected": "vendor/fd_listwise_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_listwise_fit/window_example.blyx",
+      "expected": "vendor/fd_listwise_fit/window_example.expected.txt"
     }
   },
   "fd_log_cosh": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "log_cosh",
     "sourceDir": "packages/fd_log_cosh",
@@ -916,11 +1224,15 @@
     "batchExample": {
       "source": "vendor/fd_log_cosh/batch_example.blyx",
       "expected": "vendor/fd_log_cosh/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_log_cosh/window_example.blyx",
+      "expected": "vendor/fd_log_cosh/window_example.expected.txt"
     }
   },
   "fd_logistic_loss": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "logistic_loss",
     "sourceDir": "packages/fd_logistic_loss",
@@ -928,11 +1240,15 @@
     "batchExample": {
       "source": "vendor/fd_logistic_loss/batch_example.blyx",
       "expected": "vendor/fd_logistic_loss/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_logistic_loss/window_example.blyx",
+      "expected": "vendor/fd_logistic_loss/window_example.expected.txt"
     }
   },
   "fd_logit_ensemble": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "logit_ensemble",
     "sourceDir": "packages/fd_logit_ensemble",
@@ -940,11 +1256,15 @@
     "batchExample": {
       "source": "vendor/fd_logit_ensemble/batch_example.blyx",
       "expected": "vendor/fd_logit_ensemble/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_logit_ensemble/window_example.blyx",
+      "expected": "vendor/fd_logit_ensemble/window_example.expected.txt"
     }
   },
   "fd_logsoftmax_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "logsoftmax_backward",
     "sourceDir": "packages/fd_logsoftmax_backward",
@@ -952,11 +1272,15 @@
     "batchExample": {
       "source": "vendor/fd_logsoftmax_backward/batch_example.blyx",
       "expected": "vendor/fd_logsoftmax_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_logsoftmax_backward/window_example.blyx",
+      "expected": "vendor/fd_logsoftmax_backward/window_example.expected.txt"
     }
   },
   "fd_lookahead_sync": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "lookahead_sync",
     "sourceDir": "packages/fd_lookahead_sync",
@@ -964,11 +1288,15 @@
     "batchExample": {
       "source": "vendor/fd_lookahead_sync/batch_example.blyx",
       "expected": "vendor/fd_lookahead_sync/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_lookahead_sync/window_example.blyx",
+      "expected": "vendor/fd_lookahead_sync/window_example.expected.txt"
     }
   },
   "fd_masked_attention": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "masked_attention",
     "sourceDir": "packages/fd_masked_attention",
@@ -976,11 +1304,15 @@
     "batchExample": {
       "source": "vendor/fd_masked_attention/batch_example.blyx",
       "expected": "vendor/fd_masked_attention/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_masked_attention/window_example.blyx",
+      "expected": "vendor/fd_masked_attention/window_example.expected.txt"
     }
   },
   "fd_momentum_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "momentum_step",
     "sourceDir": "packages/fd_momentum_step",
@@ -988,11 +1320,15 @@
     "batchExample": {
       "source": "vendor/fd_momentum_step/batch_example.blyx",
       "expected": "vendor/fd_momentum_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_momentum_step/window_example.blyx",
+      "expected": "vendor/fd_momentum_step/window_example.expected.txt"
     }
   },
   "fd_nesterov_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "nesterov_step",
     "sourceDir": "packages/fd_nesterov_step",
@@ -1000,11 +1336,15 @@
     "batchExample": {
       "source": "vendor/fd_nesterov_step/batch_example.blyx",
       "expected": "vendor/fd_nesterov_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_nesterov_step/window_example.blyx",
+      "expected": "vendor/fd_nesterov_step/window_example.expected.txt"
     }
   },
   "fd_pairwise_rank": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "pairwise_rank",
     "sourceDir": "packages/fd_pairwise_rank",
@@ -1012,11 +1352,15 @@
     "batchExample": {
       "source": "vendor/fd_pairwise_rank/batch_example.blyx",
       "expected": "vendor/fd_pairwise_rank/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_pairwise_rank/window_example.blyx",
+      "expected": "vendor/fd_pairwise_rank/window_example.expected.txt"
     }
   },
   "fd_poisson_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "poisson_fit",
     "sourceDir": "packages/fd_poisson_fit",
@@ -1024,11 +1368,15 @@
     "batchExample": {
       "source": "vendor/fd_poisson_fit/batch_example.blyx",
       "expected": "vendor/fd_poisson_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_poisson_fit/window_example.blyx",
+      "expected": "vendor/fd_poisson_fit/window_example.expected.txt"
     }
   },
   "fd_policy_ratio": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "policy_ratio",
     "sourceDir": "packages/fd_policy_ratio",
@@ -1036,11 +1384,15 @@
     "batchExample": {
       "source": "vendor/fd_policy_ratio/batch_example.blyx",
       "expected": "vendor/fd_policy_ratio/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_policy_ratio/window_example.blyx",
+      "expected": "vendor/fd_policy_ratio/window_example.expected.txt"
     }
   },
   "fd_preference_dpo": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "preference_dpo",
     "sourceDir": "packages/fd_preference_dpo",
@@ -1048,11 +1400,15 @@
     "batchExample": {
       "source": "vendor/fd_preference_dpo/batch_example.blyx",
       "expected": "vendor/fd_preference_dpo/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_preference_dpo/window_example.blyx",
+      "expected": "vendor/fd_preference_dpo/window_example.expected.txt"
     }
   },
   "fd_pseudo_huber": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "pseudo_huber",
     "sourceDir": "packages/fd_pseudo_huber",
@@ -1060,11 +1416,15 @@
     "batchExample": {
       "source": "vendor/fd_pseudo_huber/batch_example.blyx",
       "expected": "vendor/fd_pseudo_huber/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_pseudo_huber/window_example.blyx",
+      "expected": "vendor/fd_pseudo_huber/window_example.expected.txt"
     }
   },
   "fd_quantile_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "quantile_fit",
     "sourceDir": "packages/fd_quantile_fit",
@@ -1072,11 +1432,15 @@
     "batchExample": {
       "source": "vendor/fd_quantile_fit/batch_example.blyx",
       "expected": "vendor/fd_quantile_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_quantile_fit/window_example.blyx",
+      "expected": "vendor/fd_quantile_fit/window_example.expected.txt"
     }
   },
   "fd_reglu_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "reglu_backward",
     "sourceDir": "packages/fd_reglu_backward",
@@ -1084,11 +1448,15 @@
     "batchExample": {
       "source": "vendor/fd_reglu_backward/batch_example.blyx",
       "expected": "vendor/fd_reglu_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_reglu_backward/window_example.blyx",
+      "expected": "vendor/fd_reglu_backward/window_example.expected.txt"
     }
   },
   "fd_residual_rms": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "residual_rms",
     "sourceDir": "packages/fd_residual_rms",
@@ -1096,11 +1464,15 @@
     "batchExample": {
       "source": "vendor/fd_residual_rms/batch_example.blyx",
       "expected": "vendor/fd_residual_rms/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_residual_rms/window_example.blyx",
+      "expected": "vendor/fd_residual_rms/window_example.expected.txt"
     }
   },
   "fd_rmsnorm_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "rmsnorm_backward",
     "sourceDir": "packages/fd_rmsnorm_backward",
@@ -1108,11 +1480,15 @@
     "batchExample": {
       "source": "vendor/fd_rmsnorm_backward/batch_example.blyx",
       "expected": "vendor/fd_rmsnorm_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_rmsnorm_backward/window_example.blyx",
+      "expected": "vendor/fd_rmsnorm_backward/window_example.expected.txt"
     }
   },
   "fd_rmsprop_step": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "rmsprop_step",
     "sourceDir": "packages/fd_rmsprop_step",
@@ -1120,11 +1496,15 @@
     "batchExample": {
       "source": "vendor/fd_rmsprop_step/batch_example.blyx",
       "expected": "vendor/fd_rmsprop_step/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_rmsprop_step/window_example.blyx",
+      "expected": "vendor/fd_rmsprop_step/window_example.expected.txt"
     }
   },
   "fd_rope_pairs": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "rope_pairs",
     "sourceDir": "packages/fd_rope_pairs",
@@ -1132,11 +1512,15 @@
     "batchExample": {
       "source": "vendor/fd_rope_pairs/batch_example.blyx",
       "expected": "vendor/fd_rope_pairs/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_rope_pairs/window_example.blyx",
+      "expected": "vendor/fd_rope_pairs/window_example.expected.txt"
     }
   },
   "fd_softmax_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "softmax_backward",
     "sourceDir": "packages/fd_softmax_backward",
@@ -1144,11 +1528,15 @@
     "batchExample": {
       "source": "vendor/fd_softmax_backward/batch_example.blyx",
       "expected": "vendor/fd_softmax_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_softmax_backward/window_example.blyx",
+      "expected": "vendor/fd_softmax_backward/window_example.expected.txt"
     }
   },
   "fd_squared_hinge": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "squared_hinge",
     "sourceDir": "packages/fd_squared_hinge",
@@ -1156,11 +1544,15 @@
     "batchExample": {
       "source": "vendor/fd_squared_hinge/batch_example.blyx",
       "expected": "vendor/fd_squared_hinge/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_squared_hinge/window_example.blyx",
+      "expected": "vendor/fd_squared_hinge/window_example.expected.txt"
     }
   },
   "fd_swiglu_backward": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "swiglu_backward",
     "sourceDir": "packages/fd_swiglu_backward",
@@ -1168,11 +1560,15 @@
     "batchExample": {
       "source": "vendor/fd_swiglu_backward/batch_example.blyx",
       "expected": "vendor/fd_swiglu_backward/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_swiglu_backward/window_example.blyx",
+      "expected": "vendor/fd_swiglu_backward/window_example.expected.txt"
     }
   },
   "fd_teacher_ema": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "teacher_ema",
     "sourceDir": "packages/fd_teacher_ema",
@@ -1180,11 +1576,15 @@
     "batchExample": {
       "source": "vendor/fd_teacher_ema/batch_example.blyx",
       "expected": "vendor/fd_teacher_ema/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_teacher_ema/window_example.blyx",
+      "expected": "vendor/fd_teacher_ema/window_example.expected.txt"
     }
   },
   "fd_teacher_fit": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "teacher_fit",
     "sourceDir": "packages/fd_teacher_fit",
@@ -1192,11 +1592,15 @@
     "batchExample": {
       "source": "vendor/fd_teacher_fit/batch_example.blyx",
       "expected": "vendor/fd_teacher_fit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_teacher_fit/window_example.blyx",
+      "expected": "vendor/fd_teacher_fit/window_example.expected.txt"
     }
   },
   "fd_ternary_compress": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "ternary_compress",
     "sourceDir": "packages/fd_ternary_compress",
@@ -1204,11 +1608,15 @@
     "batchExample": {
       "source": "vendor/fd_ternary_compress/batch_example.blyx",
       "expected": "vendor/fd_ternary_compress/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_ternary_compress/window_example.blyx",
+      "expected": "vendor/fd_ternary_compress/window_example.expected.txt"
     }
   },
   "fd_unit_embeddings": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "unit_embeddings",
     "sourceDir": "packages/fd_unit_embeddings",
@@ -1216,11 +1624,15 @@
     "batchExample": {
       "source": "vendor/fd_unit_embeddings/batch_example.blyx",
       "expected": "vendor/fd_unit_embeddings/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_unit_embeddings/window_example.blyx",
+      "expected": "vendor/fd_unit_embeddings/window_example.expected.txt"
     }
   },
   "fd_weighted_accumulation": {
-    "version": "0.2.0",
-    "commit": "9ecb219c20305a20fc18fcad77bf7eeaa83985d5",
+    "version": "0.3.0",
+    "commit": "53ad491fbd682d00007388409a4f203b2502217d",
     "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
     "module": "weighted_accumulation",
     "sourceDir": "packages/fd_weighted_accumulation",
@@ -1228,1292 +1640,1740 @@
     "batchExample": {
       "source": "vendor/fd_weighted_accumulation/batch_example.blyx",
       "expected": "vendor/fd_weighted_accumulation/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fd_weighted_accumulation/window_example.blyx",
+      "expected": "vendor/fd_weighted_accumulation/window_example.expected.txt"
     }
   },
   "feature_freeze": {
-    "version": "0.2.0",
-    "commit": "15a2ad74182173e3216cc6ef8b93eb00995666a5",
-    "repository": "https://github.com/Rahulchaube1/blyx-feature-freeze",
+    "version": "0.3.0",
+    "commit": "364c6bbddab9b9e4b1af34d24c50bc00a4847a0a",
+    "repository": "https://github.com/Blyx-lang-space/blyx-feature-freeze",
     "module": "feature_freeze",
     "sourceDir": "vendor/feature_freeze",
     "installCheck": "vendor/feature_freeze/verify_install.blyx",
     "batchExample": {
       "source": "vendor/feature_freeze/batch_example.blyx",
       "expected": "vendor/feature_freeze/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/feature_freeze/window_example.blyx",
+      "expected": "vendor/feature_freeze/window_example.expected.txt"
     }
   },
   "flamingo": {
-    "version": "0.2.0",
-    "commit": "638f3b687581b8e0b648f0ea8ad4cc0c8e09d959",
-    "repository": "https://github.com/Rahulchaube1/blyx-flamingo",
+    "version": "0.3.0",
+    "commit": "36c15cd860259181e2fc7441cb1b93694ab9023a",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flamingo",
     "module": "flamingo",
     "installCheck": "vendor/flamingo/verify_install.blyx",
     "batchExample": {
       "source": "vendor/flamingo/batch_example.blyx",
       "expected": "vendor/flamingo/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/flamingo/window_example.blyx",
+      "expected": "vendor/flamingo/window_example.expected.txt"
     }
   },
   "focus_trap": {
-    "version": "0.2.0",
-    "commit": "ea92772cd00e9daa7105c80edc00fc2a46df9d62",
-    "repository": "https://github.com/Rahulchaube1/blyx-focus-trap",
+    "version": "0.3.0",
+    "commit": "3fe0dd545bbcd5e925e644b818a42bfe08196c2f",
+    "repository": "https://github.com/Blyx-lang-space/blyx-focus-trap",
     "module": "focus_trap",
     "sourceDir": "vendor/focus_trap",
     "installCheck": "vendor/focus_trap/verify_install.blyx",
     "batchExample": {
       "source": "vendor/focus_trap/batch_example.blyx",
       "expected": "vendor/focus_trap/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/focus_trap/window_example.blyx",
+      "expected": "vendor/focus_trap/window_example.expected.txt"
     }
   },
   "fold_holdout": {
-    "version": "0.2.0",
-    "commit": "de8a050be8cdc3e0caf38abc635f3673b01e0715",
-    "repository": "https://github.com/Rahulchaube1/blyx-fold-holdout",
+    "version": "0.3.0",
+    "commit": "7b114b940c7d240442e41028e7408c5018a9000e",
+    "repository": "https://github.com/Blyx-lang-space/blyx-fold-holdout",
     "module": "fold_holdout",
     "sourceDir": "vendor/fold_holdout",
     "installCheck": "vendor/fold_holdout/verify_install.blyx",
     "batchExample": {
       "source": "vendor/fold_holdout/batch_example.blyx",
       "expected": "vendor/fold_holdout/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fold_holdout/window_example.blyx",
+      "expected": "vendor/fold_holdout/window_example.expected.txt"
     }
   },
   "footnote_bind": {
-    "version": "0.2.0",
-    "commit": "094e7bc6009cb95305328bba96f5db499ef81b6b",
-    "repository": "https://github.com/Rahulchaube1/blyx-footnote-bind",
+    "version": "0.3.0",
+    "commit": "94a43803d68021734ac61cb1bbf72dbe1066e014",
+    "repository": "https://github.com/Blyx-lang-space/blyx-footnote-bind",
     "module": "footnote_bind",
     "sourceDir": "vendor/footnote_bind",
     "installCheck": "vendor/footnote_bind/verify_install.blyx",
     "batchExample": {
       "source": "vendor/footnote_bind/batch_example.blyx",
       "expected": "vendor/footnote_bind/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/footnote_bind/window_example.blyx",
+      "expected": "vendor/footnote_bind/window_example.expected.txt"
     }
   },
   "frame_reorder": {
-    "version": "0.2.0",
-    "commit": "93a49d9df32c209bb89a56c891226b28d1ebe3d7",
-    "repository": "https://github.com/Rahulchaube1/blyx-frame-reorder",
+    "version": "0.3.0",
+    "commit": "49ef855a50e83efd265f377ff975e96da4922ea4",
+    "repository": "https://github.com/Blyx-lang-space/blyx-frame-reorder",
     "module": "frame_reorder",
     "sourceDir": "vendor/frame_reorder",
     "installCheck": "vendor/frame_reorder/verify_install.blyx",
     "batchExample": {
       "source": "vendor/frame_reorder/batch_example.blyx",
       "expected": "vendor/frame_reorder/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/frame_reorder/window_example.blyx",
+      "expected": "vendor/frame_reorder/window_example.expected.txt"
     }
   },
   "fulmar": {
-    "version": "0.2.0",
-    "commit": "a1c51ac4c98f520463de376ae14d2249e61f6472",
-    "repository": "https://github.com/Rahulchaube1/blyx-fulmar",
+    "version": "0.3.0",
+    "commit": "fae834ee6b2496fccea2cebb225129ec9396f50b",
+    "repository": "https://github.com/Blyx-lang-space/blyx-fulmar",
     "module": "fulmar",
     "installCheck": "vendor/fulmar/verify_install.blyx",
     "batchExample": {
       "source": "vendor/fulmar/batch_example.blyx",
       "expected": "vendor/fulmar/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/fulmar/window_example.blyx",
+      "expected": "vendor/fulmar/window_example.expected.txt"
     }
   },
   "game_rounds": {
-    "version": "0.2.0",
-    "commit": "531f587802b0339209b0b539f09b78f993d56b6d",
-    "repository": "https://github.com/Rahulchaube1/blyx-game-rounds",
+    "version": "0.3.0",
+    "commit": "ef39cbc05370a844d5d39c2210a2e62bbfd6ab67",
+    "repository": "https://github.com/Blyx-lang-space/blyx-game-rounds",
     "module": "game_rounds",
     "sourceDir": "vendor/game_rounds",
     "installCheck": "vendor/game_rounds/verify_install.blyx",
     "batchExample": {
       "source": "vendor/game_rounds/batch_example.blyx",
       "expected": "vendor/game_rounds/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/game_rounds/window_example.blyx",
+      "expected": "vendor/game_rounds/window_example.expected.txt"
     }
   },
   "gauge_hysteresis": {
-    "version": "0.2.0",
-    "commit": "ea977306132d73133259cb983b0b5b38d8270d63",
-    "repository": "https://github.com/Rahulchaube1/blyx-gauge-hysteresis",
+    "version": "0.3.0",
+    "commit": "ba06d3fb6f6555b2d653472a502f19afea1ed2ea",
+    "repository": "https://github.com/Blyx-lang-space/blyx-gauge-hysteresis",
     "module": "gauge_hysteresis",
     "sourceDir": "vendor/gauge_hysteresis",
     "installCheck": "vendor/gauge_hysteresis/verify_install.blyx",
     "batchExample": {
       "source": "vendor/gauge_hysteresis/batch_example.blyx",
       "expected": "vendor/gauge_hysteresis/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/gauge_hysteresis/window_example.blyx",
+      "expected": "vendor/gauge_hysteresis/window_example.expected.txt"
     }
   },
   "gesture_hold": {
-    "version": "0.2.0",
-    "commit": "d4a2ca3c293fc52a38caabf4c3398aebc8837267",
-    "repository": "https://github.com/Rahulchaube1/blyx-gesture-hold",
+    "version": "0.3.0",
+    "commit": "36b737fe9eebb85c34f3ddad3f4502b0b0baff88",
+    "repository": "https://github.com/Blyx-lang-space/blyx-gesture-hold",
     "module": "gesture_hold",
     "sourceDir": "vendor/gesture_hold",
     "installCheck": "vendor/gesture_hold/verify_install.blyx",
     "batchExample": {
       "source": "vendor/gesture_hold/batch_example.blyx",
       "expected": "vendor/gesture_hold/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/gesture_hold/window_example.blyx",
+      "expected": "vendor/gesture_hold/window_example.expected.txt"
     }
   },
   "gift_balance": {
-    "version": "0.2.0",
-    "commit": "3fff1721350fb8718a51ded6caba403552d6ffd2",
-    "repository": "https://github.com/Rahulchaube1/blyx-gift-balance",
+    "version": "0.3.0",
+    "commit": "8ed6ff45c9bf3b05b5c50478c5a4586b94e83cd5",
+    "repository": "https://github.com/Blyx-lang-space/blyx-gift-balance",
     "module": "gift_balance",
     "sourceDir": "vendor/gift_balance",
     "installCheck": "vendor/gift_balance/verify_install.blyx",
     "batchExample": {
       "source": "vendor/gift_balance/batch_example.blyx",
       "expected": "vendor/gift_balance/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/gift_balance/window_example.blyx",
+      "expected": "vendor/gift_balance/window_example.expected.txt"
     }
   },
   "gradient_barrier": {
-    "version": "0.2.0",
-    "commit": "ec15e8de93c6fd814d95f2e0fa7fe90f1f980eb3",
-    "repository": "https://github.com/Rahulchaube1/blyx-gradient-barrier",
+    "version": "0.3.0",
+    "commit": "4b06cfcb5258e60d4c1f9e6c44db1d887988bff3",
+    "repository": "https://github.com/Blyx-lang-space/blyx-gradient-barrier",
     "module": "gradient_barrier",
     "sourceDir": "vendor/gradient_barrier",
     "installCheck": "vendor/gradient_barrier/verify_install.blyx",
     "batchExample": {
       "source": "vendor/gradient_barrier/batch_example.blyx",
       "expected": "vendor/gradient_barrier/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/gradient_barrier/window_example.blyx",
+      "expected": "vendor/gradient_barrier/window_example.expected.txt"
     }
   },
   "grebe": {
-    "version": "0.2.0",
-    "commit": "28f35d003bb2c4ba199b5365d060969d4f291acb",
-    "repository": "https://github.com/Rahulchaube1/blyx-grebe",
+    "version": "0.3.0",
+    "commit": "81efe9fb1d489023fe07ae43da6f3a8fc2a98828",
+    "repository": "https://github.com/Blyx-lang-space/blyx-grebe",
     "module": "grebe",
     "installCheck": "vendor/grebe/verify_install.blyx",
     "batchExample": {
       "source": "vendor/grebe/batch_example.blyx",
       "expected": "vendor/grebe/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/grebe/window_example.blyx",
+      "expected": "vendor/grebe/window_example.expected.txt"
     }
   },
   "grid_resample": {
-    "version": "0.2.0",
-    "commit": "0bd117bb1f5980820edd6e0ecbe00c8ceb58b4ee",
-    "repository": "https://github.com/Rahulchaube1/blyx-grid-resample",
+    "version": "0.3.0",
+    "commit": "aaa064efa2b6a812dac8efd1832fe964ced7f214",
+    "repository": "https://github.com/Blyx-lang-space/blyx-grid-resample",
     "module": "grid_resample",
     "sourceDir": "vendor/grid_resample",
     "installCheck": "vendor/grid_resample/verify_install.blyx",
     "batchExample": {
       "source": "vendor/grid_resample/batch_example.blyx",
       "expected": "vendor/grid_resample/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/grid_resample/window_example.blyx",
+      "expected": "vendor/grid_resample/window_example.expected.txt"
     }
   },
   "harrier": {
-    "version": "0.2.0",
-    "commit": "144d8fbed974a1a780b3a060ebf8e7ee83a782f3",
-    "repository": "https://github.com/Rahulchaube1/blyx-harrier",
+    "version": "0.3.0",
+    "commit": "36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66",
+    "repository": "https://github.com/Blyx-lang-space/blyx-harrier",
     "module": "harrier",
     "installCheck": "vendor/harrier/verify_install.blyx",
     "batchExample": {
       "source": "vendor/harrier/batch_example.blyx",
       "expected": "vendor/harrier/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/harrier/window_example.blyx",
+      "expected": "vendor/harrier/window_example.expected.txt"
     }
   },
   "heron": {
-    "version": "0.2.0",
-    "commit": "ec3a43e6a1c7eb5425b32fe973f22463eaead348",
-    "repository": "https://github.com/Rahulchaube1/blyx-heron",
+    "version": "0.3.0",
+    "commit": "8e89ae2a5e60f0b666e33d56e593b2c0281b2055",
+    "repository": "https://github.com/Blyx-lang-space/blyx-heron",
     "module": "heron",
     "installCheck": "vendor/heron/verify_install.blyx",
     "batchExample": {
       "source": "vendor/heron/batch_example.blyx",
       "expected": "vendor/heron/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/heron/window_example.blyx",
+      "expected": "vendor/heron/window_example.expected.txt"
     }
   },
   "hoopoe": {
-    "version": "0.2.0",
-    "commit": "973a0488335ef73c548a77a6aefe665c7c2c223c",
-    "repository": "https://github.com/Rahulchaube1/blyx-hoopoe",
+    "version": "0.3.0",
+    "commit": "e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247",
+    "repository": "https://github.com/Blyx-lang-space/blyx-hoopoe",
     "module": "hoopoe",
     "installCheck": "vendor/hoopoe/verify_install.blyx",
     "batchExample": {
       "source": "vendor/hoopoe/batch_example.blyx",
       "expected": "vendor/hoopoe/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/hoopoe/window_example.blyx",
+      "expected": "vendor/hoopoe/window_example.expected.txt"
     }
   },
   "ibis": {
-    "version": "0.2.0",
-    "commit": "d1e87745b423ed842ce3217e34ce6e94656981e8",
-    "repository": "https://github.com/Rahulchaube1/blyx-ibis",
+    "version": "0.3.0",
+    "commit": "76baee2d85317d98dc4ce3ebf03a79ff612f2455",
+    "repository": "https://github.com/Blyx-lang-space/blyx-ibis",
     "module": "ibis",
     "installCheck": "vendor/ibis/verify_install.blyx",
     "batchExample": {
       "source": "vendor/ibis/batch_example.blyx",
       "expected": "vendor/ibis/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/ibis/window_example.blyx",
+      "expected": "vendor/ibis/window_example.expected.txt"
     }
   },
   "incident_silence": {
-    "version": "0.2.0",
-    "commit": "c3b1ba9357adafe070e6cb61c96617df39a8311b",
-    "repository": "https://github.com/Rahulchaube1/blyx-incident-silence",
+    "version": "0.3.0",
+    "commit": "703faf25411b3e3b8a00d0f4ba6352c6f06b7a58",
+    "repository": "https://github.com/Blyx-lang-space/blyx-incident-silence",
     "module": "incident_silence",
     "sourceDir": "vendor/incident_silence",
     "installCheck": "vendor/incident_silence/verify_install.blyx",
     "batchExample": {
       "source": "vendor/incident_silence/batch_example.blyx",
       "expected": "vendor/incident_silence/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/incident_silence/window_example.blyx",
+      "expected": "vendor/incident_silence/window_example.expected.txt"
     }
   },
   "inference_batch": {
-    "version": "0.2.0",
-    "commit": "ef3bbd8a173bc385d5d7ca8e9de61a50e77cc07d",
-    "repository": "https://github.com/Rahulchaube1/blyx-inference-batch",
+    "version": "0.3.0",
+    "commit": "29ff80d36f3d92654111d7ed7055f1dba52b4da6",
+    "repository": "https://github.com/Blyx-lang-space/blyx-inference-batch",
     "module": "inference_batch",
     "sourceDir": "vendor/inference_batch",
     "installCheck": "vendor/inference_batch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/inference_batch/batch_example.blyx",
       "expected": "vendor/inference_batch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/inference_batch/window_example.blyx",
+      "expected": "vendor/inference_batch/window_example.expected.txt"
     }
   },
   "inspection_lot": {
-    "version": "0.2.0",
-    "commit": "6ad7a9ce9125345a68a20713dcd88184a174e7a9",
-    "repository": "https://github.com/Rahulchaube1/blyx-inspection-lot",
+    "version": "0.3.0",
+    "commit": "6431d3810aaf3de8a4834b8cf13863d06a0c3dd8",
+    "repository": "https://github.com/Blyx-lang-space/blyx-inspection-lot",
     "module": "inspection_lot",
     "sourceDir": "vendor/inspection_lot",
     "installCheck": "vendor/inspection_lot/verify_install.blyx",
     "batchExample": {
       "source": "vendor/inspection_lot/batch_example.blyx",
       "expected": "vendor/inspection_lot/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/inspection_lot/window_example.blyx",
+      "expected": "vendor/inspection_lot/window_example.expected.txt"
     }
   },
   "instrument_zero": {
-    "version": "0.2.0",
-    "commit": "f1ba3e0c98efb5179117fb54eb8c24cbe5299a5c",
-    "repository": "https://github.com/Rahulchaube1/blyx-instrument-zero",
+    "version": "0.3.0",
+    "commit": "1e3b2e83ff6a2fb5f2337240a23230c1c6771af5",
+    "repository": "https://github.com/Blyx-lang-space/blyx-instrument-zero",
     "module": "instrument_zero",
     "sourceDir": "vendor/instrument_zero",
     "installCheck": "vendor/instrument_zero/verify_install.blyx",
     "batchExample": {
       "source": "vendor/instrument_zero/batch_example.blyx",
       "expected": "vendor/instrument_zero/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/instrument_zero/window_example.blyx",
+      "expected": "vendor/instrument_zero/window_example.expected.txt"
     }
   },
   "jacana": {
-    "version": "0.2.0",
-    "commit": "9a134e990d3dfbe798c5fd33c2fdf799ea74bcb9",
-    "repository": "https://github.com/Rahulchaube1/blyx-jacana",
+    "version": "0.3.0",
+    "commit": "f537bc4345debc631d051afcfab27fdadffd6e06",
+    "repository": "https://github.com/Blyx-lang-space/blyx-jacana",
     "module": "jacana",
     "installCheck": "vendor/jacana/verify_install.blyx",
     "batchExample": {
       "source": "vendor/jacana/batch_example.blyx",
       "expected": "vendor/jacana/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/jacana/window_example.blyx",
+      "expected": "vendor/jacana/window_example.expected.txt"
     }
   },
   "kestrel": {
-    "version": "0.2.0",
-    "commit": "7a3ab24a10bab7d9b4b4610acf45a410a9940835",
-    "repository": "https://github.com/Rahulchaube1/blyx-kestrel",
+    "version": "0.3.0",
+    "commit": "56a81a37f1984f416a3d85a3067d4672d2fb3271",
+    "repository": "https://github.com/Blyx-lang-space/blyx-kestrel",
     "module": "kestrel",
     "installCheck": "vendor/kestrel/verify_install.blyx",
     "batchExample": {
       "source": "vendor/kestrel/batch_example.blyx",
       "expected": "vendor/kestrel/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/kestrel/window_example.blyx",
+      "expected": "vendor/kestrel/window_example.expected.txt"
     }
   },
   "kinglet": {
-    "version": "0.3.0",
-    "commit": "01c3882a386653cb3e40c806e57202baaf4be5d9",
-    "repository": "https://github.com/Rahulchaube1/blyx-kinglet",
+    "version": "0.4.0",
+    "commit": "5844950b02c7a8ccd2e89cc7d86b715fed27257c",
+    "repository": "https://github.com/Blyx-lang-space/blyx-kinglet",
     "module": "kinglet",
     "installCheck": "vendor/kinglet/verify_install.blyx",
     "batchExample": {
       "source": "vendor/kinglet/batch_example.blyx",
       "expected": "vendor/kinglet/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/kinglet/window_example.blyx",
+      "expected": "vendor/kinglet/window_example.expected.txt"
     }
   },
   "kit_assembly": {
-    "version": "0.2.0",
-    "commit": "e33043346bfa56b3d9d23e7acec25d6f1039a67c",
-    "repository": "https://github.com/Rahulchaube1/blyx-kit-assembly",
+    "version": "0.3.0",
+    "commit": "a6715a197234f851e614586c6f433d2b44f3031d",
+    "repository": "https://github.com/Blyx-lang-space/blyx-kit-assembly",
     "module": "kit_assembly",
     "sourceDir": "vendor/kit_assembly",
     "installCheck": "vendor/kit_assembly/verify_install.blyx",
     "batchExample": {
       "source": "vendor/kit_assembly/batch_example.blyx",
       "expected": "vendor/kit_assembly/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/kit_assembly/window_example.blyx",
+      "expected": "vendor/kit_assembly/window_example.expected.txt"
     }
   },
   "label_consensus": {
-    "version": "0.2.0",
-    "commit": "ce842c3419e2eb377c4e0ad511100bee89a73563",
-    "repository": "https://github.com/Rahulchaube1/blyx-label-consensus",
+    "version": "0.3.0",
+    "commit": "a9d4f6610b518a8475422c28abe28a16d7b62793",
+    "repository": "https://github.com/Blyx-lang-space/blyx-label-consensus",
     "module": "label_consensus",
     "sourceDir": "vendor/label_consensus",
     "installCheck": "vendor/label_consensus/verify_install.blyx",
     "batchExample": {
       "source": "vendor/label_consensus/batch_example.blyx",
       "expected": "vendor/label_consensus/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/label_consensus/window_example.blyx",
+      "expected": "vendor/label_consensus/window_example.expected.txt"
     }
   },
   "lapwing": {
-    "version": "0.2.0",
-    "commit": "8dd76a074d4ea1392877a3a6b2a4679435ca6738",
-    "repository": "https://github.com/Rahulchaube1/blyx-lapwing",
+    "version": "0.3.0",
+    "commit": "b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a",
+    "repository": "https://github.com/Blyx-lang-space/blyx-lapwing",
     "module": "lapwing",
     "installCheck": "vendor/lapwing/verify_install.blyx",
     "batchExample": {
       "source": "vendor/lapwing/batch_example.blyx",
       "expected": "vendor/lapwing/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/lapwing/window_example.blyx",
+      "expected": "vendor/lapwing/window_example.expected.txt"
     }
   },
   "level_checkpoint": {
-    "version": "0.2.0",
-    "commit": "693ecd6a31c1adcd77d6fe837ecd3da63a39b5eb",
-    "repository": "https://github.com/Rahulchaube1/blyx-level-checkpoint",
+    "version": "0.3.0",
+    "commit": "eb154f22279f7c0a3ea985c222a05c76fc73002a",
+    "repository": "https://github.com/Blyx-lang-space/blyx-level-checkpoint",
     "module": "level_checkpoint",
     "sourceDir": "vendor/level_checkpoint",
     "installCheck": "vendor/level_checkpoint/verify_install.blyx",
     "batchExample": {
       "source": "vendor/level_checkpoint/batch_example.blyx",
       "expected": "vendor/level_checkpoint/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/level_checkpoint/window_example.blyx",
+      "expected": "vendor/level_checkpoint/window_example.expected.txt"
     }
   },
   "linearfit": {
-    "version": "0.3.0",
-    "commit": "db6f9307d8e1b3c461e3b89b72e24a02b5f49077",
-    "repository": "https://github.com/Rahulchaube1/blyx-linearfit",
+    "version": "0.4.0",
+    "commit": "301ebcac257bc392a9c2b5ff2dbe68246d97c7fe",
+    "repository": "https://github.com/Blyx-lang-space/blyx-linearfit",
     "module": "linearfit",
     "installCheck": "vendor/linearfit/verify_install.blyx",
     "batchExample": {
       "source": "vendor/linearfit/batch_example.blyx",
       "expected": "vendor/linearfit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/linearfit/window_example.blyx",
+      "expected": "vendor/linearfit/window_example.expected.txt"
     }
   },
   "linnet": {
-    "version": "0.2.0",
-    "commit": "48e98bafe643428872fa04cefd54324b437eb5dc",
-    "repository": "https://github.com/Rahulchaube1/blyx-linnet",
+    "version": "0.3.0",
+    "commit": "f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9",
+    "repository": "https://github.com/Blyx-lang-space/blyx-linnet",
     "module": "linnet",
     "installCheck": "vendor/linnet/verify_install.blyx",
     "batchExample": {
       "source": "vendor/linnet/batch_example.blyx",
       "expected": "vendor/linnet/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/linnet/window_example.blyx",
+      "expected": "vendor/linnet/window_example.expected.txt"
     }
   },
   "locale_bundle": {
-    "version": "0.2.0",
-    "commit": "4e3336188feec1f6a7a2d60d7b6f4c604c595890",
-    "repository": "https://github.com/Rahulchaube1/blyx-locale-bundle",
+    "version": "0.3.0",
+    "commit": "1b8c258099e6a2a339fa77bb93b3b832587c68ae",
+    "repository": "https://github.com/Blyx-lang-space/blyx-locale-bundle",
     "module": "locale_bundle",
     "sourceDir": "vendor/locale_bundle",
     "installCheck": "vendor/locale_bundle/verify_install.blyx",
     "batchExample": {
       "source": "vendor/locale_bundle/batch_example.blyx",
       "expected": "vendor/locale_bundle/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/locale_bundle/window_example.blyx",
+      "expected": "vendor/locale_bundle/window_example.expected.txt"
     }
   },
   "loudness_pass": {
-    "version": "0.2.0",
-    "commit": "5ba0c041ca61dca8bccaa777c86800c06bc62b85",
-    "repository": "https://github.com/Rahulchaube1/blyx-loudness-pass",
+    "version": "0.3.0",
+    "commit": "23aa153759fdda2b0d8ae158e21edff743c657fe",
+    "repository": "https://github.com/Blyx-lang-space/blyx-loudness-pass",
     "module": "loudness_pass",
     "sourceDir": "vendor/loudness_pass",
     "installCheck": "vendor/loudness_pass/verify_install.blyx",
     "batchExample": {
       "source": "vendor/loudness_pass/batch_example.blyx",
       "expected": "vendor/loudness_pass/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/loudness_pass/window_example.blyx",
+      "expected": "vendor/loudness_pass/window_example.expected.txt"
     }
   },
   "magpie": {
-    "version": "0.2.0",
-    "commit": "d3c35a234c713abed7ada8e372b17ca846069501",
-    "repository": "https://github.com/Rahulchaube1/blyx-magpie",
+    "version": "0.3.0",
+    "commit": "16195822c6c63d81bdf7636b128a0471ea23ec14",
+    "repository": "https://github.com/Blyx-lang-space/blyx-magpie",
     "module": "magpie",
     "installCheck": "vendor/magpie/verify_install.blyx",
     "batchExample": {
       "source": "vendor/magpie/batch_example.blyx",
       "expected": "vendor/magpie/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/magpie/window_example.blyx",
+      "expected": "vendor/magpie/window_example.expected.txt"
     }
   },
   "mail_merge_batch": {
-    "version": "0.2.0",
-    "commit": "a98a2734eb190c2d71bb35cd8cc07817b92cb8ce",
-    "repository": "https://github.com/Rahulchaube1/blyx-mail-merge-batch",
+    "version": "0.3.0",
+    "commit": "b5230c64693ae1dd2f8177c309696ca31ed438b2",
+    "repository": "https://github.com/Blyx-lang-space/blyx-mail-merge-batch",
     "module": "mail_merge_batch",
     "sourceDir": "vendor/mail_merge_batch",
     "installCheck": "vendor/mail_merge_batch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/mail_merge_batch/batch_example.blyx",
       "expected": "vendor/mail_merge_batch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/mail_merge_batch/window_example.blyx",
+      "expected": "vendor/mail_merge_batch/window_example.expected.txt"
     }
   },
   "maintenance_slot": {
-    "version": "0.2.0",
-    "commit": "50b32201adf19071a9fd6d0f5acb4b31b8195270",
-    "repository": "https://github.com/Rahulchaube1/blyx-maintenance-slot",
+    "version": "0.3.0",
+    "commit": "0f1df12bd9aa732f8966d2c9a7f62004faa5942e",
+    "repository": "https://github.com/Blyx-lang-space/blyx-maintenance-slot",
     "module": "maintenance_slot",
     "sourceDir": "vendor/maintenance_slot",
     "installCheck": "vendor/maintenance_slot/verify_install.blyx",
     "batchExample": {
       "source": "vendor/maintenance_slot/batch_example.blyx",
       "expected": "vendor/maintenance_slot/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/maintenance_slot/window_example.blyx",
+      "expected": "vendor/maintenance_slot/window_example.expected.txt"
     }
   },
   "martin": {
-    "version": "0.2.0",
-    "commit": "860451e83e323b4c0ee330bd0a9e58fd66da7d69",
-    "repository": "https://github.com/Rahulchaube1/blyx-martin",
+    "version": "0.3.0",
+    "commit": "13a1a2745d0cdca2134addb927271ef59f6a5457",
+    "repository": "https://github.com/Blyx-lang-space/blyx-martin",
     "module": "martin",
     "installCheck": "vendor/martin/verify_install.blyx",
     "batchExample": {
       "source": "vendor/martin/batch_example.blyx",
       "expected": "vendor/martin/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/martin/window_example.blyx",
+      "expected": "vendor/martin/window_example.expected.txt"
     }
   },
   "media_rights": {
-    "version": "0.2.0",
-    "commit": "bd1494071f4c587021a8f58b240f70fc6bd54f01",
-    "repository": "https://github.com/Rahulchaube1/blyx-media-rights",
+    "version": "0.3.0",
+    "commit": "1168f410cd173787d96c818c1fd4113cd219d363",
+    "repository": "https://github.com/Blyx-lang-space/blyx-media-rights",
     "module": "media_rights",
     "sourceDir": "vendor/media_rights",
     "installCheck": "vendor/media_rights/verify_install.blyx",
     "batchExample": {
       "source": "vendor/media_rights/batch_example.blyx",
       "expected": "vendor/media_rights/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/media_rights/window_example.blyx",
+      "expected": "vendor/media_rights/window_example.expected.txt"
     }
   },
   "merganser": {
-    "version": "0.2.0",
-    "commit": "47e49b48140c7b0f2b079362da9b165a03c24963",
-    "repository": "https://github.com/Rahulchaube1/blyx-merganser",
+    "version": "0.3.0",
+    "commit": "a8101d4eb0d76773eea8765db2c6109fd64b1dea",
+    "repository": "https://github.com/Blyx-lang-space/blyx-merganser",
     "module": "merganser",
     "installCheck": "vendor/merganser/verify_install.blyx",
     "batchExample": {
       "source": "vendor/merganser/batch_example.blyx",
       "expected": "vendor/merganser/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/merganser/window_example.blyx",
+      "expected": "vendor/merganser/window_example.expected.txt"
     }
   },
   "meter_rollover": {
-    "version": "0.2.0",
-    "commit": "92754b34d3e190aaf475557300acf9d193a7e0ce",
-    "repository": "https://github.com/Rahulchaube1/blyx-meter-rollover",
+    "version": "0.3.0",
+    "commit": "c17105ae0804b704025201c3711b3061c9e50343",
+    "repository": "https://github.com/Blyx-lang-space/blyx-meter-rollover",
     "module": "meter_rollover",
     "sourceDir": "vendor/meter_rollover",
     "installCheck": "vendor/meter_rollover/verify_install.blyx",
     "batchExample": {
       "source": "vendor/meter_rollover/batch_example.blyx",
       "expected": "vendor/meter_rollover/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/meter_rollover/window_example.blyx",
+      "expected": "vendor/meter_rollover/window_example.expected.txt"
     }
   },
   "microbatch_seal": {
-    "version": "0.2.0",
-    "commit": "100f243d5abb29b98d9fedcd8c54ba010bab9f3f",
-    "repository": "https://github.com/Rahulchaube1/blyx-microbatch-seal",
+    "version": "0.3.0",
+    "commit": "3c9fca8a15ae1417fc8ae1628b3256deea519270",
+    "repository": "https://github.com/Blyx-lang-space/blyx-microbatch-seal",
     "module": "microbatch_seal",
     "sourceDir": "vendor/microbatch_seal",
     "installCheck": "vendor/microbatch_seal/verify_install.blyx",
     "batchExample": {
       "source": "vendor/microbatch_seal/batch_example.blyx",
       "expected": "vendor/microbatch_seal/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/microbatch_seal/window_example.blyx",
+      "expected": "vendor/microbatch_seal/window_example.expected.txt"
     }
   },
   "mirror_repair": {
-    "version": "0.2.0",
-    "commit": "03998a27615dc7d65c815b96a3c42c3b1a43d83e",
-    "repository": "https://github.com/Rahulchaube1/blyx-mirror-repair",
+    "version": "0.3.0",
+    "commit": "b14e4c81fed2146e4e21b17ea833e4e0ea924aec",
+    "repository": "https://github.com/Blyx-lang-space/blyx-mirror-repair",
     "module": "mirror_repair",
     "sourceDir": "vendor/mirror_repair",
     "installCheck": "vendor/mirror_repair/verify_install.blyx",
     "batchExample": {
       "source": "vendor/mirror_repair/batch_example.blyx",
       "expected": "vendor/mirror_repair/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/mirror_repair/window_example.blyx",
+      "expected": "vendor/mirror_repair/window_example.expected.txt"
     }
   },
   "modelgate": {
-    "version": "0.2.0",
-    "commit": "e6decc8d23eab6453121bf7e29abf8594061a9d9",
-    "repository": "https://github.com/Rahulchaube1/blyx-modelgate",
+    "version": "0.3.0",
+    "commit": "f15ce65f701a2540760affd142c8dca1aba4ab73",
+    "repository": "https://github.com/Blyx-lang-space/blyx-modelgate",
     "module": "gate",
     "sourceDir": "packages/modelgate",
     "installCheck": "vendor/modelgate/verify_install.blyx",
     "batchExample": {
       "source": "vendor/modelgate/batch_example.blyx",
       "expected": "vendor/modelgate/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/modelgate/window_example.blyx",
+      "expected": "vendor/modelgate/window_example.expected.txt"
     }
   },
   "newsletter_proof": {
-    "version": "0.2.0",
-    "commit": "550e87acc643e9a0d46150da4071870312cb99bc",
-    "repository": "https://github.com/Rahulchaube1/blyx-newsletter-proof",
+    "version": "0.3.0",
+    "commit": "c53138d615aae10d2202f3b86e31b1b136b98fb9",
+    "repository": "https://github.com/Blyx-lang-space/blyx-newsletter-proof",
     "module": "newsletter_proof",
     "sourceDir": "vendor/newsletter_proof",
     "installCheck": "vendor/newsletter_proof/verify_install.blyx",
     "batchExample": {
       "source": "vendor/newsletter_proof/batch_example.blyx",
       "expected": "vendor/newsletter_proof/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/newsletter_proof/window_example.blyx",
+      "expected": "vendor/newsletter_proof/window_example.expected.txt"
     }
   },
   "nightingale": {
-    "version": "0.2.0",
-    "commit": "d9d0edb7fa6583fc4f87fcd90c0d9914c255e228",
-    "repository": "https://github.com/Rahulchaube1/blyx-nightingale",
+    "version": "0.3.0",
+    "commit": "de5f491ef86f13826905f7f113dd0cb2badda86c",
+    "repository": "https://github.com/Blyx-lang-space/blyx-nightingale",
     "module": "nightingale",
     "installCheck": "vendor/nightingale/verify_install.blyx",
     "batchExample": {
       "source": "vendor/nightingale/batch_example.blyx",
       "expected": "vendor/nightingale/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/nightingale/window_example.blyx",
+      "expected": "vendor/nightingale/window_example.expected.txt"
     }
   },
   "nuthatch": {
-    "version": "0.2.0",
-    "commit": "a44516eff2bb3871d9441423ae91e67f372bd276",
-    "repository": "https://github.com/Rahulchaube1/blyx-nuthatch",
+    "version": "0.3.0",
+    "commit": "aaaf51cc0eaaa3d98a070d1ac647242f65dcb277",
+    "repository": "https://github.com/Blyx-lang-space/blyx-nuthatch",
     "module": "nuthatch",
     "installCheck": "vendor/nuthatch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/nuthatch/batch_example.blyx",
       "expected": "vendor/nuthatch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/nuthatch/window_example.blyx",
+      "expected": "vendor/nuthatch/window_example.expected.txt"
     }
   },
   "ocr_review": {
-    "version": "0.2.0",
-    "commit": "0b4b73203b058286aa0c6c659c20eb3fd62d0d96",
-    "repository": "https://github.com/Rahulchaube1/blyx-ocr-review",
+    "version": "0.3.0",
+    "commit": "33d4f91b31aec661a8a87445d3c76523abf5bcfa",
+    "repository": "https://github.com/Blyx-lang-space/blyx-ocr-review",
     "module": "ocr_review",
     "sourceDir": "vendor/ocr_review",
     "installCheck": "vendor/ocr_review/verify_install.blyx",
     "batchExample": {
       "source": "vendor/ocr_review/batch_example.blyx",
       "expected": "vendor/ocr_review/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/ocr_review/window_example.blyx",
+      "expected": "vendor/ocr_review/window_example.expected.txt"
     }
   },
   "offline_drafts": {
-    "version": "0.2.0",
-    "commit": "b32aba6647f5e34ee513d20d0bba2a55ddcd8d53",
-    "repository": "https://github.com/Rahulchaube1/blyx-offline-drafts",
+    "version": "0.3.0",
+    "commit": "8f84b98277b6c53993763c893b91646eb4ea9b59",
+    "repository": "https://github.com/Blyx-lang-space/blyx-offline-drafts",
     "module": "offline_drafts",
     "sourceDir": "vendor/offline_drafts",
     "installCheck": "vendor/offline_drafts/verify_install.blyx",
     "batchExample": {
       "source": "vendor/offline_drafts/batch_example.blyx",
       "expected": "vendor/offline_drafts/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/offline_drafts/window_example.blyx",
+      "expected": "vendor/offline_drafts/window_example.expected.txt"
     }
   },
   "oriole": {
-    "version": "0.2.0",
-    "commit": "125da8fdf6d0cc51c988fba3fb87c2ddfa25233c",
-    "repository": "https://github.com/Rahulchaube1/blyx-oriole",
+    "version": "0.3.0",
+    "commit": "0466eb330b657806ce1a09429e127f02b656a7f8",
+    "repository": "https://github.com/Blyx-lang-space/blyx-oriole",
     "module": "oriole",
     "installCheck": "vendor/oriole/verify_install.blyx",
     "batchExample": {
       "source": "vendor/oriole/batch_example.blyx",
       "expected": "vendor/oriole/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/oriole/window_example.blyx",
+      "expected": "vendor/oriole/window_example.expected.txt"
     }
   },
   "osprey": {
-    "version": "0.2.0",
-    "commit": "4cc612822ec4fde53455ee8d79a6d146b3c7883d",
-    "repository": "https://github.com/Rahulchaube1/blyx-osprey",
+    "version": "0.3.0",
+    "commit": "61d22c21159e125692c961407b1bd614fae1d85d",
+    "repository": "https://github.com/Blyx-lang-space/blyx-osprey",
     "module": "osprey",
     "installCheck": "vendor/osprey/verify_install.blyx",
     "batchExample": {
       "source": "vendor/osprey/batch_example.blyx",
       "expected": "vendor/osprey/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/osprey/window_example.blyx",
+      "expected": "vendor/osprey/window_example.expected.txt"
     }
   },
   "outbox_delivery": {
-    "version": "0.2.0",
-    "commit": "0902b15577f4ffbadaf612abea5798321850be20",
-    "repository": "https://github.com/Rahulchaube1/blyx-outbox-delivery",
+    "version": "0.3.0",
+    "commit": "0975a1a7d1be3f343bff5bf8d90a5834d4d79126",
+    "repository": "https://github.com/Blyx-lang-space/blyx-outbox-delivery",
     "module": "outbox_delivery",
     "sourceDir": "vendor/outbox_delivery",
     "installCheck": "vendor/outbox_delivery/verify_install.blyx",
     "batchExample": {
       "source": "vendor/outbox_delivery/batch_example.blyx",
       "expected": "vendor/outbox_delivery/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/outbox_delivery/window_example.blyx",
+      "expected": "vendor/outbox_delivery/window_example.expected.txt"
     }
   },
   "outline_depth": {
-    "version": "0.2.0",
-    "commit": "5b420c3cb32032e1e69c044bcdf1374c5e850c25",
-    "repository": "https://github.com/Rahulchaube1/blyx-outline-depth",
+    "version": "0.3.0",
+    "commit": "a23bcb728484d5f459e6df5f73ecacd02555c7c3",
+    "repository": "https://github.com/Blyx-lang-space/blyx-outline-depth",
     "module": "outline_depth",
     "sourceDir": "vendor/outline_depth",
     "installCheck": "vendor/outline_depth/verify_install.blyx",
     "batchExample": {
       "source": "vendor/outline_depth/batch_example.blyx",
       "expected": "vendor/outline_depth/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/outline_depth/window_example.blyx",
+      "expected": "vendor/outline_depth/window_example.expected.txt"
     }
   },
   "pallet_break": {
-    "version": "0.2.0",
-    "commit": "720fe6cf6edeeeb0ff6b226569bf1683edaad7cc",
-    "repository": "https://github.com/Rahulchaube1/blyx-pallet-break",
+    "version": "0.3.0",
+    "commit": "7955ac64827d33467776dae503065f124c0631e4",
+    "repository": "https://github.com/Blyx-lang-space/blyx-pallet-break",
     "module": "pallet_break",
     "sourceDir": "vendor/pallet_break",
     "installCheck": "vendor/pallet_break/verify_install.blyx",
     "batchExample": {
       "source": "vendor/pallet_break/batch_example.blyx",
       "expected": "vendor/pallet_break/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/pallet_break/window_example.blyx",
+      "expected": "vendor/pallet_break/window_example.expected.txt"
     }
   },
   "panorama_stitch": {
-    "version": "0.2.0",
-    "commit": "384614ffc1356560048362ea1aeda4ffcc10fd6b",
-    "repository": "https://github.com/Rahulchaube1/blyx-panorama-stitch",
+    "version": "0.3.0",
+    "commit": "ff8dfc52a733f3cab98c1aac265d9e44fc589e16",
+    "repository": "https://github.com/Blyx-lang-space/blyx-panorama-stitch",
     "module": "panorama_stitch",
     "sourceDir": "vendor/panorama_stitch",
     "installCheck": "vendor/panorama_stitch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/panorama_stitch/batch_example.blyx",
       "expected": "vendor/panorama_stitch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/panorama_stitch/window_example.blyx",
+      "expected": "vendor/panorama_stitch/window_example.expected.txt"
     }
   },
   "parcel_claim": {
-    "version": "0.2.0",
-    "commit": "6d37f823998c05f6befece4b51db3670b9ed63a7",
-    "repository": "https://github.com/Rahulchaube1/blyx-parcel-claim",
+    "version": "0.3.0",
+    "commit": "1776f9ad3ef7fe78d560dc89a5efaaad370033f7",
+    "repository": "https://github.com/Blyx-lang-space/blyx-parcel-claim",
     "module": "parcel_claim",
     "sourceDir": "vendor/parcel_claim",
     "installCheck": "vendor/parcel_claim/verify_install.blyx",
     "batchExample": {
       "source": "vendor/parcel_claim/batch_example.blyx",
       "expected": "vendor/parcel_claim/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/parcel_claim/window_example.blyx",
+      "expected": "vendor/parcel_claim/window_example.expected.txt"
     }
   },
   "pdf_signature_set": {
-    "version": "0.2.0",
-    "commit": "27dadbbbdb309ff93ecbd9e749b6854d3a0e3f54",
-    "repository": "https://github.com/Rahulchaube1/blyx-pdf-signature-set",
+    "version": "0.3.0",
+    "commit": "3800846619d96789018db2d7c845b6b56ad8943a",
+    "repository": "https://github.com/Blyx-lang-space/blyx-pdf-signature-set",
     "module": "pdf_signature_set",
     "sourceDir": "vendor/pdf_signature_set",
     "installCheck": "vendor/pdf_signature_set/verify_install.blyx",
     "batchExample": {
       "source": "vendor/pdf_signature_set/batch_example.blyx",
       "expected": "vendor/pdf_signature_set/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/pdf_signature_set/window_example.blyx",
+      "expected": "vendor/pdf_signature_set/window_example.expected.txt"
     }
   },
   "pelican": {
-    "version": "0.2.0",
-    "commit": "96a384de6b63b1b290e187976dd8e54839e5b6d5",
-    "repository": "https://github.com/Rahulchaube1/blyx-pelican",
+    "version": "0.3.0",
+    "commit": "7bc63debd54e095b274762cf54f3826b36f854b6",
+    "repository": "https://github.com/Blyx-lang-space/blyx-pelican",
     "module": "pelican",
     "installCheck": "vendor/pelican/verify_install.blyx",
     "batchExample": {
       "source": "vendor/pelican/batch_example.blyx",
       "expected": "vendor/pelican/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/pelican/window_example.blyx",
+      "expected": "vendor/pelican/window_example.expected.txt"
     }
   },
   "petrel": {
-    "version": "0.2.0",
-    "commit": "10930860d386acca6d26bcd5e382f200bf15a5b3",
-    "repository": "https://github.com/Rahulchaube1/blyx-petrel",
+    "version": "0.3.0",
+    "commit": "293dd3bcc15ba71e48770a71a38114880dc142ab",
+    "repository": "https://github.com/Blyx-lang-space/blyx-petrel",
     "module": "petrel",
     "installCheck": "vendor/petrel/verify_install.blyx",
     "batchExample": {
       "source": "vendor/petrel/batch_example.blyx",
       "expected": "vendor/petrel/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/petrel/window_example.blyx",
+      "expected": "vendor/petrel/window_example.expected.txt"
     }
   },
   "pintail": {
-    "version": "0.2.0",
-    "commit": "0bff40f619b527714432b78c38f42b44de557096",
-    "repository": "https://github.com/Rahulchaube1/blyx-pintail",
+    "version": "0.3.0",
+    "commit": "f41fe354033728397d2454abc05273a679635838",
+    "repository": "https://github.com/Blyx-lang-space/blyx-pintail",
     "module": "pintail",
     "installCheck": "vendor/pintail/verify_install.blyx",
     "batchExample": {
       "source": "vendor/pintail/batch_example.blyx",
       "expected": "vendor/pintail/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/pintail/window_example.blyx",
+      "expected": "vendor/pintail/window_example.expected.txt"
     }
   },
   "pipit": {
-    "version": "0.2.0",
-    "commit": "05b5512d0f2fdb7e69c561609dc42e7143da838c",
-    "repository": "https://github.com/Rahulchaube1/blyx-pipit",
+    "version": "0.3.0",
+    "commit": "706a7816e87fc5554fa1699413c5d75b6a1b5c72",
+    "repository": "https://github.com/Blyx-lang-space/blyx-pipit",
     "module": "pipit",
     "installCheck": "vendor/pipit/verify_install.blyx",
     "batchExample": {
       "source": "vendor/pipit/batch_example.blyx",
       "expected": "vendor/pipit/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/pipit/window_example.blyx",
+      "expected": "vendor/pipit/window_example.expected.txt"
     }
   },
   "plover": {
-    "version": "0.2.0",
-    "commit": "8d4a4b3b6b031a9d92999e9e67665e793abe9089",
-    "repository": "https://github.com/Rahulchaube1/blyx-plover",
+    "version": "0.3.0",
+    "commit": "39d4b492aa3a50e9e36cb162c30f97c2d6b94294",
+    "repository": "https://github.com/Blyx-lang-space/blyx-plover",
     "module": "plover",
     "installCheck": "vendor/plover/verify_install.blyx",
     "batchExample": {
       "source": "vendor/plover/batch_example.blyx",
       "expected": "vendor/plover/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/plover/window_example.blyx",
+      "expected": "vendor/plover/window_example.expected.txt"
     }
   },
   "print_imposition": {
-    "version": "0.2.0",
-    "commit": "bf7745289e56fbff08e954caf05fbf208a6553f1",
-    "repository": "https://github.com/Rahulchaube1/blyx-print-imposition",
+    "version": "0.3.0",
+    "commit": "193842ea3777f42db78aa2fe11ad0bbd6dca7d91",
+    "repository": "https://github.com/Blyx-lang-space/blyx-print-imposition",
     "module": "print_imposition",
     "sourceDir": "vendor/print_imposition",
     "installCheck": "vendor/print_imposition/verify_install.blyx",
     "batchExample": {
       "source": "vendor/print_imposition/batch_example.blyx",
       "expected": "vendor/print_imposition/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/print_imposition/window_example.blyx",
+      "expected": "vendor/print_imposition/window_example.expected.txt"
     }
   },
   "proxy_encode": {
-    "version": "0.2.0",
-    "commit": "06169da60e935236dcf27190dac1063bd2431d1e",
-    "repository": "https://github.com/Rahulchaube1/blyx-proxy-encode",
+    "version": "0.3.0",
+    "commit": "ec57fd7eef6895a7a60c94f83effcdd1008e3413",
+    "repository": "https://github.com/Blyx-lang-space/blyx-proxy-encode",
     "module": "proxy_encode",
     "sourceDir": "vendor/proxy_encode",
     "installCheck": "vendor/proxy_encode/verify_install.blyx",
     "batchExample": {
       "source": "vendor/proxy_encode/batch_example.blyx",
       "expected": "vendor/proxy_encode/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/proxy_encode/window_example.blyx",
+      "expected": "vendor/proxy_encode/window_example.expected.txt"
     }
   },
   "quail": {
-    "version": "0.2.0",
-    "commit": "35b97e13b3c969bf996063721ca92224dcb16fa8",
-    "repository": "https://github.com/Rahulchaube1/blyx-quail",
+    "version": "0.3.0",
+    "commit": "7fe42b6e99872bb128e6f83a7e13a4af79935226",
+    "repository": "https://github.com/Blyx-lang-space/blyx-quail",
     "module": "quail",
     "installCheck": "vendor/quail/verify_install.blyx",
     "batchExample": {
       "source": "vendor/quail/batch_example.blyx",
       "expected": "vendor/quail/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/quail/window_example.blyx",
+      "expected": "vendor/quail/window_example.expected.txt"
     }
   },
   "raven": {
-    "version": "0.2.0",
-    "commit": "bd9aa2f890d78ffeb0be4a4a562bb540fb6417d0",
-    "repository": "https://github.com/Rahulchaube1/blyx-raven",
+    "version": "0.3.0",
+    "commit": "8e54406e9359ac21f89537b0dc29a5b3b86e365f",
+    "repository": "https://github.com/Blyx-lang-space/blyx-raven",
     "module": "raven",
     "installCheck": "vendor/raven/verify_install.blyx",
     "batchExample": {
       "source": "vendor/raven/batch_example.blyx",
       "expected": "vendor/raven/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/raven/window_example.blyx",
+      "expected": "vendor/raven/window_example.expected.txt"
     }
   },
   "reboot_ring": {
-    "version": "0.2.0",
-    "commit": "f9c377c529444245c8c7defd788868b3a10d0a3f",
-    "repository": "https://github.com/Rahulchaube1/blyx-reboot-ring",
+    "version": "0.3.0",
+    "commit": "ec559d036a9c8f2ad464b54020ed2e63868831f1",
+    "repository": "https://github.com/Blyx-lang-space/blyx-reboot-ring",
     "module": "reboot_ring",
     "sourceDir": "vendor/reboot_ring",
     "installCheck": "vendor/reboot_ring/verify_install.blyx",
     "batchExample": {
       "source": "vendor/reboot_ring/batch_example.blyx",
       "expected": "vendor/reboot_ring/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/reboot_ring/window_example.blyx",
+      "expected": "vendor/reboot_ring/window_example.expected.txt"
     }
   },
   "redstart": {
-    "version": "0.2.0",
-    "commit": "a3e7c10b6f4b9bc1dc39d372bafa5e12da9e96e3",
-    "repository": "https://github.com/Rahulchaube1/blyx-redstart",
+    "version": "0.3.0",
+    "commit": "087768b04abc75af07464a30d3e4a1a7a84b536f",
+    "repository": "https://github.com/Blyx-lang-space/blyx-redstart",
     "module": "redstart",
     "installCheck": "vendor/redstart/verify_install.blyx",
     "batchExample": {
       "source": "vendor/redstart/batch_example.blyx",
       "expected": "vendor/redstart/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/redstart/window_example.blyx",
+      "expected": "vendor/redstart/window_example.expected.txt"
     }
   },
   "rental_turnaround": {
-    "version": "0.2.0",
-    "commit": "ef711ea95d33c1fe4d6d6fcd78d672ad55a79ba7",
-    "repository": "https://github.com/Rahulchaube1/blyx-rental-turnaround",
+    "version": "0.3.0",
+    "commit": "a23abffba5f147cce8ef76ab0db87a2f86ac2212",
+    "repository": "https://github.com/Blyx-lang-space/blyx-rental-turnaround",
     "module": "rental_turnaround",
     "sourceDir": "vendor/rental_turnaround",
     "installCheck": "vendor/rental_turnaround/verify_install.blyx",
     "batchExample": {
       "source": "vendor/rental_turnaround/batch_example.blyx",
       "expected": "vendor/rental_turnaround/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/rental_turnaround/window_example.blyx",
+      "expected": "vendor/rental_turnaround/window_example.expected.txt"
     }
   },
   "replica_promote": {
-    "version": "0.2.0",
-    "commit": "1288984f162890d62dd5f585ffad0bb6564a915f",
-    "repository": "https://github.com/Rahulchaube1/blyx-replica-promote",
+    "version": "0.3.0",
+    "commit": "53948c492352b382c943f55499a6b4c1339bb919",
+    "repository": "https://github.com/Blyx-lang-space/blyx-replica-promote",
     "module": "replica_promote",
     "sourceDir": "vendor/replica_promote",
     "installCheck": "vendor/replica_promote/verify_install.blyx",
     "batchExample": {
       "source": "vendor/replica_promote/batch_example.blyx",
       "expected": "vendor/replica_promote/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/replica_promote/window_example.blyx",
+      "expected": "vendor/replica_promote/window_example.expected.txt"
     }
   },
   "residualwatch": {
-    "version": "0.2.0",
-    "commit": "25015e2b495e8bd0d41d71175c8ac4d3626293a6",
-    "repository": "https://github.com/Rahulchaube1/blyx-residualwatch",
+    "version": "0.3.0",
+    "commit": "b22cfe31e7c6c7a3dd1bb11a56637c91d6070985",
+    "repository": "https://github.com/Blyx-lang-space/blyx-residualwatch",
     "module": "residualwatch",
     "installCheck": "vendor/residualwatch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/residualwatch/batch_example.blyx",
       "expected": "vendor/residualwatch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/residualwatch/window_example.blyx",
+      "expected": "vendor/residualwatch/window_example.expected.txt"
     }
   },
   "restore_drill": {
-    "version": "0.2.0",
-    "commit": "eadcfdfb5cd29ed46bf518fe4655f59b8c80abb9",
-    "repository": "https://github.com/Rahulchaube1/blyx-restore-drill",
+    "version": "0.3.0",
+    "commit": "52eea7438fdaaef5c587ede3e9eb8b653d8b41de",
+    "repository": "https://github.com/Blyx-lang-space/blyx-restore-drill",
     "module": "restore_drill",
     "sourceDir": "vendor/restore_drill",
     "installCheck": "vendor/restore_drill/verify_install.blyx",
     "batchExample": {
       "source": "vendor/restore_drill/batch_example.blyx",
       "expected": "vendor/restore_drill/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/restore_drill/window_example.blyx",
+      "expected": "vendor/restore_drill/window_example.expected.txt"
     }
   },
   "return_triage": {
-    "version": "0.2.0",
-    "commit": "7ee502e5fdb3cc5b04a26d88494842757f0b2108",
-    "repository": "https://github.com/Rahulchaube1/blyx-return-triage",
+    "version": "0.3.0",
+    "commit": "fb0972352a47fa02824466e07bff9355519f5e9d",
+    "repository": "https://github.com/Blyx-lang-space/blyx-return-triage",
     "module": "return_triage",
     "sourceDir": "vendor/return_triage",
     "installCheck": "vendor/return_triage/verify_install.blyx",
     "batchExample": {
       "source": "vendor/return_triage/batch_example.blyx",
       "expected": "vendor/return_triage/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/return_triage/window_example.blyx",
+      "expected": "vendor/return_triage/window_example.expected.txt"
     }
   },
   "robin": {
-    "version": "0.2.0",
-    "commit": "b169ee3098ffd1e930692e29a91c7118fe774f9a",
-    "repository": "https://github.com/Rahulchaube1/blyx-robin",
+    "version": "0.3.0",
+    "commit": "eb12201db9a100c58cde3e4261a9446dd97e37b6",
+    "repository": "https://github.com/Blyx-lang-space/blyx-robin",
     "module": "robin",
     "installCheck": "vendor/robin/verify_install.blyx",
     "batchExample": {
       "source": "vendor/robin/batch_example.blyx",
       "expected": "vendor/robin/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/robin/window_example.blyx",
+      "expected": "vendor/robin/window_example.expected.txt"
     }
   },
   "sample_custody": {
-    "version": "0.2.0",
-    "commit": "fd27fc4f8b37ad50a3f82f97fc2d46871fff3b23",
-    "repository": "https://github.com/Rahulchaube1/blyx-sample-custody",
+    "version": "0.3.0",
+    "commit": "db09b331fbd62d538d5d761d1b88a586221525da",
+    "repository": "https://github.com/Blyx-lang-space/blyx-sample-custody",
     "module": "sample_custody",
     "sourceDir": "vendor/sample_custody",
     "installCheck": "vendor/sample_custody/verify_install.blyx",
     "batchExample": {
       "source": "vendor/sample_custody/batch_example.blyx",
       "expected": "vendor/sample_custody/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/sample_custody/window_example.blyx",
+      "expected": "vendor/sample_custody/window_example.expected.txt"
     }
   },
   "sanderling": {
-    "version": "0.2.0",
-    "commit": "6fb57006b5e9c31e708196718fcc11720f424367",
-    "repository": "https://github.com/Rahulchaube1/blyx-sanderling",
+    "version": "0.3.0",
+    "commit": "84db427be58d4158e87a9d71cfe0f52cfafcce0e",
+    "repository": "https://github.com/Blyx-lang-space/blyx-sanderling",
     "module": "sanderling",
     "installCheck": "vendor/sanderling/verify_install.blyx",
     "batchExample": {
       "source": "vendor/sanderling/batch_example.blyx",
       "expected": "vendor/sanderling/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/sanderling/window_example.blyx",
+      "expected": "vendor/sanderling/window_example.expected.txt"
     }
   },
   "sandpiper": {
-    "version": "0.2.0",
-    "commit": "a752b0a43d4261ae7953b831634fa49113a7dfc3",
-    "repository": "https://github.com/Rahulchaube1/blyx-sandpiper",
+    "version": "0.3.0",
+    "commit": "d7204ea2f7582ea09b7ba72ab772b715a346a5bd",
+    "repository": "https://github.com/Blyx-lang-space/blyx-sandpiper",
     "module": "sandpiper",
     "installCheck": "vendor/sandpiper/verify_install.blyx",
     "batchExample": {
       "source": "vendor/sandpiper/batch_example.blyx",
       "expected": "vendor/sandpiper/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/sandpiper/window_example.blyx",
+      "expected": "vendor/sandpiper/window_example.expected.txt"
     }
   },
   "savepoint_batch": {
-    "version": "0.2.0",
-    "commit": "6e606a8200fac1a9b41ab91872c97138a992843b",
-    "repository": "https://github.com/Rahulchaube1/blyx-savepoint-batch",
+    "version": "0.3.0",
+    "commit": "b3df14a3b835d93e537f4b461c85d9265add0f00",
+    "repository": "https://github.com/Blyx-lang-space/blyx-savepoint-batch",
     "module": "savepoint_batch",
     "sourceDir": "vendor/savepoint_batch",
     "installCheck": "vendor/savepoint_batch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/savepoint_batch/batch_example.blyx",
       "expected": "vendor/savepoint_batch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/savepoint_batch/window_example.blyx",
+      "expected": "vendor/savepoint_batch/window_example.expected.txt"
     }
   },
   "scene_stream": {
-    "version": "0.2.0",
-    "commit": "35db8cb1d864e6e5fc7eb23d0d641434bea464ca",
-    "repository": "https://github.com/Rahulchaube1/blyx-scene-stream",
+    "version": "0.3.0",
+    "commit": "0de2e0701185a4e587bbc0ec3436d477ae8b6be5",
+    "repository": "https://github.com/Blyx-lang-space/blyx-scene-stream",
     "module": "scene_stream",
     "sourceDir": "vendor/scene_stream",
     "installCheck": "vendor/scene_stream/verify_install.blyx",
     "batchExample": {
       "source": "vendor/scene_stream/batch_example.blyx",
       "expected": "vendor/scene_stream/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/scene_stream/window_example.blyx",
+      "expected": "vendor/scene_stream/window_example.expected.txt"
     }
   },
   "schema_shadow": {
-    "version": "0.2.0",
-    "commit": "f1ac419e11549f385df306aa3f3e157710283362",
-    "repository": "https://github.com/Rahulchaube1/blyx-schema-shadow",
+    "version": "0.3.0",
+    "commit": "dda358ca6536aea82d083381370a22c545350599",
+    "repository": "https://github.com/Blyx-lang-space/blyx-schema-shadow",
     "module": "schema_shadow",
     "sourceDir": "vendor/schema_shadow",
     "installCheck": "vendor/schema_shadow/verify_install.blyx",
     "batchExample": {
       "source": "vendor/schema_shadow/batch_example.blyx",
       "expected": "vendor/schema_shadow/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/schema_shadow/window_example.blyx",
+      "expected": "vendor/schema_shadow/window_example.expected.txt"
     }
   },
   "segment_roll": {
-    "version": "0.2.0",
-    "commit": "89422e71ab1f2761b27c8d068343599c98abeb85",
-    "repository": "https://github.com/Rahulchaube1/blyx-segment-roll",
+    "version": "0.3.0",
+    "commit": "0750936ba74f03c7f85d81ae4223b1a68ffbcaca",
+    "repository": "https://github.com/Blyx-lang-space/blyx-segment-roll",
     "module": "segment_roll",
     "sourceDir": "vendor/segment_roll",
     "installCheck": "vendor/segment_roll/verify_install.blyx",
     "batchExample": {
       "source": "vendor/segment_roll/batch_example.blyx",
       "expected": "vendor/segment_roll/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/segment_roll/window_example.blyx",
+      "expected": "vendor/segment_roll/window_example.expected.txt"
     }
   },
   "sensor_warmup": {
-    "version": "0.2.0",
-    "commit": "10dea5d977bb933c71abbec720f64f5f44c15483",
-    "repository": "https://github.com/Rahulchaube1/blyx-sensor-warmup",
+    "version": "0.3.0",
+    "commit": "2c3401bdd42413b4dbcaca9b3f95281037d7fadc",
+    "repository": "https://github.com/Blyx-lang-space/blyx-sensor-warmup",
     "module": "sensor_warmup",
     "sourceDir": "vendor/sensor_warmup",
     "installCheck": "vendor/sensor_warmup/verify_install.blyx",
     "batchExample": {
       "source": "vendor/sensor_warmup/batch_example.blyx",
       "expected": "vendor/sensor_warmup/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/sensor_warmup/window_example.blyx",
+      "expected": "vendor/sensor_warmup/window_example.expected.txt"
     }
   },
   "sheet_recalc": {
-    "version": "0.2.0",
-    "commit": "5837e62e11607b6b842ff3125e9ea25f2a541335",
-    "repository": "https://github.com/Rahulchaube1/blyx-sheet-recalc",
+    "version": "0.3.0",
+    "commit": "939dff868de2a892f8f4bf8c58ba76d165964286",
+    "repository": "https://github.com/Blyx-lang-space/blyx-sheet-recalc",
     "module": "sheet_recalc",
     "sourceDir": "vendor/sheet_recalc",
     "installCheck": "vendor/sheet_recalc/verify_install.blyx",
     "batchExample": {
       "source": "vendor/sheet_recalc/batch_example.blyx",
       "expected": "vendor/sheet_recalc/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/sheet_recalc/window_example.blyx",
+      "expected": "vendor/sheet_recalc/window_example.expected.txt"
     }
   },
   "shrike": {
-    "version": "0.2.0",
-    "commit": "ecbb12a0febef383676da480ba8d9fb0facc8a1a",
-    "repository": "https://github.com/Rahulchaube1/blyx-shrike",
+    "version": "0.3.0",
+    "commit": "355ed50b87affb309348bd9242717ffc04669bb5",
+    "repository": "https://github.com/Blyx-lang-space/blyx-shrike",
     "module": "shrike",
     "installCheck": "vendor/shrike/verify_install.blyx",
     "batchExample": {
       "source": "vendor/shrike/batch_example.blyx",
       "expected": "vendor/shrike/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/shrike/window_example.blyx",
+      "expected": "vendor/shrike/window_example.expected.txt"
     }
   },
   "silence_gate": {
-    "version": "0.2.0",
-    "commit": "6cfce467e62645b6f196ed35d67a4bbe1b3910c7",
-    "repository": "https://github.com/Rahulchaube1/blyx-silence-gate",
+    "version": "0.3.0",
+    "commit": "ec5b02ec86d377a45f3ee99a353202708fa949dc",
+    "repository": "https://github.com/Blyx-lang-space/blyx-silence-gate",
     "module": "silence_gate",
     "sourceDir": "vendor/silence_gate",
     "installCheck": "vendor/silence_gate/verify_install.blyx",
     "batchExample": {
       "source": "vendor/silence_gate/batch_example.blyx",
       "expected": "vendor/silence_gate/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/silence_gate/window_example.blyx",
+      "expected": "vendor/silence_gate/window_example.expected.txt"
     }
   },
   "siskin": {
-    "version": "0.2.0",
-    "commit": "4bfb2e5a7eeca32686bfee2b3871b49e99174664",
-    "repository": "https://github.com/Rahulchaube1/blyx-siskin",
+    "version": "0.3.0",
+    "commit": "5e542dc46d2e4097877854f2226d9b4c202ebda0",
+    "repository": "https://github.com/Blyx-lang-space/blyx-siskin",
     "module": "siskin",
     "installCheck": "vendor/siskin/verify_install.blyx",
     "batchExample": {
       "source": "vendor/siskin/batch_example.blyx",
       "expected": "vendor/siskin/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/siskin/window_example.blyx",
+      "expected": "vendor/siskin/window_example.expected.txt"
     }
   },
   "skimmer": {
-    "version": "0.2.0",
-    "commit": "6a53e5536a2f9f0f92895853a08d021a8021b098",
-    "repository": "https://github.com/Rahulchaube1/blyx-skimmer",
+    "version": "0.3.0",
+    "commit": "e154b9df336736b2dd416f5095a986cd576967a9",
+    "repository": "https://github.com/Blyx-lang-space/blyx-skimmer",
     "module": "skimmer",
     "installCheck": "vendor/skimmer/verify_install.blyx",
     "batchExample": {
       "source": "vendor/skimmer/batch_example.blyx",
       "expected": "vendor/skimmer/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/skimmer/window_example.blyx",
+      "expected": "vendor/skimmer/window_example.expected.txt"
     }
   },
   "snapshot_fence": {
-    "version": "0.2.0",
-    "commit": "5d7e2bb57b1fb7d19006ca18e7d7759e702f79bf",
-    "repository": "https://github.com/Rahulchaube1/blyx-snapshot-fence",
+    "version": "0.3.0",
+    "commit": "c01f807a0484a1f4a7bb15258cddbaf1a0067c8b",
+    "repository": "https://github.com/Blyx-lang-space/blyx-snapshot-fence",
     "module": "snapshot_fence",
     "sourceDir": "vendor/snapshot_fence",
     "installCheck": "vendor/snapshot_fence/verify_install.blyx",
     "batchExample": {
       "source": "vendor/snapshot_fence/batch_example.blyx",
       "expected": "vendor/snapshot_fence/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/snapshot_fence/window_example.blyx",
+      "expected": "vendor/snapshot_fence/window_example.expected.txt"
     }
   },
   "split_tender": {
-    "version": "0.2.0",
-    "commit": "e3389ba91af7a09c79c2bbca11a4bddb362f5378",
-    "repository": "https://github.com/Rahulchaube1/blyx-split-tender",
+    "version": "0.3.0",
+    "commit": "1cdb7553dc92a3916605a549b6e9a902555913c0",
+    "repository": "https://github.com/Blyx-lang-space/blyx-split-tender",
     "module": "split_tender",
     "sourceDir": "vendor/split_tender",
     "installCheck": "vendor/split_tender/verify_install.blyx",
     "batchExample": {
       "source": "vendor/split_tender/batch_example.blyx",
       "expected": "vendor/split_tender/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/split_tender/window_example.blyx",
+      "expected": "vendor/split_tender/window_example.expected.txt"
     }
   },
   "spoonbill": {
-    "version": "0.2.0",
-    "commit": "7adfa41f9268bb8d76c29e708b62ac4e6a22b7f5",
-    "repository": "https://github.com/Rahulchaube1/blyx-spoonbill",
+    "version": "0.3.0",
+    "commit": "1b8b011dd2d30827f74708dde18f48fab9027dcd",
+    "repository": "https://github.com/Blyx-lang-space/blyx-spoonbill",
     "module": "spoonbill",
     "installCheck": "vendor/spoonbill/verify_install.blyx",
     "batchExample": {
       "source": "vendor/spoonbill/batch_example.blyx",
       "expected": "vendor/spoonbill/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/spoonbill/window_example.blyx",
+      "expected": "vendor/spoonbill/window_example.expected.txt"
     }
   },
   "sprite_sheet": {
-    "version": "0.2.0",
-    "commit": "e2d2e8277bd05cbb96963bfcc63d8402a77b853a",
-    "repository": "https://github.com/Rahulchaube1/blyx-sprite-sheet",
+    "version": "0.3.0",
+    "commit": "ab33a2b0bf9960614ce8629e7b4e73064cdc1c63",
+    "repository": "https://github.com/Blyx-lang-space/blyx-sprite-sheet",
     "module": "sprite_sheet",
     "sourceDir": "vendor/sprite_sheet",
     "installCheck": "vendor/sprite_sheet/verify_install.blyx",
     "batchExample": {
       "source": "vendor/sprite_sheet/batch_example.blyx",
       "expected": "vendor/sprite_sheet/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/sprite_sheet/window_example.blyx",
+      "expected": "vendor/sprite_sheet/window_example.expected.txt"
     }
   },
   "starling": {
-    "version": "0.2.0",
-    "commit": "2a38bc7035d686f6ee77b196822ccc6310a0ac13",
-    "repository": "https://github.com/Rahulchaube1/blyx-starling",
+    "version": "0.3.0",
+    "commit": "b569d380fdbe24298f5ab3209c2659257c6ceb74",
+    "repository": "https://github.com/Blyx-lang-space/blyx-starling",
     "module": "starling",
     "installCheck": "vendor/starling/verify_install.blyx",
     "batchExample": {
       "source": "vendor/starling/batch_example.blyx",
       "expected": "vendor/starling/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/starling/window_example.blyx",
+      "expected": "vendor/starling/window_example.expected.txt"
     }
   },
   "stream_watermark": {
-    "version": "0.2.0",
-    "commit": "a6f88277eb5e992f5f7a16a90536e0f2dd367c3d",
-    "repository": "https://github.com/Rahulchaube1/blyx-stream-watermark",
+    "version": "0.3.0",
+    "commit": "329e487b03a39142fd8d1c74f872c682c0a79d99",
+    "repository": "https://github.com/Blyx-lang-space/blyx-stream-watermark",
     "module": "stream_watermark",
     "sourceDir": "vendor/stream_watermark",
     "installCheck": "vendor/stream_watermark/verify_install.blyx",
     "batchExample": {
       "source": "vendor/stream_watermark/batch_example.blyx",
       "expected": "vendor/stream_watermark/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/stream_watermark/window_example.blyx",
+      "expected": "vendor/stream_watermark/window_example.expected.txt"
     }
   },
   "subscription_grace": {
-    "version": "0.2.0",
-    "commit": "319d39d4a2d0bc40c81c327201b15590e1ba6897",
-    "repository": "https://github.com/Rahulchaube1/blyx-subscription-grace",
+    "version": "0.3.0",
+    "commit": "3073f8e722f9a2fbf2da9aee649a1ecd5bedeb74",
+    "repository": "https://github.com/Blyx-lang-space/blyx-subscription-grace",
     "module": "subscription_grace",
     "sourceDir": "vendor/subscription_grace",
     "installCheck": "vendor/subscription_grace/verify_install.blyx",
     "batchExample": {
       "source": "vendor/subscription_grace/batch_example.blyx",
       "expected": "vendor/subscription_grace/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/subscription_grace/window_example.blyx",
+      "expected": "vendor/subscription_grace/window_example.expected.txt"
     }
   },
   "subtitle_clock": {
-    "version": "0.2.0",
-    "commit": "77297f7627b08dc01b3a086f76d719d2efd79291",
-    "repository": "https://github.com/Rahulchaube1/blyx-subtitle-clock",
+    "version": "0.3.0",
+    "commit": "c85763a7a1fef7eab20401eaac8ebef5b7b52db8",
+    "repository": "https://github.com/Blyx-lang-space/blyx-subtitle-clock",
     "module": "subtitle_clock",
     "sourceDir": "vendor/subtitle_clock",
     "installCheck": "vendor/subtitle_clock/verify_install.blyx",
     "batchExample": {
       "source": "vendor/subtitle_clock/batch_example.blyx",
       "expected": "vendor/subtitle_clock/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/subtitle_clock/window_example.blyx",
+      "expected": "vendor/subtitle_clock/window_example.expected.txt"
     }
   },
   "survey_closure": {
-    "version": "0.2.0",
-    "commit": "0296bf66c615e3cf52a774e9250ed4e06c18e974",
-    "repository": "https://github.com/Rahulchaube1/blyx-survey-closure",
+    "version": "0.3.0",
+    "commit": "fffafab3cf288e15f84272047735b1c26cb2c549",
+    "repository": "https://github.com/Blyx-lang-space/blyx-survey-closure",
     "module": "survey_closure",
     "sourceDir": "vendor/survey_closure",
     "installCheck": "vendor/survey_closure/verify_install.blyx",
     "batchExample": {
       "source": "vendor/survey_closure/batch_example.blyx",
       "expected": "vendor/survey_closure/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/survey_closure/window_example.blyx",
+      "expected": "vendor/survey_closure/window_example.expected.txt"
     }
   },
   "survey_transect": {
-    "version": "0.2.0",
-    "commit": "85093a74dc639fb546bfda020320459789297184",
-    "repository": "https://github.com/Rahulchaube1/blyx-survey-transect",
+    "version": "0.3.0",
+    "commit": "1d38d9a600b652fc785abdd5c9619df30384f1c0",
+    "repository": "https://github.com/Blyx-lang-space/blyx-survey-transect",
     "module": "survey_transect",
     "sourceDir": "vendor/survey_transect",
     "installCheck": "vendor/survey_transect/verify_install.blyx",
     "batchExample": {
       "source": "vendor/survey_transect/batch_example.blyx",
       "expected": "vendor/survey_transect/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/survey_transect/window_example.blyx",
+      "expected": "vendor/survey_transect/window_example.expected.txt"
     }
   },
   "swallow": {
-    "version": "0.2.0",
-    "commit": "5f724c4ad194c4a5392981cedcbdad4d0c347b1b",
-    "repository": "https://github.com/Rahulchaube1/blyx-swallow",
+    "version": "0.3.0",
+    "commit": "bb0a1ead1c7985a8ef206a248ccf408533619311",
+    "repository": "https://github.com/Blyx-lang-space/blyx-swallow",
     "module": "swallow",
     "installCheck": "vendor/swallow/verify_install.blyx",
     "batchExample": {
       "source": "vendor/swallow/batch_example.blyx",
       "expected": "vendor/swallow/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/swallow/window_example.blyx",
+      "expected": "vendor/swallow/window_example.expected.txt"
     }
   },
   "swiftlet": {
-    "version": "0.2.0",
-    "commit": "77504339e58e232c6779911a97aa2711137eaef4",
-    "repository": "https://github.com/Rahulchaube1/blyx-swiftlet",
+    "version": "0.3.0",
+    "commit": "d2914a62d4e4719443056e325dafddf446d14eef",
+    "repository": "https://github.com/Blyx-lang-space/blyx-swiftlet",
     "module": "swiftlet",
     "installCheck": "vendor/swiftlet/verify_install.blyx",
     "batchExample": {
       "source": "vendor/swiftlet/batch_example.blyx",
       "expected": "vendor/swiftlet/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/swiftlet/window_example.blyx",
+      "expected": "vendor/swiftlet/window_example.expected.txt"
     }
   },
   "take_punch": {
-    "version": "0.2.0",
-    "commit": "35a4d760bca2bd50930500b96c3173d5c443b32b",
-    "repository": "https://github.com/Rahulchaube1/blyx-take-punch",
+    "version": "0.3.0",
+    "commit": "edb6e3cdb3d6e151d55f0254e8a5e66cb5ac7cfe",
+    "repository": "https://github.com/Blyx-lang-space/blyx-take-punch",
     "module": "take_punch",
     "sourceDir": "vendor/take_punch",
     "installCheck": "vendor/take_punch/verify_install.blyx",
     "batchExample": {
       "source": "vendor/take_punch/batch_example.blyx",
       "expected": "vendor/take_punch/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/take_punch/window_example.blyx",
+      "expected": "vendor/take_punch/window_example.expected.txt"
     }
   },
   "tanager": {
-    "version": "0.2.0",
-    "commit": "40baed195a7093e5f22db807d6f38a4865af3222",
-    "repository": "https://github.com/Rahulchaube1/blyx-tanager",
+    "version": "0.3.0",
+    "commit": "53e317f37c8a0af17943026df3d25978d73b93a1",
+    "repository": "https://github.com/Blyx-lang-space/blyx-tanager",
     "module": "tanager",
     "installCheck": "vendor/tanager/verify_install.blyx",
     "batchExample": {
       "source": "vendor/tanager/batch_example.blyx",
       "expected": "vendor/tanager/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/tanager/window_example.blyx",
+      "expected": "vendor/tanager/window_example.expected.txt"
     }
   },
   "tank_replenish": {
-    "version": "0.2.0",
-    "commit": "7135e186592597ab681a154cf7a22ea6b1821066",
-    "repository": "https://github.com/Rahulchaube1/blyx-tank-replenish",
+    "version": "0.3.0",
+    "commit": "ba42badc2ebf812f1a7e1c94d1a73385c11efe59",
+    "repository": "https://github.com/Blyx-lang-space/blyx-tank-replenish",
     "module": "tank_replenish",
     "sourceDir": "vendor/tank_replenish",
     "installCheck": "vendor/tank_replenish/verify_install.blyx",
     "batchExample": {
       "source": "vendor/tank_replenish/batch_example.blyx",
       "expected": "vendor/tank_replenish/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/tank_replenish/window_example.blyx",
+      "expected": "vendor/tank_replenish/window_example.expected.txt"
     }
   },
   "tile_pyramid": {
-    "version": "0.2.0",
-    "commit": "6e80b40638494f8c1ee4a4a9513f470f779747a1",
-    "repository": "https://github.com/Rahulchaube1/blyx-tile-pyramid",
+    "version": "0.3.0",
+    "commit": "bbd1c0e6580e9cfe5649ef4e47b262ee7c709c44",
+    "repository": "https://github.com/Blyx-lang-space/blyx-tile-pyramid",
     "module": "tile_pyramid",
     "sourceDir": "vendor/tile_pyramid",
     "installCheck": "vendor/tile_pyramid/verify_install.blyx",
     "batchExample": {
       "source": "vendor/tile_pyramid/batch_example.blyx",
       "expected": "vendor/tile_pyramid/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/tile_pyramid/window_example.blyx",
+      "expected": "vendor/tile_pyramid/window_example.expected.txt"
     }
   },
   "towhee": {
-    "version": "0.2.0",
-    "commit": "40ca3faef6141fe4059202178d1118d675236590",
-    "repository": "https://github.com/Rahulchaube1/blyx-towhee",
+    "version": "0.3.0",
+    "commit": "b160eb431ad080db6a41075e16fbc02f93f3af86",
+    "repository": "https://github.com/Blyx-lang-space/blyx-towhee",
     "module": "towhee",
     "installCheck": "vendor/towhee/verify_install.blyx",
     "batchExample": {
       "source": "vendor/towhee/batch_example.blyx",
       "expected": "vendor/towhee/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/towhee/window_example.blyx",
+      "expected": "vendor/towhee/window_example.expected.txt"
     }
   },
   "translation_memory": {
-    "version": "0.2.0",
-    "commit": "25baf5ae83c9b5ca978945536222826bb05b973d",
-    "repository": "https://github.com/Rahulchaube1/blyx-translation-memory",
+    "version": "0.3.0",
+    "commit": "71c273b4e35d6258af28c7628594c950f582cb47",
+    "repository": "https://github.com/Blyx-lang-space/blyx-translation-memory",
     "module": "translation_memory",
     "sourceDir": "vendor/translation_memory",
     "installCheck": "vendor/translation_memory/verify_install.blyx",
     "batchExample": {
       "source": "vendor/translation_memory/batch_example.blyx",
       "expected": "vendor/translation_memory/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/translation_memory/window_example.blyx",
+      "expected": "vendor/translation_memory/window_example.expected.txt"
     }
   },
   "turnstone": {
-    "version": "0.2.0",
-    "commit": "1c6242cd84c4ac5fe79ad87cdfd27fe3b380bc29",
-    "repository": "https://github.com/Rahulchaube1/blyx-turnstone",
+    "version": "0.3.0",
+    "commit": "64396b28e2b11681fd0301ade006c90d9940a596",
+    "repository": "https://github.com/Blyx-lang-space/blyx-turnstone",
     "module": "turnstone",
     "installCheck": "vendor/turnstone/verify_install.blyx",
     "batchExample": {
       "source": "vendor/turnstone/batch_example.blyx",
       "expected": "vendor/turnstone/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/turnstone/window_example.blyx",
+      "expected": "vendor/turnstone/window_example.expected.txt"
     }
   },
   "undo_cursor": {
-    "version": "0.2.0",
-    "commit": "03a5a8abca6e61de6125a362038f3d987d84c3aa",
-    "repository": "https://github.com/Rahulchaube1/blyx-undo-cursor",
+    "version": "0.3.0",
+    "commit": "07e5469db4b1b3163a4c016135ec89cc35dba24d",
+    "repository": "https://github.com/Blyx-lang-space/blyx-undo-cursor",
     "module": "undo_cursor",
     "sourceDir": "vendor/undo_cursor",
     "installCheck": "vendor/undo_cursor/verify_install.blyx",
     "batchExample": {
       "source": "vendor/undo_cursor/batch_example.blyx",
       "expected": "vendor/undo_cursor/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/undo_cursor/window_example.blyx",
+      "expected": "vendor/undo_cursor/window_example.expected.txt"
     }
   },
   "video_keycut": {
-    "version": "0.2.0",
-    "commit": "7236bbd298db77accbcfe2c80e62554a9c4db422",
-    "repository": "https://github.com/Rahulchaube1/blyx-video-keycut",
+    "version": "0.3.0",
+    "commit": "5a5c79692707623d9aa34058cae1a5ec0a2906cb",
+    "repository": "https://github.com/Blyx-lang-space/blyx-video-keycut",
     "module": "video_keycut",
     "sourceDir": "vendor/video_keycut",
     "installCheck": "vendor/video_keycut/verify_install.blyx",
     "batchExample": {
       "source": "vendor/video_keycut/batch_example.blyx",
       "expected": "vendor/video_keycut/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/video_keycut/window_example.blyx",
+      "expected": "vendor/video_keycut/window_example.expected.txt"
     }
   },
   "warbler": {
-    "version": "0.2.0",
-    "commit": "d892e8d9d061edaa8c3fd7b58e1a916d41116941",
-    "repository": "https://github.com/Rahulchaube1/blyx-warbler",
+    "version": "0.3.0",
+    "commit": "f1401bea43a91eb81a21854e229a04a572f273a7",
+    "repository": "https://github.com/Blyx-lang-space/blyx-warbler",
     "module": "warbler",
     "installCheck": "vendor/warbler/verify_install.blyx",
     "batchExample": {
       "source": "vendor/warbler/batch_example.blyx",
       "expected": "vendor/warbler/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/warbler/window_example.blyx",
+      "expected": "vendor/warbler/window_example.expected.txt"
     }
   },
   "waxwing": {
-    "version": "0.2.0",
-    "commit": "b1849cb0be408974fa8f28e12b1c00b64e28ee09",
-    "repository": "https://github.com/Rahulchaube1/blyx-waxwing",
+    "version": "0.3.0",
+    "commit": "a73bc7892922791a15d05ebd7fb5c941c973ede4",
+    "repository": "https://github.com/Blyx-lang-space/blyx-waxwing",
     "module": "waxwing",
     "installCheck": "vendor/waxwing/verify_install.blyx",
     "batchExample": {
       "source": "vendor/waxwing/batch_example.blyx",
       "expected": "vendor/waxwing/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/waxwing/window_example.blyx",
+      "expected": "vendor/waxwing/window_example.expected.txt"
     }
   },
   "weaver": {
-    "version": "0.2.0",
-    "commit": "4014d8326366cc4b5fe3a3f258f7c05cc15b481a",
-    "repository": "https://github.com/Rahulchaube1/blyx-weaver",
+    "version": "0.3.0",
+    "commit": "b979c841d783636f8ca28acc87f1fe4d9a0d6aee",
+    "repository": "https://github.com/Blyx-lang-space/blyx-weaver",
     "module": "weaver",
     "installCheck": "vendor/weaver/verify_install.blyx",
     "batchExample": {
       "source": "vendor/weaver/batch_example.blyx",
       "expected": "vendor/weaver/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/weaver/window_example.blyx",
+      "expected": "vendor/weaver/window_example.expected.txt"
     }
   },
   "wren": {
-    "version": "0.2.0",
-    "commit": "33f6ff347f1e4596dce7680ce9802b7c65498404",
-    "repository": "https://github.com/Rahulchaube1/blyx-wren",
+    "version": "0.3.0",
+    "commit": "49e3096109b1c4224b8ebf1c13d38319881e05c2",
+    "repository": "https://github.com/Blyx-lang-space/blyx-wren",
     "module": "wren",
     "installCheck": "vendor/wren/verify_install.blyx",
     "batchExample": {
       "source": "vendor/wren/batch_example.blyx",
       "expected": "vendor/wren/batch_example.expected.txt"
+    },
+    "windowExample": {
+      "source": "vendor/wren/window_example.blyx",
+      "expected": "vendor/wren/window_example.expected.txt"
     }
   }
 }

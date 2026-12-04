@@ -45,13 +45,13 @@ const sections = [
     },
     {
         heading: "Install the Blyx Language extension",
-        body: "Choose Extensions → Install from VSIX in desktop VS Code. Use Blyx: Run File with the bundled interpreter. On Windows x64 and Linux x64, the extension also finds the compiler in Blyx Direct. Choose Blyx: Check with Native Compiler to see source-line and column diagnostics for a saved file.",
+        body: "Choose Extensions → Install from VSIX in desktop VS Code. On Windows x64 and Linux x64, the extension also finds the compiler in Blyx Direct. Choose Blyx: Check with Native Compiler to see source-line and column diagnostics for a saved file.",
         label: "Download Blyx Language " + editorVersion,
         href: editorVsix,
     },
     {
         heading: "Run a file",
-        body: "Open a .blyx file and choose Blyx: Run File. The bundled interpreter runs locally and writes to the Blyx output channel.",
+        body: "Open a .blyx file and choose Blyx: Run File. A standalone program runs in the bundled interpreter. For a file that imports project modules, open its folder as a trusted desktop workspace and install the numerical CLI. The command saves the active file and runs the project with its local imports. Choose Blyx: Run in Bundled Interpreter to run the current buffer explicitly.",
         label: "Editor walkthrough",
         href: guideLink("editor"),
     },

@@ -1,0 +1,15 @@
+// Print the first row of each complete training window at the requested stride.
+fn windows(rows: i64, width: i64, stride: i64) {
+    if width <= 0 || width > rows || stride <= 0 { return; }
+    for start in 0..=rows - width {
+        if start % stride != 0 { continue; }
+        println!(start);
+    }
+}
+
+fn main() {
+    windows(16, 4, 4);
+    for last in 9223372036854775807..=9223372036854775807 {
+        println!(last);
+    }
+}

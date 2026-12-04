@@ -47,7 +47,7 @@ export default function Page() {
             intro="Try a program in the interpreter, build an executable, or rebuild the compiler itself. Choose the toolchain that supports your source and platform."
             sections={sections}
         >
-            <p>See how the compiler checks every arm of a retry policy, and compare its build times on four programs. <a href="/articles/matching-status">Inside Blyx Direct 0.4.0 →</a></p>
+            <p>Compile a range of signed integers, inspect the stack space reserved for 512 blocks and compare loop timings on two systems. <a href="/articles/range-windows">Inside Blyx Direct {directVersion} →</a></p>
             <section>
                 <h2>Check a program’s syntax</h2>
                 <p className="subtle">

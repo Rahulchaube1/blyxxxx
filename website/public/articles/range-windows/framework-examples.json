@@ -1,0 +1,59 @@
+{
+  "nestCommit": "383c689ccf4bfc6e19da27f0072ad11a9f1ac9a0",
+  "packages": [
+    {
+      "slug": "blyxtorch",
+      "version": "0.7.0",
+      "commit": "d306e82304024bdd1cff9390aed7723759c42bca",
+      "repository": "https://github.com/Rahulchaube1/blyxtorch",
+      "module": "blyxtorch",
+      "sourceDir": "editor/starter/vendor/blyxtorch",
+      "installCheck": "vendor/blyxtorch/verify_install.blyx",
+      "batchExample": {
+        "source": "vendor/blyxtorch/batch_example.blyx",
+        "expected": "vendor/blyxtorch/batch_example.expected.txt"
+      },
+      "windowExample": {
+        "source": "vendor/blyxtorch/window_example.blyx",
+        "expected": "vendor/blyxtorch/window_example.expected.txt"
+      },
+      "sha256": "a8fc1b81171971c552b9b78928fbd3f575445d8b55e2012af9da81dd96f644e5"
+    },
+    {
+      "slug": "caption_review",
+      "version": "0.3.0",
+      "commit": "7f21e19e340471eb478fdd6b8b0a755c60f75771",
+      "repository": "https://github.com/Blyx-lang-space/blyx-caption-review",
+      "module": "caption_review",
+      "sourceDir": "vendor/caption_review",
+      "installCheck": "vendor/caption_review/verify_install.blyx",
+      "batchExample": {
+        "source": "vendor/caption_review/batch_example.blyx",
+        "expected": "vendor/caption_review/batch_example.expected.txt"
+      },
+      "windowExample": {
+        "source": "vendor/caption_review/window_example.blyx",
+        "expected": "vendor/caption_review/window_example.expected.txt"
+      },
+      "sha256": "41b30cd6d5073dcd6665f24d789fcf32e20d5c6e752050b21ab4fd4aa9db9641"
+    },
+    {
+      "slug": "fd_adamw_step",
+      "version": "0.3.0",
+      "commit": "53ad491fbd682d00007388409a4f203b2502217d",
+      "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+      "module": "adamw_step",
+      "sourceDir": "packages/fd_adamw_step",
+      "installCheck": "vendor/fd_adamw_step/verify_install.blyx",
+      "batchExample": {
+        "source": "vendor/fd_adamw_step/batch_example.blyx",
+        "expected": "vendor/fd_adamw_step/batch_example.expected.txt"
+      },
+      "windowExample": {
+        "source": "vendor/fd_adamw_step/window_example.blyx",
+        "expected": "vendor/fd_adamw_step/window_example.expected.txt"
+      },
+      "sha256": "c29cbb060db9819962acb8d77b3630052eff9d16dabe1c2a81c332a8aae027f8"
+    }
+  ]
+}

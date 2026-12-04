@@ -74,6 +74,12 @@ export default async function Package({ params }: Props) {
                 </div>
             </header>
             <article className="prose">
+                {framework?.windowExample && <section id="window">
+                    <h2>Run the named-column example</h2>
+                    <p>Bind a tab-separated header to the fields {p.title} needs, then pass its rows in the order supplied by the producer. Compare your result with <code>{framework.windowExample.expected}</code>.</p>
+                    <pre>{`nest add ${slug}@${version}\nblyxc native-run ${framework.windowExample.source}`}</pre>
+                    <a href={frameworkSource(framework) + "/window_example.blyx"}>Read the example at its release revision</a>
+                </section>}
                 {framework?.batchExample && <section id="batch">
                     <h2>Run the batch example</h2>
                     <p>Install {p.title} in a project, then run its batch example with the numerical Blyx CLI. The package includes its expected output in <code>{framework.batchExample.expected}</code>.</p>
@@ -141,7 +147,7 @@ export default async function Package({ params }: Props) {
                             {p.editor.openVsx && <a href={p.editor.openVsx}>Open VSX</a>}
                             <a href={edition?.vsix ?? p.editor.vsix}>Download VSIX {edition?.version ?? p.editor.version}</a>
                             {edition && <a href={"/frameworks/editors#" + slug}>Check store versions and SHA-256</a>}
-                            {slug !== "blyxtorch" && <a href={p.editor.starter}>Download the starter ZIP</a>}
+                            {slug !== "blyxtorch" && <a href={framework ? nestArchive(slug, version) : p.editor.starter}>Download the starter ZIP</a>}
                         </div>
                         <p>Create an empty <code>.blyx</code> file, type <code>{p.editor.examplePrefix}</code> and accept the completion. Choose <strong>Blyx: Run File</strong> to run the example.</p>
                         <p>For an offline installation, choose <strong>Extensions: Install from VSIX</strong> for Blyx Language first, then for {p.title}.</p>
@@ -174,7 +180,8 @@ export default async function Package({ params }: Props) {
                             </div>
                         ))}
                         <p>The starter includes the editable programs, CSV data, saved weights and four editor tasks. Extract it, open <code>BlyxTorch.code-workspace</code>, then choose <strong>Terminal → Run Task → BlyxTorch: Evaluate print queue</strong>.</p>
-                        <a className="button" href={p.editor.starter}>Download the projects</a>
+                        <a className="button" href={p.editor.starter}>Download the example project collection</a>
+                        {framework && <a href={nestArchive(slug, version)}>Download the {version} source project</a>}
                     </section>
                 )}
                 {p.cli && (

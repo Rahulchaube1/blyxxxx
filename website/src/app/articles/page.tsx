@@ -11,6 +11,13 @@ export default function Articles() {
             <p>Experiments from the people building Blyx, with the code and data behind each result.</p>
         </header>
         <article className={styles.feature}>
+            <div><p className={styles.byline}><time dateTime="2026-12-04">4 December 2026</time> · Blyx Direct 0.5.0</p>
+                <h2><a href="/articles/range-windows">Where does the last window end?</a></h2>
+                <p>Find the last valid training window, measure how a compiler allocates a local variable, and check a framework’s tensor budget before export.</p>
+                <a href="/articles/range-windows">Read the experiments →</a>
+            </div><img src="/articles/range-windows/stack-frame.png" alt="Stack reservation for a function with 512 successive blocks drops from 4,104 bytes to 16." />
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}><time dateTime="2026-12-03">3 December 2026</time> · Blyx Direct 0.4.0</p>
                 <h2><a href="/articles/matching-status">When should a Blyx program retry?</a></h2>
                 <p>Compile a retry policy, compare the cost of looking up 384 fields, and run new batch examples in Workbench, Flightdeck and BlyxTorch.</p>

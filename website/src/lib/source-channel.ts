@@ -6,6 +6,7 @@ export const sourceCollection = distributionRepository + "/releases/tag/v" + sna
 export const sourceCollectionArchive = distributionRepository + "/releases/download/v" + snapshot.release
     + "/blyx-packages-" + snapshot.release + ".zip";
 export const sourceCollectionCount = Object.keys(snapshot.packages).length;
+export const sourceCollectionVersion = snapshot.release;
 
 type PublishedSource = { name: string; version: string; build: string; commit: string };
 const published: Record<string, PublishedSource> = snapshot.packages;

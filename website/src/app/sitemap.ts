@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               "articles/direct-compiler-02",
               "articles/packed-readings",
               "articles/matching-status",
+              "articles/range-windows",
               "libraries",
               "libraries/logos",
               ...catalog.packages.map((p) => "packages/" + p.slug),

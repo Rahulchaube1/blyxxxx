@@ -15,6 +15,7 @@ export default function Browser({tools}:{tools:Tool[]}) {
         <div className="package-heading"><img className="package-logo" src={"/flightdeck/"+t.slug+".png?v="+t.art} width="64" height="64" alt={t.bird} loading="lazy" /><div><small>{t.group}</small><h2 style={{fontSize:"1.25rem",overflowWrap:"anywhere"}}>{t.slug}</h2></div></div><p>{t.description}</p>
         <details>
             <summary>Tensor inputs and outputs</summary>
+            <p>Inspect the declared footprint for two rows of three values</p><code style={{overflowWrap:"anywhere"}}>flightdeck plan {t.slug} 2 3</code>
             <p><strong>Inputs</strong> {t.inputs.join(", ")}</p><p><strong>Outputs</strong> {t.outputs.join(", ")}</p>
             <p>Export two rows of width 64</p><code style={{overflowWrap:"anywhere"}}>flightdeck {t.slug} 2 64</code>
             <p>Bundle two shapes in one module</p><code style={{overflowWrap:"anywhere"}}>flightdeck bundle {t.slug} 2x3 1x4</code>

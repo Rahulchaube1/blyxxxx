@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-import { sourceCollectionArchive, sourceCollectionCount } from "@/lib/source-channel";
+import { sourceCollectionArchive, sourceCollectionCount, sourceCollectionVersion } from "@/lib/source-channel";
 import { assets, directAssets, directRelease, directVersion, guideLink, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Download Blyx",
@@ -24,13 +24,13 @@ export default function Download() {
             </header>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>
-                <p>Build native programs with a compiler written in Blyx. Direct 0.4.0 adds typed <code>match</code> expressions for integers, booleans and strings, and speeds up name lookup in large functions. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
+                <p>Build native programs with a compiler written in Blyx. Direct {directVersion} adds signed integer range loops and reuses stack space after a local variable leaves scope. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
                 <div className="actions">
                     <a className="button" href={directAssets + "blyxc-direct-windows-x86_64.zip"}>Windows x64 ZIP</a>
                     <a className="button" href={directAssets + "blyxc-direct-linux-x86_64.tar.gz"}>Linux x64 tar.gz</a>
                     <a href={directAssets + "SHA256SUMS"}>SHA-256 checksums</a>
                     <a href={guideLink("native-builds")}>Build your first executable</a>
-                    <a href="/articles/matching-status">Build a retry policy and inspect the compiler timings</a>
+                    <a href="/articles/range-windows">Build a window iterator and inspect the measurements</a>
                     <a href="/articles/packed-readings">Decode a packed sensor reading</a>
                     <a href={directRelease}>Release on GitHub</a>
                 </div>
@@ -38,7 +38,7 @@ export default function Download() {
                 <p>On Linux x64, install from the Blyx Homebrew tap. On Windows x64, add the Blyx Scoop bucket and install the Direct package. Both managers expose the command <code>blyxc-direct</code> so the numerical CLI can be installed alongside it.</p>
                 <pre>{"# Linux x64\nbrew install rahulchaube1/blyx/blyx-direct\n\n# Windows x64 · PowerShell\nscoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx-direct"}</pre>
                 <p>Check the installed version with <code>blyxc-direct --version</code>. <a href="https://nest.blyx-lang.space/tools/blyxc_direct.html">Blyx Direct on Nest →</a></p>
-                <p>The Windows package passed a <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47176671204">WinGet installation test</a> that ran the bundled examples. <a href="https://github.com/microsoft/winget-pkgs/pull/496326">Track Microsoft’s catalog review for 0.4.0 →</a></p>
+                <p>The Windows package passed a clean WinGet installation test that ran the bundled examples. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47363326197">Read the 0.5.0 installation result</a> or <a href="https://github.com/microsoft/winget-pkgs/pull/497082">check Microsoft’s catalog review</a>.</p>
             </section>
             <h2>Numerical toolchain 0.2.3</h2>
             <div className="grid">
@@ -72,7 +72,7 @@ export default function Download() {
                 </section>
                 <section id="sources">
                     <h2>Download framework and library source</h2>
-                    <p>The source collection includes {sourceCollectionCount} projects with runnable Blyx examples and their expected output. You can install a single dependency with Nest or Conda, or use the ZIP offline.</p>
+                    <p>The {sourceCollectionVersion} source collection includes {sourceCollectionCount} projects with runnable Blyx examples and their expected output. You can install a single dependency with Nest or Conda, or use the ZIP offline.</p>
                     <div className="actions"><a href={sourceCollectionArchive}>Download the source ZIP</a><a href="/packages#install">Package installation commands</a><a href="/frameworks/editors">VS Code framework extensions</a></div>
                 </section>
                 <section>

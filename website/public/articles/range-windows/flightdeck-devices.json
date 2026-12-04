@@ -1,0 +1,33 @@
+{
+  "packages": 50,
+  "backends": {
+    "cpu": {
+      "invocations": 200,
+      "tensorResults": 472,
+      "scalarValues": 2360,
+      "maxAbsoluteError": 7.474640284499401e-06
+    },
+    "vulkan": {
+      "invocations": 200,
+      "tensorResults": 472,
+      "scalarValues": 2360,
+      "maxAbsoluteError": 7.474640284499401e-06
+    }
+  },
+  "shapes": [
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "seeds": [
+    12,
+    96
+  ],
+  "absoluteTolerance": 4e-05,
+  "relativeTolerance": 4e-05
+}

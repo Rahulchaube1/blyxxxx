@@ -13,7 +13,7 @@ Blyx 0.2.3 adds `squared_distance` for comparing numerical vectors. [Run the nea
 
 ## Self-hosted compiler
 
-**Blyx Direct 0.4.0** compiles Blyx to standalone Windows x64 and Linux x64 executables. A typed `match` expression can branch on an integer, a boolean or a UTF-8 string. The compiler checks that every input has a result and that all arms return the same type. Its scanner, type checker, native runtime and machine-code generator are written in Blyx. You can rebuild the released compiler byte for byte from its source using the previous Direct release. [Download Direct 0.4.0](https://github.com/Rahulchaube1/blyx-direct/releases/tag/v0.4.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Work through a retry policy and reproduce the compiler benchmarks](https://www.blyx-lang.space/articles/matching-status)
+**Blyx Direct 0.5.0** compiles Blyx to standalone Windows x64 and Linux x64 executables. Use `for i in lo..hi` for a half-open range or `lo..=hi` to include the last value. The compiler reuses a local variable’s stack slot after its scope ends. In the 512-block reference program, that reduced the function’s stack reservation from 4,104 bytes to 16 on both platforms. The scanner, type checker, native runtime and machine-code generator are written in Blyx. The released compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.5.0](https://github.com/Rahulchaube1/blyx-direct/releases/tag/v0.5.0) · [Build a two-file project](compiler/blyxc/bootstrap/README.md) · [Reproduce the measurements](https://www.blyx-lang.space/articles/range-windows)
 
 Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
 
@@ -24,11 +24,11 @@ Homebrew on Linux x64 installs Direct with `brew install rahulchaube1/blyx/blyx-
 Each of the 215 frameworks includes a runnable batch example, its expected output and an installation check. To try weighted binary cross-entropy, run the following in an empty project with Nest and the numerical CLI installed.
 
 ```sh
-nest add blyxtorch@0.6.0
+nest add blyxtorch@0.7.0
 blyxc native-run vendor/blyxtorch/batch_example.blyx
 ```
 
-The 100 Workbench frameworks support resuming an interrupted batch. The 50 Flightdeck frameworks can export several static tensor shapes in one StableHLO module. Blyx Language 1.5.0 adds **Run Installed Framework Example** to the VS Code command palette. [Browse frameworks on Nest](https://nest.blyx-lang.space/) · [Download framework editors and check store versions](https://www.blyx-lang.space/frameworks/editors) · [Install the Conda source collection](https://rahulchaube1.github.io/blyx-packages/)
+The 100 Workbench frameworks can replay overlapping windows of an immutable event stream from a saved cursor. The 65 standalone frameworks bind tab-separated columns by name. The 50 Flightdeck frameworks report tensor input and output bytes before export. In Blyx Language 1.6.0, **Run File** opens imported project modules through the numerical CLI in a trusted desktop workspace. [Browse frameworks on Nest](https://nest.blyx-lang.space/) · [Download framework editors and check store versions](https://www.blyx-lang.space/frameworks/editors) · [Install the Conda source collection](https://rahulchaube1.github.io/blyx-packages/)
 
 Start with a greeting you can run in your browser. The handbook takes you through decisions, functions, vectors, numerical models, tests, and a sensor-report project. Each chapter includes practice and a worked answer. [Begin the course](https://www.blyx-lang.space/learn) · [Build the sensor report](https://doc.blyx-lang.space/guide/sensor-report) · [Language reference](https://doc.blyx-lang.space/guide/language-reference) · [Plain-text handbook](https://doc.blyx-lang.space/llms-full.txt)
 

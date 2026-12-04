@@ -18,6 +18,8 @@ export default function PackageDirectory({ category }: { category: PackageCatego
                         : <a href="/packages/framesignal#import">See how to import a library</a>}
                     {category === "framework" && <a href="/frameworks/flightdeck">50 Flightdeck GPU training workflows</a>}
                     {category === "framework" && <a href="/frameworks/editors">Framework editor downloads and store versions</a>}
+                    {category === "framework" && <a href="/articles/range-windows#frameworks">Run the new replay, column and tensor-budget examples</a>}
+                    {category === "framework" && <a href="https://github.com/orgs/Blyx-lang-space/repositories">Framework source repositories on GitHub</a>}
                     {category === "framework" && <a href="/articles/packed-readings#frameworks">Verify an installed framework</a>}
                     {category === "framework" && <a href="/articles/matching-status#batches">Try the new batch interfaces</a>}
                     <a href="/articles/workbench">Workbench examples and installation</a>

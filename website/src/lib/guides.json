@@ -283,6 +283,17 @@
                 "text": "When y is positive, the new remainder is at least zero and strictly smaller than y. Eventually y reaches zero. The guard prevents taking a remainder with a zero divisor and the final x supplies the answer."
             },
             {
+                "heading": "Choose an endpoint in Direct",
+                "text": "With the self-hosted Direct compiler, use for i in 0..3 to visit 0, 1 and 2. To include 3, write 0..=3. A continue advances to the next index and a break leaves the closest enclosing loop. Use the native build lesson to compile this example; the exercise on this page uses the numerical browser interpreter.",
+                "command": "fn main() {\n    for i in 0..=3 {\n        println!(i);\n    }\n}",
+                "links": [
+                    {
+                        "text": "Build the range example",
+                        "href": "https://www.blyx-lang.space/articles/range-windows#ranges"
+                    }
+                ]
+            },
+            {
                 "heading": "Start with a small test",
                 "text": "If the second argument already equals zero, no iteration runs. Swapping positive inputs can add a first iteration, but the same common divisors survive. Tracing two small examples by hand is a quick way to find a mistaken update order."
             }
@@ -7015,6 +7026,17 @@
                         "href": "https://nest.blyx-lang.space/packages/blyxtorch.html#batch"
                     }
                 ]
+            },
+            {
+                "heading": "Check a framework’s window example",
+                "text": "Install a pinned source package, then run its window_example.blyx in the vendor directory with the numerical CLI. Caption Review demonstrates an overlapping event window, BlyxTorch reads named columns, and AdamW Step checks tensor input and output bytes. Each project ships its expected output next to the example.",
+                "command": "nest add caption_review@0.3.0\nblyxc native-run vendor/caption_review/window_example.blyx",
+                "links": [
+                    {
+                        "text": "Examples for all three framework families",
+                        "href": "https://www.blyx-lang.space/articles/range-windows#frameworks"
+                    }
+                ]
             }
         ],
         "exercise": {
@@ -7032,7 +7054,7 @@
         "sections": [
             {
                 "heading": "Use the self-hosted native compiler",
-                "text": "Install the Blyx Direct 0.4.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
+                "text": "Install the Blyx Direct 0.5.0 VSIX matching your Windows x64 or Linux x64 machine. In a trusted local workspace, open the extension walkthrough and add the Blyx Direct workspace tasks to .vscode/tasks.json. Check the saved active file, build it under a fresh name, then run that named executable. The extension includes the native compiler and its Blyx source.",
                 "links": [
                     {
                         "text": "Download the native editor",
@@ -7046,7 +7068,21 @@
             },
             {
                 "heading": "Run the active buffer",
-                "text": "Use the play button in the editor title bar or choose Blyx: Run File in the Command Palette. The Blyx output channel shows the output for the current text, including unsaved edits. Paste the first tutorial program and change the string to confirm which version is running."
+                "text": "For a standalone .blyx program, the play button or Blyx: Run File evaluates the current buffer with the bundled WebAssembly interpreter. Change a printed value before saving and run again. Blyx: Run in Bundled Interpreter also selects this execution mode explicitly."
+            },
+            {
+                "heading": "Run a project with local imports",
+                "text": "Open a project folder in desktop VS Code, trust the workspace, and install the numerical blyxc CLI with its native build prerequisites. For a file that imports another project module, Blyx: Run File saves the active file and runs it from the workspace. The installed Moments demo prints 3, 12 and 2 on separate lines. To run the same project in a terminal, invoke native-run on its main.blyx file.",
+                "links": [
+                    {
+                        "text": "Install Moments",
+                        "href": "https://nest.blyx-lang.space/packages/moments.html"
+                    },
+                    {
+                        "text": "Editor downloads",
+                        "href": "https://www.blyx-lang.space/vscode"
+                    }
+                ]
             },
             {
                 "heading": "Read a diagnostic",
@@ -7054,11 +7090,11 @@
             },
             {
                 "heading": "Use a local extension file",
-                "text": "For an offline installation, download blyx-language-1.2.3.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file."
+                "text": "For an offline installation, download blyx-language-1.6.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file."
             },
             {
                 "heading": "Check a saved file with Direct",
-                "text": "Install Blyx Language 1.5.0 and the Blyx Direct 0.4.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.",
+                "text": "Install Blyx Language 1.6.0 and the Blyx Direct 0.5.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.",
                 "links": [
                     {
                         "text": "Language and native editor downloads",
@@ -7068,7 +7104,7 @@
             },
             {
                 "heading": "Run an installed framework example",
-                "text": "Install the numerical Blyx CLI, Blyx Language 1.5.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example. Pick the package and example. The command runs a temporary copy and compares its output line by line with the expected text from the extension.",
+                "text": "Install the numerical Blyx CLI, Blyx Language 1.6.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.",
                 "links": [
                     {
                         "text": "Browse individually downloadable framework editors",
@@ -7154,17 +7190,28 @@
         "slug": "native-builds",
         "title": "Build a native executable",
         "group": "Local toolchain",
-        "summary": "Build a multi-file program, match response codes, read bit fields and reproduce Blyx Direct 0.4.0 on Windows x64 or Linux x64.",
+        "summary": "Compile a multi-file program, iterate over signed integer ranges, and reproduce Blyx Direct 0.5.0 on Windows x64 or Linux x64.",
         "example": null,
         "sections": [
             {
                 "heading": "Start with the native Blyx compiler",
-                "text": "Download the Direct 0.4.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\\blyxc.exe --version.",
-                "command": "./blyxc --version\n# blyxc direct 0.3.0",
+                "text": "Download the Direct 0.5.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\\blyxc.exe --version.",
+                "command": "./blyxc --version\n# blyxc direct 0.5.0",
                 "links": [
                     {
                         "text": "Windows and Linux downloads",
                         "href": "https://www.blyx-lang.space/download#direct"
+                    }
+                ]
+            },
+            {
+                "heading": "Compile inclusive and half-open ranges",
+                "text": "A half-open integer range such as 0..4 visits 0 through 3. Write 0..=4 to visit 4 as well. Direct evaluates each bound once and leaves the index read-only. If the start is greater than the end the body runs zero times. In the training-window example, 16 readings and a width and stride of four produce starts 0, 4, 8 and 12. Its final loop visits the largest signed 64-bit integer exactly once.",
+                "command": "./blyxc check examples/range-windows.blyx\n./blyxc build examples/range-windows.blyx -o windows\n./windows",
+                "links": [
+                    {
+                        "text": "Read the program and compare loop measurements",
+                        "href": "https://www.blyx-lang.space/articles/range-windows"
                     }
                 ]
             },
@@ -7199,22 +7246,22 @@
                 "command": "./blyxc build compiler.blyx -o generation2\n./generation2 build compiler.blyx -o generation3\ncmp blyxc generation2 && cmp generation2 generation3",
                 "links": [
                     {
-                        "text": "Language coverage and Windows build commands",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.4.0/compiler/blyxc/bootstrap"
+                        "text": "Compiler source and Windows build commands",
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/tree/direct-v0.5.0/compiler/blyxc/bootstrap"
                     },
                     {
-                        "text": "Release article and compiler benchmarks",
-                        "href": "https://www.blyx-lang.space/articles/matching-status"
+                        "text": "Release study and raw measurements",
+                        "href": "https://www.blyx-lang.space/articles/range-windows"
                     },
                     {
-                        "text": "Evidence from an offline Linux rebuild with only a Blyx seed and source",
-                        "href": "https://www.blyx-lang.space/articles/matching-status/empty-root.json"
+                        "text": "Offline Linux rebuild with a Blyx seed and source",
+                        "href": "https://www.blyx-lang.space/articles/range-windows/empty-root.json"
                     }
                 ]
             },
             {
                 "heading": "Choose a toolchain for numerical code",
-                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.4.0 supports integers, booleans, strings and explicitly named source files."
+                "text": "The course’s sensor report uses floats and vectors. Use the numerical toolchain for that project. The remaining commands in this chapter use its CLI. Direct 0.5.0 supports integers, booleans, strings and explicitly named source files."
             },
             {
                 "heading": "Build with the 0.2.3 toolchain",

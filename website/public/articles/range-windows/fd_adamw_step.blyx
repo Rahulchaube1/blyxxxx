@@ -1,0 +1,12 @@
+use std::cli;
+use std::text;
+use batch;
+use window;
+
+fn main() {
+    let estimate = fd_adamw_step_io_bytes(2, 3);
+    println!(estimate);
+    let shapes = args_push(args_push(args_push(args_new(), "2x3"), "1x4"), "2x3");
+    println!(args_len(text_split(fd_adamw_step_budget_bundle(shapes, 264), "@main_1x4")) == 2);
+    println!(fd_adamw_step_budget_bundle(shapes, 263) == "");
+}

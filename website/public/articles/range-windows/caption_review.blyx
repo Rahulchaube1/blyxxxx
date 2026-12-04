@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use caption_review;
+
+fn main() {
+    let initial = caption_review_cursor();
+    let first = caption_review_replay_window(initial, 0, args_push(args_new(), "report"), [5.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "report"), "correct"), "correct"), "report"), "correct"), "approve");
+    let values = [5.0, 2.0, 3.0, 1.0, 1.0, 0.0];
+    let finished = caption_review_replay_window(first, 0, remaining, values);
+    let repeated = caption_review_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(caption_review_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}

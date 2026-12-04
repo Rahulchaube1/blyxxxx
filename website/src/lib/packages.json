@@ -82,10 +82,10 @@
                     "Update circuit angles for half squared error."
                 ]
             ],
-            "version": "0.6.0",
-            "commit": "5cb6bb3a17f51c94459f6c67e6d874611086d2a9",
+            "version": "0.7.0",
+            "commit": "d306e82304024bdd1cff9390aed7723759c42bca",
             "repository": "https://github.com/Rahulchaube1/blyxtorch",
-            "release": "https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.6.0",
+            "release": "https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.7.0",
             "logo": "/packages/blyxtorch.png?v=7d79e17c3d38",
             "module": "blyxtorch",
             "example": "package-blyxtorch",
@@ -114,13 +114,13 @@
                     "id": "blyxtorch-sensor",
                     "title": "Calibrate a desk sensor",
                     "description": "Fit a gain and an offset from five synthetic reference readings using BlyxTorch automatic differentiation. The model predicts 18.625 and 22.375 degrees for two readings held out of training.",
-                    "source": "https://github.com/Rahulchaube1/blyxtorch/blob/5cb6bb3a17f51c94459f6c67e6d874611086d2a9/projects/sensor-calibration.blyx"
+                    "source": "https://github.com/Rahulchaube1/blyxtorch/blob/d306e82304024bdd1cff9390aed7723759c42bca/projects/sensor-calibration.blyx"
                 },
                 {
                     "id": "blyxtorch-queue",
                     "title": "Predict print-queue waits",
                     "description": "Classify four new print jobs using a trained two-input network. The starter includes 16 synthetic training rows and six separate evaluation rows. With seed 7, the mean evaluation loss is about 0.00234.",
-                    "source": "https://github.com/Rahulchaube1/blyxtorch/blob/5cb6bb3a17f51c94459f6c67e6d874611086d2a9/projects/queue-classifier.blyx"
+                    "source": "https://github.com/Rahulchaube1/blyxtorch/blob/d306e82304024bdd1cff9390aed7723759c42bca/projects/queue-classifier.blyx"
                 }
             ],
             "logoAlt": "A blue-crested bird with half-lidded eyes and a bright orange bill.",
@@ -134,21 +134,21 @@
                 "downloads": [
                     {
                         "platform": "Windows x64",
-                        "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-windows-x64.zip",
-                        "sha256": "cfc4967e3005aa4183e2147b88fc14180ed23e43abff65a366e0df789035b26e"
+                        "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.7.0/blyxtorch-windows-x64.zip",
+                        "sha256": "35fd1a7bb4d726f99e05f0a0fed5d2dca9630de8c00bc7732b78a9439e798ad7"
                     },
                     {
                         "platform": "Linux x64",
-                        "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-linux-x64.tar.gz",
-                        "sha256": "b68aef91bd88d446413621c43391e86c8ee7b35526a808ba4ad9cb1c2e0b011b"
+                        "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.7.0/blyxtorch-linux-x64.tar.gz",
+                        "sha256": "30817dd839043d51d58c4b349209f28de688091e19d3ed47397491f018a8d2e3"
                     },
                     {
                         "platform": "macOS arm64",
-                        "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-macos-arm64.tar.gz",
-                        "sha256": "3fcdfa65d9ca8ce071cbe02fe38e2286107170e257de8439fd190586457bffa7"
+                        "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.7.0/blyxtorch-macos-arm64.tar.gz",
+                        "sha256": "cd32ae1fc374e24066e063c1daf6e8384aaffbd199a21d8fa30ba4c8a79a7e4f"
                     }
                 ],
-                "checksums": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/SHA256SUMS"
+                "checksums": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.7.0/SHA256SUMS"
             }
         },
         {
@@ -193,10 +193,10 @@
                     "Read one fitted matrix coefficient."
                 ]
             ],
-            "version": "0.3.0",
-            "commit": "db6f9307d8e1b3c461e3b89b72e24a02b5f49077",
-            "repository": "https://github.com/Rahulchaube1/blyx-linearfit",
-            "release": "https://github.com/Rahulchaube1/blyx-linearfit/releases/tag/v0.3.0",
+            "version": "0.4.0",
+            "commit": "301ebcac257bc392a9c2b5ff2dbe68246d97c7fe",
+            "repository": "https://github.com/Blyx-lang-space/blyx-linearfit",
+            "release": "https://github.com/Blyx-lang-space/blyx-linearfit/releases/tag/v0.4.0",
             "logo": "/packages/linearfit.png?v=2a295972d39c",
             "module": "linearfit",
             "example": "package-linearfit",
@@ -230,21 +230,21 @@
                 "downloads": [
                     {
                         "platform": "Windows x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.3.0/linearfit-windows-x64.zip",
-                        "sha256": "fd2acc2b268faa61a7d9ec397d1e33843a4fb07118cfb706ac31a0b2140d1373"
+                        "url": "https://github.com/Blyx-lang-space/blyx-linearfit/releases/download/v0.4.0/linearfit-windows-x64.zip",
+                        "sha256": "d720535f09ca82080f7943e0b651eaa5b778ac6cb7fcc3732557af6624bdaa23"
                     },
                     {
                         "platform": "Linux x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.3.0/linearfit-linux-x64.tar.gz",
-                        "sha256": "91b939d347df865fcd45366be3c425c6a0b536461d4da1085b025a1d6d637306"
+                        "url": "https://github.com/Blyx-lang-space/blyx-linearfit/releases/download/v0.4.0/linearfit-linux-x64.tar.gz",
+                        "sha256": "de4650684220e0c718286f11e46a5fc77e5365837c06e50aae561ad2ce284c55"
                     },
                     {
                         "platform": "macOS arm64",
-                        "url": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.3.0/linearfit-macos-arm64.tar.gz",
-                        "sha256": "7c6686ec342ed6ca86b48fcaec07bce2d017b8e27d33f77569ec720ee8fb1523"
+                        "url": "https://github.com/Blyx-lang-space/blyx-linearfit/releases/download/v0.4.0/linearfit-macos-arm64.tar.gz",
+                        "sha256": "54a9239d2f0a8e1e61bba5538e523266ff7c2eea01cb975b97c57f9c4e4dcad5"
                     }
                 ],
-                "checksums": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.3.0/SHA256SUMS"
+                "checksums": "https://github.com/Blyx-lang-space/blyx-linearfit/releases/download/v0.4.0/SHA256SUMS"
             }
         },
         {
@@ -269,10 +269,10 @@
                     "Return the two endpoints, or measure the fraction of a separate test set covered."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "23d06ed3af3b4dc21424a3e1d47f589d67591796",
-            "repository": "https://github.com/Rahulchaube1/blyx-conformal",
-            "release": "https://github.com/Rahulchaube1/blyx-conformal/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "4b7c196cc7265dc55f30e896e1ac65afaa740342",
+            "repository": "https://github.com/Blyx-lang-space/blyx-conformal",
+            "release": "https://github.com/Blyx-lang-space/blyx-conformal/releases/tag/v0.3.0",
             "logo": "/packages/conformal.png?v=62d3fca761b2",
             "module": "conformal",
             "example": "package-conformal",
@@ -350,10 +350,10 @@
                     "Update the detector. The third result is +1, −1 or 0."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "25015e2b495e8bd0d41d71175c8ac4d3626293a6",
-            "repository": "https://github.com/Rahulchaube1/blyx-residualwatch",
-            "release": "https://github.com/Rahulchaube1/blyx-residualwatch/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "b22cfe31e7c6c7a3dd1bb11a56637c91d6070985",
+            "repository": "https://github.com/Blyx-lang-space/blyx-residualwatch",
+            "release": "https://github.com/Blyx-lang-space/blyx-residualwatch/releases/tag/v0.3.0",
             "logo": "/packages/residualwatch.png?v=949eff91f4e5",
             "module": "residualwatch",
             "example": "package-residualwatch",
@@ -381,21 +381,21 @@
                 "downloads": [
                     {
                         "platform": "Windows x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-residualwatch/releases/download/v0.2.0/residualwatch-windows-x64.zip",
-                        "sha256": "88a5add27b123f61d1f775606bdec9983b2ed51ca25dc4ab37efd67fb65cfc4e"
+                        "url": "https://github.com/Blyx-lang-space/blyx-residualwatch/releases/download/v0.3.0/residualwatch-windows-x64.zip",
+                        "sha256": "1a1649086128a338768c37300dcd9925753d8349ad6a818e46e528a6fa9a7519"
                     },
                     {
                         "platform": "Linux x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-residualwatch/releases/download/v0.2.0/residualwatch-linux-x64.tar.gz",
-                        "sha256": "210cfa9ec3836e95fd953b6b7ed86dfc337764a72182565f5e21831eb62f748d"
+                        "url": "https://github.com/Blyx-lang-space/blyx-residualwatch/releases/download/v0.3.0/residualwatch-linux-x64.tar.gz",
+                        "sha256": "88e87bbab5c0558a6c6d9ef89dc5adfbdf0a5945cc97eee695866d7f1e5587ec"
                     },
                     {
                         "platform": "macOS arm64",
-                        "url": "https://github.com/Rahulchaube1/blyx-residualwatch/releases/download/v0.2.0/residualwatch-macos-arm64.tar.gz",
-                        "sha256": "241def0bb81e3e591fbce38a48bddc40b0b0f759a2363fbb29bf3f3ad8461796"
+                        "url": "https://github.com/Blyx-lang-space/blyx-residualwatch/releases/download/v0.3.0/residualwatch-macos-arm64.tar.gz",
+                        "sha256": "cf7f9c195bceabc55d5866150aebd249ad4f72c5fa0a857e51c336a2677731e6"
                     }
                 ],
-                "checksums": "https://github.com/Rahulchaube1/blyx-residualwatch/releases/download/v0.2.0/SHA256SUMS"
+                "checksums": "https://github.com/Blyx-lang-space/blyx-residualwatch/releases/download/v0.3.0/SHA256SUMS"
             }
         },
         {
@@ -447,10 +447,10 @@
                     "Configure costs and the maximum increase in mean Brier score."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "e6decc8d23eab6453121bf7e29abf8594061a9d9",
-            "repository": "https://github.com/Rahulchaube1/blyx-modelgate",
-            "release": "https://github.com/Rahulchaube1/blyx-modelgate/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "f15ce65f701a2540760affd142c8dca1aba4ab73",
+            "repository": "https://github.com/Blyx-lang-space/blyx-modelgate",
+            "release": "https://github.com/Blyx-lang-space/blyx-modelgate/releases/tag/v0.3.0",
             "logo": "/packages/modelgate.png?v=95efd5815d41",
             "module": "gate",
             "example": "package-modelgate",
@@ -478,21 +478,21 @@
                 "downloads": [
                     {
                         "platform": "Windows x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-modelgate/releases/download/v0.2.0/modelgate-windows-x64.zip",
-                        "sha256": "2fc7b2d2885dc211d9ff1d750ae8837d5b94f5c417f56cd41bec8655708c5848"
+                        "url": "https://github.com/Blyx-lang-space/blyx-modelgate/releases/download/v0.3.0/modelgate-windows-x64.zip",
+                        "sha256": "683c7d50240a33204616b9aa3e5ae71252201511bb63b064f08572635ac004a3"
                     },
                     {
                         "platform": "Linux x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-modelgate/releases/download/v0.2.0/modelgate-linux-x64.tar.gz",
-                        "sha256": "bb43092891cc06342ff5f8c7bdbb93a8383a36ea8de5406caaddb2ca56436e42"
+                        "url": "https://github.com/Blyx-lang-space/blyx-modelgate/releases/download/v0.3.0/modelgate-linux-x64.tar.gz",
+                        "sha256": "52c846cf57a8ea3ac0d0194de2efd74f3f95cf86972405fc694fdacd3bec6c76"
                     },
                     {
                         "platform": "macOS arm64",
-                        "url": "https://github.com/Rahulchaube1/blyx-modelgate/releases/download/v0.2.0/modelgate-macos-arm64.tar.gz",
-                        "sha256": "98adccaa0ec12f7fd9b75f5badba57da3cad421d4b67e7bb5550a47c5d580401"
+                        "url": "https://github.com/Blyx-lang-space/blyx-modelgate/releases/download/v0.3.0/modelgate-macos-arm64.tar.gz",
+                        "sha256": "edb9594e636882a461271f73531edd0b002bd5403114fcf548e421beb5505366"
                     }
                 ],
-                "checksums": "https://github.com/Rahulchaube1/blyx-modelgate/releases/download/v0.2.0/SHA256SUMS"
+                "checksums": "https://github.com/Blyx-lang-space/blyx-modelgate/releases/download/v0.3.0/SHA256SUMS"
             }
         },
         {
@@ -614,10 +614,10 @@
                     "Calculate mean absolute and signed error of submitted forecasts."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "76ec2f6031f8c2dc5ffda8e1f154b820d9af2a1f",
-            "repository": "https://github.com/Rahulchaube1/blyx-backtest",
-            "release": "https://github.com/Rahulchaube1/blyx-backtest/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "e1e17e08467b6dd2fbf3c1601053e1a4f933325b",
+            "repository": "https://github.com/Blyx-lang-space/blyx-backtest",
+            "release": "https://github.com/Blyx-lang-space/blyx-backtest/releases/tag/v0.3.0",
             "logo": "/packages/backtest.png?v=4f7453e91a44",
             "module": "backtest",
             "example": "package-backtest",
@@ -665,10 +665,10 @@
                     "Generate the comma-separated list of registered HTTP methods."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "77504339e58e232c6779911a97aa2711137eaef4",
-            "repository": "https://github.com/Rahulchaube1/blyx-swiftlet",
-            "release": "https://github.com/Rahulchaube1/blyx-swiftlet/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "d2914a62d4e4719443056e325dafddf446d14eef",
+            "repository": "https://github.com/Blyx-lang-space/blyx-swiftlet",
+            "release": "https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/v0.3.0",
             "logo": "/packages/swiftlet.png?v=01ffe933b784",
             "module": "swiftlet",
             "example": "package-swiftlet",
@@ -679,8 +679,8 @@
                 "title": "Route a book catalog request",
                 "description": "Pass PATCH and /books/42?preview=yes to the dispatcher. It selects /books/:id and extracts 42. Try the same method on /books/new, an explicitly read-only resource. The CGI example also serves a health check through an existing web server.",
                 "browserTitle": "Distinguish 200, 404 and 405",
-                "source": "https://github.com/Rahulchaube1/blyx-swiftlet/blob/77504339e58e232c6779911a97aa2711137eaef4/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swiftlet.git\ncd blyx-swiftlet\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-swiftlet/blob/d2914a62d4e4719443056e325dafddf446d14eef/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-swiftlet.git\ncd blyx-swiftlet\nblyxc native-run project.blyx",
                 "problem": "A method error and a missing route mean different things to an HTTP client. If their responses share one fallback, clients lose the list of methods a resource accepts. RFC 9110 requires an Allow field on a 405 response.",
                 "reference": {
                     "title": "HTTP Semantics, §15.5.6",
@@ -740,10 +740,10 @@
                     "Get the next ID after a cursor, or −1 for exhaustion or invalid input. Each ID is returned once."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "ecbb12a0febef383676da480ba8d9fb0facc8a1a",
-            "repository": "https://github.com/Rahulchaube1/blyx-shrike",
-            "release": "https://github.com/Rahulchaube1/blyx-shrike/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "355ed50b87affb309348bd9242717ffc04669bb5",
+            "repository": "https://github.com/Blyx-lang-space/blyx-shrike",
+            "release": "https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/v0.3.0",
             "logo": "/packages/shrike.png?v=74a937a40f79",
             "module": "shrike",
             "example": "package-shrike",
@@ -754,8 +754,8 @@
                 "title": "Merge two help-center searches",
                 "description": "A literal-word search and a paraphrase search return different article IDs. The example prints the first three fused results. Article 21 wins because both rankers put it near the top.",
                 "browserTitle": "Fuse two ranked result lists",
-                "source": "https://github.com/Rahulchaube1/blyx-shrike/blob/ecbb12a0febef383676da480ba8d9fb0facc8a1a/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-shrike.git\ncd blyx-shrike\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-shrike/blob/355ed50b87affb309348bd9242717ffc04669bb5/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-shrike.git\ncd blyx-shrike\nblyxc native-run project.blyx",
                 "problem": "A keyword ranker and an embedding ranker return scores on different scales. Reciprocal rank fusion combines each document’s position in the lists. It gives a developer an inspectable baseline before tuning a score calibration or training a reranker.",
                 "reference": {
                     "title": "Cormack, Clarke and Buettcher, Reciprocal Rank Fusion",
@@ -815,10 +815,10 @@
                     "Write a captioned HTML table with explicit counts and meter values. Returns false for invalid boundaries."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "496db880a95ce896fc1391efce378ce7e8fa89b3",
-            "repository": "https://github.com/Rahulchaube1/blyx-bunting",
-            "release": "https://github.com/Rahulchaube1/blyx-bunting/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8",
+            "repository": "https://github.com/Blyx-lang-space/blyx-bunting",
+            "release": "https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/v0.3.0",
             "logo": "/packages/bunting.png?v=f59f908a8bbd",
             "module": "bunting",
             "example": "package-bunting",
@@ -829,8 +829,8 @@
                 "title": "Publish a support-queue report",
                 "description": "Group eight first-reply waits at 5, 10 and 20 minutes. The resulting HTML page opens offline and exposes intervals, counts and shares as a table. Every observation contributes to one row.",
                 "browserTitle": "Count requests by waiting time",
-                "source": "https://github.com/Rahulchaube1/blyx-bunting/blob/496db880a95ce896fc1391efce378ce7e8fa89b3/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bunting.git\ncd blyx-bunting\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-bunting/blob/0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bunting.git\ncd blyx-bunting\nblyxc native-run project.blyx",
                 "problem": "A colored chart alone can hide values from people navigating with assistive technology. W3C’s table guidance pairs data cells with headers. Bunting emits row and column headers and prints the count alongside every meter.",
                 "reference": {
                     "title": "W3C WAI, Tables with One Header",
@@ -894,10 +894,10 @@
                     "Track total, failed and skipped cases without writing TAP output."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "33f6ff347f1e4596dce7680ce9802b7c65498404",
-            "repository": "https://github.com/Rahulchaube1/blyx-wren",
-            "release": "https://github.com/Rahulchaube1/blyx-wren/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "49e3096109b1c4224b8ebf1c13d38319881e05c2",
+            "repository": "https://github.com/Blyx-lang-space/blyx-wren",
+            "release": "https://github.com/Blyx-lang-space/blyx-wren/releases/tag/v0.3.0",
             "logo": "/packages/wren.png?v=ace67d14ac8b",
             "module": "wren",
             "example": "package-wren",
@@ -908,8 +908,8 @@
                 "title": "Test an invoice and packing calculation",
                 "description": "The suite checks a decimal invoice total and a whole-box count, then records an offline printer as a skip. Change the expected box count to see the process exit with status 1.",
                 "browserTitle": "Count passes, failures and skips",
-                "source": "https://github.com/Rahulchaube1/blyx-wren/blob/33f6ff347f1e4596dce7680ce9802b7c65498404/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-wren.git\ncd blyx-wren\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-wren/blob/49e3096109b1c4224b8ebf1c13d38319881e05c2/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-wren.git\ncd blyx-wren\nblyxc native-run project.blyx",
                 "problem": "A test that only prints an error can leave a build green. TAP defines a machine-readable result for each check and a plan stating how many results to expect. Wren couples that output to the number of failures.",
                 "reference": {
                     "title": "Test Anything Protocol, TAP 13 specification",
@@ -969,10 +969,10 @@
                     "Find the item under a pointer. Gutters, empty cells and outside positions return −1."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "4014d8326366cc4b5fe3a3f258f7c05cc15b481a",
-            "repository": "https://github.com/Rahulchaube1/blyx-weaver",
-            "release": "https://github.com/Rahulchaube1/blyx-weaver/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "b979c841d783636f8ca28acc87f1fe4d9a0d6aee",
+            "repository": "https://github.com/Blyx-lang-space/blyx-weaver",
+            "release": "https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/v0.3.0",
             "logo": "/packages/weaver.png?v=9e113ce76ea7",
             "module": "weaver",
             "example": "package-weaver",
@@ -983,8 +983,8 @@
                 "title": "Render a file chooser as SVG",
                 "description": "The example draws five file tiles in three columns. The final row has two items. Use the same geometry for touch or mouse hit testing when embedding the layout in a UI host.",
                 "browserTitle": "Lay out and hit-test five tiles",
-                "source": "https://github.com/Rahulchaube1/blyx-weaver/blob/4014d8326366cc4b5fe3a3f258f7c05cc15b481a/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-weaver.git\ncd blyx-weaver\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-weaver/blob/b979c841d783636f8ca28acc87f1fe4d9a0d6aee/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-weaver.git\ncd blyx-weaver\nblyxc native-run project.blyx",
                 "problem": "A grid can draw a tile in one place and dispatch a click to its neighbor if painting and input code round dimensions differently. CSS Grid describes how tracks and gaps form a layout. Weaver uses one integer track calculation for both drawing and input.",
                 "reference": {
                     "title": "W3C, CSS Grid Layout Module Level 1",
@@ -1048,10 +1048,10 @@
                     "Walk the portable quote state machine. A valid stream yields [rows, fields]."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "7328a749a5f4f65cf8336f8a184281de994739c4",
-            "repository": "https://github.com/Rahulchaube1/blyx-dipper",
-            "release": "https://github.com/Rahulchaube1/blyx-dipper/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "11b8324cfcdbf04cd88194eb7b71090adcc61868",
+            "repository": "https://github.com/Blyx-lang-space/blyx-dipper",
+            "release": "https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/v0.3.0",
             "logo": "/packages/dipper.png?v=259e802df82a",
             "module": "dipper",
             "example": "package-dipper",
@@ -1062,8 +1062,8 @@
                 "title": "Import a two-column notes file",
                 "description": "The importer preserves a literal quote in the first note and an embedded newline in the second. Give it a UTF-8 CSV file to check its width before reading the note column.",
                 "browserTitle": "Trace the CSV parser through quoted fields",
-                "source": "https://github.com/Rahulchaube1/blyx-dipper/blob/7328a749a5f4f65cf8336f8a184281de994739c4/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dipper.git\ncd blyx-dipper\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-dipper/blob/11b8324cfcdbf04cd88194eb7b71090adcc61868/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-dipper.git\ncd blyx-dipper\nblyxc native-run project.blyx",
                 "problem": "Splitting each line on commas changes both field contents and record counts when a field contains a quoted comma or newline. RFC 4180 describes the quoting and doubled-quote rules that the Dipper parser uses.",
                 "reference": {
                     "title": "RFC 4180, Common Format and MIME Type for CSV Files",
@@ -1123,10 +1123,10 @@
                     "Advance one object on a bounded 1D track. The result holds position and velocity, including repeated wall crossings."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "7a3ab24a10bab7d9b4b4610acf45a410a9940835",
-            "repository": "https://github.com/Rahulchaube1/blyx-kestrel",
-            "release": "https://github.com/Rahulchaube1/blyx-kestrel/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "56a81a37f1984f416a3d85a3067d4672d2fb3271",
+            "repository": "https://github.com/Blyx-lang-space/blyx-kestrel",
+            "release": "https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/v0.3.0",
             "logo": "/packages/kestrel.png?v=5ea354885b41",
             "module": "kestrel",
             "example": "package-kestrel",
@@ -1137,8 +1137,8 @@
                 "title": "Replay a bouncing ball across a stalled frame",
                 "description": "Feed the same five frame times into a fixed-step ball simulation. One 100 ms stall exceeds the catch-up limit. The replay reports positions and the number of milliseconds discarded.",
                 "browserTitle": "Inspect a stalled game frame",
-                "source": "https://github.com/Rahulchaube1/blyx-kestrel/blob/7a3ab24a10bab7d9b4b4610acf45a410a9940835/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-kestrel.git\ncd blyx-kestrel\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-kestrel/blob/56a81a37f1984f416a3d85a3067d4672d2fb3271/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-kestrel.git\ncd blyx-kestrel\nblyxc native-run project.blyx",
                 "problem": "Rendering at a changing frame rate can change simulation speed. A long pause can also produce a burst of catch-up work. Godot’s physics interpolation guide explains the separate clocks. Kestrel makes the carry, interpolation fraction and discarded time visible to the application.",
                 "reference": {
                     "title": "Godot Engine, Introduction to physics interpolation",
@@ -1198,10 +1198,10 @@
                     "Return unseen, current, late or invalid. A reading remains current exactly at its deadline."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "ec3a43e6a1c7eb5425b32fe973f22463eaead348",
-            "repository": "https://github.com/Rahulchaube1/blyx-heron",
-            "release": "https://github.com/Rahulchaube1/blyx-heron/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "8e89ae2a5e60f0b666e33d56e593b2c0281b2055",
+            "repository": "https://github.com/Blyx-lang-space/blyx-heron",
+            "release": "https://github.com/Blyx-lang-space/blyx-heron/releases/tag/v0.3.0",
             "logo": "/packages/heron.png?v=0a957ccbcbc3",
             "module": "heron",
             "example": "package-heron",
@@ -1212,8 +1212,8 @@
                 "title": "Audit a sensor heartbeat trace",
                 "description": "Replay sequence and local receipt-time pairs. The bundled trace contains a duplicate, a two-ID gap and one out-of-order delivery. You can feed your own two-column headerless trace into the same program.",
                 "browserTitle": "Detect an expired feed after a duplicate",
-                "source": "https://github.com/Rahulchaube1/blyx-heron/blob/ec3a43e6a1c7eb5425b32fe973f22463eaead348/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-heron.git\ncd blyx-heron\nblyxc native-run project.blyx",
+                "source": "https://github.com/Blyx-lang-space/blyx-heron/blob/8e89ae2a5e60f0b666e33d56e593b2c0281b2055/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-heron.git\ncd blyx-heron\nblyxc native-run project.blyx",
                 "problem": "A replayed packet can make an idle sensor appear healthy if every arrival resets its last-seen timer. ROS 2 distinguishes delivery and deadline policies. Heron lets an application choose a freshness deadline and updates that timer only when it accepts a new sample.",
                 "reference": {
                     "title": "ROS 2, Quality of service settings",
@@ -1329,10 +1329,10 @@
                     "Returns [publish now, lifecycle phase, approvals missing, ticks to next transition]. The caller supplies the clock and persists the revision."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "125da8fdf6d0cc51c988fba3fb87c2ddfa25233c",
-            "repository": "https://github.com/Rahulchaube1/blyx-oriole",
-            "release": "https://github.com/Rahulchaube1/blyx-oriole/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "0466eb330b657806ce1a09429e127f02b656a7f8",
+            "repository": "https://github.com/Blyx-lang-space/blyx-oriole",
+            "release": "https://github.com/Blyx-lang-space/blyx-oriole/releases/tag/v0.3.0",
             "logo": "/packages/oriole.png?v=13bd45032fd6",
             "logoAlt": "An orange-and-black oriole lifts its head above two white wing bars.",
             "module": "oriole",
@@ -1358,8 +1358,8 @@
                 "title": "Decide when a reviewed revision can go live",
                 "description": "At tick 12 two distinct reviewers have approved the revision. A duplicate approval cannot replace the second reviewer.",
                 "browserTitle": "Run the Oriole example",
-                "source": "https://github.com/Rahulchaube1/blyx-oriole/blob/125da8fdf6d0cc51c988fba3fb87c2ddfa25233c/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-oriole.git\ncd blyx-oriole\nblyxc native-run project.blyx -- 12 10 20 \"4,4,8\" 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-oriole/blob/0466eb330b657806ce1a09429e127f02b656a7f8/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-oriole.git\ncd blyx-oriole\nblyxc native-run project.blyx -- 12 10 20 \"4,4,8\" 2",
                 "problem": "A scheduled revision can reach its start time while a second approval is still missing. Track both conditions against the same clock.",
                 "reference": {
                     "title": "Wagtail, scheduled publishing",
@@ -1474,10 +1474,10 @@
                     "Returns [available, existing shortage, purchase units, projected free units]. Target is the desired free stock after all holds."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "a8b19d6fcf258fbbafb01b48f7f03d62dbbefbf2",
-            "repository": "https://github.com/Rahulchaube1/blyx-avocet",
-            "release": "https://github.com/Rahulchaube1/blyx-avocet/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "24d33aafc56489b7d42b9c807d78086036440925",
+            "repository": "https://github.com/Blyx-lang-space/blyx-avocet",
+            "release": "https://github.com/Blyx-lang-space/blyx-avocet/releases/tag/v0.3.0",
             "logo": "/packages/avocet.png?v=c8b4b80d2d17",
             "logoAlt": "A pied avocet stretches its neck and sweeps its curved bill upwards.",
             "module": "avocet",
@@ -1503,8 +1503,8 @@
                 "title": "Reorder stock after reservations",
                 "description": "Seven units are on hold. Three units remain free, so buying two lots of four brings free stock to eleven.",
                 "browserTitle": "Run the Avocet example",
-                "source": "https://github.com/Rahulchaube1/blyx-avocet/blob/a8b19d6fcf258fbbafb01b48f7f03d62dbbefbf2/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-avocet.git\ncd blyx-avocet\nblyxc native-run project.blyx -- 10 \"3,4\" 8 4",
+                "source": "https://github.com/Blyx-lang-space/blyx-avocet/blob/24d33aafc56489b7d42b9c807d78086036440925/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-avocet.git\ncd blyx-avocet\nblyxc native-run project.blyx -- 10 \"3,4\" 8 4",
                 "problem": "Reservations can exhaust a shelf before a reorder calculation runs. Lot-size rounding must include existing backorders.",
                 "reference": {
                     "title": "Odoo, reordering rules",
@@ -1619,10 +1619,10 @@
                     "Returns [subtotal, applied payment, open balance, credit]. Use a single currency and already-posted amounts."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "d1e87745b423ed842ce3217e34ce6e94656981e8",
-            "repository": "https://github.com/Rahulchaube1/blyx-ibis",
-            "release": "https://github.com/Rahulchaube1/blyx-ibis/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "76baee2d85317d98dc4ce3ebf03a79ff612f2455",
+            "repository": "https://github.com/Blyx-lang-space/blyx-ibis",
+            "release": "https://github.com/Blyx-lang-space/blyx-ibis/releases/tag/v0.3.0",
             "logo": "/packages/ibis.png?v=cccdf94e1448",
             "logoAlt": "A scarlet ibis looks down along its long, curved bill.",
             "module": "ibis",
@@ -1648,8 +1648,8 @@
                 "title": "Reconcile split invoice payments",
                 "description": "Two invoice lines total 300 minor units. The payments total 325, leaving 25 as credit.",
                 "browserTitle": "Run the Ibis example",
-                "source": "https://github.com/Rahulchaube1/blyx-ibis/blob/d1e87745b423ed842ce3217e34ce6e94656981e8/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-ibis.git\ncd blyx-ibis\nblyxc native-run project.blyx -- \"2,1\" \"125,50\" \"200,125\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-ibis/blob/76baee2d85317d98dc4ce3ebf03a79ff612f2455/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-ibis.git\ncd blyx-ibis\nblyxc native-run project.blyx -- \"2,1\" \"125,50\" \"200,125\"",
                 "problem": "Partial payments and overpayments must remain distinguishable when an invoice is reconciled.",
                 "reference": {
                     "title": "GnuCash, accounts receivable",
@@ -1764,10 +1764,10 @@
                     "Returns [next offset, next count, failures, first nonzero exit]. The next count becomes zero once failures exceed the allowance."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "05b5512d0f2fdb7e69c561609dc42e7143da838c",
-            "repository": "https://github.com/Rahulchaube1/blyx-pipit",
-            "release": "https://github.com/Rahulchaube1/blyx-pipit/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "706a7816e87fc5554fa1699413c5d75b6a1b5c72",
+            "repository": "https://github.com/Blyx-lang-space/blyx-pipit",
+            "release": "https://github.com/Blyx-lang-space/blyx-pipit/releases/tag/v0.3.0",
             "logo": "/packages/pipit.png?v=9afc49baf0e1",
             "logoAlt": "A streaked meadow pipit steps forward with one foot raised.",
             "module": "pipit",
@@ -1793,8 +1793,8 @@
                 "title": "Resume a batch after a failed command",
                 "description": "One of three commands failed with exit code 3. The configured allowance permits two further commands.",
                 "browserTitle": "Run the Pipit example",
-                "source": "https://github.com/Rahulchaube1/blyx-pipit/blob/05b5512d0f2fdb7e69c561609dc42e7143da838c/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pipit.git\ncd blyx-pipit\nblyxc native-run project.blyx -- \"0,3,0\" 8 2 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-pipit/blob/706a7816e87fc5554fa1699413c5d75b6a1b5c72/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pipit.git\ncd blyx-pipit\nblyxc native-run project.blyx -- \"0,3,0\" 8 2 1",
                 "problem": "A batch script can erase an earlier error when the last child exits successfully. Use the whole exit trace to decide whether work should continue.",
                 "reference": {
                     "title": "Python, subprocess exit status",
@@ -1909,10 +1909,10 @@
                     "Returns [wrapped line count, first visible line, exclusive end, last line width]. The host supplies display-cell widths for its font."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "a44516eff2bb3871d9441423ae91e67f372bd276",
-            "repository": "https://github.com/Rahulchaube1/blyx-nuthatch",
-            "release": "https://github.com/Rahulchaube1/blyx-nuthatch/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "aaaf51cc0eaaa3d98a070d1ac647242f65dcb277",
+            "repository": "https://github.com/Blyx-lang-space/blyx-nuthatch",
+            "release": "https://github.com/Blyx-lang-space/blyx-nuthatch/releases/tag/v0.3.0",
             "logo": "/packages/nuthatch.png?v=16caf22c46b5",
             "logoAlt": "A white-breasted nuthatch climbs headfirst down a diagonal perch.",
             "module": "nuthatch",
@@ -1938,8 +1938,8 @@
                 "title": "Keep terminal help visible after a resize",
                 "description": "Four words each occupy their own line. A scroll request past the end selects the last two visible lines.",
                 "browserTitle": "Run the Nuthatch example",
-                "source": "https://github.com/Rahulchaube1/blyx-nuthatch/blob/a44516eff2bb3871d9441423ae91e67f372bd276/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nuthatch.git\ncd blyx-nuthatch\nblyxc native-run project.blyx -- \"4,4,4,4\" 6 99 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-nuthatch/blob/aaaf51cc0eaaa3d98a070d1ac647242f65dcb277/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-nuthatch.git\ncd blyx-nuthatch\nblyxc native-run project.blyx -- \"4,4,4,4\" 6 99 2",
                 "problem": "After a terminal becomes wider, the old scroll offset can leave an otherwise valid help screen blank.",
                 "reference": {
                     "title": "Python, text wrapping",
@@ -2054,10 +2054,10 @@
                     "Returns [next offset, byte count, remaining chunks, replayed checkpoints]. Offsets use half-open ranges."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "1c6242cd84c4ac5fe79ad87cdfd27fe3b380bc29",
-            "repository": "https://github.com/Rahulchaube1/blyx-turnstone",
-            "release": "https://github.com/Rahulchaube1/blyx-turnstone/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "64396b28e2b11681fd0301ade006c90d9940a596",
+            "repository": "https://github.com/Blyx-lang-space/blyx-turnstone",
+            "release": "https://github.com/Blyx-lang-space/blyx-turnstone/releases/tag/v0.3.0",
             "logo": "/packages/turnstone.png?v=4af2e254596f",
             "logoAlt": "A ruddy turnstone levers a pebble with its short wedge-shaped bill.",
             "module": "turnstone",
@@ -2083,8 +2083,8 @@
                 "title": "Restart an interrupted chunked file job",
                 "description": "Ten bytes form three chunks of width four. The repeated checkpoint for chunk zero leaves the two-byte final chunk to process.",
                 "browserTitle": "Run the Turnstone example",
-                "source": "https://github.com/Rahulchaube1/blyx-turnstone/blob/1c6242cd84c4ac5fe79ad87cdfd27fe3b380bc29/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-turnstone.git\ncd blyx-turnstone\nblyxc native-run project.blyx -- 10 4 \"0,0,1\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-turnstone/blob/64396b28e2b11681fd0301ade006c90d9940a596/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-turnstone.git\ncd blyx-turnstone\nblyxc native-run project.blyx -- 10 4 \"0,0,1\"",
                 "problem": "A resumed batch can skip the final partial chunk when it treats a repeated acknowledgement as new progress.",
                 "reference": {
                     "title": "Python, batching iterables",
@@ -2199,10 +2199,10 @@
                     "Returns [visible IoU, matched, visible intersection area]. Match requires positive overlap and a score at least equal to the threshold."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "4cc612822ec4fde53455ee8d79a6d146b3c7883d",
-            "repository": "https://github.com/Rahulchaube1/blyx-osprey",
-            "release": "https://github.com/Rahulchaube1/blyx-osprey/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "61d22c21159e125692c961407b1bd614fae1d85d",
+            "repository": "https://github.com/Blyx-lang-space/blyx-osprey",
+            "release": "https://github.com/Blyx-lang-space/blyx-osprey/releases/tag/v0.3.0",
             "logo": "/packages/osprey.png?v=ed74f010fd50",
             "logoAlt": "A white-crowned osprey looks down beneath a dark eye stripe.",
             "module": "osprey",
@@ -2228,8 +2228,8 @@
                 "title": "Score detections at the edge of a camera frame",
                 "description": "Clipping the predicted box gives four visible intersection pixels and a union of eight. IoU reaches the inclusive 0.5 threshold.",
                 "browserTitle": "Run the Osprey example",
-                "source": "https://github.com/Rahulchaube1/blyx-osprey/blob/4cc612822ec4fde53455ee8d79a6d146b3c7883d/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-osprey.git\ncd blyx-osprey\nblyxc native-run project.blyx -- \"-2,0,2,2\" \"0,0,4,2\" 4 4 0.5",
+                "source": "https://github.com/Blyx-lang-space/blyx-osprey/blob/61d22c21159e125692c961407b1bd614fae1d85d/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-osprey.git\ncd blyx-osprey\nblyxc native-run project.blyx -- \"-2,0,2,2\" \"0,0,4,2\" 4 4 0.5",
                 "problem": "An out-of-frame detection can change IoU even when the visible pixels agree. Clip both boxes before evaluating their overlap.",
                 "reference": {
                     "title": "OpenCV, rectangle coordinates",
@@ -2344,10 +2344,10 @@
                     "Returns [peak, mean square, longest clipped run, alert]. Alert means the longest run exceeded the allowed number of samples."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "d892e8d9d061edaa8c3fd7b58e1a916d41116941",
-            "repository": "https://github.com/Rahulchaube1/blyx-warbler",
-            "release": "https://github.com/Rahulchaube1/blyx-warbler/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "f1401bea43a91eb81a21854e229a04a572f273a7",
+            "repository": "https://github.com/Blyx-lang-space/blyx-warbler",
+            "release": "https://github.com/Blyx-lang-space/blyx-warbler/releases/tag/v0.3.0",
             "logo": "/packages/warbler.png?v=07f4fdc11ca5",
             "logoAlt": "A bright yellow warbler raises its bill in song.",
             "module": "warbler",
@@ -2373,8 +2373,8 @@
                 "title": "Distinguish a clipped transient from a sustained overload",
                 "description": "Two adjacent full-scale samples breach the one-sample allowance. Separating them with silence changes the alert.",
                 "browserTitle": "Run the Warbler example",
-                "source": "https://github.com/Rahulchaube1/blyx-warbler/blob/d892e8d9d061edaa8c3fd7b58e1a916d41116941/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-warbler.git\ncd blyx-warbler\nblyxc native-run project.blyx -- \"1,-1,0,0\" 1 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-warbler/blob/f1401bea43a91eb81a21854e229a04a572f273a7/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-warbler.git\ncd blyx-warbler\nblyxc native-run project.blyx -- \"1,-1,0,0\" 1 1",
                 "problem": "Identical peak readings can represent a single transient or a sustained overload. Inspect run length alongside frame energy.",
                 "reference": {
                     "title": "librosa, frame energy",
@@ -2489,10 +2489,10 @@
                     "Returns [first active millisecond, exclusive active end, segment count, retained active-or-bridged milliseconds]. A silent trace returns [-1,-1,0,0]."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "48e98bafe643428872fa04cefd54324b437eb5dc",
-            "repository": "https://github.com/Rahulchaube1/blyx-linnet",
-            "release": "https://github.com/Rahulchaube1/blyx-linnet/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9",
+            "repository": "https://github.com/Blyx-lang-space/blyx-linnet",
+            "release": "https://github.com/Blyx-lang-space/blyx-linnet/releases/tag/v0.3.0",
             "logo": "/packages/linnet.png?v=c417115b498c",
             "logoAlt": "A rose-breasted linnet with a crimson forehead opens its small bill.",
             "module": "linnet",
@@ -2518,8 +2518,8 @@
                 "title": "Bridge short pauses in a speech-activity trace",
                 "description": "With ten milliseconds per frame, a one-frame gap stays inside a segment. A two-frame gap starts another segment.",
                 "browserTitle": "Run the Linnet example",
-                "source": "https://github.com/Rahulchaube1/blyx-linnet/blob/48e98bafe643428872fa04cefd54324b437eb5dc/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-linnet.git\ncd blyx-linnet\nblyxc native-run project.blyx -- \"0,3,0,3,0,0,3\" 1 1 10",
+                "source": "https://github.com/Blyx-lang-space/blyx-linnet/blob/f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-linnet.git\ncd blyx-linnet\nblyxc native-run project.blyx -- \"0,3,0,3,0,0,3\" 1 1 10",
                 "problem": "A brief pause inside an utterance can split a segment. Accept a caller-selected gap and preserve the original time axis.",
                 "reference": {
                     "title": "librosa, splitting a signal into active intervals",
@@ -2634,10 +2634,10 @@
                     "Returns [first column, first row, last column, last row, tile count]. Both bounds are inclusive; coordinates must already use the same projected CRS."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "337efebf58ee5f1a4e4287f86fff25b8b4833f48",
-            "repository": "https://github.com/Rahulchaube1/blyx-curlew",
-            "release": "https://github.com/Rahulchaube1/blyx-curlew/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d",
+            "repository": "https://github.com/Blyx-lang-space/blyx-curlew",
+            "release": "https://github.com/Blyx-lang-space/blyx-curlew/releases/tag/v0.3.0",
             "logo": "/packages/curlew.png?v=1ee3288e4c40",
             "logoAlt": "A speckled curlew points its long, curved bill at the ground.",
             "module": "curlew",
@@ -2663,8 +2663,8 @@
                 "title": "Cover a survey that crosses a grid origin",
                 "description": "A point at east -1 lies in column -1 with two-unit cells. Both end tiles count toward the coverage area.",
                 "browserTitle": "Run the Curlew example",
-                "source": "https://github.com/Rahulchaube1/blyx-curlew/blob/337efebf58ee5f1a4e4287f86fff25b8b4833f48/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-curlew.git\ncd blyx-curlew\nblyxc native-run project.blyx -- \"-1,4\" \"1,3\" 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-curlew/blob/a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-curlew.git\ncd blyx-curlew\nblyxc native-run project.blyx -- \"-1,4\" \"1,3\" 2",
                 "problem": "Truncating a negative coordinate toward zero puts a survey point in the wrong tile. Include both extrema and use mathematical floor.",
                 "reference": {
                     "title": "Shapely, geometry bounds",
@@ -2779,10 +2779,10 @@
                     "Returns [individuals, observed taxa, singletons, dominance, effective taxa]. An entirely empty survey has no diversity estimate."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "3e7c15d2797967b60349798ac52c723d5f52f18b",
-            "repository": "https://github.com/Rahulchaube1/blyx-egret",
-            "release": "https://github.com/Rahulchaube1/blyx-egret/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "f266ecbabea4b98e3582192dfa5465d4f7bf5e65",
+            "repository": "https://github.com/Blyx-lang-space/blyx-egret",
+            "release": "https://github.com/Blyx-lang-space/blyx-egret/releases/tag/v0.3.0",
             "logo": "/packages/egret.png?v=5bbc7236e900",
             "logoAlt": "A white egret with trailing plumes stretches its elegant neck.",
             "module": "egret",
@@ -2808,8 +2808,8 @@
                 "title": "Compare abundance and diversity in a field survey",
                 "description": "Two equally abundant taxa give Simpson dominance 0.5 and an effective count of two.",
                 "browserTitle": "Run the Egret example",
-                "source": "https://github.com/Rahulchaube1/blyx-egret/blob/3e7c15d2797967b60349798ac52c723d5f52f18b/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-egret.git\ncd blyx-egret\nblyxc native-run project.blyx -- \"2,0,2\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-egret/blob/f266ecbabea4b98e3582192dfa5465d4f7bf5e65/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-egret.git\ncd blyx-egret\nblyxc native-run project.blyx -- \"2,0,2\"",
                 "problem": "Two surveys can have the same species count and very different abundance patterns. Report diversity alongside observed richness.",
                 "reference": {
                     "title": "scikit-bio, Simpson dominance",
@@ -2924,10 +2924,10 @@
                     "Returns [incoming, outgoing, graph-wide duplicate edges, graph-wide loops, simple graph flag]. Duplicate detection uses quadratic time for short edge lists."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "40baed195a7093e5f22db807d6f38a4865af3222",
-            "repository": "https://github.com/Rahulchaube1/blyx-tanager",
-            "release": "https://github.com/Rahulchaube1/blyx-tanager/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "53e317f37c8a0af17943026df3d25978d73b93a1",
+            "repository": "https://github.com/Blyx-lang-space/blyx-tanager",
+            "release": "https://github.com/Blyx-lang-space/blyx-tanager/releases/tag/v0.3.0",
             "logo": "/packages/tanager.png?v=b4b4e493c787",
             "logoAlt": "A lime-headed tanager looks back over its turquoise breast.",
             "module": "tanager",
@@ -2953,8 +2953,8 @@
                 "title": "Audit a directed graph export",
                 "description": "A duplicate edge inflates degree and a self-loop contributes to both directions. The simple-graph flag records either condition.",
                 "browserTitle": "Run the Tanager example",
-                "source": "https://github.com/Rahulchaube1/blyx-tanager/blob/40baed195a7093e5f22db807d6f38a4865af3222/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-tanager.git\ncd blyx-tanager\nblyxc native-run project.blyx -- \"1,1,2\" \"2,2,2\" 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-tanager/blob/53e317f37c8a0af17943026df3d25978d73b93a1/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-tanager.git\ncd blyx-tanager\nblyxc native-run project.blyx -- \"1,1,2\" \"2,2,2\" 2",
                 "problem": "Duplicated edge rows and loops change degree in a multigraph. Surface those counts before downstream graph analysis.",
                 "reference": {
                     "title": "NetworkX, graph degree",
@@ -3069,10 +3069,10 @@
                     "Returns [deepest fractional loss, peak index, trough index, longest underwater spell, limit breached]. Durations count observations, not calendar days."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "47e49b48140c7b0f2b079362da9b165a03c24963",
-            "repository": "https://github.com/Rahulchaube1/blyx-merganser",
-            "release": "https://github.com/Rahulchaube1/blyx-merganser/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "a8101d4eb0d76773eea8765db2c6109fd64b1dea",
+            "repository": "https://github.com/Blyx-lang-space/blyx-merganser",
+            "release": "https://github.com/Blyx-lang-space/blyx-merganser/releases/tag/v0.3.0",
             "logo": "/packages/merganser.png?v=c99d077c684d",
             "logoAlt": "A hooded merganser displays a broad black-and-white fan crest.",
             "module": "merganser",
@@ -3098,8 +3098,8 @@
                 "title": "Measure a loss that recovered before the final observation",
                 "description": "The sample falls from 100 to 75 and recovers. Its depth meets the limit but its time below peak exceeds the duration limit.",
                 "browserTitle": "Run the Merganser example",
-                "source": "https://github.com/Rahulchaube1/blyx-merganser/blob/47e49b48140c7b0f2b079362da9b165a03c24963/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-merganser.git\ncd blyx-merganser\nblyxc native-run project.blyx -- \"100,80,75,100\" 0.25 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-merganser/blob/a8101d4eb0d76773eea8765db2c6109fd64b1dea/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-merganser.git\ncd blyx-merganser\nblyxc native-run project.blyx -- \"100,80,75,100\" 0.25 1",
                 "problem": "A recovered account can finish near its starting value while hiding a long underwater spell. Keep depth and duration visible together.",
                 "reference": {
                     "title": "QuantConnect, backtest reports",
@@ -3214,10 +3214,10 @@
                     "Returns [largest drift index, absolute asset drift, one-way turnover, excess over the budget]. Inputs are aligned historical or hypothetical weights, including cash if applicable."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "0bff40f619b527714432b78c38f42b44de557096",
-            "repository": "https://github.com/Rahulchaube1/blyx-pintail",
-            "release": "https://github.com/Rahulchaube1/blyx-pintail/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "f41fe354033728397d2454abc05273a679635838",
+            "repository": "https://github.com/Blyx-lang-space/blyx-pintail",
+            "release": "https://github.com/Blyx-lang-space/blyx-pintail/releases/tag/v0.3.0",
             "logo": "/packages/pintail.png?v=d3b70360ce9a",
             "logoAlt": "A chestnut-headed pintail holds its long black tail at an angle.",
             "module": "pintail",
@@ -3243,8 +3243,8 @@
                 "title": "Measure turnover between two weight snapshots",
                 "description": "Moving a quarter of the portfolio between two assets requires 0.25 one-way turnover. A 0.125 cap leaves 0.125 excess.",
                 "browserTitle": "Run the Pintail example",
-                "source": "https://github.com/Rahulchaube1/blyx-pintail/blob/0bff40f619b527714432b78c38f42b44de557096/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pintail.git\ncd blyx-pintail\nblyxc native-run project.blyx -- \"0.75,0.25\" \"0.5,0.5\" 0.125",
+                "source": "https://github.com/Blyx-lang-space/blyx-pintail/blob/f41fe354033728397d2454abc05273a679635838/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pintail.git\ncd blyx-pintail\nblyxc native-run project.blyx -- \"0.75,0.25\" \"0.5,0.5\" 0.125",
                 "problem": "Netting buys against sells can hide turnover in an allocation comparison. Keep gross directional changes and the one-way budget explicit.",
                 "reference": {
                     "title": "Cvxportfolio, turnover constraints",
@@ -3359,10 +3359,10 @@
                     "Returns [closing balance, low-water balance, first deficient period, deficient periods, period-end funding gap]. Flows must be in date order."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "4bfb2e5a7eeca32686bfee2b3871b49e99174664",
-            "repository": "https://github.com/Rahulchaube1/blyx-siskin",
-            "release": "https://github.com/Rahulchaube1/blyx-siskin/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "5e542dc46d2e4097877854f2226d9b4c202ebda0",
+            "repository": "https://github.com/Blyx-lang-space/blyx-siskin",
+            "release": "https://github.com/Blyx-lang-space/blyx-siskin/releases/tag/v0.3.0",
             "logo": "/packages/siskin.png?v=f144b002ec91",
             "logoAlt": "An olive and yellow siskin shows a black cap and bright wing bar.",
             "module": "siskin",
@@ -3388,8 +3388,8 @@
                 "title": "Find a funding gap inside an otherwise positive cash schedule",
                 "description": "The closing balance is 25, but two period ends fall below the reserve and the worst gap is 15.",
                 "browserTitle": "Run the Siskin example",
-                "source": "https://github.com/Rahulchaube1/blyx-siskin/blob/4bfb2e5a7eeca32686bfee2b3871b49e99174664/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-siskin.git\ncd blyx-siskin\nblyxc native-run project.blyx -- 20 \"-15,-10,30\" 10",
+                "source": "https://github.com/Blyx-lang-space/blyx-siskin/blob/5e542dc46d2e4097877854f2226d9b4c202ebda0/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-siskin.git\ncd blyx-siskin\nblyxc native-run project.blyx -- 20 \"-15,-10,30\" 10",
                 "problem": "A positive closing balance can conceal a mid-period reserve breach. Replay the signed flows in order.",
                 "reference": {
                     "title": "GnuCash, cash flow reporting",
@@ -3504,10 +3504,10 @@
                     "Returns [ready, ticks to eligibility, retry delay]. Delay begins when the lease expires. The queue host owns acknowledgement and delivery."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "a752b0a43d4261ae7953b831634fa49113a7dfc3",
-            "repository": "https://github.com/Rahulchaube1/blyx-sandpiper",
-            "release": "https://github.com/Rahulchaube1/blyx-sandpiper/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "d7204ea2f7582ea09b7ba72ab772b715a346a5bd",
+            "repository": "https://github.com/Blyx-lang-space/blyx-sandpiper",
+            "release": "https://github.com/Blyx-lang-space/blyx-sandpiper/releases/tag/v0.3.0",
             "logo": "/packages/sandpiper.png?v=93030a1b7681",
             "logoAlt": "A spotted sandpiper pauses mid-step with its tail lifted.",
             "module": "sandpiper",
@@ -3533,8 +3533,8 @@
                 "title": "Schedule redelivery after a lease expires",
                 "description": "The eight-tick lease ends at tick 18. A four-tick backoff makes tick 22 the earliest eligible retry.",
                 "browserTitle": "Run the Sandpiper example",
-                "source": "https://github.com/Rahulchaube1/blyx-sandpiper/blob/a752b0a43d4261ae7953b831634fa49113a7dfc3/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sandpiper.git\ncd blyx-sandpiper\nblyxc native-run project.blyx -- 10 8 19 2 16 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-sandpiper/blob/d7204ea2f7582ea09b7ba72ab772b715a346a5bd/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-sandpiper.git\ncd blyx-sandpiper\nblyxc native-run project.blyx -- 10 8 19 2 16 1",
                 "problem": "Redelivery before a worker's lease expires can duplicate work. Make retry time depend on both the lease and the attempt count.",
                 "reference": {
                     "title": "Amazon SQS, visibility timeout",
@@ -3649,10 +3649,10 @@
                     "Returns [charge now, balance after immediate decision, feasible by deadline, wait]. Deferred work consumes no tokens until resubmitted."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "10930860d386acca6d26bcd5e382f200bf15a5b3",
-            "repository": "https://github.com/Rahulchaube1/blyx-petrel",
-            "release": "https://github.com/Rahulchaube1/blyx-petrel/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "293dd3bcc15ba71e48770a71a38114880dc142ab",
+            "repository": "https://github.com/Blyx-lang-space/blyx-petrel",
+            "release": "https://github.com/Blyx-lang-space/blyx-petrel/releases/tag/v0.3.0",
             "logo": "/packages/petrel.png?v=647c9d7b647d",
             "logoAlt": "A charcoal storm petrel touches a wave with its yellow feet.",
             "module": "petrel",
@@ -3678,8 +3678,8 @@
                 "title": "Decide whether a queued request can afford to wait",
                 "description": "The bucket has four tokens and needs eight. At two tokens per tick the charge fits the two-tick deadline.",
                 "browserTitle": "Run the Petrel example",
-                "source": "https://github.com/Rahulchaube1/blyx-petrel/blob/10930860d386acca6d26bcd5e382f200bf15a5b3/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-petrel.git\ncd blyx-petrel\nblyxc native-run project.blyx -- 2 10 2 1 8 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-petrel/blob/293dd3bcc15ba71e48770a71a38114880dc142ab/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-petrel.git\ncd blyx-petrel\nblyxc native-run project.blyx -- 2 10 2 1 8 2",
                 "problem": "Charging a delayed request immediately can remove capacity from unrelated work. Return the wait separately from the updated balance.",
                 "reference": {
                     "title": "IETF RFC 2697, token buckets",
@@ -3794,10 +3794,10 @@
                     "Returns [next commit, observed gaps, stale deliveries, per-trace high water]. Acknowledgements at or beyond start must refer to delivered offsets in this trace."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "a1c51ac4c98f520463de376ae14d2249e61f6472",
-            "repository": "https://github.com/Rahulchaube1/blyx-fulmar",
-            "release": "https://github.com/Rahulchaube1/blyx-fulmar/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "fae834ee6b2496fccea2cebb225129ec9396f50b",
+            "repository": "https://github.com/Blyx-lang-space/blyx-fulmar",
+            "release": "https://github.com/Blyx-lang-space/blyx-fulmar/releases/tag/v0.3.0",
             "logo": "/packages/fulmar.png?v=05dae77e31eb",
             "logoAlt": "A grey and white fulmar glides with its wings held level.",
             "module": "fulmar",
@@ -3823,8 +3823,8 @@
                 "title": "Commit offsets without skipping unfinished deliveries",
                 "description": "Acknowledging offsets 4 and 6 advances the cursor only to 5. Offset 6 can remain acknowledged until 5 completes.",
                 "browserTitle": "Run the Fulmar example",
-                "source": "https://github.com/Rahulchaube1/blyx-fulmar/blob/a1c51ac4c98f520463de376ae14d2249e61f6472/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fulmar.git\ncd blyx-fulmar\nblyxc native-run project.blyx -- \"4,6,5,6\" \"4,6\" 4",
+                "source": "https://github.com/Blyx-lang-space/blyx-fulmar/blob/fae834ee6b2496fccea2cebb225129ec9396f50b/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-fulmar.git\ncd blyx-fulmar\nblyxc native-run project.blyx -- \"4,6,5,6\" \"4,6\" 4",
                 "problem": "Committing the largest acknowledged offset can skip a message that is still in flight. Advance only through a contiguous prefix.",
                 "reference": {
                     "title": "RabbitMQ, consumer acknowledgements",
@@ -3939,10 +3939,10 @@
                     "Returns [admitted, maximum depth, total work, costliest field index]. Supply resolved aliases, fragments and list visit estimates from your parser."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "b1849cb0be408974fa8f28e12b1c00b64e28ee09",
-            "repository": "https://github.com/Rahulchaube1/blyx-waxwing",
-            "release": "https://github.com/Rahulchaube1/blyx-waxwing/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "a73bc7892922791a15d05ebd7fb5c941c973ede4",
+            "repository": "https://github.com/Blyx-lang-space/blyx-waxwing",
+            "release": "https://github.com/Blyx-lang-space/blyx-waxwing/releases/tag/v0.3.0",
             "logo": "/packages/waxwing.png?v=b538f7e89768",
             "logoAlt": "A crested cinnamon waxwing with a black mask and red wing tips.",
             "module": "waxwing",
@@ -3968,8 +3968,8 @@
                 "title": "Budget an expanded GraphQL field plan",
                 "description": "The plan is only two levels deep, but its visit-weighted work is 17 against a budget of 15.",
                 "browserTitle": "Run the Waxwing example",
-                "source": "https://github.com/Rahulchaube1/blyx-waxwing/blob/b1849cb0be408974fa8f28e12b1c00b64e28ee09/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-waxwing.git\ncd blyx-waxwing\nblyxc native-run project.blyx -- \"1,2,2\" \"1,3,2\" \"1,4,2\" 3 15",
+                "source": "https://github.com/Blyx-lang-space/blyx-waxwing/blob/a73bc7892922791a15d05ebd7fb5c941c973ede4/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-waxwing.git\ncd blyx-waxwing\nblyxc native-run project.blyx -- \"1,2,2\" \"1,3,2\" \"1,4,2\" 3 15",
                 "problem": "A flat query can cost more than a deep one when list fields fan out. Evaluate expanded cost and depth independently.",
                 "reference": {
                     "title": "GraphQL, demand control",
@@ -4084,10 +4084,10 @@
                     "Returns [retry now or after wait, attempt budget after wait, attempts left]. The minimum is the shortest useful child duration."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "860451e83e323b4c0ee330bd0a9e58fd66da7d69",
-            "repository": "https://github.com/Rahulchaube1/blyx-martin",
-            "release": "https://github.com/Rahulchaube1/blyx-martin/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "13a1a2745d0cdca2134addb927271ef59f6a5457",
+            "repository": "https://github.com/Blyx-lang-space/blyx-martin",
+            "release": "https://github.com/Blyx-lang-space/blyx-martin/releases/tag/v0.3.0",
             "logo": "/packages/martin.png?v=13a87232034a",
             "logoAlt": "A blue-and-white house martin arcs through the air on pointed wings.",
             "module": "martin",
@@ -4113,8 +4113,8 @@
                 "title": "Fit a retry into an RPC deadline",
                 "description": "Fifty ticks have elapsed and ten are reserved for backoff. An idempotent retry has forty ticks available.",
                 "browserTitle": "Run the Martin example",
-                "source": "https://github.com/Rahulchaube1/blyx-martin/blob/860451e83e323b4c0ee330bd0a9e58fd66da7d69/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-martin.git\ncd blyx-martin\nblyxc native-run project.blyx -- 100 \"20,30\" 10 35 14 1 1 3",
+                "source": "https://github.com/Blyx-lang-space/blyx-martin/blob/13a1a2745d0cdca2134addb927271ef59f6a5457/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-martin.git\ncd blyx-martin\nblyxc native-run project.blyx -- 100 \"20,30\" 10 35 14 1 1 3",
                 "problem": "Resetting a timeout at each hop lets a retry outlive its caller. Subtract already-spent time and the coming backoff.",
                 "reference": {
                     "title": "gRPC, deadline propagation",
@@ -4233,10 +4233,10 @@
                     "Query the part count, shard index, first byte or length of a tensor slice."
                 ]
             ],
-            "version": "0.3.0",
-            "commit": "01c3882a386653cb3e40c806e57202baaf4be5d9",
-            "repository": "https://github.com/Rahulchaube1/blyx-kinglet",
-            "release": "https://github.com/Rahulchaube1/blyx-kinglet/releases/tag/v0.3.0",
+            "version": "0.4.0",
+            "commit": "5844950b02c7a8ccd2e89cc7d86b715fed27257c",
+            "repository": "https://github.com/Blyx-lang-space/blyx-kinglet",
+            "release": "https://github.com/Blyx-lang-space/blyx-kinglet/releases/tag/v0.4.0",
             "logo": "/packages/kinglet.png?v=5e04d56cbfd3",
             "logoAlt": "A small olive kinglet looks up beneath a brilliant gold crown.",
             "module": "kinglet",
@@ -4262,8 +4262,8 @@
                 "title": "Serve a byte range at end of file",
                 "description": "A request for bytes 90 through 200 of a 100-byte resource returns ten bytes beginning at 90.",
                 "browserTitle": "Run the Kinglet example",
-                "source": "https://github.com/Rahulchaube1/blyx-kinglet/blob/01c3882a386653cb3e40c806e57202baaf4be5d9/project.blyx",
-                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-kinglet.git\ncd blyx-kinglet\nblyxc native-run project.blyx -- 100 1 90 200",
+                "source": "https://github.com/Blyx-lang-space/blyx-kinglet/blob/5844950b02c7a8ccd2e89cc7d86b715fed27257c/project.blyx",
+                "command": "git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-kinglet.git\ncd blyx-kinglet\nblyxc native-run project.blyx -- 100 1 90 200",
                 "problem": "An inclusive last byte becomes a read length with a plus one. Handle suffixes, empty resources and unsatisfied offsets explicitly.",
                 "reference": {
                     "title": "IETF RFC 9110, byte ranges",
@@ -4273,22 +4273,22 @@
                 "downloads": [
                     {
                         "platform": "Windows x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.3.0/kinglet-windows-x64.zip",
-                        "sha256": "c83d21255ff9ef48d600245c6c1d68b457db45ff2483cb152881e75ef28e9822"
+                        "url": "https://github.com/Blyx-lang-space/blyx-kinglet/releases/download/v0.4.0/kinglet-windows-x64.zip",
+                        "sha256": "d4b0a8cdfd4f562e709338c53660049eeece0933169c4cea85dd94ac05054213"
                     },
                     {
                         "platform": "Linux x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.3.0/kinglet-linux-x64.tar.gz",
-                        "sha256": "50d32923cfb7de49fa03064fbf0613883527f3ed41cf84917d30ed9aa9b68b66"
+                        "url": "https://github.com/Blyx-lang-space/blyx-kinglet/releases/download/v0.4.0/kinglet-linux-x64.tar.gz",
+                        "sha256": "dc7752aad79f37eb4719e30d3e883af007649ca41e03bf02f18eca1e8a614b90"
                     },
                     {
                         "platform": "macOS arm64",
-                        "url": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.3.0/kinglet-macos-arm64.tar.gz",
-                        "sha256": "8c4f1198818274cd6f6845e391512eab3115f206f2aecac12c239bebc06257f9"
+                        "url": "https://github.com/Blyx-lang-space/blyx-kinglet/releases/download/v0.4.0/kinglet-macos-arm64.tar.gz",
+                        "sha256": "6a4fd415c5fc5b9020b7b3a30653d81e7a48dc05ac857b99d93e170266252c0e"
                     }
                 ],
-                "checksums": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.3.0/SHA256SUMS",
-                "binaryVersion": "0.3.0"
+                "checksums": "https://github.com/Blyx-lang-space/blyx-kinglet/releases/download/v0.4.0/SHA256SUMS",
+                "binaryVersion": "0.4.0"
             },
             "editor": {
                 "id": "RahulChaube.blyx-kinglet",
@@ -4387,10 +4387,10 @@
                     "Returns [gap count, nonadvancing IDs, backward clock steps, first reversed row, clean flag]. Preserve original receipt order; a gap is an observation for investigation."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "284520989e1164966f68b12f517a7454d7f2cfb4",
-            "repository": "https://github.com/Rahulchaube1/blyx-barnowl",
-            "release": "https://github.com/Rahulchaube1/blyx-barnowl/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "0005dd2d4f9099f4c90a876af4c06f0abf091621",
+            "repository": "https://github.com/Blyx-lang-space/blyx-barnowl",
+            "release": "https://github.com/Blyx-lang-space/blyx-barnowl/releases/tag/v0.3.0",
             "logo": "/packages/barnowl.png?v=b21979a9354d",
             "logoAlt": "A copper barn owl tilts its heart-shaped white face.",
             "module": "barnowl",
@@ -4416,8 +4416,8 @@
                 "title": "Find clock reversals and gaps in an audit export",
                 "description": "The sample skips sequence 41, repeats 42 and ends with a backward clock step. The result identifies the reversed row.",
                 "browserTitle": "Run the Barnowl example",
-                "source": "https://github.com/Rahulchaube1/blyx-barnowl/blob/284520989e1164966f68b12f517a7454d7f2cfb4/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-barnowl.git\ncd blyx-barnowl\nblyxc native-run project.blyx -- \"40,42,42\" \"10,14,12\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-barnowl/blob/0005dd2d4f9099f4c90a876af4c06f0abf091621/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-barnowl.git\ncd blyx-barnowl\nblyxc native-run project.blyx -- \"40,42,42\" \"10,14,12\"",
                 "problem": "Sorting an export by timestamp can conceal a clock rollback. Audit receipt order and sequence continuity as separate signals.",
                 "reference": {
                     "title": "OpenTelemetry, logs data model",
@@ -4532,10 +4532,10 @@
                     "Returns [policy accepted, claims time accepted, assurance/freshness accepted, session age]. Use only after the host has authenticated and verified the issuer, audience and signature."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "144d8fbed974a1a780b3a060ebf8e7ee83a782f3",
-            "repository": "https://github.com/Rahulchaube1/blyx-harrier",
-            "release": "https://github.com/Rahulchaube1/blyx-harrier/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66",
+            "repository": "https://github.com/Blyx-lang-space/blyx-harrier",
+            "release": "https://github.com/Blyx-lang-space/blyx-harrier/releases/tag/v0.3.0",
             "logo": "/packages/harrier.png?v=a0a25dd9dbd3",
             "logoAlt": "A silver-grey harrier glides on black-tipped wings.",
             "module": "harrier",
@@ -4561,8 +4561,8 @@
                 "title": "Apply freshness policy to a verified session",
                 "description": "The verified session is eight ticks old and meets the required assurance level. The expiration boundary remains exclusive.",
                 "browserTitle": "Run the Harrier example",
-                "source": "https://github.com/Rahulchaube1/blyx-harrier/blob/144d8fbed974a1a780b3a060ebf8e7ee83a782f3/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-harrier.git\ncd blyx-harrier\nblyxc native-run project.blyx -- 100 90 110 0 2 2 92 10",
+                "source": "https://github.com/Blyx-lang-space/blyx-harrier/blob/36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-harrier.git\ncd blyx-harrier\nblyxc native-run project.blyx -- 100 90 110 0 2 2 92 10",
                 "problem": "A still-valid token can represent an old or insufficiently verified session. Apply application policy after the identity provider has verified the token.",
                 "reference": {
                     "title": "IETF RFC 7519, registered claims",
@@ -4677,10 +4677,10 @@
                     "Returns [alert, short burn, long burn, long-window excess failures]. The short window must be a subset of the long window, including its good events."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "8d4a4b3b6b031a9d92999e9e67665e793abe9089",
-            "repository": "https://github.com/Rahulchaube1/blyx-plover",
-            "release": "https://github.com/Rahulchaube1/blyx-plover/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "39d4b492aa3a50e9e36cb162c30f97c2d6b94294",
+            "repository": "https://github.com/Blyx-lang-space/blyx-plover",
+            "release": "https://github.com/Blyx-lang-space/blyx-plover/releases/tag/v0.3.0",
             "logo": "/packages/plover.png?v=18bd13424694",
             "logoAlt": "A sandy plover stands upright with a dark band across its breast.",
             "module": "plover",
@@ -4706,8 +4706,8 @@
                 "title": "Gate an alert on short and long error windows",
                 "description": "The short window burns four times its error budget and the long window burns twice. Both reach the selected threshold.",
                 "browserTitle": "Run the Plover example",
-                "source": "https://github.com/Rahulchaube1/blyx-plover/blob/8d4a4b3b6b031a9d92999e9e67665e793abe9089/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-plover.git\ncd blyx-plover\nblyxc native-run project.blyx -- 2 10 10 100 0.05 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-plover/blob/39d4b492aa3a50e9e36cb162c30f97c2d6b94294/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-plover.git\ncd blyx-plover\nblyxc native-run project.blyx -- 2 10 10 100 0.05 2",
                 "problem": "A brief burst or stale long-window average can trigger a noisy alert on its own. Require both windows to cross the selected burn threshold.",
                 "reference": {
                     "title": "Google SRE Workbook, alerting on SLOs",
@@ -4822,10 +4822,10 @@
                     "Returns [crude rate, standardized rate, standardized minus crude, total observations]. Each reported stratum needs observations for the crude comparison. Causal interpretation depends on study design."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "9a134e990d3dfbe798c5fd33c2fdf799ea74bcb9",
-            "repository": "https://github.com/Rahulchaube1/blyx-jacana",
-            "release": "https://github.com/Rahulchaube1/blyx-jacana/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "f537bc4345debc631d051afcfab27fdadffd6e06",
+            "repository": "https://github.com/Blyx-lang-space/blyx-jacana",
+            "release": "https://github.com/Blyx-lang-space/blyx-jacana/releases/tag/v0.3.0",
             "logo": "/packages/jacana.png?v=ced183136c23",
             "logoAlt": "A chestnut jacana with a red forehead spreads its toes over a lily pad.",
             "module": "jacana",
@@ -4851,8 +4851,8 @@
                 "title": "Compare a crude rate with a standardized rate",
                 "description": "The crude event rate is 0.75. Equal reference weights give each stratum the same influence and reduce the standardized rate to 0.5.",
                 "browserTitle": "Run the Jacana example",
-                "source": "https://github.com/Rahulchaube1/blyx-jacana/blob/9a134e990d3dfbe798c5fd33c2fdf799ea74bcb9/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-jacana.git\ncd blyx-jacana\nblyxc native-run project.blyx -- \"0,6\" \"2,6\" \"1,1\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-jacana/blob/f537bc4345debc631d051afcfab27fdadffd6e06/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-jacana.git\ncd blyx-jacana\nblyxc native-run project.blyx -- \"0,6\" \"2,6\" \"1,1\"",
                 "problem": "A change in the mix of observed groups can move the pooled rate. Recalculate rates against fixed reference weights before comparing populations.",
                 "reference": {
                     "title": "NCI SEER, direct age adjustment",
@@ -4967,10 +4967,10 @@
                     "Returns [posterior mean, posterior variance, posterior alpha, posterior beta]. This conjugate model assumes exchangeable Bernoulli observations."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "a3e7c10b6f4b9bc1dc39d372bafa5e12da9e96e3",
-            "repository": "https://github.com/Rahulchaube1/blyx-redstart",
-            "release": "https://github.com/Rahulchaube1/blyx-redstart/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "087768b04abc75af07464a30d3e4a1a7a84b536f",
+            "repository": "https://github.com/Blyx-lang-space/blyx-redstart",
+            "release": "https://github.com/Blyx-lang-space/blyx-redstart/releases/tag/v0.3.0",
             "logo": "/packages/redstart.png?v=97271a8200be",
             "logoAlt": "A black-and-orange redstart flashes its tail and wing patches.",
             "module": "redstart",
@@ -4996,8 +4996,8 @@
                 "title": "Update a binary-event probability after observations",
                 "description": "One success and one failure update a uniform prior to Beta(2,2). The posterior mean is 0.5 and its variance is 0.05.",
                 "browserTitle": "Run the Redstart example",
-                "source": "https://github.com/Rahulchaube1/blyx-redstart/blob/a3e7c10b6f4b9bc1dc39d372bafa5e12da9e96e3/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-redstart.git\ncd blyx-redstart\nblyxc native-run project.blyx -- 1 1 1 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-redstart/blob/087768b04abc75af07464a30d3e4a1a7a84b536f/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-redstart.git\ncd blyx-redstart\nblyxc native-run project.blyx -- 1 1 1 1",
                 "problem": "A point estimate alone hides the difference between two observations and two thousand. Return posterior variance with the updated mean.",
                 "reference": {
                     "title": "PyMC, Beta distribution",
@@ -5112,10 +5112,10 @@
                     "Returns [predicted P(1), observed P(1), absolute discrepancy]. Gates are applied left to right. Complex phase gates and hardware execution require a different state representation."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "35b97e13b3c969bf996063721ca92224dcb16fa8",
-            "repository": "https://github.com/Rahulchaube1/blyx-quail",
-            "release": "https://github.com/Rahulchaube1/blyx-quail/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "7fe42b6e99872bb128e6f83a7e13a4af79935226",
+            "repository": "https://github.com/Blyx-lang-space/blyx-quail",
+            "release": "https://github.com/Blyx-lang-space/blyx-quail/releases/tag/v0.3.0",
             "logo": "/packages/quail.png?v=7d39ab28e599",
             "logoAlt": "A blue-grey quail wears a curved black plume above its face.",
             "module": "quail",
@@ -5141,8 +5141,8 @@
                 "title": "Compare a real-qubit circuit with observed shots",
                 "description": "The X and Z sequence prepares a state whose probability of one is 1. Six ones in eight measured shots give a 0.25 discrepancy.",
                 "browserTitle": "Run the Quail example",
-                "source": "https://github.com/Rahulchaube1/blyx-quail/blob/35b97e13b3c969bf996063721ca92224dcb16fa8/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-quail.git\ncd blyx-quail\nblyxc native-run project.blyx -- \"1,0\" \"1,2\" 2 6",
+                "source": "https://github.com/Blyx-lang-space/blyx-quail/blob/7fe42b6e99872bb128e6f83a7e13a4af79935226/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-quail.git\ncd blyx-quail\nblyxc native-run project.blyx -- \"1,0\" \"1,2\" 2 6",
                 "problem": "Shot frequencies can differ from circuit predictions. Keep amplitudes through the gate sequence and compare probabilities only at readout.",
                 "reference": {
                     "title": "IBM Quantum, single-system quantum information",
@@ -5257,10 +5257,10 @@
                     "Returns [parity expectation, left-one frequency, right-one frequency, parity matches target]. A single measurement basis characterizes this histogram only."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "6a53e5536a2f9f0f92895853a08d021a8021b098",
-            "repository": "https://github.com/Rahulchaube1/blyx-skimmer",
-            "release": "https://github.com/Rahulchaube1/blyx-skimmer/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "e154b9df336736b2dd416f5095a986cd576967a9",
+            "repository": "https://github.com/Blyx-lang-space/blyx-skimmer",
+            "release": "https://github.com/Blyx-lang-space/blyx-skimmer/releases/tag/v0.3.0",
             "logo": "/packages/skimmer.png?v=051fa61ebf84",
             "logoAlt": "A skimmer holds its long red-and-black lower bill against the water.",
             "module": "skimmer",
@@ -5286,8 +5286,8 @@
                 "title": "Read parity alongside two-bit marginals",
                 "description": "Four 00 and four 11 shots have equally balanced individual bits, while every shot has even parity.",
                 "browserTitle": "Run the Skimmer example",
-                "source": "https://github.com/Rahulchaube1/blyx-skimmer/blob/6a53e5536a2f9f0f92895853a08d021a8021b098/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-skimmer.git\ncd blyx-skimmer\nblyxc native-run project.blyx -- \"4,0,0,4\" 1 0.1",
+                "source": "https://github.com/Blyx-lang-space/blyx-skimmer/blob/e154b9df336736b2dd416f5095a986cd576967a9/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-skimmer.git\ncd blyx-skimmer\nblyxc native-run project.blyx -- \"4,0,0,4\" 1 0.1",
                 "problem": "Balanced single-bit frequencies can mask different joint outcomes. Inspect parity alongside both marginals.",
                 "reference": {
                     "title": "IBM Quantum, multiple systems",
@@ -5402,10 +5402,10 @@
                     "Returns [area, span-weighted mean, widest gap, exceeds gap limit]. Rejects duplicate or reversed sample times."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "d3c35a234c713abed7ada8e372b17ca846069501",
-            "repository": "https://github.com/Rahulchaube1/blyx-magpie",
-            "release": "https://github.com/Rahulchaube1/blyx-magpie/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "16195822c6c63d81bdf7636b128a0471ea23ec14",
+            "repository": "https://github.com/Blyx-lang-space/blyx-magpie",
+            "release": "https://github.com/Blyx-lang-space/blyx-magpie/releases/tag/v0.3.0",
             "logo": "/packages/magpie.png?v=4ad77ca60cd1",
             "logoAlt": "A black-and-white magpie shows an iridescent blue-green tail.",
             "module": "magpie",
@@ -5431,8 +5431,8 @@
                 "title": "Integrate unevenly spaced observations",
                 "description": "A constant value of two across four time units gives an area of eight. The largest interval exceeds the allowed two-unit gap.",
                 "browserTitle": "Run the Magpie example",
-                "source": "https://github.com/Rahulchaube1/blyx-magpie/blob/d3c35a234c713abed7ada8e372b17ca846069501/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-magpie.git\ncd blyx-magpie\nblyxc native-run project.blyx -- \"0,1,4\" \"2,2,2\" 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-magpie/blob/16195822c6c63d81bdf7636b128a0471ea23ec14/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-magpie.git\ncd blyx-magpie\nblyxc native-run project.blyx -- \"0,1,4\" \"2,2,2\" 2",
                 "problem": "An arithmetic average ignores the spacing between measurements. Integrate on the supplied time grid and flag large gaps.",
                 "reference": {
                     "title": "NumPy, composite trapezoidal integration",
@@ -5547,10 +5547,10 @@
                     "Returns [first tick, last tick, step, tick count]. The tick count can differ from the requested interval target."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "638f3b687581b8e0b648f0ea8ad4cc0c8e09d959",
-            "repository": "https://github.com/Rahulchaube1/blyx-flamingo",
-            "release": "https://github.com/Rahulchaube1/blyx-flamingo/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "36c15cd860259181e2fc7441cb1b93694ab9023a",
+            "repository": "https://github.com/Blyx-lang-space/blyx-flamingo",
+            "release": "https://github.com/Blyx-lang-space/blyx-flamingo/releases/tag/v0.3.0",
             "logo": "/packages/flamingo.png?v=b94b2817ccd7",
             "logoAlt": "A coral flamingo bends its neck above a black-tipped bill.",
             "module": "flamingo",
@@ -5576,8 +5576,8 @@
                 "title": "Choose chart ticks for an observed range",
                 "description": "Including zero extends the data range to 0–11. A five-unit tick step covers that range through 15.",
                 "browserTitle": "Run the Flamingo example",
-                "source": "https://github.com/Rahulchaube1/blyx-flamingo/blob/638f3b687581b8e0b648f0ea8ad4cc0c8e09d959/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-flamingo.git\ncd blyx-flamingo\nblyxc native-run project.blyx -- \"3,11\" 1 4",
+                "source": "https://github.com/Blyx-lang-space/blyx-flamingo/blob/36c15cd860259181e2fc7441cb1b93694ab9023a/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-flamingo.git\ncd blyx-flamingo\nblyxc native-run project.blyx -- \"3,11\" 1 4",
                 "problem": "A constant series collapses a chart axis; raw decimal steps make labels hard to read. Expand the domain before choosing a tick lattice.",
                 "reference": {
                     "title": "D3, ticks and steps",
@@ -5692,10 +5692,10 @@
                     "Returns [can apply next, next available version, pending count, changed fingerprints]. This preflight consumes an exported history and executes no SQL."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "2bb8439b52f03c758c7cfd87894fca24aabe9e12",
-            "repository": "https://github.com/Rahulchaube1/blyx-bittern",
-            "release": "https://github.com/Rahulchaube1/blyx-bittern/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "66d4871a3f1cd5a6e23eba018d6b5c737fa66029",
+            "repository": "https://github.com/Blyx-lang-space/blyx-bittern",
+            "release": "https://github.com/Blyx-lang-space/blyx-bittern/releases/tag/v0.3.0",
             "logo": "/packages/bittern.png?v=1937111d8e54",
             "logoAlt": "A buff-and-brown striped bittern points its bill straight up.",
             "module": "bittern",
@@ -5721,8 +5721,8 @@
                 "title": "Decide whether the next database migration can run",
                 "description": "The two applied versions form an exact prefix with matching fingerprints. Version 5 is ready to apply.",
                 "browserTitle": "Run the Bittern example",
-                "source": "https://github.com/Rahulchaube1/blyx-bittern/blob/2bb8439b52f03c758c7cfd87894fca24aabe9e12/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bittern.git\ncd blyx-bittern\nblyxc native-run project.blyx -- \"1,2,5\" \"1,2\" \"10,20\" \"10,20\" 0",
+                "source": "https://github.com/Blyx-lang-space/blyx-bittern/blob/66d4871a3f1cd5a6e23eba018d6b5c737fa66029/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bittern.git\ncd blyx-bittern\nblyxc native-run project.blyx -- \"1,2,5\" \"1,2\" \"10,20\" \"10,20\" 0",
                 "problem": "A version number can match even when a previous migration changed. Check the applied prefix and recorded fingerprints before planning the next step.",
                 "reference": {
                     "title": "Flyway, schema history table",
@@ -5837,10 +5837,10 @@
                     "Returns [first index, exclusive end, resume key, has more]. On an empty result the input cursor is retained. Supply stable unique numeric keys from a consistent snapshot."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "28f35d003bb2c4ba199b5365d060969d4f291acb",
-            "repository": "https://github.com/Rahulchaube1/blyx-grebe",
-            "release": "https://github.com/Rahulchaube1/blyx-grebe/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "81efe9fb1d489023fe07ae43da6f3a8fc2a98828",
+            "repository": "https://github.com/Blyx-lang-space/blyx-grebe",
+            "release": "https://github.com/Blyx-lang-space/blyx-grebe/releases/tag/v0.3.0",
             "logo": "/packages/grebe.png?v=7e81c41441b5",
             "logoAlt": "A crested grebe spreads its chestnut cheek ruff above the water.",
             "module": "grebe",
@@ -5866,8 +5866,8 @@
                 "title": "Resume a keyset page from its last emitted key",
                 "description": "A cursor between keys selects 20 and 30. Returning 30 lets the next page start at 40.",
                 "browserTitle": "Run the Grebe example",
-                "source": "https://github.com/Rahulchaube1/blyx-grebe/blob/28f35d003bb2c4ba199b5365d060969d4f291acb/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-grebe.git\ncd blyx-grebe\nblyxc native-run project.blyx -- \"10,20,30,40\" 15 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-grebe/blob/81efe9fb1d489023fe07ae43da6f3a8fc2a98828/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-grebe.git\ncd blyx-grebe\nblyxc native-run project.blyx -- \"10,20,30,40\" 15 2",
                 "problem": "Offset pagination on changing data can repeat records. Validate the ordered key and return the final emitted key for the next request.",
                 "reference": {
                     "title": "PostgreSQL, ordered pagination",
@@ -5982,10 +5982,10 @@
                     "Returns [load acceptable, duplicate parent rows, orphan child rows, first orphan row]. This local check complements database-enforced constraints."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "05201f5735217ae479d2d861b973bbd3bc007491",
-            "repository": "https://github.com/Rahulchaube1/blyx-dunlin",
-            "release": "https://github.com/Rahulchaube1/blyx-dunlin/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "39701b67f6329a5f9280dcc2878fe85fbd81ed2c",
+            "repository": "https://github.com/Blyx-lang-space/blyx-dunlin",
+            "release": "https://github.com/Blyx-lang-space/blyx-dunlin/releases/tag/v0.3.0",
             "logo": "/packages/dunlin.png?v=89f8ee5a1335",
             "logoAlt": "A rufous dunlin with a dark belly leans down to inspect the ground.",
             "module": "dunlin",
@@ -6011,8 +6011,8 @@
                 "title": "Audit a parent and child table before import",
                 "description": "The parent export repeats ID 1. Two child rows reference the missing ID 2.",
                 "browserTitle": "Run the Dunlin example",
-                "source": "https://github.com/Rahulchaube1/blyx-dunlin/blob/05201f5735217ae479d2d861b973bbd3bc007491/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-dunlin.git\ncd blyx-dunlin\nblyxc native-run project.blyx -- \"1,1,3\" \"1,2,2\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-dunlin/blob/39701b67f6329a5f9280dcc2878fe85fbd81ed2c/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-dunlin.git\ncd blyx-dunlin\nblyxc native-run project.blyx -- \"1,1,3\" \"1,2,2\"",
                 "problem": "A child reference can look valid while the parent key is duplicated. Check uniqueness and referential integrity before a bulk import.",
                 "reference": {
                     "title": "PostgreSQL, unique and foreign key constraints",
@@ -6127,10 +6127,10 @@
                     "Returns [mode, current age, ticks until mode changes]. Mode 0 serves fresh, 1 serves under explicit stale grace, and 2 requires validation. The host parses and enforces other cache directives."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "6fb57006b5e9c31e708196718fcc11720f424367",
-            "repository": "https://github.com/Rahulchaube1/blyx-sanderling",
-            "release": "https://github.com/Rahulchaube1/blyx-sanderling/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "84db427be58d4158e87a9d71cfe0f52cfafcce0e",
+            "repository": "https://github.com/Blyx-lang-space/blyx-sanderling",
+            "release": "https://github.com/Blyx-lang-space/blyx-sanderling/releases/tag/v0.3.0",
             "logo": "/packages/sanderling.png?v=889ffe44c05f",
             "logoAlt": "A silver-white sanderling runs on short dark legs.",
             "module": "sanderling",
@@ -6156,8 +6156,8 @@
                 "title": "Carry cache age across a local storage interval",
                 "description": "An entry stored at age eight reaches age thirteen after five more ticks. Three ticks of its stale-serving grace remain.",
                 "browserTitle": "Run the Sanderling example",
-                "source": "https://github.com/Rahulchaube1/blyx-sanderling/blob/6fb57006b5e9c31e708196718fcc11720f424367/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-sanderling.git\ncd blyx-sanderling\nblyxc native-run project.blyx -- 8 100 105 10 6 0",
+                "source": "https://github.com/Blyx-lang-space/blyx-sanderling/blob/84db427be58d4158e87a9d71cfe0f52cfafcce0e/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-sanderling.git\ncd blyx-sanderling\nblyxc native-run project.blyx -- 8 100 105 10 6 0",
                 "problem": "Starting freshness at zero on every cache hop can keep stale content alive. Carry the stored age forward before applying grace.",
                 "reference": {
                     "title": "IETF RFC 9111, freshness",
@@ -6272,10 +6272,10 @@
                     "Returns [transit range, smoothed jitter, adjacent pairs]. Input rows must be in arrival order and use unwrapped sender timestamps."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "2c305af35b969a2aac8a5d8aaab8d75b6f5ce63b",
-            "repository": "https://github.com/Rahulchaube1/blyx-cormorant",
-            "release": "https://github.com/Rahulchaube1/blyx-cormorant/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "215b6cde2ab506ab381e4181a9af4c47704d52fe",
+            "repository": "https://github.com/Blyx-lang-space/blyx-cormorant",
+            "release": "https://github.com/Blyx-lang-space/blyx-cormorant/releases/tag/v0.3.0",
             "logo": "/packages/cormorant.png?v=005ba56b437f",
             "logoAlt": "A dark cormorant with a turquoise eye extends one wet wing.",
             "module": "cormorant",
@@ -6301,8 +6301,8 @@
                 "title": "Separate packet jitter from a fixed clock offset",
                 "description": "Transit changes by 32 ticks. Starting from zero, the one-sixteenth update yields two ticks of smoothed jitter.",
                 "browserTitle": "Run the Cormorant example",
-                "source": "https://github.com/Rahulchaube1/blyx-cormorant/blob/2c305af35b969a2aac8a5d8aaab8d75b6f5ce63b/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-cormorant.git\ncd blyx-cormorant\nblyxc native-run project.blyx -- \"0,16\" \"100,148\" 0",
+                "source": "https://github.com/Blyx-lang-space/blyx-cormorant/blob/215b6cde2ab506ab381e4181a9af4c47704d52fe/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-cormorant.git\ncd blyx-cormorant\nblyxc native-run project.blyx -- \"0,16\" \"100,148\" 0",
                 "problem": "Absolute one-way delay depends on clock alignment. Changes in transit can still reveal jitter when the clock offset is stable.",
                 "reference": {
                     "title": "IETF RFC 3550, interarrival jitter",
@@ -6417,10 +6417,10 @@
                     "Returns [accepted, missing count, extra count, first missing ID]. Use an explicit field-name-to-ID map. Closed mode rejects extra fields; required IDs must be in the declared allowed set."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "776d9be16147ee67e4216ae576eed8ba66452f82",
-            "repository": "https://github.com/Rahulchaube1/blyx-bulbul",
-            "release": "https://github.com/Rahulchaube1/blyx-bulbul/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "dd583c55144d466bd0d16b3de2953156d2675aff",
+            "repository": "https://github.com/Blyx-lang-space/blyx-bulbul",
+            "release": "https://github.com/Blyx-lang-space/blyx-bulbul/releases/tag/v0.3.0",
             "logo": "/packages/bulbul.png?v=574ea066895f",
             "logoAlt": "A black-crested bulbul shows a crimson cheek and white throat.",
             "module": "bulbul",
@@ -6446,8 +6446,8 @@
                 "title": "Validate required and extra object fields",
                 "description": "The example both omits required field 2 and supplies unrecognized field 9. The report retains both counts.",
                 "browserTitle": "Run the Bulbul example",
-                "source": "https://github.com/Rahulchaube1/blyx-bulbul/blob/776d9be16147ee67e4216ae576eed8ba66452f82/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bulbul.git\ncd blyx-bulbul\nblyxc native-run project.blyx -- \"1,9\" \"1,2\" \"1,2\" 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-bulbul/blob/dd583c55144d466bd0d16b3de2953156d2675aff/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bulbul.git\ncd blyx-bulbul\nblyxc native-run project.blyx -- \"1,9\" \"1,2\" \"1,2\" 1",
                 "problem": "Rejecting unknown fields and enforcing required fields are independent policy choices. Return both diagnostics in one pass through the workflow.",
                 "reference": {
                     "title": "JSON Schema, object properties",
@@ -6562,10 +6562,10 @@
                     "Returns [accepted, selected value, winning layer, distance outside bounds]. An invalid override remains visible for diagnosis."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "73c92d0529aac441fd9561581b2eb51cb4d80431",
-            "repository": "https://github.com/Rahulchaube1/blyx-fantail",
-            "release": "https://github.com/Rahulchaube1/blyx-fantail/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "1c168a2e113953c36bccbdc71212c5d8b65d75d6",
+            "repository": "https://github.com/Blyx-lang-space/blyx-fantail",
+            "release": "https://github.com/Blyx-lang-space/blyx-fantail/releases/tag/v0.3.0",
             "logo": "/packages/fantail.png?v=be730049ac00",
             "logoAlt": "A grey fantail spreads black tail feathers with broad ivory tips.",
             "module": "fantail",
@@ -6591,8 +6591,8 @@
                 "title": "Find which settings layer supplied an invalid override",
                 "description": "The second layer sets the value to 15 and the last layer has no value. The effective override is five above the limit.",
                 "browserTitle": "Run the Fantail example",
-                "source": "https://github.com/Rahulchaube1/blyx-fantail/blob/73c92d0529aac441fd9561581b2eb51cb4d80431/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-fantail.git\ncd blyx-fantail\nblyxc native-run project.blyx -- \"2,15,0\" \"1,1,0\" 5 0 10",
+                "source": "https://github.com/Blyx-lang-space/blyx-fantail/blob/1c168a2e113953c36bccbdc71212c5d8b65d75d6/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-fantail.git\ncd blyx-fantail\nblyxc native-run project.blyx -- \"2,15,0\" \"1,1,0\" 5 0 10",
                 "problem": "Treating zero as an absent setting silently restores older values. Carry a presence flag and the identity of the winning layer.",
                 "reference": {
                     "title": "Python, configuration defaults and overrides",
@@ -6707,10 +6707,10 @@
                     "Returns [checksum matches, actual Adler-32, record index, in-record offset]. The sum of payload lengths must equal the byte count. Use a verified cryptographic signature when authenticity is required."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "5f724c4ad194c4a5392981cedcbdad4d0c347b1b",
-            "repository": "https://github.com/Rahulchaube1/blyx-swallow",
-            "release": "https://github.com/Rahulchaube1/blyx-swallow/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "bb0a1ead1c7985a8ef206a248ccf408533619311",
+            "repository": "https://github.com/Blyx-lang-space/blyx-swallow",
+            "release": "https://github.com/Blyx-lang-space/blyx-swallow/releases/tag/v0.3.0",
             "logo": "/packages/swallow.png?v=203648994e86",
             "logoAlt": "A cobalt barn swallow turns in flight with twin tail streamers trailing.",
             "module": "swallow",
@@ -6736,8 +6736,8 @@
                 "title": "Verify a record table before interpreting a byte offset",
                 "description": "The payload bytes 65 and 66 yield checksum 12976260. Offset 1 is the first byte of the second record.",
                 "browserTitle": "Run the Swallow example",
-                "source": "https://github.com/Rahulchaube1/blyx-swallow/blob/5f724c4ad194c4a5392981cedcbdad4d0c347b1b/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-swallow.git\ncd blyx-swallow\nblyxc native-run project.blyx -- \"1,1\" \"65,66\" 1 12976260",
+                "source": "https://github.com/Blyx-lang-space/blyx-swallow/blob/bb0a1ead1c7985a8ef206a248ccf408533619311/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-swallow.git\ncd blyx-swallow\nblyxc native-run project.blyx -- \"1,1\" \"65,66\" 1 12976260",
                 "problem": "A valid byte offset can point into the wrong serialized record if lengths have drifted. Verify the table and payload before interpreting the offset.",
                 "reference": {
                     "title": "IETF RFC 1950, Adler-32",
@@ -6852,10 +6852,10 @@
                     "Returns [pages, lines used on final page, unused line slots, printable lines per page]. Blocks are positive paragraph line counts. The host measures text and renders the resulting pages."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "8dd76a074d4ea1392877a3a6b2a4679435ca6738",
-            "repository": "https://github.com/Rahulchaube1/blyx-lapwing",
-            "release": "https://github.com/Rahulchaube1/blyx-lapwing/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a",
+            "repository": "https://github.com/Blyx-lang-space/blyx-lapwing",
+            "release": "https://github.com/Blyx-lang-space/blyx-lapwing/releases/tag/v0.3.0",
             "logo": "/packages/lapwing.png?v=cc7f71cff949",
             "logoAlt": "A green-winged lapwing looks back beneath a long swept crest.",
             "module": "lapwing",
@@ -6881,8 +6881,8 @@
                 "title": "Paginate a report with indivisible paragraphs",
                 "description": "The first two paragraphs fill a ten-line page. Three lines move to the second page and leave seven available there.",
                 "browserTitle": "Run the Lapwing example",
-                "source": "https://github.com/Rahulchaube1/blyx-lapwing/blob/8dd76a074d4ea1392877a3a6b2a4679435ca6738/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-lapwing.git\ncd blyx-lapwing\nblyxc native-run project.blyx -- \"4,6,3\" 120 10 10 10",
+                "source": "https://github.com/Blyx-lang-space/blyx-lapwing/blob/b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-lapwing.git\ncd blyx-lapwing\nblyxc native-run project.blyx -- \"4,6,3\" 120 10 10 10",
                 "problem": "A report can fit in aggregate yet overflow when a paragraph must stay together. Pack the measured paragraphs into the usable page area.",
                 "reference": {
                     "title": "W3C, CSS fragmentation",
@@ -6997,10 +6997,10 @@
                     "Returns [output width, output height, aligned stride, bytes, fits budget]. Includes one output buffer with one byte per channel. Decoder and encoder overhead are outside this estimate."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "973a0488335ef73c548a77a6aefe665c7c2c223c",
-            "repository": "https://github.com/Rahulchaube1/blyx-hoopoe",
-            "release": "https://github.com/Rahulchaube1/blyx-hoopoe/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247",
+            "repository": "https://github.com/Blyx-lang-space/blyx-hoopoe",
+            "release": "https://github.com/Blyx-lang-space/blyx-hoopoe/releases/tag/v0.3.0",
             "logo": "/packages/hoopoe.png?v=25c014a57ed3",
             "logoAlt": "An apricot hoopoe raises a black-tipped fan above its striped wings.",
             "module": "hoopoe",
@@ -7026,8 +7026,8 @@
                 "title": "Check a thumbnail buffer before allocation",
                 "description": "A 400×200 image fits into 100×50 pixels. Three channels and four-byte alignment require 15,000 bytes, above the given budget.",
                 "browserTitle": "Run the Hoopoe example",
-                "source": "https://github.com/Rahulchaube1/blyx-hoopoe/blob/973a0488335ef73c548a77a6aefe665c7c2c223c/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-hoopoe.git\ncd blyx-hoopoe\nblyxc native-run project.blyx -- 400 200 100 100 3 4 14000",
+                "source": "https://github.com/Blyx-lang-space/blyx-hoopoe/blob/e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-hoopoe.git\ncd blyx-hoopoe\nblyxc native-run project.blyx -- 400 200 100 100 3 4 14000",
                 "problem": "Encoded file size gives a poor estimate of decoded thumbnail memory. Account for output dimensions and scanline padding before allocating.",
                 "reference": {
                     "title": "Pillow, aspect-preserving containment",
@@ -7142,10 +7142,10 @@
                     "Returns [accepted, overlapping cue count, first overlap index, cue-track span in seconds]. Some subtitle tracks allow overlaps; the caller chooses the policy."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "7adfa41f9268bb8d76c29e708b62ac4e6a22b7f5",
-            "repository": "https://github.com/Rahulchaube1/blyx-spoonbill",
-            "release": "https://github.com/Rahulchaube1/blyx-spoonbill/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "1b8b011dd2d30827f74708dde18f48fab9027dcd",
+            "repository": "https://github.com/Blyx-lang-space/blyx-spoonbill",
+            "release": "https://github.com/Blyx-lang-space/blyx-spoonbill/releases/tag/v0.3.0",
             "logo": "/packages/spoonbill.png?v=4b0de0e032d1",
             "logoAlt": "A roseate spoonbill turns its wide, spoon-shaped bill towards the viewer.",
             "module": "spoonbill",
@@ -7171,8 +7171,8 @@
                 "title": "Detect overlapping captions in a rational time base",
                 "description": "At 30 ticks per second the track spans two seconds. The second cue begins before the first one finishes.",
                 "browserTitle": "Run the Spoonbill example",
-                "source": "https://github.com/Rahulchaube1/blyx-spoonbill/blob/7adfa41f9268bb8d76c29e708b62ac4e6a22b7f5/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-spoonbill.git\ncd blyx-spoonbill\nblyxc native-run project.blyx -- \"0,20\" \"30,60\" 1 30 0",
+                "source": "https://github.com/Blyx-lang-space/blyx-spoonbill/blob/1b8b011dd2d30827f74708dde18f48fab9027dcd/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-spoonbill.git\ncd blyx-spoonbill\nblyxc native-run project.blyx -- \"0,20\" \"30,60\" 1 30 0",
                 "problem": "Two cues touching at one endpoint are consecutive; two cues occupying the same frame overlap. Apply a policy using exact tick boundaries.",
                 "reference": {
                     "title": "W3C, WebVTT cues",
@@ -7287,10 +7287,10 @@
                     "Returns [important retained, ordinary retained, dropped, high-severity drops]. Use the plan to allocate slots in a host logger."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "bd9aa2f890d78ffeb0be4a4a562bb540fb6417d0",
-            "repository": "https://github.com/Rahulchaube1/blyx-raven",
-            "release": "https://github.com/Rahulchaube1/blyx-raven/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "8e54406e9359ac21f89537b0dc29a5b3b86e365f",
+            "repository": "https://github.com/Blyx-lang-space/blyx-raven",
+            "release": "https://github.com/Blyx-lang-space/blyx-raven/releases/tag/v0.3.0",
             "logo": "/packages/raven.png?v=3e2de2f81198",
             "logoAlt": "A black raven with violet highlights and a heavy curved bill.",
             "module": "raven",
@@ -7316,8 +7316,8 @@
                 "title": "Budget a log buffer during an error burst",
                 "description": "Three records cross the importance threshold, but the buffer has two slots. One high-severity record must be dropped.",
                 "browserTitle": "Run the Raven example",
-                "source": "https://github.com/Rahulchaube1/blyx-raven/blob/bd9aa2f890d78ffeb0be4a4a562bb540fb6417d0/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-raven.git\ncd blyx-raven\nblyxc native-run project.blyx -- \"9,17,9,21,21\" 17 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-raven/blob/8e54406e9359ac21f89537b0dc29a5b3b86e365f/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-raven.git\ncd blyx-raven\nblyxc native-run project.blyx -- \"9,17,9,21,21\" 17 2",
                 "problem": "A burst of low-severity messages can consume all available slots. Quantify how much high-severity evidence a bounded buffer would retain.",
                 "reference": {
                     "title": "OpenTelemetry, logs data model",
@@ -7432,10 +7432,10 @@
                     "Returns [day number with 0001-01-01 = 1, Monday-zero weekday, day-of-year, days in month]. This is a calendar computation independent of machine locale."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "b169ee3098ffd1e930692e29a91c7118fe774f9a",
-            "repository": "https://github.com/Rahulchaube1/blyx-robin",
-            "release": "https://github.com/Rahulchaube1/blyx-robin/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "eb12201db9a100c58cde3e4261a9446dd97e37b6",
+            "repository": "https://github.com/Blyx-lang-space/blyx-robin",
+            "release": "https://github.com/Blyx-lang-space/blyx-robin/releases/tag/v0.3.0",
             "logo": "/packages/robin.png?v=5fdf5b8bc176",
             "logoAlt": "An olive-brown robin lifts its head above a round orange breast.",
             "module": "robin",
@@ -7461,8 +7461,8 @@
                 "title": "Convert a civil date into comparable day numbers",
                 "description": "January 1, 1970 has day number 719163 and Monday-zero weekday 3. Century years follow the full Gregorian leap rule.",
                 "browserTitle": "Run the Robin example",
-                "source": "https://github.com/Rahulchaube1/blyx-robin/blob/b169ee3098ffd1e930692e29a91c7118fe774f9a/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-robin.git\ncd blyx-robin\nblyxc native-run project.blyx -- 1970 1 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-robin/blob/eb12201db9a100c58cde3e4261a9446dd97e37b6/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-robin.git\ncd blyx-robin\nblyxc native-run project.blyx -- 1970 1 1",
                 "problem": "Month lengths and century leap rules affect both date validation and weekday calculations. Resolve both from the same Gregorian day number.",
                 "reference": {
                     "title": "Python, proleptic Gregorian calendar",
@@ -7577,10 +7577,10 @@
                     "Returns [covered ticks, peak simultaneous bookings, earliest peak, capacity shortfall]. Starts must be sorted; adjacent bookings can share a resource."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "2a38bc7035d686f6ee77b196822ccc6310a0ac13",
-            "repository": "https://github.com/Rahulchaube1/blyx-starling",
-            "release": "https://github.com/Rahulchaube1/blyx-starling/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "b569d380fdbe24298f5ab3209c2659257c6ceb74",
+            "repository": "https://github.com/Blyx-lang-space/blyx-starling",
+            "release": "https://github.com/Blyx-lang-space/blyx-starling/releases/tag/v0.3.0",
             "logo": "/packages/starling.png?v=00cb4aa1e33d",
             "logoAlt": "An emerald and violet starling shows pale spots and a yellow bill.",
             "module": "starling",
@@ -7606,8 +7606,8 @@
                 "title": "Size a resource pool from overlapping bookings",
                 "description": "Three bookings cover seven ticks and reach two simultaneous users. A pool of one is short by one resource.",
                 "browserTitle": "Run the Starling example",
-                "source": "https://github.com/Rahulchaube1/blyx-starling/blob/2a38bc7035d686f6ee77b196822ccc6310a0ac13/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-starling.git\ncd blyx-starling\nblyxc native-run project.blyx -- \"0,2,4\" \"4,5,7\" 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-starling/blob/b569d380fdbe24298f5ab3209c2659257c6ceb74/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-starling.git\ncd blyx-starling\nblyxc native-run project.blyx -- \"0,2,4\" \"4,5,7\" 1",
                 "problem": "Summing all booking durations double-counts overlap. Measure occupied time separately from peak resource demand.",
                 "reference": {
                     "title": "PostgreSQL, range types",
@@ -7722,10 +7722,10 @@
                     "Returns [candidate count, selected UTC, selected offset]. For a gap the latter two values are zero. Fold 0 chooses the earlier occurrence and fold 1 the later. Supply transition data from a trusted timezone database."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "85b1c2688b11ffc6265ffabd2af34bf33db9a115",
-            "repository": "https://github.com/Rahulchaube1/blyx-blackbird",
-            "release": "https://github.com/Rahulchaube1/blyx-blackbird/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "c5b80b8a2f8150b446fd367ab1d73be1f03397d8",
+            "repository": "https://github.com/Blyx-lang-space/blyx-blackbird",
+            "release": "https://github.com/Blyx-lang-space/blyx-blackbird/releases/tag/v0.3.0",
             "logo": "/packages/blackbird.png?v=906e2d4ac8b9",
             "logoAlt": "A charcoal blackbird tilts its head, showing an orange eye ring and bill.",
             "module": "blackbird",
@@ -7751,8 +7751,8 @@
                 "title": "Resolve both occurrences of an ambiguous wall time",
                 "description": "After the offset moves back, local tick 11000 has two UTC candidates. Fold 1 selects the later occurrence.",
                 "browserTitle": "Run the Blackbird example",
-                "source": "https://github.com/Rahulchaube1/blyx-blackbird/blob/85b1c2688b11ffc6265ffabd2af34bf33db9a115/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-blackbird.git\ncd blyx-blackbird\nblyxc native-run project.blyx -- 11000 10000 3600 0 1",
+                "source": "https://github.com/Blyx-lang-space/blyx-blackbird/blob/c5b80b8a2f8150b446fd367ab1d73be1f03397d8/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-blackbird.git\ncd blyx-blackbird\nblyxc native-run project.blyx -- 11000 10000 3600 0 1",
                 "problem": "One wall time can occur twice during a fall-back transition and disappear entirely during a forward jump. Expose the number of valid UTC candidates.",
                 "reference": {
                     "title": "PEP 495, local time disambiguation",
@@ -7867,10 +7867,10 @@
                     "Returns [clean, indentation violations, overlong rows, first problem row]. Supply aligned nonblank physical lines and their display widths."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "40ca3faef6141fe4059202178d1118d675236590",
-            "repository": "https://github.com/Rahulchaube1/blyx-towhee",
-            "release": "https://github.com/Rahulchaube1/blyx-towhee/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "b160eb431ad080db6a41075e16fbc02f93f3af86",
+            "repository": "https://github.com/Blyx-lang-space/blyx-towhee",
+            "release": "https://github.com/Blyx-lang-space/blyx-towhee/releases/tag/v0.3.0",
             "logo": "/packages/towhee.png?v=2c9f3be3d281",
             "logoAlt": "A black-hooded towhee with rust flanks scratches backwards with one foot.",
             "module": "towhee",
@@ -7896,8 +7896,8 @@
                 "title": "Locate the first actionable source-style violation",
                 "description": "The second line exceeds its width limit and the third makes an illegal indentation jump. The first problem is zero-based row 1.",
                 "browserTitle": "Run the Towhee example",
-                "source": "https://github.com/Rahulchaube1/blyx-towhee/blob/40ca3faef6141fe4059202178d1118d675236590/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-towhee.git\ncd blyx-towhee\nblyxc native-run project.blyx -- \"0,4,12\" \"60,88,70\" 4 80",
+                "source": "https://github.com/Blyx-lang-space/blyx-towhee/blob/b160eb431ad080db6a41075e16fbc02f93f3af86/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-towhee.git\ncd blyx-towhee\nblyxc native-run project.blyx -- \"0,4,12\" \"60,88,70\" 4 80",
                 "problem": "A line can have acceptable length but invalid indentation. Preserve both counts and show the earliest actionable row.",
                 "reference": {
                     "title": "PEP 8, indentation and line length",
@@ -8012,10 +8012,10 @@
                     "Returns [allowed upgrade, candidate versus installed, major/minor/patch index changed, within range]. Equal versions are allowed. This release handles numeric cores and explicit bounds."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "760934c5238777a4295888fbf47f75a60f574d22",
-            "repository": "https://github.com/Rahulchaube1/blyx-bowerbird",
-            "release": "https://github.com/Rahulchaube1/blyx-bowerbird/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1",
+            "repository": "https://github.com/Blyx-lang-space/blyx-bowerbird",
+            "release": "https://github.com/Blyx-lang-space/blyx-bowerbird/releases/tag/v0.3.0",
             "logo": "/packages/bowerbird.png?v=01c662ce008a",
             "logoAlt": "A deep blue bowerbird selects a small blue petal with its pale bill.",
             "module": "bowerbird",
@@ -8041,8 +8041,8 @@
                 "title": "Check a proposed dependency upgrade numerically",
                 "description": "Version 1.10.0 follows 1.2.9 and fits the interval below 2.0.0. The first changed component is minor.",
                 "browserTitle": "Run the Bowerbird example",
-                "source": "https://github.com/Rahulchaube1/blyx-bowerbird/blob/760934c5238777a4295888fbf47f75a60f574d22/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-bowerbird.git\ncd blyx-bowerbird\nblyxc native-run project.blyx -- \"1,2,9\" \"1,10,0\" \"1,0,0\" \"2,0,0\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-bowerbird/blob/8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bowerbird.git\ncd blyx-bowerbird\nblyxc native-run project.blyx -- \"1,2,9\" \"1,10,0\" \"1,0,0\" \"2,0,0\"",
                 "problem": "String sorting places 1.10 before 1.2. Check numeric ordering and the consumer's upper bound separately.",
                 "reference": {
                     "title": "Semantic Versioning 2.0.0",
@@ -8165,10 +8165,10 @@
                     "Find the smallest balanced worker count within the specified budget."
                 ]
             ],
-            "version": "0.3.0",
-            "commit": "92726d18a1afef21129c68ca671784e81eec51be",
-            "repository": "https://github.com/Rahulchaube1/blyx-albatross",
-            "release": "https://github.com/Rahulchaube1/blyx-albatross/releases/tag/v0.3.0",
+            "version": "0.4.0",
+            "commit": "91881a2f674712a00546d8d8ff7c5b24b2e7b3d9",
+            "repository": "https://github.com/Blyx-lang-space/blyx-albatross",
+            "release": "https://github.com/Blyx-lang-space/blyx-albatross/releases/tag/v0.4.0",
             "logo": "/packages/albatross.png?v=b53b6729133f",
             "logoAlt": "An ivory albatross glides diagonally on long black-tipped wings.",
             "module": "albatross",
@@ -8194,8 +8194,8 @@
                 "title": "Estimate a build's critical-path lower bound",
                 "description": "The four stages take eleven units of serial work. A dependency chain takes eight, so two workers cannot finish sooner than eight.",
                 "browserTitle": "Run the Albatross example",
-                "source": "https://github.com/Rahulchaube1/blyx-albatross/blob/92726d18a1afef21129c68ca671784e81eec51be/project.blyx",
-                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-albatross.git\ncd blyx-albatross\nblyxc native-run project.blyx -- \"-1,0,0,2\" \"1,3,2,5\" 2",
+                "source": "https://github.com/Blyx-lang-space/blyx-albatross/blob/91881a2f674712a00546d8d8ff7c5b24b2e7b3d9/project.blyx",
+                "command": "git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-albatross.git\ncd blyx-albatross\nblyxc native-run project.blyx -- \"-1,0,0,2\" \"1,3,2,5\" 2",
                 "problem": "Adding workers cannot shorten a serial dependency chain. Compare total work with the longest dependency path before sizing a build pool.",
                 "reference": {
                     "title": "Python, topological sorting",
@@ -8205,22 +8205,22 @@
                 "downloads": [
                     {
                         "platform": "Windows x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-albatross/releases/download/v0.3.0/albatross-windows-x64.zip",
-                        "sha256": "5791ffa44d118ecffafcd08ebf4f9a30a7032de591580169103df8865126b96b"
+                        "url": "https://github.com/Blyx-lang-space/blyx-albatross/releases/download/v0.4.0/albatross-windows-x64.zip",
+                        "sha256": "62f8c18c2b79e1edb60c85f0d4621abea301c929ba3504a3a141b05662a8860a"
                     },
                     {
                         "platform": "Linux x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-albatross/releases/download/v0.3.0/albatross-linux-x64.tar.gz",
-                        "sha256": "5adc56ad2aee50dce6236e035935365cb27364b97292fff242936c92ebb54e5d"
+                        "url": "https://github.com/Blyx-lang-space/blyx-albatross/releases/download/v0.4.0/albatross-linux-x64.tar.gz",
+                        "sha256": "04f046204b31d304245c60cd28f74f09e41aee2e0f12a05298d67295358941e6"
                     },
                     {
                         "platform": "macOS arm64",
-                        "url": "https://github.com/Rahulchaube1/blyx-albatross/releases/download/v0.3.0/albatross-macos-arm64.tar.gz",
-                        "sha256": "fdd012511b7c6573fff5c081dff1728449347f616bf9e2dddaf0c55da9457319"
+                        "url": "https://github.com/Blyx-lang-space/blyx-albatross/releases/download/v0.4.0/albatross-macos-arm64.tar.gz",
+                        "sha256": "3546a963cb28cb6d5d56bfb0be277d1509cf4ef4078c2e3d5215918810e27b53"
                     }
                 ],
-                "checksums": "https://github.com/Rahulchaube1/blyx-albatross/releases/download/v0.3.0/SHA256SUMS",
-                "binaryVersion": "0.3.0"
+                "checksums": "https://github.com/Blyx-lang-space/blyx-albatross/releases/download/v0.4.0/SHA256SUMS",
+                "binaryVersion": "0.4.0"
             },
             "editor": {
                 "id": "RahulChaube.blyx-albatross",
@@ -8323,10 +8323,10 @@
                     "Merge sorted worker sums as coordinate and global mean pairs."
                 ]
             ],
-            "version": "0.3.0",
-            "commit": "9abfd981efba0e17e1244961101145e2a21bc2e0",
-            "repository": "https://github.com/Rahulchaube1/blyx-chaffinch",
-            "release": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/tag/v0.3.0",
+            "version": "0.4.0",
+            "commit": "ecbddf92823514d3101a1bc2ec0f06c25fc47a4d",
+            "repository": "https://github.com/Blyx-lang-space/blyx-chaffinch",
+            "release": "https://github.com/Blyx-lang-space/blyx-chaffinch/releases/tag/v0.4.0",
             "logo": "/packages/chaffinch.png?v=cf46668fc0b5",
             "logoAlt": "A rose-breasted chaffinch shows a blue-grey crown and double white wing bars.",
             "module": "chaffinch",
@@ -8352,8 +8352,8 @@
                 "title": "Reconcile two sorted snapshots with repeated keys",
                 "description": "The new snapshot adds key 3, removes key 1 and retains 2 and 4. The repeated 2 contributes one duplicate occurrence.",
                 "browserTitle": "Run the Chaffinch example",
-                "source": "https://github.com/Rahulchaube1/blyx-chaffinch/blob/9abfd981efba0e17e1244961101145e2a21bc2e0/project.blyx",
-                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Rahulchaube1/blyx-chaffinch.git\ncd blyx-chaffinch\nblyxc native-run project.blyx -- \"1,1,2,4\" \"2,2,3,4\"",
+                "source": "https://github.com/Blyx-lang-space/blyx-chaffinch/blob/ecbddf92823514d3101a1bc2ec0f06c25fc47a4d/project.blyx",
+                "command": "git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-chaffinch.git\ncd blyx-chaffinch\nblyxc native-run project.blyx -- \"1,1,2,4\" \"2,2,3,4\"",
                 "problem": "A duplicate row should not look like a newly added key. Compare distinct sets and report repeated occurrences separately.",
                 "reference": {
                     "title": "Python, grouping consecutive keys",
@@ -8363,22 +8363,22 @@
                 "downloads": [
                     {
                         "platform": "Windows x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.3.0/chaffinch-windows-x64.zip",
-                        "sha256": "0f2e36d3ab67a270109c4f2b88d74e2788bd3085a5c66fac483d3f404f0fd560"
+                        "url": "https://github.com/Blyx-lang-space/blyx-chaffinch/releases/download/v0.4.0/chaffinch-windows-x64.zip",
+                        "sha256": "f6e51503265960a872ba894af41d271f97c624ea04be721d441150916b6fe442"
                     },
                     {
                         "platform": "Linux x64",
-                        "url": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.3.0/chaffinch-linux-x64.tar.gz",
-                        "sha256": "135633d1f8d2c88d3a30ca0e058fb5e25885149c4b68431fc8d1585f953a8b12"
+                        "url": "https://github.com/Blyx-lang-space/blyx-chaffinch/releases/download/v0.4.0/chaffinch-linux-x64.tar.gz",
+                        "sha256": "aa3be38cb4599bd9b5134cc54a93d999ab06418b8e917eef8e9b6fef19b088b9"
                     },
                     {
                         "platform": "macOS arm64",
-                        "url": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.3.0/chaffinch-macos-arm64.tar.gz",
-                        "sha256": "53631aea8035c5f8ded09cb1dd25d92ee8feae15c8ee868257ce631e2693410a"
+                        "url": "https://github.com/Blyx-lang-space/blyx-chaffinch/releases/download/v0.4.0/chaffinch-macos-arm64.tar.gz",
+                        "sha256": "edcc0eb25f6ca7b40200614cc00e805b14f91f6ab89d4fa998c7cfa62df18c70"
                     }
                 ],
-                "checksums": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.3.0/SHA256SUMS",
-                "binaryVersion": "0.3.0"
+                "checksums": "https://github.com/Blyx-lang-space/blyx-chaffinch/releases/download/v0.4.0/SHA256SUMS",
+                "binaryVersion": "0.4.0"
             },
             "editor": {
                 "id": "RahulChaube.blyx-chaffinch",
@@ -8477,10 +8477,10 @@
                     "Returns [independent aligned bytes, coalesced read count, coalesced bytes, bridge-gap bytes]. Values describe two explicitly defined read strategies."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "96a384de6b63b1b290e187976dd8e54839e5b6d5",
-            "repository": "https://github.com/Rahulchaube1/blyx-pelican",
-            "release": "https://github.com/Rahulchaube1/blyx-pelican/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "7bc63debd54e095b274762cf54f3826b36f854b6",
+            "repository": "https://github.com/Blyx-lang-space/blyx-pelican",
+            "release": "https://github.com/Blyx-lang-space/blyx-pelican/releases/tag/v0.3.0",
             "logo": "/packages/pelican.png?v=23fffecfebda",
             "logoAlt": "A brown pelican opens its ochre throat pouch beneath a long bill.",
             "module": "pelican",
@@ -8506,8 +8506,8 @@
                 "title": "Compare merged reads with aligned per-request reads",
                 "description": "The example's two merged ranges fetch ten bytes including a one-byte gap. Independent eight-byte-aligned reads would fetch 24.",
                 "browserTitle": "Run the Pelican example",
-                "source": "https://github.com/Rahulchaube1/blyx-pelican/blob/96a384de6b63b1b290e187976dd8e54839e5b6d5/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-pelican.git\ncd blyx-pelican\nblyxc native-run project.blyx -- \"0,5,20\" \"4,3,2\" 1 8",
+                "source": "https://github.com/Blyx-lang-space/blyx-pelican/blob/7bc63debd54e095b274762cf54f3826b36f854b6/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pelican.git\ncd blyx-pelican\nblyxc native-run project.blyx -- \"0,5,20\" \"4,3,2\" 1 8",
                 "problem": "Merging requests saves seeks but can read unused gap bytes. Report each cost explicitly before changing a storage access pattern.",
                 "reference": {
                     "title": "POSIX, pread and pwrite offsets",
@@ -8622,10 +8622,10 @@
                     "Returns [lower bound, upper bound, rank, classification]. Classification is -1 when the whole interval is below threshold, 1 when entirely at or above, and 0 when the bins cannot decide. The upper-bound comparison is deliberately conservative."
                 ]
             ],
-            "version": "0.2.0",
-            "commit": "d9d0edb7fa6583fc4f87fcd90c0d9914c255e228",
-            "repository": "https://github.com/Rahulchaube1/blyx-nightingale",
-            "release": "https://github.com/Rahulchaube1/blyx-nightingale/releases/tag/v0.2.0",
+            "version": "0.3.0",
+            "commit": "de5f491ef86f13826905f7f113dd0cb2badda86c",
+            "repository": "https://github.com/Blyx-lang-space/blyx-nightingale",
+            "release": "https://github.com/Blyx-lang-space/blyx-nightingale/releases/tag/v0.3.0",
             "logo": "/packages/nightingale.png?v=af042562208d",
             "logoAlt": "A copper-tailed brown nightingale sings with its head held high.",
             "module": "nightingale",
@@ -8651,8 +8651,8 @@
                 "title": "Bound a percentile from histogram counts",
                 "description": "The median is the fourth observation and lies in the 10–30 bucket. A threshold of 20 lies inside that bucket, so the classification stays unresolved.",
                 "browserTitle": "Run the Nightingale example",
-                "source": "https://github.com/Rahulchaube1/blyx-nightingale/blob/d9d0edb7fa6583fc4f87fcd90c0d9914c255e228/project.blyx",
-                "command": "git clone --depth 1 --branch v0.2.0 https://github.com/Rahulchaube1/blyx-nightingale.git\ncd blyx-nightingale\nblyxc native-run project.blyx -- \"2,6\" \"0,10,30\" 0.5 20",
+                "source": "https://github.com/Blyx-lang-space/blyx-nightingale/blob/de5f491ef86f13826905f7f113dd0cb2badda86c/project.blyx",
+                "command": "git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-nightingale.git\ncd blyx-nightingale\nblyxc native-run project.blyx -- \"2,6\" \"0,10,30\" 0.5 20",
                 "problem": "Histogram counts identify the bucket containing a percentile, not its exact location. Return the interval before deciding whether a threshold was breached.",
                 "reference": {
                     "title": "Prometheus, histogram quantiles",

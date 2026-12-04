@@ -8,10 +8,10 @@ export const metadata = pageMetadata(
 );
 const sections = [
     {
-        heading: "Available in Blyx Direct 0.4.0",
-        body: "Match integer, boolean or UTF-8 string values, check multiple files together and build native Windows x64 or Linux x64 executables. The compiler can rebuild itself from its Blyx source. Programs using floating-point vectors or package imports use the numerical toolchain.",
+        heading: "Available in Blyx Direct 0.5.0",
+        body: "Iterate over inclusive and half-open integer ranges, match integer, boolean or UTF-8 string values, and build native Windows x64 or Linux x64 executables. The compiler reuses local stack slots when scopes end and rebuilds itself from its Blyx source. Programs using floating-point vectors or package imports use the numerical toolchain.",
         label: "Read the compiler study",
-        href: "/articles/matching-status",
+        href: "/articles/range-windows",
     },
     {
         heading: "Available in 0.2.3",

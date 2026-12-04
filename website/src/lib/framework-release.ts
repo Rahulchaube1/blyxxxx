@@ -9,6 +9,7 @@ type FrameworkRelease = {
     sourceDir?: string;
     installCheck?: string;
     batchExample?: { source: string; expected: string };
+    windowExample?: { source: string; expected: string };
 };
 
 export const frameworkReleases: Record<string, FrameworkRelease> = snapshot;

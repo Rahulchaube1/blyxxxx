@@ -19,6 +19,11 @@ export default function Benchmarks() {
                     Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
                 </p>
             </header>
+            <section className="prose" id="direct-050">
+                <h2>Stack space and ten million loop iterations</h2>
+                <p>For a function with 512 successive blocks, Direct 0.4.0 reserved 4,104 bytes of stack space and Direct 0.5.0 reserved 16. Both executables printed 4,608. A separate range-loop benchmark took a median of 123.06 ms on Windows x64 and 14.21 ms on Linux x64 under WSL 2.</p>
+                <a href="/articles/range-windows#storage">Read the two experiments, individual measurements and reproduction method →</a>
+            </section>
             <section className="prose" id="direct-040">
                 <h2>Compiling a function with 384 local fields</h2>
                 <p>Across nine timed builds, Direct 0.4.0 took a median of 286.815 ms on Windows and 83.246 ms on Linux under WSL2. Direct 0.3.0 took 435.483 and 256.397 ms respectively. Both compilers produced identical executables on each platform. The 768-rule Windows control took 5.1% longer with 0.4.0.</p>
