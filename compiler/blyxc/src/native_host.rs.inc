@@ -166,3 +166,25 @@ fn process_exec(program: String, args: ArgList, env: ArgList) -> ! {
     #[cfg(not(unix))]
     process_exit(process_run(program, args, env))
 }
+fn clock_ns() -> i64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START.get_or_init(std::time::Instant::now).elapsed().as_nanos() as i64
+}
+fn sleep_us(us: i64) {
+    if us < 0 { fail("sleep_us requires a non-negative duration") }
+    if us > 0 { std::thread::sleep(std::time::Duration::from_micros(us as u64)); }
+}
+fn deadline_wait(target_ns: i64) -> i64 {
+    let now = clock_ns();
+    let slack = target_ns - now;
+    if slack > 0 {
+        if slack > 50_000 {
+            std::thread::sleep(std::time::Duration::from_nanos((slack - 25_000) as u64));
+        }
+        while clock_ns() < target_ns {
+            std::hint::spin_loop();
+        }
+    }
+    slack
+}
+

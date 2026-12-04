@@ -212,6 +212,10 @@ impl<'a> BlyxLexer<'a> {
         Self { input, pos: 0, line: 1, column: 1, file: Some(file) }
     }
 
+    pub fn file(&self) -> Option<&'a str> {
+        self.file
+    }
+
     fn peek(&self) -> Option<char> {
         self.input[self.pos..].chars().next()
     }
@@ -448,18 +452,50 @@ impl<'a> BlyxLexer<'a> {
             } else if c == '\\' {
                 self.advance();
                 if let Some(esc) = self.peek() {
-                    let unescaped = match esc {
-                        'n' => '\n',
-                        't' => '\t',
-                        'r' => '\r',
-                        '\\' => '\\',
-                        '"' => '"',
-                        '0' => '\0',
-                        // uXXXX skip logic simplified
-                        _ => esc,
-                    };
-                    s.push(unescaped);
-                    self.advance();
+                    if esc == 'u' && self.peek_next() == Some('{') {
+                        self.advance(); // 'u'
+                        self.advance(); // '{'
+                        let mut code: u32 = 0;
+                        let mut count = 0usize;
+                        let mut valid = true;
+                        while let Some(hex) = self.peek() {
+                            if hex == '}' {
+                                self.advance();
+                                break;
+                            }
+                            if let Some(d) = hex.to_digit(16) {
+                                count += 1;
+                                if count <= 6 {
+                                    code = (code << 4) | d;
+                                } else {
+                                    valid = false;
+                                }
+                                self.advance();
+                            } else {
+                                valid = false;
+                                break;
+                            }
+                        }
+                        if valid && count > 0 {
+                            if let Some(ch) = char::from_u32(code) {
+                                s.push(ch);
+                                continue;
+                            }
+                        }
+                        s.push('\u{FFFD}');
+                    } else {
+                        let unescaped = match esc {
+                            'n' => '\n',
+                            't' => '\t',
+                            'r' => '\r',
+                            '\\' => '\\',
+                            '"' => '"',
+                            '0' => '\0',
+                            _ => esc,
+                        };
+                        s.push(unescaped);
+                        self.advance();
+                    }
                 }
             } else {
                 s.push(c);
@@ -509,7 +545,7 @@ impl<'a> BlyxLexer<'a> {
         let c2 = self.peek();
         let c3 = self.peek_nth(1);
 
-        let mut kind = TokenKind::Unknown(c1);
+        let kind;
         let mut advance_count = 0;
 
         match c1 {

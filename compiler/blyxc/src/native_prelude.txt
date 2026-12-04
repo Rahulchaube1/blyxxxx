@@ -3,25 +3,218 @@ type Vector = std::rc::Rc<Vec<f64>>;
 trait Number { fn numeric(self) -> f64; }
 impl Number for i64 { fn numeric(self) -> f64 { self as f64 } }
 impl Number for f64 { fn numeric(self) -> f64 { self } }
-fn number(n: impl Number) -> f64 { n.numeric() }
-fn boolean(b: bool) -> bool { b }
-fn len(v: Vector) -> i64 { v.len() as i64 }
-fn sum(v: Vector) -> f64 { v.iter().sum() }
-fn squared_distance(a: Vector, b: Vector) -> f64 {
+#[inline(always)] fn number(n: impl Number) -> f64 { n.numeric() }
+#[inline(always)] fn boolean(b: bool) -> bool { b }
+trait VecSlice { fn as_f64_slice(&self) -> &[f64]; }
+impl VecSlice for Vector { #[inline(always)] fn as_f64_slice(&self) -> &[f64] { self.as_slice() } }
+impl VecSlice for &Vector { #[inline(always)] fn as_f64_slice(&self) -> &[f64] { self.as_slice() } }
+
+#[inline(always)]
+fn shl_checked(a: i64, b: i64) -> i64 {
+    if !(0..64).contains(&b) { fail("shift count out of range") }
+    a << b
+}
+#[inline(always)]
+fn shr_checked(a: i64, b: i64) -> i64 {
+    if !(0..64).contains(&b) { fail("shift count out of range") }
+    a >> b
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn avx2_sum(v: &[f64]) -> f64 {
+    use std::arch::x86_64::*;
+    unsafe {
+        let len = v.len();
+        let ptr = v.as_ptr();
+        let mut i = 0usize;
+        let (mut a0, mut a1, mut a2, mut a3) =
+            (_mm256_setzero_pd(), _mm256_setzero_pd(), _mm256_setzero_pd(), _mm256_setzero_pd());
+        while i + 16 <= len {
+            a0 = _mm256_add_pd(a0, _mm256_loadu_pd(ptr.add(i)));
+            a1 = _mm256_add_pd(a1, _mm256_loadu_pd(ptr.add(i + 4)));
+            a2 = _mm256_add_pd(a2, _mm256_loadu_pd(ptr.add(i + 8)));
+            a3 = _mm256_add_pd(a3, _mm256_loadu_pd(ptr.add(i + 12)));
+            i += 16;
+        }
+        let s = _mm256_add_pd(_mm256_add_pd(a0, a1), _mm256_add_pd(a2, a3));
+        let mut buf = [0.0f64; 4];
+        _mm256_storeu_pd(buf.as_mut_ptr(), s);
+        let mut total = (buf[0] + buf[1]) + (buf[2] + buf[3]);
+        while i < len { total += *ptr.add(i); i += 1; }
+        total
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn avx2_dot(a: &[f64], b: &[f64]) -> f64 {
+    use std::arch::x86_64::*;
+    unsafe {
+        let len = a.len();
+        let (pa, pb) = (a.as_ptr(), b.as_ptr());
+        let mut i = 0usize;
+        let (mut s0, mut s1, mut s2, mut s3) =
+            (_mm256_setzero_pd(), _mm256_setzero_pd(), _mm256_setzero_pd(), _mm256_setzero_pd());
+        while i + 16 <= len {
+            s0 = _mm256_fmadd_pd(_mm256_loadu_pd(pa.add(i)), _mm256_loadu_pd(pb.add(i)), s0);
+            s1 = _mm256_fmadd_pd(_mm256_loadu_pd(pa.add(i + 4)), _mm256_loadu_pd(pb.add(i + 4)), s1);
+            s2 = _mm256_fmadd_pd(_mm256_loadu_pd(pa.add(i + 8)), _mm256_loadu_pd(pb.add(i + 8)), s2);
+            s3 = _mm256_fmadd_pd(_mm256_loadu_pd(pa.add(i + 12)), _mm256_loadu_pd(pb.add(i + 12)), s3);
+            i += 16;
+        }
+        let s = _mm256_add_pd(_mm256_add_pd(s0, s1), _mm256_add_pd(s2, s3));
+        let mut buf = [0.0f64; 4];
+        _mm256_storeu_pd(buf.as_mut_ptr(), s);
+        let mut total = (buf[0] + buf[1]) + (buf[2] + buf[3]);
+        while i < len { total += *pa.add(i) * *pb.add(i); i += 1; }
+        total
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn avx2_sq_dist(a: &[f64], b: &[f64]) -> f64 {
+    use std::arch::x86_64::*;
+    unsafe {
+        let len = a.len();
+        let (pa, pb) = (a.as_ptr(), b.as_ptr());
+        let mut i = 0usize;
+        let (mut s0, mut s1, mut s2, mut s3) =
+            (_mm256_setzero_pd(), _mm256_setzero_pd(), _mm256_setzero_pd(), _mm256_setzero_pd());
+        while i + 16 <= len {
+            let d0 = _mm256_sub_pd(_mm256_loadu_pd(pa.add(i)), _mm256_loadu_pd(pb.add(i)));
+            let d1 = _mm256_sub_pd(_mm256_loadu_pd(pa.add(i + 4)), _mm256_loadu_pd(pb.add(i + 4)));
+            let d2 = _mm256_sub_pd(_mm256_loadu_pd(pa.add(i + 8)), _mm256_loadu_pd(pb.add(i + 8)));
+            let d3 = _mm256_sub_pd(_mm256_loadu_pd(pa.add(i + 12)), _mm256_loadu_pd(pb.add(i + 12)));
+            s0 = _mm256_fmadd_pd(d0, d0, s0);
+            s1 = _mm256_fmadd_pd(d1, d1, s1);
+            s2 = _mm256_fmadd_pd(d2, d2, s2);
+            s3 = _mm256_fmadd_pd(d3, d3, s3);
+            i += 16;
+        }
+        let s = _mm256_add_pd(_mm256_add_pd(s0, s1), _mm256_add_pd(s2, s3));
+        let mut buf = [0.0f64; 4];
+        _mm256_storeu_pd(buf.as_mut_ptr(), s);
+        let mut total = (buf[0] + buf[1]) + (buf[2] + buf[3]);
+        while i < len { let d = *pa.add(i) - *pb.add(i); total += d * d; i += 1; }
+        total
+    }
+}
+
+#[inline]
+fn len(v: impl VecSlice) -> i64 { v.as_f64_slice().len() as i64 }
+
+#[inline]
+fn sum(v: impl VecSlice) -> f64 {
+    let s = v.as_f64_slice();
+    #[cfg(target_arch = "x86_64")]
+    if s.len() >= 16 && std::arch::is_x86_feature_detected!("avx2") {
+        return unsafe { avx2_sum(s) };
+    }
+    let (mut a0, mut a1, mut a2, mut a3) = (0.0, 0.0, 0.0, 0.0);
+    let c = s.chunks_exact(4);
+    let r = c.remainder();
+    for x in c { a0 += x[0]; a1 += x[1]; a2 += x[2]; a3 += x[3]; }
+    let mut t = (a0 + a1) + (a2 + a3);
+    for &x in r { t += x; }
+    t
+}
+
+#[inline]
+fn squared_distance(a: impl VecSlice, b: impl VecSlice) -> f64 {
+    let (a, b) = (a.as_f64_slice(), b.as_f64_slice());
     if a.len() != b.len() { fail("squared_distance requires vectors of equal length") }
-    a.iter().zip(b.iter()).fold(0.0, |total, (x,y)| {
-        let delta = x-y;
-        total + delta*delta
-    })
+    #[cfg(target_arch = "x86_64")]
+    if a.len() >= 16 && std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma") {
+        return unsafe { avx2_sq_dist(a, b) };
+    }
+    let (mut s0, mut s1, mut s2, mut s3) = (0.0, 0.0, 0.0, 0.0);
+    let (ca, cb) = (a.chunks_exact(4), b.chunks_exact(4));
+    let (ra, rb) = (ca.remainder(), cb.remainder());
+    for (x, y) in ca.zip(cb) {
+        let (d0, d1, d2, d3) = (x[0]-y[0], x[1]-y[1], x[2]-y[2], x[3]-y[3]);
+        s0 += d0*d0; s1 += d1*d1; s2 += d2*d2; s3 += d3*d3;
+    }
+    let mut t = (s0 + s1) + (s2 + s3);
+    for (&x, &y) in ra.iter().zip(rb.iter()) { let d = x - y; t += d * d; }
+    t
 }
-fn dot(a: Vector, b: Vector) -> f64 {
+
+#[inline]
+fn dot(a: impl VecSlice, b: impl VecSlice) -> f64 {
+    let (a, b) = (a.as_f64_slice(), b.as_f64_slice());
     if a.len() != b.len() { fail("dot requires vectors of equal length") }
-    a.iter().zip(b.iter()).map(|(x,y)| x*y).sum()
+    #[cfg(target_arch = "x86_64")]
+    if a.len() >= 16 && std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma") {
+        return unsafe { avx2_dot(a, b) };
+    }
+    let (mut s0, mut s1, mut s2, mut s3) = (0.0, 0.0, 0.0, 0.0);
+    let (ca, cb) = (a.chunks_exact(4), b.chunks_exact(4));
+    let (ra, rb) = (ca.remainder(), cb.remainder());
+    for (x, y) in ca.zip(cb) {
+        s0 += x[0]*y[0]; s1 += x[1]*y[1]; s2 += x[2]*y[2]; s3 += x[3]*y[3];
+    }
+    let mut t = (s0 + s1) + (s2 + s3);
+    for (&x, &y) in ra.iter().zip(rb.iter()) { t += x * y; }
+    t
 }
-fn at(v: Vector, i: i64) -> f64 {
-    usize::try_from(i).ok().and_then(|i| v.get(i)).copied()
+
+#[inline]
+fn cosine_similarity(a: impl VecSlice, b: impl VecSlice) -> f64 {
+    let (a, b) = (a.as_f64_slice(), b.as_f64_slice());
+    if a.len() != b.len() { fail("cosine_similarity requires vectors of equal length") }
+    let d = dot_raw(a, b);
+    let denom = (dot_raw(a, a) * dot_raw(b, b)).sqrt();
+    if denom == 0.0 { 0.0 } else { d / denom }
+}
+
+#[inline]
+fn dot_raw(a: &[f64], b: &[f64]) -> f64 {
+    #[cfg(target_arch = "x86_64")]
+    if a.len() >= 16 && std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma") {
+        return unsafe { avx2_dot(a, b) };
+    }
+    let (mut s0, mut s1, mut s2, mut s3) = (0.0, 0.0, 0.0, 0.0);
+    let (ca, cb) = (a.chunks_exact(4), b.chunks_exact(4));
+    let (ra, rb) = (ca.remainder(), cb.remainder());
+    for (x, y) in ca.zip(cb) {
+        s0 += x[0]*y[0]; s1 += x[1]*y[1]; s2 += x[2]*y[2]; s3 += x[3]*y[3];
+    }
+    let mut t = (s0 + s1) + (s2 + s3);
+    for (&x, &y) in ra.iter().zip(rb.iter()) { t += x * y; }
+    t
+}
+
+#[inline]
+fn vec_norm(v: impl VecSlice) -> f64 {
+    let s = v.as_f64_slice();
+    dot_raw(s, s).sqrt()
+}
+
+fn vec_add(a: impl VecSlice, b: impl VecSlice) -> Vector {
+    let (a, b) = (a.as_f64_slice(), b.as_f64_slice());
+    if a.len() != b.len() { fail("vec_add requires vectors of equal length") }
+    Vector::from(a.iter().zip(b.iter()).map(|(x, y)| x + y).collect::<Vec<_>>())
+}
+
+fn vec_sub(a: impl VecSlice, b: impl VecSlice) -> Vector {
+    let (a, b) = (a.as_f64_slice(), b.as_f64_slice());
+    if a.len() != b.len() { fail("vec_sub requires vectors of equal length") }
+    Vector::from(a.iter().zip(b.iter()).map(|(x, y)| x - y).collect::<Vec<_>>())
+}
+
+fn vec_scale(v: impl VecSlice, s: impl Number) -> Vector {
+    let f = s.numeric();
+    Vector::from(v.as_f64_slice().iter().map(|x| x * f).collect::<Vec<_>>())
+}
+
+#[inline]
+fn at(v: impl VecSlice, i: i64) -> f64 {
+    usize::try_from(i).ok().and_then(|i| v.as_f64_slice().get(i)).copied()
         .unwrap_or_else(|| fail("vector index out of bounds"))
 }
+
 fn fail(msg: &str) -> ! { eprintln!("runtime error: {msg}"); std::process::exit(4) }
 trait Printable { fn emit(&self); }
 macro_rules! printable {
@@ -30,4 +223,5 @@ macro_rules! printable {
 printable!(i64, f64, bool, String);
 impl Printable for () { fn emit(&self) {} }
 impl Printable for Vector { fn emit(&self) { print!("{:?}", self) } }
+impl Printable for &str { fn emit(&self) { print!("{}", self) } }
 fn emit(value: impl Printable) { value.emit() }

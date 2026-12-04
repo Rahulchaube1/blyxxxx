@@ -226,6 +226,14 @@ pub enum Expr {
         body: Block,
         span: Span,
     },
+    For {
+        binding: String,
+        start: Box<Expr>,
+        end: Box<Expr>,
+        inclusive: bool,
+        body: Block,
+        span: Span,
+    },
     Generate {
         model: Box<Expr>,
         prompt: Box<Expr>,
@@ -355,6 +363,7 @@ pub enum Pattern {
     Wildcard(Span),
     Ident(String, Span),
     Literal(Lit, Span),
+    NegInt(i64, Span),
     Tuple(Vec<Pattern>, Span),
     Struct { name: String, fields: Vec<(String, Pattern)>, span: Span },
     EnumVariant { name: String, variant: String, inner: Option<Box<Pattern>>, span: Span },
@@ -485,6 +494,11 @@ pub trait AstVisitor {
             }
             Expr::While { cond, body, .. } => {
                 self.visit_expr(cond);
+                self.visit_block(body);
+            }
+            Expr::For { start, end, body, .. } => {
+                self.visit_expr(start);
+                self.visit_expr(end);
                 self.visit_block(body);
             }
             Expr::Generate { model, prompt, .. } => {

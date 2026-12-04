@@ -3,6 +3,8 @@ use std::fs;
 use std::path::Path;
 use std::process::exit;
 
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod direct_codegen;
 mod native;
 use blyx_parser::BlyxParser;
 use blyxc::DEFAULT_MAX_STEPS;
@@ -21,8 +23,10 @@ fn print_usage() {
     println!();
     println!("Subcommands:");
     println!("  check <file.blyx>   Parse and validate a Blyx source file");
-    println!("  build <file.blyx> [-o executable]  Compile the native subset using rustc");
-    println!("  run <file.blyx> [--max-steps N]  Interpret with a bounded execution budget");
+    println!(
+        "  build <file.blyx> [-o executable] [--backend auto|direct|rustc]  Compile native binary"
+    );
+    println!("  run <file.blyx> [--max-steps N]  Execute on the bytecode VM with bounded budget");
     println!("  native-run <file.blyx> [-- args...]  Build and execute a native program");
     println!("  new <project>       Create a minimal Blyx project");
     println!("  fmt <file.blyx>     Normalize source line endings");
@@ -113,21 +117,57 @@ fn cmd_check(args: &[String]) {
 }
 
 fn cmd_build(args: &[String]) {
-    let path = input_file(args);
+    let mut path: Option<String> = None;
+    let mut output: Option<std::path::PathBuf> = None;
+    let mut backend = native::Backend::Auto;
+    let mut idx = 0;
+    while idx < args.len() {
+        match args[idx].as_str() {
+            "-o" if idx + 1 < args.len() => {
+                output = Some(Path::new(&args[idx + 1]).to_path_buf());
+                idx += 2;
+            }
+            "--backend" if idx + 1 < args.len() => {
+                backend = match args[idx + 1].as_str() {
+                    "auto" => native::Backend::Auto,
+                    "direct" => native::Backend::Direct,
+                    "rustc" => native::Backend::Rustc,
+                    other => {
+                        print_error(&format!(
+                            "unknown backend '{other}' (expected auto, direct, or rustc)"
+                        ));
+                        exit(2);
+                    }
+                };
+                idx += 2;
+            }
+            arg if !arg.starts_with('-') && path.is_none() => {
+                path = Some(arg.to_string());
+                idx += 1;
+            }
+            _ => {
+                print_error(
+                    "usage: blyxc build <file.blyx> [-o executable] [--backend auto|direct|rustc]",
+                );
+                exit(2);
+            }
+        }
+    }
+    let path = match path {
+        Some(p) => p,
+        None => {
+            print_error("no input file specified");
+            exit(2);
+        }
+    };
     if !Path::new(&path).is_file() {
         print_error(&format!("file not found: {path}"));
         exit(1);
     }
-    let output = match &args[1..] {
-        [] => Path::new(&path).with_extension(std::env::consts::EXE_EXTENSION),
-        [flag, name] if flag == "-o" => Path::new(name).to_path_buf(),
-        _ => {
-            print_error("usage: blyxc build <file.blyx> [-o executable]");
-            exit(2);
-        }
-    };
+    let output =
+        output.unwrap_or_else(|| Path::new(&path).with_extension(std::env::consts::EXE_EXTENSION));
     let file = parse_source(&path);
-    if let Err(e) = native::build(&file, Path::new(&path), &output) {
+    if let Err(e) = native::build_with_backend(&file, Path::new(&path), &output, backend) {
         print_error(&e);
         exit(1);
     }

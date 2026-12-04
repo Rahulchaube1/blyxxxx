@@ -181,7 +181,7 @@ fn patch(p: i64, n: i64) {
     while i < 4 { boot_set(270000+p+i,low(x)); x = next_byte(x); i = i + 1; }
 }
 fn branch(op: String) -> i64 { hex(op); let p = pos(); little(0,4); return p; }
-fn resolve(p: i64, dest: i64) { patch(p,dest-p-4); }
+fn resolve(p: i64, dest: i64) { patch(p,dest-p-4); boot_set(28,-1); }
 fn literal(n: i64) {
     // mov eax, imm32 zero-extends into rax and leaves flags untouched.
     if n >= 0 && n <= 4294967295 { emit(184); little(n,4); }
@@ -251,7 +251,7 @@ fn restore_bindings(mark: i64) {
     }
     boot_set(6,mark);
 }
-fn binding(name: i64) -> i64 {
+fn find_binding_opt(name: i64) -> i64 {
     let mut i = boot_get(6);
     if i > 8 {
         let mut link = boot_get(1556300+identifier_hash(name));
@@ -263,6 +263,11 @@ fn binding(name: i64) -> i64 {
         i = 8;
     }
     while i > 0 { i = i-1; let p = 1550000+i*4; if same(name,boot_get(p)) { return p; } }
+    return -1;
+}
+fn binding(name: i64) -> i64 {
+    let p = find_binding_opt(name);
+    if p >= 0 { return p; }
     reject_at("unknown binding",name); return 0;
 }
 fn typed_params(i: i64, bind: bool) {
@@ -426,7 +431,9 @@ fn intrinsic(id: i64) -> i64 {
 }
 fn print_value(newline: bool) -> i64 {
     expect("!"); expect("(");
+    let mut printed = false;
     if !token(")") {
+        printed = true;
         let t = expr(1); emit(80);
         if t == 1 { invoke_builtin(10); } else {
             if t == 3 { invoke_builtin(11); } else {
@@ -436,8 +443,20 @@ fn print_value(newline: bool) -> i64 {
         hex("4883c408");
     }
     expect(")");
-    if newline { hex("6a0a"); invoke_builtin(6); hex("4883c408"); }
+    if newline {
+        if boot_get(13) != 0 && !printed { invoke_builtin(18); }
+        hex("6a0a 4889e6 ba01000000"); invoke_builtin(19); hex("4883c408");
+    }
     return 0;
+}
+fn branch_if_false() -> i64 {
+    if boot_get(28) == pos() && pos() >= 7 {
+        let cc = boot_get(270000 + pos() - 6);
+        boot_set(3, pos() - 7);
+        emit(15); emit((cc ^ 1) - 16);
+        let p = pos(); little(0, 4); return p;
+    }
+    hex("4885c0"); return branch("0f84");
 }
 fn primary() -> i64 {
     if take("(") { if take(")") { return 0; } let t = expr(1); expect(")"); return t; }
@@ -452,7 +471,7 @@ fn primary() -> i64 {
     if take("false") { literal(0); return 2; }
     if take("match") { return match_value(); }
     if take("if") {
-        require_type(expr(1),2); hex("4885c0"); let alt = branch("0f84");
+        require_type(expr(1),2); let alt = branch_if_false();
         let yes = block(); let done = branch("e9"); resolve(alt,pos());
         let mut no = 0;
         if take("else") { if token("if") { no = primary(); } else { no = block(); } }
@@ -505,6 +524,34 @@ fn precedence() -> i64 {
     return 0;
 }
 fn trap_if(op: String) { resolve(branch(op),boot_get(40)); }
+fn fits_i32(n: i64) -> bool { return n >= -2147483648 && n <= 2147483647; }
+fn alu_imm(subop: i64, n: i64) {
+    if n >= -128 && n <= 127 { hex("4883"); emit(192+subop*8); emit(low(n)); }
+    else { hex("4881"); emit(192+subop*8); little(n,4); }
+}
+fn mem_imm(subop: i64, disp: i64, n: i64) {
+    if n >= -128 && n <= 127 { hex("4883"); frame_offset(69+subop*8,disp); emit(low(n)); }
+    else { hex("4881"); frame_offset(69+subop*8,disp); little(n,4); }
+}
+fn emit_setcc(a: i64, pair: bool) {
+    emit(15);
+    if a == 61 { emit(148); } if a == 33 { emit(149); }
+    if a == 60 { emit(if pair { 158 } else { 156 }); }
+    if a == 62 { emit(if pair { 157 } else { 159 }); }
+    hex("c0 480fb6c0"); boot_set(28,pos());
+}
+fn peek_next_prec() -> i64 {
+    let s1 = boot_get(1); let s2 = boot_get(2);
+    advance(); let next_p = precedence();
+    boot_set(1,s1); boot_set(2,s2);
+    return next_p;
+}
+fn is_plain_local() -> bool {
+    if !letter(source(boot_get(2))) { return false; }
+    if token("true") || token("false") || token("if") || token("match") || token("loop") { return false; }
+    if token("println") || token("print") || builtin() != 0 { return false; }
+    return true;
+}
 fn arithmetic(a:i64) {
     if a == 43 { hex("4801c8"); trap_if("0f80"); }
     if a == 45 { hex("4829c8"); trap_if("0f80"); }
@@ -531,33 +578,107 @@ fn binary_tail(left: i64, level: i64, first: i64) -> i64 {
             let skip = if p == 1 { branch("0f85") } else { branch("0f84") };
             require_type(expr(p+1),2); resolve(skip,pos()); ty = 2;
         } else {
-            emit(80); let rhs = expr(p+1);
-            require_type(rhs,ty); hex("4889c1 58");
-            if p >= 9 {
+            let mut fast = false;
+            // Fast path 1: immediate integer literal RHS when no higher-precedence operator follows.
+            if digit(source(boot_get(2))) && peek_next_prec() <= p {
+                let v = integer_value(false);
                 require_type(ty,1);
-                arithmetic(a);
-            } else if p >= 5 {
-                require_type(ty,1);
-                if p == 5 { hex("4809c8"); }
-                if p == 6 { hex("4831c8"); }
-                if p == 7 { hex("4821c8"); }
-                if p == 8 {
-                    // x86 masks the count. Reject negative and oversized values before shifting.
-                    hex("4883f940"); trap_if("0f83");
-                    if a == 60 { hex("48d3e0"); } else { hex("48d3f8"); }
+                if p >= 9 {
+                    if a == 43 && fits_i32(v) { alu_imm(0,v); trap_if("0f80"); fast = true; }
+                    else if a == 45 && fits_i32(v) { alu_imm(5,v); trap_if("0f80"); fast = true; }
+                    else if a == 42 && fits_i32(v) {
+                        if v >= -128 && v <= 127 { hex("486bc0"); emit(low(v)); }
+                        else { hex("4869c0"); little(v,4); }
+                        trap_if("0f80"); fast = true;
+                    } else {
+                        if v >= 0 && v <= 4294967295 { emit(185); little(v,4); }
+                        else { hex("48b9"); little(v,8); }
+                        arithmetic(a); fast = true;
+                    }
+                } else if p >= 5 {
+                    if p == 5 && fits_i32(v) { alu_imm(1,v); fast = true; }
+                    else if p == 6 && fits_i32(v) { alu_imm(6,v); fast = true; }
+                    else if p == 7 && fits_i32(v) { alu_imm(4,v); fast = true; }
+                    else if p == 8 {
+                        if v < 0 || v >= 64 { resolve(branch("e9"),boot_get(40)); }
+                        else { hex("48c1"); emit(if a == 60 { 224 } else { 248 }); emit(v); }
+                        fast = true;
+                    } else {
+                        if v >= 0 && v <= 4294967295 { emit(185); little(v,4); }
+                        else { hex("48b9"); little(v,8); }
+                        if p == 5 { hex("4809c8"); }
+                        if p == 6 { hex("4831c8"); }
+                        if p == 7 { hex("4821c8"); }
+                        fast = true;
+                    }
+                } else if fits_i32(v) {
+                    alu_imm(7,v); emit_setcc(a,pair); ty = 2; fast = true;
+                } else {
+                    hex("48b9"); little(v,8); hex("4839c8"); emit_setcc(a,pair); ty = 2; fast = true;
                 }
-            } else if p == 3 && ty == 3 {
-                invoke_builtin(17);
-                if a == 33 { hex("83f001"); }
-                ty = 2;
-            } else {
-                if p == 3 { if ty != 1 && ty != 2 { reject("unsupported equality operands"); } }
-                else { require_type(ty,1); }
-                hex("4839c8 0f");
-                if a == 61 { emit(148); } if a == 33 { emit(149); }
-                if a == 60 { emit(if pair { 158 } else { 156 }); }
-                if a == 62 { emit(if pair { 157 } else { 159 }); }
-                hex("c0 480fb6c0"); ty = 2;
+            }
+            // Fast path 2: local variable RHS without stack push/pop.
+            if !fast && !(p == 3 && ty == 3) && is_plain_local() {
+                let s1 = boot_get(1); let s2 = boot_get(2);
+                let q = find_binding_opt(s2);
+                if q >= 0 {
+                    advance();
+                    if !token("(") && !token("!") && precedence() <= p {
+                        let disp = boot_get(q+1);
+                        require_type(boot_get(q+2),ty);
+                        if p >= 9 {
+                            require_type(ty,1);
+                            if a == 43 { hex("4803"); frame_offset(69,disp); trap_if("0f80"); }
+                            else if a == 45 { hex("482b"); frame_offset(69,disp); trap_if("0f80"); }
+                            else if a == 42 { hex("480faf"); frame_offset(69,disp); trap_if("0f80"); }
+                            else { hex("488b"); frame_offset(77,disp); arithmetic(a); }
+                            fast = true;
+                        } else if p >= 5 {
+                            require_type(ty,1);
+                            if p == 5 { hex("480b"); frame_offset(69,disp); }
+                            if p == 6 { hex("4833"); frame_offset(69,disp); }
+                            if p == 7 { hex("4823"); frame_offset(69,disp); }
+                            if p == 8 {
+                                hex("488b"); frame_offset(77,disp);
+                                hex("4883f940"); trap_if("0f83");
+                                if a == 60 { hex("48d3e0"); } else { hex("48d3f8"); }
+                            }
+                            fast = true;
+                        } else {
+                            if p == 3 { if ty != 1 && ty != 2 { reject("unsupported equality operands"); } }
+                            else { require_type(ty,1); }
+                            hex("483b"); frame_offset(69,disp); emit_setcc(a,pair); ty = 2; fast = true;
+                        }
+                    } else {
+                        boot_set(1,s1); boot_set(2,s2);
+                    }
+                }
+            }
+            if !fast {
+                emit(80); let rhs = expr(p+1);
+                require_type(rhs,ty); hex("4889c1 58");
+                if p >= 9 {
+                    require_type(ty,1);
+                    arithmetic(a);
+                } else if p >= 5 {
+                    require_type(ty,1);
+                    if p == 5 { hex("4809c8"); }
+                    if p == 6 { hex("4831c8"); }
+                    if p == 7 { hex("4821c8"); }
+                    if p == 8 {
+                        // x86 masks the count. Reject negative and oversized values before shifting.
+                        hex("4883f940"); trap_if("0f83");
+                        if a == 60 { hex("48d3e0"); } else { hex("48d3f8"); }
+                    }
+                } else if p == 3 && ty == 3 {
+                    invoke_builtin(17);
+                    if a == 33 { hex("83f001"); }
+                    ty = 2;
+                } else {
+                    if p == 3 { if ty != 1 && ty != 2 { reject("unsupported equality operands"); } }
+                    else { require_type(ty,1); }
+                    hex("4839c8"); emit_setcc(a,pair); ty = 2;
+                }
             }
         }
         p = precedence();
@@ -632,6 +753,17 @@ fn block() -> i64 {
     restore_bindings(mark); boot_set(8,live);
     if !falls { return 4; } return ty;
 }
+fn rhs_is_pure() -> bool {
+    let s1 = boot_get(1); let s2 = boot_get(2);
+    let mut ok = true;
+    while !token(";") {
+        let p = boot_get(2); let c = source(p);
+        if c < 0 || c == 123 || c == 125 || c == 40 { ok = false; break; }
+        advance();
+    }
+    boot_set(1,s1); boot_set(2,s2);
+    return ok;
+}
 fn statement() -> i64 {
     if take("let") {
         let mutable = if take("mut") { 1 } else { 0 }; let name = ident();
@@ -652,15 +784,18 @@ fn statement() -> i64 {
     }
     if token("loop") || token("while") { let t=compile_loop(); if take(";") { return 0; } return t; }
     if take("break") {
-        if boot_get(10) < 0 { reject("break outside loop"); }
+        if boot_get(10) == -1 { reject("break outside loop"); }
         let mut t=0; if !token(";") { t=expr(1); }
         if boot_get(21)<0 { boot_set(21,t); } else { require_type(t,boot_get(21)); }
         expect(";"); hex("488b"); frame_offset(101,boot_get(22));
         boot_set(11,linked_jump(boot_get(11))); return 4;
     }
     if take("continue") {
-        if boot_get(10) < 0 { reject("continue outside loop"); }
-        expect(";"); hex("488b"); frame_offset(101,boot_get(22)); resolve(branch("e9"),boot_get(10)); return 4;
+        if boot_get(10) == -1 { reject("continue outside loop"); }
+        expect(";"); hex("488b"); frame_offset(101,boot_get(22));
+        if boot_get(10) == -2 { boot_set(29,linked_jump(boot_get(29))); }
+        else { resolve(branch("e9"),boot_get(10)); }
+        return 4;
     }
     let block_form = token("if") || token("{") || token("match"); let start = boot_get(2); let end = boot_get(1);
     if letter(source(start)) && !block_form {
@@ -668,13 +803,40 @@ fn statement() -> i64 {
         if token("=") || token("+=") || token("-=") || token("*=") || token("/=") || token("%=") {
             let p = binding(start); if boot_get(p+3) == 0 { reject("immutable binding"); }
             let op = source(boot_get(2)); advance();
-            if op != 61 { emit(255); frame_offset(117,boot_get(p+1)); }
+            let disp = boot_get(p+1);
+            // Fast path: direct in-place `x += imm;` / `x -= imm;`
+            if (op == 43 || op == 45) && digit(source(boot_get(2))) {
+                let s1 = boot_get(1); let s2 = boot_get(2);
+                advance();
+                if token(";") {
+                    boot_set(1,s1); boot_set(2,s2);
+                    let v = integer_value(false);
+                    require_type(boot_get(p+2),1);
+                    expect(";");
+                    if fits_i32(v) {
+                        mem_imm(if op == 43 { 0 } else { 5 },disp,v); trap_if("0f80");
+                        return 0;
+                    }
+                    literal(v);
+                    hex(if op == 43 { "4801" } else { "4829" }); frame_offset(69,disp); trap_if("0f80");
+                    return 0;
+                }
+                boot_set(1,s1); boot_set(2,s2);
+            }
+            // Fast path: pure expression `x += expr;` / `x -= expr;` without stack push/pop
+            if (op == 43 || op == 45) && rhs_is_pure() {
+                require_type(boot_get(p+2),1);
+                require_type(expr(1),1); expect(";");
+                hex(if op == 43 { "4801" } else { "4829" }); frame_offset(69,disp); trap_if("0f80");
+                return 0;
+            }
+            if op != 61 { emit(255); frame_offset(117,disp); }
             require_type(expr(1),boot_get(p+2)); expect(";");
             if op != 61 {
                 require_type(boot_get(p+2),1); hex("4889c1 58");
                 arithmetic(op);
             }
-            hex("4889"); frame_offset(69,boot_get(p+1)); return 0;
+            hex("4889"); frame_offset(69,disp); return 0;
         }
         boot_set(2,start); boot_set(1,end);
     }
@@ -689,7 +851,7 @@ fn compile_loop() -> i64 {
     let forever=token("loop"); advance();
     let live=boot_get(8); let displacement=frame_slot(); hex("4889"); frame_offset(101,displacement);
     let start=pos(); let mut done=-1;
-    if !forever { require_type(expr(1),2); hex("4885c0"); done=branch("0f84"); }
+    if !forever { require_type(expr(1),2); done=branch_if_false(); }
     let ty=loop_body(start,displacement,if forever {-1} else {0});
     if done>=0 { resolve(done,pos()); } boot_set(8,live); return ty;
 }
@@ -721,13 +883,21 @@ fn range_loop() {
     let empty=if inclusive { branch("0f8c") } else { branch("0f8e") };
     if !inclusive { hex("48ffc8"); }
     hex("4889"); frame_offset(69,last);
-    let first=branch("e9"); let step=pos();
+    local(name,cursor,1,0);
+    let outer=boot_get(10); let saved_brk=boot_get(11); let saved_type=boot_get(21);
+    let saved_stack=boot_get(22); let saved_cont=boot_get(29);
+    boot_set(10,-2); boot_set(11,-1); boot_set(21,0); boot_set(22,stack); boot_set(29,-1);
+    let body_start=pos();
+    block();
+    resolve_jumps(boot_get(29));
     hex("488b"); frame_offset(69,cursor); hex("483b"); frame_offset(69,last);
     let finished=branch("0f84");
     hex("48ff"); frame_offset(69,cursor);
-    resolve(first,pos()); local(name,cursor,1,0);
-    loop_body(step,stack,0);
+    resolve(branch("e9"),body_start);
+    resolve_jumps(boot_get(11));
     resolve(empty,pos()); resolve(finished,pos());
+    boot_set(10,outer); boot_set(11,saved_brk); boot_set(21,saved_type);
+    boot_set(22,saved_stack); boot_set(29,saved_cont);
     restore_bindings(mark); boot_set(8,live);
 }
 fn unit_functions(bind: bool, first: i64) -> i64 {
@@ -777,12 +947,12 @@ fn win_api(i: i64) {
 }
 // Loader metadata precedes the Blyx workspace, outside its accessible indices.
 fn metadata_ptr() {
-    let i=boot_get(20); if i>=32 { reject("loader fixup limit"); }
+    let i=boot_get(20); if i>=64 { reject("loader fixup limit"); }
     hex("4c8d15"); boot_set(1570200+i,pos()); little(0,4); boot_set(20,i+1);
 }
-// The launcher owns 64 bytes of metadata, including u32 input cursor/count at +16/+20.
-// Bootstrap programs also reserve a 4 KiB file/pipe buffer in zero-filled memory at +64.
-fn workspace_start() -> i64 { if boot_get(13)!=0 { return 4160; } return 64; }
+// The launcher owns 64 bytes of metadata, including u32 input cursor/count at +16/+20
+// and u32 output count at +24. Bootstrap programs reserve 4 KiB read (+64) and write (+4160) buffers.
+fn workspace_start() -> i64 { if boot_get(13)!=0 { return 8256; } return 64; }
 fn fix_memory(arena: i64) {
     let mut i=0;
     while i<boot_get(20) { resolve(boot_get(1570200+i),arena); i=i+1; }
@@ -805,6 +975,7 @@ fn switched_input() {
     hex("85c0"); let failed=branch("0f84"); metadata_ptr(); hex("49c7421000000000"); resolve(failed,pos());
 }
 fn open_arg(input: bool) {
+    if !input && boot_get(13)!=0 { invoke_builtin(18); }
     arg_ptr(8);
     if windows_target() {
         hex("55 4889e5 4883e4f0 4883ec40 ba"); little(if input {2147483648} else {1073741824},4);
@@ -837,9 +1008,38 @@ fn exit_code() {
     else { hex("4889c7 b83c000000 0f05"); }
     hex("0f0b");
 }
+// Bulk stdout writer: RSI = buffer pointer, RDX = byte length.
+fn write_buf() {
+    boot_set(59,pos());
+    hex("4885d2"); let done=branch("0f84");
+    if windows_target() {
+        hex("55 4889e5 4883e4f0 4883ec40 4889742430 4889542438");
+        let again=pos();
+        hex("b9"); little(-11,4); win_api(0);
+        hex("4889c1 488b542430 4c8b442438 4c8d4c2428 48c744242000000000");
+        win_api(2); hex("85c0"); trap_if("0f84");
+        hex("8b442428 4885c0"); trap_if("0f84");
+        hex("4801442430 4829442438"); resolve(branch("0f85"),again);
+        hex("c9");
+    } else {
+        let again=pos();
+        hex("bf01000000 b801000000 0f05 4883f8fc"); resolve(branch("0f84"),again);
+        hex("4885c0"); trap_if("0f8e");
+        hex("4801c6 4829c2"); resolve(branch("0f85"),again);
+    }
+    resolve(done,pos()); emit(195);
+}
+fn flush_out() {
+    boot_set(58,pos());
+    metadata_ptr(); hex("418b5218 85d2"); let empty=branch("0f84");
+    hex("41c7421800000000 498db240100000"); resolve(branch("e9"),boot_get(59));
+    resolve(empty,pos()); emit(195);
+}
 fn buffered_read() {
     boot_set(45,pos());
     metadata_ptr(); hex("418b4210 413b4214"); let cached=branch("0f82");
+    // Flush pending stdout before blocking on stdin so interactive pipe echoes arrive immediately.
+    invoke_builtin(18); metadata_ptr();
     // Refill once. Return available data immediately, including a short pipe read.
     if windows_target() {
         hex("55 4889e5 4883e4f0 4883ec30 b9"); little(-10,4); win_api(0);
@@ -863,6 +1063,13 @@ fn buffered_read() {
 }
 fn byte_write(id: i64) {
     boot_set(40+id,pos()); hex("48817c2408 ff000000"); trap_if("0f87");
+    if id == 6 && boot_get(13)!=0 {
+        metadata_ptr(); hex("418b4218 3d00100000"); let space=branch("0f82");
+        invoke_builtin(18); metadata_ptr(); hex("31c0");
+        resolve(space,pos());
+        hex("8a4c2408 41888c0240100000 ffc0 41894218 c3");
+        return;
+    }
     if windows_target() {
         hex("55 4889e5 4883e4f0 4883ec40 b9");
         little(if id == 6 { -11 } else { -12 },4);
@@ -881,24 +1088,29 @@ fn byte_write(id: i64) {
     }
 }
 fn print_runtime() {
-    // Convert the unsigned magnitude in RAX backwards into the stack buffer.
-    boot_set(50,pos()); hex("55 4889e5 4883ec30 488b4510 488d75ff 48c7c10a000000 4885c0");
+    // Convert the unsigned magnitude in RAX backwards into the stack buffer and write in one call.
+    boot_set(50,pos()); hex("55 4889e5 4883ec30");
+    if boot_get(13)!=0 { invoke_builtin(18); }
+    hex("488b4510 488d75ff 48c7c10a000000 4885c0");
     let positive = branch("0f89"); hex("48f7d8"); resolve(positive,pos());
     let again = pos(); hex("31d2 48f7f1 80c230 8816 48ffce 4885c0"); resolve(branch("0f85"),again);
     hex("48837d1000"); let skip = branch("0f89"); hex("c6062d 48ffce"); resolve(skip,pos());
-    hex("48ffc6 488975d8"); let put = pos(); hex("488b75d8 0fb606 50"); invoke_builtin(6);
-    hex("4883c408 48ff45d8 48396dd8"); resolve(branch("0f85"),put); hex("c9c3");
-    boot_set(51,pos()); hex("55 4889e5 4883ec08 48c745f800000000");
-    let each = pos(); hex("488b5510 488b45f8 483b02"); let end = branch("0f83");
-    hex("0fb6440208 50"); invoke_builtin(6); hex("4883c408 48ff45f8"); resolve(branch("e9"),each);
-    resolve(end,pos()); hex("c9c3");
-    boot_set(52,pos()); hex("48837c240800"); let no = branch("0f84");
-    fixed_text("true"); emit(195); resolve(no,pos()); fixed_text("false"); emit(195);
+    hex("48ffc6 4889ea 4829f2"); invoke_builtin(19); hex("c9c3");
+    boot_set(51,pos());
+    if boot_get(13)!=0 { invoke_builtin(18); }
+    hex("488b442408 488b10 488d7008"); resolve(branch("e9"),boot_get(59));
+    boot_set(52,pos());
+    if boot_get(13)!=0 { invoke_builtin(18); }
+    hex("48837c240800"); let no = branch("0f84");
+    fixed_text("true"); resolve(no,pos()); fixed_text("false");
 }
 fn fixed_text(s: String) {
-    let mut i=0; while i < boot_len(s) {
-        emit(106); emit(boot_char(s,i)); invoke_builtin(6); hex("4883c408"); i=i+1;
-    }
+    let over = branch("e9"); let data = pos();
+    let mut i=0; while i < boot_len(s) { emit(boot_char(s,i)); i=i+1; }
+    let n = pos() - data;
+    resolve(over,pos());
+    resolve(branch("488d35"),data); emit(186); little(n,4);
+    resolve(branch("e9"),boot_get(59));
 }
 fn runtime() {
     // String equality takes two length-prefixed UTF-8 values in RAX and RCX.
@@ -909,6 +1121,8 @@ fn runtime() {
     hex("488d7608 488d7f08 fc f3a6 0f94c0 0fb6c0 c3");
     resolve(unequal,pos()); hex("31c0 c3");
     boot_set(40,pos()); literal(4); exit_code();
+    write_buf();
+    if boot_get(13)!=0 { flush_out(); resolve(boot_get(30),boot_get(58)); }
     let mut id = 1;
     while id <= 2 {
         boot_set(40+id,pos()); hex("488b4424"); emit(id*8);
@@ -920,7 +1134,7 @@ fn runtime() {
     boot_set(44,pos()); hex("488b542410 488b442408 483b02"); trap_if("0f83"); hex("0fb6440208 c3");
     if boot_get(13)!=0 { buffered_read(); }
     byte_write(6); byte_write(7);
-    boot_set(48,pos()); hex("488b442408"); exit_code();
+    boot_set(48,pos()); if boot_get(13)!=0 { invoke_builtin(18); } hex("488b442408"); exit_code();
     boot_set(49,pos()); literal(if windows_target() { 1 } else { 0 }); emit(195);
     print_runtime();
     cli_runtime();
@@ -1029,13 +1243,13 @@ fn main() {
         message("usage: blyxc check [INPUT.blyx ...] or blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");
         boot_err(10); boot_exit(2);
     }
-    boot_set(12,-1);
+    boot_set(12,-1); boot_set(28,-1);
     if starts_source("// blyxc-target: linux-x86_64\n") { boot_set(15,0); }
     else { if starts_source("// blyxc-target: windows-x86_64\n") || boot_windows() { boot_set(15,1); } }
     functions(false);
     if boot_get(12)<0 { reject("missing fn main()"); }
     if boot_get(13)!=0 { capture_args(); }
-    call_fixup(boot_get(12)); literal(0); exit_code();
+    call_fixup(boot_get(12)); if boot_get(13)!=0 { boot_set(30,branch("e8")); } literal(0); exit_code();
     runtime(); functions(true);
     let mut i=0;
     while i<boot_get(5) {

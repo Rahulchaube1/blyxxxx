@@ -482,6 +482,7 @@ impl BlyxParser {
                     Expr::Block(_)
                         | Expr::If { .. }
                         | Expr::While { .. }
+                        | Expr::For { .. }
                         | Expr::Loop { .. }
                         | Expr::Match { .. }
                 )
@@ -517,6 +518,11 @@ impl BlyxParser {
                 TokenKind::StarEq => Some(Some(BinOp::Mul)),
                 TokenKind::SlashEq => Some(Some(BinOp::Div)),
                 TokenKind::PercentEq => Some(Some(BinOp::Rem)),
+                TokenKind::AmpEq => Some(Some(BinOp::BitAnd)),
+                TokenKind::PipeEq => Some(Some(BinOp::BitOr)),
+                TokenKind::CaretEq => Some(Some(BinOp::BitXor)),
+                TokenKind::LtLtEq => Some(Some(BinOp::Shl)),
+                TokenKind::GtGtEq => Some(Some(BinOp::Shr)),
                 _ => None,
             };
             if let Some(op) = op {
@@ -553,7 +559,7 @@ impl BlyxParser {
             TokenKind::Star => (BinOp::Mul, 10),
             TokenKind::Slash => (BinOp::Div, 10),
             TokenKind::Percent => (BinOp::Rem, 10),
-            _ => (return None),
+            _ => return None,
         })
     }
     fn parse_prefix(&mut self) -> Expr {
@@ -600,6 +606,7 @@ impl BlyxParser {
             }
             TokenKind::If => self.parse_if(),
             TokenKind::While => self.parse_while(),
+            TokenKind::For => self.parse_for(),
             TokenKind::Match => self.parse_match(),
             TokenKind::Loop => self.parse_loop(),
             TokenKind::Generate => self.parse_ai_call(true),
@@ -737,6 +744,21 @@ impl BlyxParser {
         let body = self.parse_block().unwrap_or_default();
         Expr::While { cond: Box::new(cond), body, span }
     }
+    fn parse_for(&mut self) -> Expr {
+        let span = self.advance().span;
+        let binding = self.parse_ident().unwrap_or_default();
+        self.expect(&TokenKind::In, "Expected 'in' after for loop variable");
+        let start = self.parse_expr(0);
+        let inclusive = if self.match_token(&TokenKind::DotDotEq) {
+            true
+        } else {
+            self.expect(&TokenKind::DotDot, "Expected '..' or '..=' in for range");
+            false
+        };
+        let end = self.parse_expr(0);
+        let body = self.parse_block().unwrap_or_default();
+        Expr::For { binding, start: Box::new(start), end: Box::new(end), inclusive, body, span }
+    }
     fn parse_loop(&mut self) -> Expr {
         let span = self.advance().span;
         let body = self.parse_block().unwrap_or_default();
@@ -765,6 +787,27 @@ impl BlyxParser {
     fn parse_pattern(&mut self) -> Pattern {
         let t = self.peek().clone();
         match t.kind {
+            TokenKind::Minus => {
+                self.advance();
+                match self.peek().kind.clone() {
+                    TokenKind::IntLit(v) => {
+                        self.advance();
+                        let val = if v == (1u64 << 63) {
+                            i64::MIN
+                        } else if let Ok(pos) = i64::try_from(v) {
+                            -pos
+                        } else {
+                            self.error("Negative integer pattern exceeds i64 range");
+                            0
+                        };
+                        Pattern::NegInt(val, t.span)
+                    }
+                    _ => {
+                        self.error("Expected integer literal after '-' in match pattern");
+                        Pattern::Wildcard(t.span)
+                    }
+                }
+            }
             TokenKind::IntLit(v) => {
                 self.advance();
                 Pattern::Literal(Lit::Int(v), t.span)

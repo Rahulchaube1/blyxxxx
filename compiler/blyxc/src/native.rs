@@ -1,5 +1,5 @@
 //! Lower the statically typed, synchronous subset to a standalone host executable.
-use blyx_ast::{BinOp, Block, BlyxFile, BlyxType, Expr, Item, Lit, Stmt, UnOp};
+use blyx_ast::{BinOp, Block, BlyxFile, BlyxType, Expr, Item, Lit, Pattern, Stmt, UnOp};
 use std::{
     collections::{HashMap, HashSet},
     fs,
@@ -31,6 +31,9 @@ fn operator(op: BinOp) -> Lowered {
         BinOp::Mul => "*",
         BinOp::Div => "/",
         BinOp::Rem => "%",
+        BinOp::BitAnd => "&",
+        BinOp::BitOr => "|",
+        BinOp::BitXor => "^",
         BinOp::Eq => "==",
         BinOp::Ne => "!=",
         BinOp::Lt => "<",
@@ -96,6 +99,36 @@ impl Lowerer<'_> {
         Ok(code)
     }
 
+    /// Borrow a local identifier directly for read-only vector builtins to avoid `Rc::clone`.
+    fn vec_arg(&self, e: &Expr) -> Lowered {
+        if let Expr::Ident(name, _) = e { Ok(format!("&v_{name}")) } else { self.expr(e) }
+    }
+
+    fn pattern(&self, p: &Pattern, string_match: bool) -> Lowered {
+        Ok(match p {
+            Pattern::Wildcard(_) => "_".into(),
+            Pattern::Ident(n, _) => format!("v_{n}"),
+            Pattern::NegInt(n, _) => format!("{n}i64"),
+            Pattern::Literal(l, _) => match l {
+                Lit::Int(n) => format!(
+                    "{}i64",
+                    i64::try_from(*n).map_err(|_| "integer literal exceeds i64 range")?
+                ),
+                Lit::Bool(b) => b.to_string(),
+                Lit::String(s) => {
+                    if string_match {
+                        format!("{s:?}")
+                    } else {
+                        format!("{s:?}")
+                    }
+                }
+                Lit::Char(c) => format!("{:?}", c.to_string()),
+                Lit::Float(_) => return Err("floating-point match patterns are unsupported".into()),
+            },
+            _ => return Err("unsupported match pattern in native build".into()),
+        })
+    }
+
     fn expr(&self, e: &Expr) -> Lowered {
         Ok(match e {
             Expr::Literal(l, _) => match l {
@@ -108,6 +141,7 @@ impl Lowerer<'_> {
                 Lit::String(s) => format!("String::from({s:?})"),
                 Lit::Char(c) => format!("String::from({:?})", c.to_string()),
             },
+            Expr::TupleLit(items, _) if items.is_empty() => "()".into(),
             Expr::Ident(name, _) => format!("v_{name}.clone()"),
             Expr::ArrayLit(items, _) => {
                 let vals = items
@@ -121,6 +155,12 @@ impl Lowerer<'_> {
             }
             Expr::Neg(x, _) | Expr::Unary(UnOp::Neg, x, _) => format!("(-({}))", self.expr(x)?),
             Expr::Unary(UnOp::Not, x, _) => format!("(!boolean({}))", self.expr(x)?),
+            Expr::Binary(BinOp::Shl, a, b, _) => {
+                format!("shl_checked({}, {})", self.expr(a)?, self.expr(b)?)
+            }
+            Expr::Binary(BinOp::Shr, a, b, _) => {
+                format!("shr_checked({}, {})", self.expr(a)?, self.expr(b)?)
+            }
             Expr::Binary(op, a, b, _) => {
                 format!("({} {} {})", self.expr(a)?, operator(*op)?, self.expr(b)?)
             }
@@ -148,6 +188,16 @@ impl Lowerer<'_> {
                 }
                 let value = self.expr(value)?;
                 match e {
+                    Expr::AssignOp { op: BinOp::Shl, .. } => {
+                        format!(
+                            "{{let old=v_{n}.clone(); let rhs={value}; v_{n}=shl_checked(old, rhs);}}"
+                        )
+                    }
+                    Expr::AssignOp { op: BinOp::Shr, .. } => {
+                        format!(
+                            "{{let old=v_{n}.clone(); let rhs={value}; v_{n}=shr_checked(old, rhs);}}"
+                        )
+                    }
                     Expr::AssignOp { op, .. } => format!(
                         "{{let old=v_{n}.clone(); let rhs={value}; v_{n}=old {} rhs;}}",
                         operator(*op)?
@@ -168,25 +218,88 @@ impl Lowerer<'_> {
             Expr::While { cond, body, .. } => {
                 format!("while {} {{ {}; }}", self.expr(cond)?, self.block(body)?)
             }
+            Expr::For { binding, start, end, inclusive, body, .. } => {
+                let range_op = if *inclusive { "..=" } else { ".." };
+                format!(
+                    "for v_{binding} in ({}){range_op}({}) {{ {}; }}",
+                    self.expr(start)?,
+                    self.expr(end)?,
+                    self.block(body)?
+                )
+            }
             Expr::Loop { body, label: None, .. } => format!("loop {{ {}; }}", self.block(body)?),
+            Expr::Match { expr: subject, arms, .. } => {
+                let string_match = arms.iter().any(|arm| {
+                    matches!(arm.pat, Pattern::Literal(Lit::String(_) | Lit::Char(_), _))
+                });
+                let subj = if string_match {
+                    format!("({}).as_str()", self.expr(subject)?)
+                } else {
+                    self.expr(subject)?
+                };
+                let mut rendered_arms = Vec::with_capacity(arms.len());
+                for arm in arms {
+                    let pat = self.pattern(&arm.pat, string_match)?;
+                    let guard = arm
+                        .guard
+                        .as_ref()
+                        .map(|g| Ok::<_, String>(format!(" if {}", self.expr(g)?)))
+                        .transpose()?
+                        .unwrap_or_default();
+                    let body = self.expr(&arm.body)?;
+                    rendered_arms.push(format!("{pat}{guard} => {{ {body} }}"));
+                }
+                format!("match {subj} {{ {} }}", rendered_arms.join(", "))
+            }
             Expr::Call(callee, args, _) => {
                 let Expr::Ident(name, _) = callee.as_ref() else {
                     return Err("native calls require a function name".into());
                 };
-                let args = args.iter().map(|e| self.expr(e)).collect::<Result<Vec<_>, _>>()?;
                 if matches!(name.as_str(), "print!" | "println!") {
+                    let args = args.iter().map(|e| self.expr(e)).collect::<Result<Vec<_>, _>>()?;
                     if args.len() > 1 {
                         return Err("print accepts at most one expression".into());
                     }
                     let value = args.first().map(String::as_str).unwrap_or("()");
-                    format!(
+                    return Ok(format!(
                         "{{emit({value}); {}}}",
                         if name == "println!" { "println!();" } else { "" }
-                    )
-                } else if let Some(symbol) = self.functions.get(name.as_str()) {
-                    format!("{symbol}({})", args.join(","))
-                } else if matches!(name.as_str(), "len" | "sum" | "at" | "dot" | "squared_distance")
-                {
+                    ));
+                }
+                if let Some(symbol) = self.functions.get(name.as_str()) {
+                    let args = args.iter().map(|e| self.expr(e)).collect::<Result<Vec<_>, _>>()?;
+                    return Ok(format!("{symbol}({})", args.join(",")));
+                }
+                // Pass vector arguments by reference when invoking read-only numerical builtins!
+                match (name.as_str(), args.as_slice()) {
+                    ("len" | "sum" | "vec_norm", [v]) => {
+                        return Ok(format!("{name}({})", self.vec_arg(v)?));
+                    }
+                    ("at" | "vec_scale", [v, s]) => {
+                        return Ok(format!("{name}({}, {})", self.vec_arg(v)?, self.expr(s)?));
+                    }
+                    (
+                        "dot" | "squared_distance" | "cosine_similarity" | "vec_add" | "vec_sub",
+                        [a, b],
+                    ) => {
+                        return Ok(format!("{name}({}, {})", self.vec_arg(a)?, self.vec_arg(b)?));
+                    }
+                    _ => {}
+                }
+                let args = args.iter().map(|e| self.expr(e)).collect::<Result<Vec<_>, _>>()?;
+                if matches!(
+                    name.as_str(),
+                    "len"
+                        | "sum"
+                        | "at"
+                        | "dot"
+                        | "squared_distance"
+                        | "cosine_similarity"
+                        | "vec_norm"
+                        | "vec_add"
+                        | "vec_sub"
+                        | "vec_scale"
+                ) {
                     format!("{name}({})", args.join(","))
                 } else if let Some(module) = host_module(name) {
                     if !self.imports.contains(module) {
@@ -215,6 +328,7 @@ fn host_module(name: &str) -> Option<&'static str> {
         | "int_text" => "std::text",
         "path_join" | "is_file" | "read_text" => "std::fs",
         "buffer_fill" | "buffer_set" => "std::buffer",
+        "clock_ns" | "sleep_us" | "deadline_wait" => "std::rt",
         _ => return None,
     })
 }
@@ -265,7 +379,12 @@ impl ModuleGraph {
                 Item::Use(u)
                     if matches!(
                         u.path.as_str(),
-                        "std::cli" | "std::fs" | "std::text" | "std::buffer" | "std::bootstrap"
+                        "std::cli"
+                            | "std::fs"
+                            | "std::text"
+                            | "std::buffer"
+                            | "std::bootstrap"
+                            | "std::rt"
                     ) =>
                 {
                     self.uses_host = true;
@@ -333,9 +452,50 @@ impl ModuleGraph {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Backend {
+    Auto,
+    Direct,
+    Rustc,
+}
+
 pub fn build(file: &BlyxFile, input: &Path, output: &Path) -> Result<(), String> {
+    build_with_backend(file, input, output, Backend::Auto)
+}
+
+pub fn build_with_backend(
+    file: &BlyxFile,
+    input: &Path,
+    output: &Path,
+    backend: Backend,
+) -> Result<(), String> {
+    let canonical_input = input.canonicalize().map_err(|e| e.to_string())?;
+    if output.canonicalize().is_ok_and(|p| p == canonical_input) {
+        return Err("output path would replace the source file".into());
+    }
+
+    // Try ultra-fast zero-dependency direct x86-64 ELF64 compiler first on Linux x86-64
+    // when the program uses the direct native subset (no `use` imports/vectors/host-std).
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    if matches!(backend, Backend::Auto | Backend::Direct) {
+        match crate::direct_codegen::try_build_elf(file, output) {
+            Ok(()) => return Ok(()),
+            Err(reason) => {
+                if backend == Backend::Direct {
+                    return Err(reason);
+                }
+                // Transparent fallback to the full Rust/SIMD native backend for floats/vectors/modules
+            }
+        }
+    }
+
+    #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+    if backend == Backend::Direct {
+        return Err("direct x86-64 ELF codegen is currently available on Linux x86-64".into());
+    }
+
     let mut graph = ModuleGraph::default();
-    graph.compile(file, &input.canonicalize().map_err(|e| e.to_string())?, true)?;
+    graph.compile(file, &canonical_input, true)?;
     if output.canonicalize().is_ok_and(|p| graph.exports.contains_key(&p)) {
         return Err("output path would replace the source file".into());
     }
@@ -360,6 +520,8 @@ pub fn build(file: &BlyxFile, input: &Path, output: &Path) -> Result<(), String>
             "opt-level=3",
             "-C",
             "overflow-checks=on",
+            "-C",
+            "panic=abort",
             "-C",
             "strip=symbols",
             "-A",

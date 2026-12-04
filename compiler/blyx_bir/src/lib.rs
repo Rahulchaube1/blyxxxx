@@ -287,6 +287,19 @@ impl BirBuilder {
             blyx_ast::Expr::Ident(name, _) => {
                 self.var_map.get(name).cloned().unwrap_or_else(|| (self.new_value(), BirType::Unit))
             }
+            blyx_ast::Expr::Binary(op, l, r, _) => {
+                let (lv, lt) = self.build_expr(l);
+                let (rv, _) = self.build_expr(r);
+                let dest = self.new_value();
+                match op {
+                    blyx_ast::BinOp::Add => self.emit(Instruction::Add(dest, lv, rv)),
+                    blyx_ast::BinOp::Sub => self.emit(Instruction::Sub(dest, lv, rv)),
+                    blyx_ast::BinOp::Mul => self.emit(Instruction::Mul(dest, lv, rv)),
+                    blyx_ast::BinOp::Div => self.emit(Instruction::Div(dest, lv, rv)),
+                    _ => {}
+                }
+                (dest, lt)
+            }
             blyx_ast::Expr::Generate { model, prompt, .. } => self.build_generate(model, prompt),
             blyx_ast::Expr::Reason { context, .. } => self.build_reason(context),
             blyx_ast::Expr::Orchestrate { agents, task, .. } => {
@@ -396,6 +409,183 @@ impl BirBuilder {
     }
 }
 
+/// Run SSA optimization passes (constant folding + copy propagation + liveness DCE)
+/// to a fixed point on every function in `cfg`. Returns the number of instructions
+/// folded or eliminated.
+pub fn optimize_cfg(cfg: &mut ControlFlowGraph) -> usize {
+    let mut total_changes = 0usize;
+    for func in cfg.functions.values_mut() {
+        loop {
+            let mut changed = 0usize;
+            // 1. Constant folding + copy propagation
+            let mut int_consts: HashMap<ValueId, i64> = HashMap::new();
+            let mut copies: HashMap<ValueId, ValueId> = HashMap::new();
+            for block in &mut func.blocks {
+                for instr in &mut block.instructions {
+                    match instr {
+                        Instruction::ConstInt(d, v, _) => {
+                            int_consts.insert(*d, *v);
+                        }
+                        Instruction::Assign(d, s) => {
+                            let resolved = copies.get(s).copied().unwrap_or(*s);
+                            if resolved != *s {
+                                *s = resolved;
+                                changed += 1;
+                            }
+                            if let Some(&c) = int_consts.get(&resolved) {
+                                int_consts.insert(*d, c);
+                            }
+                            copies.insert(*d, resolved);
+                        }
+                        Instruction::Add(d, a, b) => {
+                            if let Some(&r) = copies.get(a) {
+                                *a = r;
+                                changed += 1;
+                            }
+                            if let Some(&r) = copies.get(b) {
+                                *b = r;
+                                changed += 1;
+                            }
+                            if let (Some(&x), Some(&y)) = (int_consts.get(a), int_consts.get(b)) {
+                                if let Some(sum) = x.checked_add(y) {
+                                    let dest = *d;
+                                    int_consts.insert(dest, sum);
+                                    *instr = Instruction::ConstInt(dest, sum, BirType::I64);
+                                    changed += 1;
+                                }
+                            }
+                        }
+                        Instruction::Sub(d, a, b) => {
+                            if let Some(&r) = copies.get(a) {
+                                *a = r;
+                                changed += 1;
+                            }
+                            if let Some(&r) = copies.get(b) {
+                                *b = r;
+                                changed += 1;
+                            }
+                            if let (Some(&x), Some(&y)) = (int_consts.get(a), int_consts.get(b)) {
+                                if let Some(diff) = x.checked_sub(y) {
+                                    let dest = *d;
+                                    int_consts.insert(dest, diff);
+                                    *instr = Instruction::ConstInt(dest, diff, BirType::I64);
+                                    changed += 1;
+                                }
+                            }
+                        }
+                        Instruction::Mul(d, a, b) => {
+                            if let Some(&r) = copies.get(a) {
+                                *a = r;
+                                changed += 1;
+                            }
+                            if let Some(&r) = copies.get(b) {
+                                *b = r;
+                                changed += 1;
+                            }
+                            if let (Some(&x), Some(&y)) = (int_consts.get(a), int_consts.get(b)) {
+                                if let Some(prod) = x.checked_mul(y) {
+                                    let dest = *d;
+                                    int_consts.insert(dest, prod);
+                                    *instr = Instruction::ConstInt(dest, prod, BirType::I64);
+                                    changed += 1;
+                                }
+                            }
+                        }
+                        Instruction::Div(d, a, b) => {
+                            if let Some(&r) = copies.get(a) {
+                                *a = r;
+                                changed += 1;
+                            }
+                            if let Some(&r) = copies.get(b) {
+                                *b = r;
+                                changed += 1;
+                            }
+                            if let (Some(&x), Some(&y)) = (int_consts.get(a), int_consts.get(b)) {
+                                if let Some(q) = x.checked_div(y) {
+                                    let dest = *d;
+                                    int_consts.insert(dest, q);
+                                    *instr = Instruction::ConstInt(dest, q, BirType::I64);
+                                    changed += 1;
+                                }
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                if let Some(Terminator::ReturnVal(v)) = &mut block.terminator {
+                    if let Some(&r) = copies.get(v) {
+                        *v = r;
+                        changed += 1;
+                    }
+                }
+            }
+
+            // 2. Liveness-based dead code elimination (pure SSA ops with zero uses)
+            let mut used = std::collections::HashSet::new();
+            for block in &func.blocks {
+                for instr in &block.instructions {
+                    match instr {
+                        Instruction::Add(_, a, b)
+                        | Instruction::Sub(_, a, b)
+                        | Instruction::Mul(_, a, b)
+                        | Instruction::Div(_, a, b)
+                        | Instruction::LlmGenerate(_, a, b) => {
+                            used.insert(*a);
+                            used.insert(*b);
+                        }
+                        Instruction::LlmReason(_, a)
+                        | Instruction::Await(_, a, _)
+                        | Instruction::ReturnVal(a)
+                        | Instruction::Assign(_, a) => {
+                            used.insert(*a);
+                        }
+                        Instruction::AgentOrchestrate(_, agents, task) => {
+                            used.extend(agents.iter().copied());
+                            used.insert(*task);
+                        }
+                        Instruction::TaskDecl(_, _, args)
+                        | Instruction::CallDirect(_, _, args, _)
+                        | Instruction::MacroCall(_, args) => {
+                            used.extend(args.iter().copied());
+                        }
+                        Instruction::ConstInt(..)
+                        | Instruction::ConstFloat(..)
+                        | Instruction::ConstString(..)
+                        | Instruction::ConstBool(..) => {}
+                    }
+                }
+                match &block.terminator {
+                    Some(Terminator::ReturnVal(v)) | Some(Terminator::CondBranch(v, _, _)) => {
+                        used.insert(*v);
+                    }
+                    _ => {}
+                }
+            }
+            for block in &mut func.blocks {
+                let before = block.instructions.len();
+                block.instructions.retain(|instr| match instr {
+                    Instruction::Add(d, _, _)
+                    | Instruction::Sub(d, _, _)
+                    | Instruction::Mul(d, _, _)
+                    | Instruction::Assign(d, _)
+                    | Instruction::ConstInt(d, _, _)
+                    | Instruction::ConstFloat(d, _, _)
+                    | Instruction::ConstString(d, _)
+                    | Instruction::ConstBool(d, _) => used.contains(d),
+                    _ => true,
+                });
+                changed += before - block.instructions.len();
+            }
+
+            total_changes += changed;
+            if changed == 0 {
+                break;
+            }
+        }
+    }
+    total_changes
+}
+
 pub struct LlvmIrEmitter {
     cfg: ControlFlowGraph,
     output: String,
@@ -430,8 +620,11 @@ impl LlvmIrEmitter {
         match ty {
             BirType::Unit => "void".to_string(),
             BirType::I8 | BirType::U8 | BirType::Bool => "i8".to_string(),
+            BirType::I16 | BirType::U16 => "i16".to_string(),
             BirType::I32 | BirType::U32 => "i32".to_string(),
             BirType::I64 | BirType::U64 | BirType::Usize | BirType::Isize => "i64".to_string(),
+            BirType::F32 => "float".to_string(),
+            BirType::F64 => "double".to_string(),
             BirType::String_ | BirType::Str => "ptr".to_string(),
             _ => "ptr".to_string(),
         }
@@ -455,6 +648,22 @@ impl LlvmIrEmitter {
             self.output.push_str(&format!("b{}:\n", block.id.0));
             for instr in &block.instructions {
                 match instr {
+                    Instruction::Add(d, a, b) => {
+                        self.output
+                            .push_str(&format!("  %v{} = add i64 %v{}, %v{}\n", d.0, a.0, b.0));
+                    }
+                    Instruction::Sub(d, a, b) => {
+                        self.output
+                            .push_str(&format!("  %v{} = sub i64 %v{}, %v{}\n", d.0, a.0, b.0));
+                    }
+                    Instruction::Mul(d, a, b) => {
+                        self.output
+                            .push_str(&format!("  %v{} = mul i64 %v{}, %v{}\n", d.0, a.0, b.0));
+                    }
+                    Instruction::Div(d, a, b) => {
+                        self.output
+                            .push_str(&format!("  %v{} = sdiv i64 %v{}, %v{}\n", d.0, a.0, b.0));
+                    }
                     Instruction::LlmGenerate(dest, model, prompt) => {
                         self.output.push_str(&format!(
                             "  %v{} = call ptr @blyx_rt_llm_generate(ptr %v{}, ptr %v{})\n",
@@ -470,19 +679,22 @@ impl LlvmIrEmitter {
                     Instruction::AgentOrchestrate(dest, agents, task) => {
                         self.output.push_str(&format!("  %v{} = call ptr @blyx_rt_agent_orchestrate(ptr null, i64 {}, ptr %v{})\n", dest.0, agents.len(), task.0));
                     }
-                    Instruction::CallDirect(dest, name, args, _) => {
+                    Instruction::CallDirect(dest, name, args, ret) => {
+                        let call_ret = Self::type_to_llvm(ret);
                         let arg_list: Vec<String> =
                             args.iter().map(|a| format!("ptr %v{}", a.0)).collect();
-                        if let Some(d) = dest {
+                        if let (Some(d), false) = (dest, call_ret == "void") {
                             self.output.push_str(&format!(
-                                "  %v{} = call void @{}({})\n",
+                                "  %v{} = call {} @{}({})\n",
                                 d.0,
+                                call_ret,
                                 name,
                                 arg_list.join(", ")
                             ));
                         } else {
                             self.output.push_str(&format!(
-                                "  call void @{}({})\n",
+                                "  call {} @{}({})\n",
+                                call_ret,
                                 name,
                                 arg_list.join(", ")
                             ));
@@ -495,6 +707,10 @@ impl LlvmIrEmitter {
                     }
                     Instruction::ConstInt(dest, val, _) => {
                         self.output.push_str(&format!("  %v{} = add i64 0, {}\n", dest.0, val));
+                    }
+                    Instruction::ConstFloat(dest, val, _) => {
+                        self.output
+                            .push_str(&format!("  %v{} = fadd double 0.0, {:e}\n", dest.0, val));
                     }
                     Instruction::ConstBool(dest, val) => {
                         self.output.push_str(&format!(
@@ -510,12 +726,54 @@ impl LlvmIrEmitter {
             match &block.terminator {
                 Some(Terminator::Return) => self.output.push_str("  ret void\n"),
                 Some(Terminator::ReturnVal(v)) => {
-                    self.output.push_str(&format!("  ret {} %v{}\n", ret_ty, v.0))
+                    if ret_ty == "void" {
+                        self.output.push_str("  ret void\n");
+                    } else {
+                        self.output.push_str(&format!("  ret {} %v{}\n", ret_ty, v.0));
+                    }
                 }
                 _ => self.output.push_str("  ret void\n"),
             }
         }
 
         self.output.push_str("}\n\n");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn optimize_cfg_folds_constants_and_eliminates_dead_code() {
+        let mut cfg = ControlFlowGraph::default();
+        let fid = FuncId(1);
+        cfg.functions.insert(
+            fid,
+            FunctionData {
+                id: fid,
+                name: "compute".into(),
+                args: vec![],
+                return_type: BirType::I64,
+                blocks: vec![BasicBlock {
+                    id: BlockId(1),
+                    instructions: vec![
+                        Instruction::ConstInt(ValueId(1), 6, BirType::I64),
+                        Instruction::ConstInt(ValueId(2), 7, BirType::I64),
+                        Instruction::Mul(ValueId(3), ValueId(1), ValueId(2)),
+                        Instruction::ConstInt(ValueId(4), 999, BirType::I64), // dead!
+                    ],
+                    terminator: Some(Terminator::ReturnVal(ValueId(3))),
+                }],
+            },
+        );
+        let changes = optimize_cfg(&mut cfg);
+        assert!(changes >= 3);
+        let instrs = &cfg.functions[&fid].blocks[0].instructions;
+        assert_eq!(instrs, &[Instruction::ConstInt(ValueId(3), 42, BirType::I64)]);
+        let ir = LlvmIrEmitter::new(cfg).emit_all();
+        assert!(ir.contains("define i64 @compute()"));
+        assert!(ir.contains("add i64 0, 42"));
+        assert!(!ir.contains("999"));
     }
 }

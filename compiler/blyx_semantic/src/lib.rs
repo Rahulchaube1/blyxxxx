@@ -604,6 +604,42 @@ impl SemanticAnalyzer {
                 BlyxType::Unit
             }
 
+            Expr::For { binding, start, end, body, span, .. } => {
+                let start_ty = self.analyze_expr(start);
+                if !self.types_compatible(&start_ty, &BlyxType::I64) {
+                    self.emit_error(
+                        SemanticErrorKind::TypeMismatch,
+                        "for range start must be an integer",
+                        *span,
+                        None,
+                    );
+                }
+                let end_ty = self.analyze_expr(end);
+                if !self.types_compatible(&end_ty, &BlyxType::I64) {
+                    self.emit_error(
+                        SemanticErrorKind::TypeMismatch,
+                        "for range end must be an integer",
+                        *span,
+                        None,
+                    );
+                }
+                self.symbol_table.push_scope();
+                let _ = self.symbol_table.define(Symbol {
+                    name: binding.clone(),
+                    kind: SymbolKind::Variable,
+                    ty: BlyxType::I64,
+                    span: *span,
+                    is_mutable: false,
+                    is_used: true,
+                });
+                let prev_loop = self.in_loop;
+                self.in_loop = true;
+                self.analyze_block(body);
+                self.in_loop = prev_loop;
+                self.symbol_table.pop_scope();
+                BlyxType::Unit
+            }
+
             Expr::Loop { body, .. } => {
                 let prev_loop = self.in_loop;
                 self.in_loop = true;
