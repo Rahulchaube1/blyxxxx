@@ -3,8 +3,16 @@ import { collectionChecksums, collectionEditorVersion, editorManifest, flightdec
 import { packageDirectory } from "@/lib/package-directory";
 import { pageMetadata } from "@/lib/metadata";
 import { website } from "@/lib/site";
-import marketplace from "../../../../public/downloads/marketplace-2026.12.04.json";
-import openVsx from "../../../../public/downloads/open-vsx-2026.12.04.json";
+import marketplaceData from "../../../../public/downloads/marketplace-2026.12.04.json";
+import openVsxData from "../../../../public/downloads/open-vsx-2026.12.04.json";
+
+type RegistryReceipt = {
+    packagesExpected: number;
+    packagesVerified: number;
+    packages: { name: string; version: string }[];
+};
+const marketplace: RegistryReceipt = marketplaceData;
+const openVsx: RegistryReceipt = openVsxData;
 
 export const metadata = pageMetadata("Blyx framework editors", "Download individual VSIX packages and compare the versions listed on Visual Studio Marketplace and Open VSX.", website + "/frameworks/editors");
 
