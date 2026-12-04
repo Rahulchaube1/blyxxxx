@@ -1,5 +1,5 @@
 use blyx_ast::*;
-use blyx_lexer::{BlyxLexer, Span, Token, TokenKind};
+use blyx_lexer::{BlyxLexer, LexError, Span, Token, TokenKind};
 
 #[derive(Debug, Clone)]
 pub struct ParseError {
@@ -23,8 +23,30 @@ impl BlyxParser {
     pub fn with_file(input: &str, file: &str) -> Self {
         Self::with_tokens(BlyxLexer::with_file(input, file).tokenize())
     }
-    pub fn with_tokens(tokens: Vec<Token>) -> Self {
-        Self { tokens, pos: 0, errors: Vec::new() }
+    pub fn with_tokens(mut tokens: Vec<Token>) -> Self {
+        // Callers that assemble tokens themselves may omit the EOF sentinel.
+        // A token stores only its starting line and column, so anchor a synthetic
+        // EOF at the last known location. The lexer supplies the exact position.
+        if !matches!(tokens.last().map(|t| &t.kind), Some(TokenKind::Eof)) {
+            let span = tokens.last().map_or(Span::new(0, 0, 1, 1), |t| t.span);
+            tokens.push(Token::new(TokenKind::Eof, span));
+        }
+        let mut errors = Vec::new();
+        tokens.retain(|token| match token.kind {
+            TokenKind::DocComment(_) => false,
+            TokenKind::Error(cause) => {
+                errors.push(ParseError {
+                    message: cause.message().into(),
+                    span: token.span,
+                    hint: None,
+                    code: None,
+                });
+                // An invalid literal occupies an expression slot during recovery. A comment doesn't.
+                cause != LexError::UnterminatedBlockComment
+            }
+            _ => true,
+        });
+        Self { tokens, pos: 0, errors }
     }
     pub fn errors(&self) -> &[ParseError] {
         &self.errors
@@ -565,6 +587,10 @@ impl BlyxParser {
     fn parse_prefix(&mut self) -> Expr {
         let t = self.peek().clone();
         match t.kind {
+            TokenKind::Error(_) => {
+                self.advance();
+                Expr::default()
+            }
             TokenKind::InvalidNumber => {
                 self.error("Invalid or out-of-range numeric literal");
                 self.advance();
@@ -900,6 +926,34 @@ impl BlyxParser {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parses_documented_module_and_public_functions() {
+        let src = "//! Module guide\n/// Adds two numbers\npub fn add(x: i64, y: i64) { x + y }\n/// Entry point\nfn main() { println(add(1, 2)); }";
+        let mut parser = BlyxParser::new(src);
+        let file = parser.parse_file("doc.blyx");
+        assert!(parser.errors().is_empty(), "{:?}", parser.errors());
+        assert_eq!(file.items.len(), 2);
+    }
+
+    #[test]
+    fn surfaces_lexical_errors_at_the_opening_delimiter_even_in_recovery() {
+        for (src, error, line, column) in [
+            ("fn main() {}\n  /* outer /* inner */", LexError::UnterminatedBlockComment, 2, 3),
+            ("fn main() {\n let λ = 'a; }", LexError::UnterminatedChar, 2, 10),
+            ("fn main() {\n let x = \"hi", LexError::UnterminatedString, 2, 10),
+            ("fn main() { custom!('xy'); }", LexError::InvalidCharLength, 1, 21),
+        ] {
+            let mut parser = BlyxParser::new(src);
+            parser.parse_file("broken.blyx");
+            assert!(
+                parser.errors().iter().any(|e| e.message == error.message()
+                    && (e.span.line, e.span.column) == (line, column)),
+                "{:?}",
+                parser.errors()
+            );
+        }
+    }
     #[test]
     fn test_parse_fn() {
         let mut p = BlyxParser::new("fn main() {}");
@@ -960,6 +1014,21 @@ mod tests {
         let mut p = BlyxParser::new("fn foo() { let mut x: i32 = 5; }");
         p.parse_file("test.blyx");
         assert_eq!(p.errors().len(), 0)
+    }
+    #[test]
+    fn accepts_manually_supplied_tokens_without_an_eof_sentinel() {
+        let mut empty = BlyxParser::with_tokens(Vec::new());
+        assert!(empty.parse_file("empty.blyx").items.is_empty());
+        assert!(!empty.has_errors());
+        for (source, items, valid) in
+            [("/// docs", 0, true), ("fn f() {}", 1, true), ("fn", 0, false)]
+        {
+            let mut tokens = BlyxLexer::new(source).tokenize();
+            assert_eq!(tokens.pop().unwrap().kind, TokenKind::Eof);
+            let mut parser = BlyxParser::with_tokens(tokens);
+            assert_eq!(parser.parse_file("tokens.blyx").items.len(), items);
+            assert_eq!(!parser.has_errors(), valid);
+        }
     }
     #[test]
     fn test_parse_binary() {

@@ -500,7 +500,9 @@ pub fn build_with_backend(
         return Err("output path would replace the source file".into());
     }
     let mut code = String::from(include_str!("native_prelude.txt"));
+    code.push_str(include_str!("vector_math.rs"));
     if graph.uses_host {
+        code.push_str(include_str!("host_clock.rs"));
         code.push_str(include_str!("native_host.rs.inc"));
     }
     if graph.uses_bootstrap {

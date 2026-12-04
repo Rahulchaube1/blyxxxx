@@ -18,6 +18,32 @@ pub struct Token {
     pub span: Span,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum LexError {
+    UnterminatedBlockComment,
+    UnterminatedString,
+    UnterminatedChar,
+    InvalidCharLength,
+}
+
+impl LexError {
+    pub fn message(self) -> &'static str {
+        match self {
+            Self::UnterminatedBlockComment => "Unterminated block comment (expected '*/')",
+            Self::UnterminatedString => {
+                "Unterminated string literal (expected a closing double quote)"
+            }
+            Self::UnterminatedChar => {
+                "Unterminated character literal (expected a closing single quote)"
+            }
+            Self::InvalidCharLength => {
+                "Character literal must contain exactly one Unicode scalar value"
+            }
+        }
+    }
+}
+
 impl Token {
     pub fn new(kind: TokenKind, span: Span) -> Self {
         Token { kind, span }
@@ -25,6 +51,7 @@ impl Token {
 }
 
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub enum TokenKind {
     // Keywords
     Fn,
@@ -74,6 +101,7 @@ pub enum TokenKind {
     Task,
 
     // Literals
+    Error(LexError),
     InvalidNumber,
     IntLit(u64),
     FloatLit(f64),
@@ -269,86 +297,68 @@ impl<'a> BlyxLexer<'a> {
     }
 
     pub fn next_token(&mut self) -> Token {
-        self.skip_whitespace();
-        let start_pos = self.pos;
-        let start_line = self.line;
-        let start_col = self.column;
-
-        if self.pos >= self.input.len() {
-            return Token::new(
-                TokenKind::Eof,
-                Span::new(start_pos, start_pos, start_line, start_col),
-            );
+        loop {
+            self.skip_whitespace();
+            let (start, line, col) = (self.pos, self.line, self.column);
+            let Some(c) = self.peek() else {
+                return Token::new(TokenKind::Eof, Span::new(start, start, line, col));
+            };
+            if c == '/' && self.peek_next() == Some('/') {
+                let is_doc = matches!(self.peek_nth(2), Some('/' | '!'));
+                self.advance_while(|ch| ch != '\n');
+                if is_doc {
+                    let text = self.input[start + 3..self.pos].to_owned();
+                    return Token::new(
+                        TokenKind::DocComment(text),
+                        Span::new(start, self.pos, line, col),
+                    );
+                }
+                continue;
+            }
+            if c == '/' && self.peek_next() == Some('*') {
+                if !self.skip_block_comment() {
+                    return Token::new(
+                        TokenKind::Error(LexError::UnterminatedBlockComment),
+                        Span::new(start, self.pos, line, col),
+                    );
+                }
+                continue;
+            }
+            if c.is_alphabetic() || c == '_' {
+                return self.read_ident(start, line, col);
+            } else if c.is_ascii_digit() {
+                return self.read_number(start, line, col);
+            } else if c == '"' {
+                return self.read_string(start, line, col);
+            } else if c == '\'' {
+                return self.read_char(start, line, col);
+            } else {
+                return self.read_operator_or_punct(start, line, col);
+            }
         }
+    }
 
-        if let Some(c) = self.peek() {
-            if c == '/' {
-                if let Some(next) = self.peek_next() {
-                    if next == '/' {
-                        if let Some(n3) = self.peek_nth(2) {
-                            if n3 == '/' || n3 == '!' {
-                                // Doc comment
-                                let mut doc = String::new();
-                                self.advance(); // /
-                                self.advance(); // /
-                                self.advance(); // / or !
-                                while let Some(ch) = self.peek() {
-                                    if ch == '\n' {
-                                        break;
-                                    }
-                                    doc.push(ch);
-                                    self.advance();
-                                }
-                                return Token::new(
-                                    TokenKind::DocComment(doc),
-                                    Span::new(start_pos, self.pos, start_line, start_col),
-                                );
-                            }
-                        }
-                        // Line comment
-                        self.advance_while(|ch| ch != '\n');
-                        return self.next_token();
-                    } else if next == '*' {
-                        // Block comment
-                        self.advance(); // /
-                        self.advance(); // *
-                        let mut depth = 1;
-                        while depth > 0 {
-                            if let Some(ch) = self.peek() {
-                                if ch == '/' && self.peek_next() == Some('*') {
-                                    self.advance();
-                                    self.advance();
-                                    depth += 1;
-                                } else if ch == '*' && self.peek_next() == Some('/') {
-                                    self.advance();
-                                    self.advance();
-                                    depth -= 1;
-                                } else {
-                                    self.advance();
-                                }
-                            } else {
-                                break; // EOF
-                            }
-                        }
-                        return self.next_token();
+    fn skip_block_comment(&mut self) -> bool {
+        self.advance(); // /
+        self.advance(); // *
+        let mut depth = 1usize;
+        while let Some(c) = self.advance() {
+            match c {
+                '/' if self.peek() == Some('*') => {
+                    self.advance();
+                    depth += 1;
+                }
+                '*' if self.peek() == Some('/') => {
+                    self.advance();
+                    depth -= 1;
+                    if depth == 0 {
+                        return true;
                     }
                 }
-            }
-
-            if c.is_alphabetic() || c == '_' {
-                return self.read_ident(start_pos, start_line, start_col);
-            } else if c.is_ascii_digit() {
-                return self.read_number(start_pos, start_line, start_col);
-            } else if c == '"' {
-                return self.read_string(start_pos, start_line, start_col);
-            } else if c == '\'' {
-                return self.read_char(start_pos, start_line, start_col);
-            } else {
-                return self.read_operator_or_punct(start_pos, start_line, start_col);
+                _ => {}
             }
         }
-
-        Token::new(TokenKind::Eof, Span::new(start_pos, start_pos, start_line, start_col))
+        false
     }
 
     fn skip_whitespace(&mut self) {
@@ -442,102 +452,76 @@ impl<'a> BlyxLexer<'a> {
         Token::new(kind.unwrap_or(TokenKind::InvalidNumber), Span::new(start, self.pos, line, col))
     }
 
-    fn read_string(&mut self, start: usize, line: usize, col: usize) -> Token {
-        self.advance(); // Skip "
-        let mut s = String::new();
-        while let Some(c) = self.peek() {
-            if c == '"' {
-                self.advance();
-                break;
-            } else if c == '\\' {
-                self.advance();
-                if let Some(esc) = self.peek() {
-                    if esc == 'u' && self.peek_next() == Some('{') {
-                        self.advance(); // 'u'
-                        self.advance(); // '{'
-                        let mut code: u32 = 0;
-                        let mut count = 0usize;
-                        let mut valid = true;
-                        while let Some(hex) = self.peek() {
-                            if hex == '}' {
-                                self.advance();
-                                break;
-                            }
-                            if let Some(d) = hex.to_digit(16) {
-                                count += 1;
-                                if count <= 6 {
-                                    code = (code << 4) | d;
-                                } else {
-                                    valid = false;
-                                }
-                                self.advance();
-                            } else {
-                                valid = false;
-                                break;
-                            }
-                        }
-                        if valid && count > 0 {
-                            if let Some(ch) = char::from_u32(code) {
-                                s.push(ch);
-                                continue;
-                            }
-                        }
-                        s.push('\u{FFFD}');
-                    } else {
-                        let unescaped = match esc {
-                            'n' => '\n',
-                            't' => '\t',
-                            'r' => '\r',
-                            '\\' => '\\',
-                            '"' => '"',
-                            '0' => '\0',
-                            _ => esc,
-                        };
-                        s.push(unescaped);
-                        self.advance();
-                    }
-                }
-            } else {
-                s.push(c);
-                self.advance();
-            }
+    fn read_literal_char(&mut self) -> Option<char> {
+        let c = self.advance()?;
+        if c != '\\' {
+            return Some(c);
         }
-        Token::new(TokenKind::StringLit(s), Span::new(start, self.pos, line, col))
+        Some(match self.advance()? {
+            'n' => '\n',
+            't' => '\t',
+            'r' => '\r',
+            '0' => '\0',
+            'u' if self.peek() == Some('{') => {
+                self.advance();
+                let start = self.pos;
+                self.advance_while(|hex| hex.is_ascii_hexdigit());
+                let digits = &self.input[start..self.pos];
+                let scalar = (1..=6).contains(&digits.len())
+                    .then(|| u32::from_str_radix(digits, 16).ok().and_then(char::from_u32))
+                    .flatten();
+                if self.peek() == Some('}') {
+                    self.advance();
+                    scalar.unwrap_or(char::REPLACEMENT_CHARACTER)
+                } else {
+                    char::REPLACEMENT_CHARACTER
+                }
+            }
+            escaped => escaped,
+        })
+    }
+
+    fn read_string(&mut self, start: usize, line: usize, col: usize) -> Token {
+        self.advance();
+        let mut value = String::new();
+        let kind = loop {
+            if self.peek() == Some('"') {
+                self.advance();
+                break TokenKind::StringLit(value);
+            }
+            let Some(c) = self.read_literal_char() else {
+                break TokenKind::Error(LexError::UnterminatedString);
+            };
+            value.push(c);
+        };
+        Token::new(kind, Span::new(start, self.pos, line, col))
     }
 
     fn read_char(&mut self, start: usize, line: usize, col: usize) -> Token {
-        self.advance(); // Skip '
-        let c = if let Some(ch) = self.peek() {
-            if ch == '\\' {
-                self.advance();
-                if let Some(esc) = self.peek() {
-                    let unescaped = match esc {
-                        'n' => '\n',
-                        't' => '\t',
-                        'r' => '\r',
-                        '\\' => '\\',
-                        '\'' => '\'',
-                        '0' => '\0',
-                        _ => esc,
-                    };
+        self.advance();
+        let mut value = None;
+        let mut multiple = false;
+        let kind = loop {
+            match self.peek() {
+                Some('\'') => {
                     self.advance();
-                    unescaped
-                } else {
-                    '\0'
+                    break match value {
+                        Some(c) if !multiple => TokenKind::CharLit(c),
+                        _ => TokenKind::Error(LexError::InvalidCharLength),
+                    };
                 }
-            } else {
-                self.advance();
-                ch
+                Some('\n' | '\r') if value.is_some() || self.peek_next() != Some('\'') => {
+                    break TokenKind::Error(LexError::UnterminatedChar);
+                }
+                _ => {
+                    let Some(c) = self.read_literal_char() else {
+                        break TokenKind::Error(LexError::UnterminatedChar);
+                    };
+                    multiple = value.replace(c).is_some();
+                }
             }
-        } else {
-            '\0'
         };
-
-        if self.peek() == Some('\'') {
-            self.advance();
-        }
-
-        Token::new(TokenKind::CharLit(c), Span::new(start, self.pos, line, col))
+        Token::new(kind, Span::new(start, self.pos, line, col))
     }
 
     fn read_operator_or_punct(&mut self, start: usize, line: usize, col: usize) -> Token {
@@ -747,6 +731,62 @@ mod tests {
     fn test_nested_block_comments() {
         let mut lexer = BlyxLexer::new("/* /* nested */ */ let");
         assert_eq!(lexer.next_token().kind, TokenKind::Let);
+    }
+
+    #[test]
+    fn comments_preserve_documentation_and_token_locations() {
+        let mut lexer = BlyxLexer::new("// skipped\n//! módulo\n/* a /* b */ c */ /// λ\nfn");
+        let module = lexer.next_token();
+        assert_eq!(module.kind, TokenKind::DocComment(" módulo".into()));
+        assert_eq!((module.span.line, module.span.column), (2, 1));
+        let item = lexer.next_token();
+        assert_eq!(item.kind, TokenKind::DocComment(" λ".into()));
+        assert_eq!((item.span.line, item.span.column), (3, 19));
+        let function = lexer.next_token();
+        assert_eq!(function.kind, TokenKind::Fn);
+        assert_eq!((function.span.line, function.span.column), (4, 1));
+    }
+
+    #[test]
+    fn skips_long_runs_of_comments_iteratively() {
+        let source = "// row\n/* note */\n".repeat(16_384) + "fn";
+        let mut lexer = BlyxLexer::new(&source);
+        let function = lexer.next_token();
+        assert_eq!(function.kind, TokenKind::Fn);
+        assert_eq!(function.span.line, 32_769);
+        assert_eq!(lexer.next_token().kind, TokenKind::Eof);
+    }
+
+    #[test]
+    fn malformed_delimiters_have_one_token_covering_the_source() {
+        for (src, error) in [
+            ("/* a /* b */", LexError::UnterminatedBlockComment),
+            ("\"still open", LexError::UnterminatedString),
+            ("\"escape\\", LexError::UnterminatedString),
+            ("'🐦", LexError::UnterminatedChar),
+            ("'\\", LexError::UnterminatedChar),
+            ("''", LexError::InvalidCharLength),
+            ("'ab'", LexError::InvalidCharLength),
+        ] {
+            let mut lexer = BlyxLexer::new(src);
+            assert_eq!(
+                lexer.next_token(),
+                Token::new(TokenKind::Error(error), Span::new(0, src.len(), 1, 1))
+            );
+            assert_eq!(lexer.next_token().kind, TokenKind::Eof);
+        }
+        let mut lexer = BlyxLexer::new("'x\nfn");
+        assert_eq!(lexer.next_token().kind, TokenKind::Error(LexError::UnterminatedChar));
+        assert_eq!(lexer.next_token().kind, TokenKind::Fn);
+    }
+
+    #[test]
+    fn quoted_text_preserves_unicode_escapes_and_comment_markers() {
+        let mut lexer = BlyxLexer::new("'🐦' '\n' '\\0' \"/* // */\\\"\\\\\"");
+        assert_eq!(lexer.next_token().kind, TokenKind::CharLit('🐦'));
+        assert_eq!(lexer.next_token().kind, TokenKind::CharLit('\n'));
+        assert_eq!(lexer.next_token().kind, TokenKind::CharLit('\0'));
+        assert_eq!(lexer.next_token().kind, TokenKind::StringLit("/* // */\"\\".into()));
     }
 
     #[test]

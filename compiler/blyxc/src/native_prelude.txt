@@ -162,11 +162,7 @@ fn dot(a: impl VecSlice, b: impl VecSlice) -> f64 {
 
 #[inline]
 fn cosine_similarity(a: impl VecSlice, b: impl VecSlice) -> f64 {
-    let (a, b) = (a.as_f64_slice(), b.as_f64_slice());
-    if a.len() != b.len() { fail("cosine_similarity requires vectors of equal length") }
-    let d = dot_raw(a, b);
-    let denom = (dot_raw(a, a) * dot_raw(b, b)).sqrt();
-    if denom == 0.0 { 0.0 } else { d / denom }
+    scaled_cosine(a.as_f64_slice(), b.as_f64_slice()).unwrap_or_else(|message| fail(message))
 }
 
 #[inline]

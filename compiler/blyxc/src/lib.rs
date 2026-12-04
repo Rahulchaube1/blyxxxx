@@ -1,4 +1,7 @@
 pub mod vm;
+mod vector_math;
+#[cfg(not(target_arch = "wasm32"))]
+mod host_clock;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 

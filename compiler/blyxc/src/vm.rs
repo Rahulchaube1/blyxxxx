@@ -1611,8 +1611,8 @@ impl<'a> Vm<'a> {
                         return Err("cosine_similarity requires vectors of equal length".into());
                     }
                     let n = a.len() as u64;
-                    let res = simd_cosine_similarity(a, b);
                     self.spend(n)?;
+                    let res = crate::vector_math::scaled_cosine(a, b)?;
                     Ok(Value::Float(res))
                 }
                 _ => Err("invalid arguments to vector function 'cosine_similarity'".into()),
@@ -1666,11 +1666,7 @@ impl<'a> Vm<'a> {
                 }
                 #[cfg(not(target_arch = "wasm32"))]
                 {
-                    use std::sync::OnceLock;
-                    use std::time::Instant;
-                    static EPOCH: OnceLock<Instant> = OnceLock::new();
-                    let start = *EPOCH.get_or_init(Instant::now);
-                    Ok(Value::Int(start.elapsed().as_nanos() as i64))
+                    Ok(Value::Int(crate::host_clock::clock_ns()))
                 }
                 #[cfg(target_arch = "wasm32")]
                 {
@@ -1691,21 +1687,7 @@ impl<'a> Vm<'a> {
                 [Value::Int(target_ns)] => {
                     #[cfg(not(target_arch = "wasm32"))]
                     {
-                        use std::sync::OnceLock;
-                        use std::time::{Duration, Instant};
-                        static EPOCH: OnceLock<Instant> = OnceLock::new();
-                        let start = *EPOCH.get_or_init(Instant::now);
-                        let now = start.elapsed().as_nanos() as i64;
-                        let slack = *target_ns - now;
-                        if slack > 0 {
-                            if slack > 50_000 {
-                                std::thread::sleep(Duration::from_nanos((slack - 25_000) as u64));
-                            }
-                            while (start.elapsed().as_nanos() as i64) < *target_ns {
-                                std::hint::spin_loop();
-                            }
-                        }
-                        Ok(Value::Int(slack))
+                        Ok(Value::Int(crate::host_clock::deadline_wait(*target_ns)))
                     }
                     #[cfg(target_arch = "wasm32")]
                     {
@@ -1844,16 +1826,6 @@ fn unrolled_squared_distance(a: &[f64], b: &[f64]) -> f64 {
         total += d * d;
     }
     total
-}
-
-#[inline]
-pub fn simd_cosine_similarity(a: &[f64], b: &[f64]) -> f64 {
-    debug_assert_eq!(a.len(), b.len());
-    let dot = simd_dot(a, b);
-    let na = simd_dot(a, a);
-    let nb = simd_dot(b, b);
-    let denom = (na * nb).sqrt();
-    if denom == 0.0 { 0.0 } else { dot / denom }
 }
 
 #[cfg(all(target_arch = "x86_64", not(target_arch = "wasm32")))]
