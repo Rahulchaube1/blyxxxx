@@ -1067,12 +1067,21 @@ struct Frame {
     base: usize,
 }
 
+#[cfg(target_arch = "wasm32")]
+pub(crate) struct Continuation {
+    steps_left: u64,
+    stack: Vec<Value>,
+    frames: Vec<Frame>,
+}
+
 pub struct Vm<'a> {
     program: &'a CompiledProgram,
     output: Box<dyn Write + 'a>,
     steps_left: u64,
     stack: Vec<Value>,
     frames: Vec<Frame>,
+    #[cfg(target_arch = "wasm32")]
+    wake_at: Option<i64>,
 }
 
 impl<'a> Vm<'a> {
@@ -1083,6 +1092,33 @@ impl<'a> Vm<'a> {
             steps_left: steps,
             stack: Vec::with_capacity(256),
             frames: Vec::with_capacity(MAX_CALL_DEPTH),
+            #[cfg(target_arch = "wasm32")]
+            wake_at: None,
+        }
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    pub(crate) fn into_pause(self) -> Option<(i64, Continuation)> {
+        let deadline = self.wake_at?;
+        Some((
+            deadline,
+            Continuation { steps_left: self.steps_left, stack: self.stack, frames: self.frames },
+        ))
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    pub(crate) fn from_pause(
+        program: &'a CompiledProgram,
+        paused: Continuation,
+        output: impl Write + 'a,
+    ) -> Self {
+        Self {
+            program,
+            output: Box::new(output),
+            steps_left: paused.steps_left,
+            stack: paused.stack,
+            frames: paused.frames,
+            wake_at: None,
         }
     }
 
@@ -1124,9 +1160,14 @@ impl<'a> Vm<'a> {
         self.stack.resize(entry_locals, Value::Unit);
         self.frames.push(Frame { fn_idx: entry_idx, ip: 0, base: 0 });
 
-        let mut fn_idx = entry_idx;
-        let mut ip: usize = 0;
-        let mut base: usize = 0;
+        self.dispatch()
+    }
+
+    pub(crate) fn dispatch(&mut self) -> Result<Value, String> {
+        let frame = self.frames.last().expect("VM dispatch needs an active frame");
+        let mut fn_idx = frame.fn_idx;
+        let mut ip = frame.ip;
+        let mut base = frame.base;
         let mut code = self.program.functions[fn_idx].code.as_slice();
 
         loop {
@@ -1536,6 +1577,11 @@ impl<'a> Vm<'a> {
                     let result = self.call_builtin(builtin, start)?;
                     self.stack.truncate(start);
                     self.stack.push(result);
+                    #[cfg(target_arch = "wasm32")]
+                    if self.wake_at.is_some() {
+                        self.frames.last_mut().unwrap().ip = ip;
+                        return Ok(Value::Unit);
+                    }
                 }
                 Op::Trap(err_idx) => {
                     return Err(self.program.errors[err_idx as usize].clone());
@@ -1670,7 +1716,7 @@ impl<'a> Vm<'a> {
                 }
                 #[cfg(target_arch = "wasm32")]
                 {
-                    Ok(Value::Int(0))
+                    Ok(Value::Int(super::wasm::now_ns()))
                 }
             }
             Builtin::SleepUs => match args {
@@ -1678,6 +1724,11 @@ impl<'a> Vm<'a> {
                     #[cfg(not(target_arch = "wasm32"))]
                     if *us > 0 {
                         std::thread::sleep(std::time::Duration::from_micros(*us as u64));
+                    }
+                    #[cfg(target_arch = "wasm32")]
+                    if *us > 0 {
+                        self.wake_at =
+                            Some(super::wasm::now_ns().saturating_add(us.saturating_mul(1_000)));
                     }
                     Ok(Value::Unit)
                 }
@@ -1691,8 +1742,11 @@ impl<'a> Vm<'a> {
                     }
                     #[cfg(target_arch = "wasm32")]
                     {
-                        let _ = target_ns;
-                        Ok(Value::Int(0))
+                        let slack = target_ns.saturating_sub(super::wasm::now_ns());
+                        if slack > 0 {
+                            self.wake_at = Some(*target_ns);
+                        }
+                        Ok(Value::Int(slack))
                     }
                 }
                 _ => Err("deadline_wait expects an i64 target nanosecond timestamp".into()),
