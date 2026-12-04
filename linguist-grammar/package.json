@@ -1,13 +1,13 @@
 {
   "name": "language-blyx-grammar",
   "displayName": "Blyx TextMate Grammar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Standalone, MIT-licensed TextMate grammar for the Blyx programming language",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rahulchaube1/language-blyx-grammar.git"
+    "url": "https://github.com/Blyx-lang-space/language-blyx-grammar.git"
   },
   "contributes": {
     "languages": [
