@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { cliVersion } from "@/lib/site";
-import PlaygroundUsers, { type PlaygroundSample } from "./PlaygroundUsers";
 import { mergeDownloads, type DownloadChannel, type DownloadSnapshot } from "@/lib/download-observation";
 import styles from "../app/adoption/metrics.module.css";
 type Live = {
@@ -14,7 +13,7 @@ type Live = {
 function date(stamp: string) {
     return new Date(stamp).toISOString().replace("T", " ").slice(0, 19) + " UTC";
 }
-export function LiveActivity({compact = false, initial, initialPlayground}: {compact?: boolean; initial: DownloadSnapshot; initialPlayground: PlaygroundSample | null}) {
+export function LiveActivity({compact = false, initial}: {compact?: boolean; initial: DownloadSnapshot}) {
     const [data, setData] = useState<Live>();
     const [ecosystem, setEcosystem] = useState(initial);
     const [failed, setFailed] = useState(false);
@@ -68,7 +67,6 @@ export function LiveActivity({compact = false, initial, initialPlayground}: {com
                 {compact && <a href="/adoption#breakdown">See the channel breakdown →</a>}
             </div>
         </section>
-        <PlaygroundUsers compact={compact} initial={initialPlayground} />
         {!compact && <div id="breakdown"><dl className={styles.metrics}>{channels.map(([label, key]) => {
             const stamp = ecosystem.sourceObserved?.[key] ?? ecosystem.observed;
             return <div key={key}><dt>{label}<small className={styles.sourceTime}>Checked <time dateTime={stamp}>{date(stamp)}</time></small></dt><dd>{ecosystem.channels[key].toLocaleString("en-US")}</dd></div>;

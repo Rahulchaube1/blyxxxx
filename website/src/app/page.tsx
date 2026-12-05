@@ -4,7 +4,6 @@ import { handbookSiteName, languageSiteName, pageMetadata } from "@/lib/metadata
 import StructuredData from "@/components/StructuredData";
 import { LiveActivity } from "@/components/LiveActivity";
 import { ecosystemDownloads } from "@/lib/ecosystem-downloads";
-import { playgroundActivity } from "./adoption/usage";
 import GuideIndex from "@/components/GuideIndex";
 import { bookEdition, buyMeACoffee, docs, githubSponsors, guideLink, playLink, website, workflowRelease } from "@/lib/site";
 import samples from "@/lib/samples.json";
@@ -41,7 +40,7 @@ export default async function Home() {
     );
     if (bookEdition) return <>{identity}<GuideIndex /></>;
     await connection();
-    const [downloads, playground] = await Promise.all([ecosystemDownloads(), playgroundActivity().catch(() => null)]);
+    const downloads = await ecosystemDownloads();
     return (
         <main>
             {identity}
@@ -80,7 +79,7 @@ export default async function Home() {
                 </div>
             </section>
             <div className="wrap">
-                <section className="block"><div className="section-head"><h2>Blyx activity</h2><a href="/adoption">All usage statistics →</a></div><LiveActivity compact initial={downloads} initialPlayground={playground} /></section>
+                <section className="block"><div className="section-head"><h2>Blyx activity</h2><a href="/adoption">All usage statistics →</a></div><LiveActivity compact initial={downloads} /></section>
                 <NestActivity />
                 <nav className="site-directory" aria-labelledby="explore-blyx">
                     <h2 id="explore-blyx">Explore Blyx</h2>
