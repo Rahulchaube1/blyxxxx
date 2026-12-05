@@ -2,7 +2,7 @@
   {
     "slug": "accessible_images",
     "module": "accessible_images",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Accessible Images",
     "repository": "https://github.com/Blyx-lang-space/blyx-accessible-images",
     "license": "MIT",
@@ -13,12 +13,12 @@
       "version": "0.1.2",
       "sha256": "f0f29708827272291ff8958d7bd2cb3cdcd7318c12f054eeb9c751f38475b881"
     },
-    "sourceTreeSha256": "74e0c29eb95868a68fac3c250c3893cd1fac0f12d5c690be409afb1ec64d6ac0"
+    "sourceTreeSha256": "14e91cf96d149e21434ac41d6ed34f5f63e89c5e519224733b81ff7370319b58"
   },
   {
     "slug": "albatross",
     "module": "albatross",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "title": "Albatross",
     "repository": "https://github.com/Blyx-lang-space/blyx-albatross",
     "license": "MIT OR Apache-2.0",
@@ -29,12 +29,12 @@
       "version": "0.2.0",
       "sha256": "6c5cf7d553ce2c753068f94d398df6b9200cc7436ddba1bb68a9ab7d5e621565"
     },
-    "sourceTreeSha256": "52b22fd9f3908a72140d5dafa28a0ba35339ec7d15565e2b9799fdfc9c4b0e3d"
+    "sourceTreeSha256": "b99cb50d413604186c65bc2df388fc79d40105a02171eba1daf30cdf810d3f0f"
   },
   {
     "slug": "alias_cutover",
     "module": "alias_cutover",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Alias Cutover",
     "repository": "https://github.com/Blyx-lang-space/blyx-alias-cutover",
     "license": "MIT",
@@ -45,12 +45,12 @@
       "version": "0.1.2",
       "sha256": "077671e2ce344ee1624420f098c9bf67617173ed71b305b4f1b494fc61a36a0d"
     },
-    "sourceTreeSha256": "49c0e1bea788d2979969df55d9b4a8071d20ee03a62836fa31fbd554d95f526f"
+    "sourceTreeSha256": "1749fd4e0a6ca819a29d6f8898ef82af71ef89545f5def6cc7002c2c3c2a386e"
   },
   {
     "slug": "animation_scrub",
     "module": "animation_scrub",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Animation Scrub",
     "repository": "https://github.com/Blyx-lang-space/blyx-animation-scrub",
     "license": "MIT",
@@ -61,12 +61,12 @@
       "version": "0.1.2",
       "sha256": "f78fe778c1e039b1391b6b2b452cc68a123de40899c58d811ace7abffa563a88"
     },
-    "sourceTreeSha256": "f1ee652d6a086cb7e969f818fa58095db66c8ad468f66fc92bab0b50d681c04d"
+    "sourceTreeSha256": "86d02bf5e284521345a561744e0375f971382d3cd01ba4bb6bb0e9d245f504f2"
   },
   {
     "slug": "annotation_budget",
     "module": "annotation_budget",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Annotation Budget",
     "repository": "https://github.com/Blyx-lang-space/blyx-annotation-budget",
     "license": "MIT",
@@ -77,12 +77,12 @@
       "version": "0.1.2",
       "sha256": "0d6c3e24fd820d9ec33c8b304057e5d37bfa1b8a86cfb6138a4757bba1b89d42"
     },
-    "sourceTreeSha256": "6995e06d44165112f6c7e17b9556580ed4aa5f2106700409e396c4f563e69da1"
+    "sourceTreeSha256": "d1f2b15899783e6a1cd96dfc3d7ecba23acd44ff44d7f2bc1ffa0f295ec70826"
   },
   {
     "slug": "archive_verify",
     "module": "archive_verify",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Archive Verify",
     "repository": "https://github.com/Blyx-lang-space/blyx-archive-verify",
     "license": "MIT",
@@ -93,12 +93,12 @@
       "version": "0.1.2",
       "sha256": "c89620a6b54628014c0964b353fce2908b8f2676a70ad3db710940a46d30dc5d"
     },
-    "sourceTreeSha256": "34271ba25d7df980cf2760af34dfd2b2e90dbc69343a08a1b5c82531643eb959"
+    "sourceTreeSha256": "ee7d17689d870b477d3c52f09220c151a9267025efacb3b99b7a23ed18259dfc"
   },
   {
     "slug": "artifact_promote",
     "module": "artifact_promote",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Artifact Promote",
     "repository": "https://github.com/Blyx-lang-space/blyx-artifact-promote",
     "license": "MIT",
@@ -109,12 +109,12 @@
       "version": "0.1.2",
       "sha256": "38f81b036ba9c45f257f2bc65682d607a74924e7f50ea0a1a11d4e901425b34c"
     },
-    "sourceTreeSha256": "7e70a4f68cb353cddd48fb7c2ecae04d9422af025d54edb4cf86fd0a8f25a9c4"
+    "sourceTreeSha256": "8acfe680532de38d5ad124aaf336d086744bffef16fb286903e537f910a1c1db"
   },
   {
     "slug": "auction_close",
     "module": "auction_close",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Auction Close",
     "repository": "https://github.com/Blyx-lang-space/blyx-auction-close",
     "license": "MIT",
@@ -125,12 +125,12 @@
       "version": "0.1.2",
       "sha256": "4de9868471b6e336e0d091a746fb7c3d3cf83ed90136066dcd8d9ac113c6bff7"
     },
-    "sourceTreeSha256": "5f7baabcd725ce435ac3f6a79143b71e82944b56de12511a1b82f43d3c1e36db"
+    "sourceTreeSha256": "4f4c9d4ac2e87277693057614062022a982e09c216129d31e80af369e7e039b5"
   },
   {
     "slug": "audio_preroll",
     "module": "audio_preroll",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Audio Preroll",
     "repository": "https://github.com/Blyx-lang-space/blyx-audio-preroll",
     "license": "MIT",
@@ -141,12 +141,12 @@
       "version": "0.1.2",
       "sha256": "9a485a2f1a0aa1459ee3240ec38bbe8db4b55f58e71dc8c41b1575618788f152"
     },
-    "sourceTreeSha256": "81b856f865fc48d7fb58a6a7bc332de6578a79fd5beee2929e5f886b78c0720b"
+    "sourceTreeSha256": "c45cb03815da8a844eca0e743bbf67341669a02aacb6771aa224afa24506ae3e"
   },
   {
     "slug": "avocet",
     "module": "avocet",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Avocet",
     "repository": "https://github.com/Blyx-lang-space/blyx-avocet",
     "license": "MIT OR Apache-2.0",
@@ -157,12 +157,12 @@
       "version": "0.1.0",
       "sha256": "19fcf6eac24489b54f8a12e26cedff7ffa086b480f0f8cde6289d0b460afe509"
     },
-    "sourceTreeSha256": "f11370b44ad6a0385b9dd4ecb1b1eca6820bbef74aaa2ecce90681cc974e7b7d"
+    "sourceTreeSha256": "c5276d9560ee57115e8aa4a7a871c525df26175ebfdb23a9df17aed817386a28"
   },
   {
     "slug": "backorder_fill",
     "module": "backorder_fill",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Backorder Fill",
     "repository": "https://github.com/Blyx-lang-space/blyx-backorder-fill",
     "license": "MIT",
@@ -173,12 +173,12 @@
       "version": "0.1.2",
       "sha256": "1a139580d8a13156d443770fdd95fd1b0da26b8a84a98db7c74ea368e3f7ebb8"
     },
-    "sourceTreeSha256": "daca5010d5e9bfa6128824cd170efd71fe09b4a10eed2ab11614545420378b60"
+    "sourceTreeSha256": "0ef8de275eed6b028581f669bfc6574e060462e1deae419252b74460fce56369"
   },
   {
     "slug": "backtest",
     "module": "backtest",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Backtest",
     "repository": "https://github.com/Blyx-lang-space/blyx-backtest",
     "license": "MIT OR Apache-2.0",
@@ -189,12 +189,12 @@
       "version": "0.1.0",
       "sha256": "ddacc55ce9633bc86a4fee052789e089d8f4437a5905cf1fabc8e009ef658cee"
     },
-    "sourceTreeSha256": "e7cd0629495e43cc7f9cd79c8ef472f635e32d2fbb75521d370f1a75da6c31ac"
+    "sourceTreeSha256": "e654a64d4086680991752dbef7a242d51a696e3e1ef9e8bc78cb45defb05a375"
   },
   {
     "slug": "backup_chain",
     "module": "backup_chain",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Backup Chain",
     "repository": "https://github.com/Blyx-lang-space/blyx-backup-chain",
     "license": "MIT",
@@ -205,12 +205,12 @@
       "version": "0.1.2",
       "sha256": "19ac2e95d730862946bb07807649e800b4862f4c61cf86b23190843deb66c20c"
     },
-    "sourceTreeSha256": "fc524bbbfbaf2e9e461e38da63355fe89509eec0af7687c4ce785066b7a888b2"
+    "sourceTreeSha256": "38869a540070961d8f74f31fb635c2a6cff89c5caa82a3d9b22449c6da379d3e"
   },
   {
     "slug": "barnowl",
     "module": "barnowl",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Barnowl",
     "repository": "https://github.com/Blyx-lang-space/blyx-barnowl",
     "license": "MIT OR Apache-2.0",
@@ -221,12 +221,12 @@
       "version": "0.1.0",
       "sha256": "c98c8b95e3d09e3e304b8d9224496933d46560ef28d100bdfa7a8df2bbfdd302"
     },
-    "sourceTreeSha256": "461d69d33b8cdda0e104b0212ed2221511491715b56c8c1fd72c61b68e2b7db8"
+    "sourceTreeSha256": "08f7e6e38641d86d72943ff1048699e1a42f3bcab78c78f8e9c1d358218b8027"
   },
   {
     "slug": "bittern",
     "module": "bittern",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Bittern",
     "repository": "https://github.com/Blyx-lang-space/blyx-bittern",
     "license": "MIT OR Apache-2.0",
@@ -237,12 +237,12 @@
       "version": "0.1.0",
       "sha256": "dcd288d55d8b9410b0c06b675578c8444a4f2bf50990709e71cbee6bfa13e75c"
     },
-    "sourceTreeSha256": "fd6476ad353dd6d14fffb1b0c1cefc504476cc6a19e10c06a6763e1e80c21014"
+    "sourceTreeSha256": "6311bd8b1322fbeb0c2779c7e41338eae8c8726df9f3f1e889c2bc1bc3da0301"
   },
   {
     "slug": "blackbird",
     "module": "blackbird",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Blackbird",
     "repository": "https://github.com/Blyx-lang-space/blyx-blackbird",
     "license": "MIT OR Apache-2.0",
@@ -253,14 +253,14 @@
       "version": "0.1.0",
       "sha256": "9f50f0e3f25b51e37e740a7db641cfd4662b17cb73b9cbec009f55d99ad74972"
     },
-    "sourceTreeSha256": "7d291c66820359bd1beb25d804b9d87aeea20af34cf303b9a9d6ece6ac018148"
+    "sourceTreeSha256": "9d612151a0d696c1814cba7b1ff7a9c85242505f422c1ce12924207f702628c5"
   },
   {
     "slug": "blyxtorch",
     "module": "blyxtorch",
     "version": "0.7.0",
     "title": "BlyxTorch",
-    "repository": "https://github.com/Rahulchaube1/blyxtorch",
+    "repository": "https://github.com/Blyx-lang-space/blyxtorch",
     "license": "MIT OR Apache-2.0",
     "name": "blyxtorch",
     "description": "Train neural networks on CPU or Vulkan GPU, differentiate Ry/CNOT circuits on CPU and export OpenQASM 3.",
@@ -269,16 +269,16 @@
       "version": "0.5.0",
       "sha256": "bd3143152e691c920cd3af1ed1635955119b2dd605e7dc9336ce4e8da786abdd"
     },
-    "sourceTreeSha256": "f72f660465f6a3de6cd476f2738f854d1202de1525a3972319be23abefd5c212",
     "canonical": {
-      "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.7.0/blyxtorch-0.7.0.vsix",
+      "url": "https://github.com/Blyx-lang-space/blyxtorch/releases/download/v0.7.0/blyxtorch-0.7.0.vsix",
       "sha256": "738aff653d199f164a54cc2fcac47b0263712e94db4adb50c61071d4f2577e6b"
-    }
+    },
+    "sourceTreeSha256": "f72f660465f6a3de6cd476f2738f854d1202de1525a3972319be23abefd5c212"
   },
   {
     "slug": "bowerbird",
     "module": "bowerbird",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Bowerbird",
     "repository": "https://github.com/Blyx-lang-space/blyx-bowerbird",
     "license": "MIT OR Apache-2.0",
@@ -289,12 +289,12 @@
       "version": "0.1.0",
       "sha256": "64d21dbcb05acfe0045b86ee54a1d8189697a12eaa8b9725c22c92daaf5c4cee"
     },
-    "sourceTreeSha256": "d606159ccd65b6b39d61de1f21092d636ea69d051dca582d26819b2a0fce5502"
+    "sourceTreeSha256": "58b4331153e34ff8d778c93876b4f033aecc636a5681c2e2afea5a626ffa54f9"
   },
   {
     "slug": "breaker_probe",
     "module": "breaker_probe",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Breaker Probe",
     "repository": "https://github.com/Blyx-lang-space/blyx-breaker-probe",
     "license": "MIT",
@@ -305,12 +305,12 @@
       "version": "0.1.2",
       "sha256": "f4ee57c960429b9b0edb10825b98c5ba36cca57144f6729496dec80e58f62152"
     },
-    "sourceTreeSha256": "f3ae22653d2072d2a177117e14a494364a978f192c112a7ccf784bd7cbe5e06a"
+    "sourceTreeSha256": "00d5d6609dcd7c2de8ba4ed84422ba1e7cb613ce2f8c08bb84604bae4cf739a5"
   },
   {
     "slug": "bulbul",
     "module": "bulbul",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Bulbul",
     "repository": "https://github.com/Blyx-lang-space/blyx-bulbul",
     "license": "MIT OR Apache-2.0",
@@ -321,12 +321,12 @@
       "version": "0.1.0",
       "sha256": "bf51c4a32020ea66ed3400c34ef8a66f2c30806c3eaf94e7fb42d3bd598075e3"
     },
-    "sourceTreeSha256": "a211d4bf6b1beb0f6b5c6ee4a50c4053f95c13f75605e2dc6d0ad170cf0a593b"
+    "sourceTreeSha256": "9976678a5410ca7d1e17fe6b2187916700f4c0d0b4e2606bb02fa629c93c46ad"
   },
   {
     "slug": "bunting",
     "module": "bunting",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Bunting",
     "repository": "https://github.com/Blyx-lang-space/blyx-bunting",
     "license": "MIT OR Apache-2.0",
@@ -337,12 +337,12 @@
       "version": "0.1.0",
       "sha256": "136828d76cc19bdd790295254d8980e6c89f32e52a60f92f1796a3b28355fbba"
     },
-    "sourceTreeSha256": "405eef805cb8b8c76355dc986177e6b161a04ce4093966f1e6afac1c2911caf8"
+    "sourceTreeSha256": "40f4fe66737dc3ea58d5d2ef74f4baae120d9f8d1d67d226a754f071ba6f8bc8"
   },
   {
     "slug": "canary_traffic",
     "module": "canary_traffic",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Canary Traffic",
     "repository": "https://github.com/Blyx-lang-space/blyx-canary-traffic",
     "license": "MIT",
@@ -353,12 +353,12 @@
       "version": "0.1.2",
       "sha256": "19a66fd627cb672e8affd38bc84f86e2acbdd5188e723be5752c68f71e9790d1"
     },
-    "sourceTreeSha256": "a7aa5147d18c4f234e13e186e67ec40f038906445bca36d9f896abdb5e46e8eb"
+    "sourceTreeSha256": "c2d0648c3db634faf2755989c32e2136f962b8eb2c8b84b5641384cff3bcdceb"
   },
   {
     "slug": "caption_review",
     "module": "caption_review",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Caption Review",
     "repository": "https://github.com/Blyx-lang-space/blyx-caption-review",
     "license": "MIT",
@@ -369,12 +369,12 @@
       "version": "0.1.2",
       "sha256": "463ee047d4b6eb8b5e4566c149160c7ca7e9e4334dcf1b498429af535e966003"
     },
-    "sourceTreeSha256": "8cddae7815375b0367946d237298847944727239aa4614bb72fc425d8780b1f2"
+    "sourceTreeSha256": "e861622086ef949364cb13a97b2066e38dcea0683df16757bd838c8a0cdf461f"
   },
   {
     "slug": "cart_reserve",
     "module": "cart_reserve",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Cart Reserve",
     "repository": "https://github.com/Blyx-lang-space/blyx-cart-reserve",
     "license": "MIT",
@@ -385,12 +385,12 @@
       "version": "0.1.2",
       "sha256": "66684c03ad8fb237b4abae5beeec98e5f1f4adffc09e204f9ee24374a3ee9407"
     },
-    "sourceTreeSha256": "6f3e0c865ae890696c62cbbd21c924e1b4df6383fd897b36ca151b42bfce28bf"
+    "sourceTreeSha256": "aec302acc7bc24b891ef5b63bc1d93574dbd08af0469f54db843066fcd5f1ef4"
   },
   {
     "slug": "chaffinch",
     "module": "chaffinch",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "title": "Chaffinch",
     "repository": "https://github.com/Blyx-lang-space/blyx-chaffinch",
     "license": "MIT OR Apache-2.0",
@@ -401,12 +401,12 @@
       "version": "0.2.0",
       "sha256": "3088f67a689d89cf5816bec69fa4de3504a355acbb8b8d82d9997ddfa7304eac"
     },
-    "sourceTreeSha256": "3a3eda3464516f180786d890a171d4f31cbf3d7ab536d89e9074cb68c7e0d2d9"
+    "sourceTreeSha256": "6d2fcdc4e7b0b1f4088cbce893c823e4cc0d86dbc65ba7075554efa986a7d4f4"
   },
   {
     "slug": "chapter_lock",
     "module": "chapter_lock",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Chapter Lock",
     "repository": "https://github.com/Blyx-lang-space/blyx-chapter-lock",
     "license": "MIT",
@@ -417,12 +417,12 @@
       "version": "0.1.2",
       "sha256": "cb850f603eb4bf7cbe68b85a72a0a81ef01b872ed510983cf40bb85e5d82fdb2"
     },
-    "sourceTreeSha256": "3033b684f19e99671914b6a392e90fd91eb703cd4ca0c0191f79f22130729fb7"
+    "sourceTreeSha256": "55ddf426d7ed474373cc2b537a12919a9219aac865e4314be1f4e74bcfb414f7"
   },
   {
     "slug": "charge_session",
     "module": "charge_session",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Charge Session",
     "repository": "https://github.com/Blyx-lang-space/blyx-charge-session",
     "license": "MIT",
@@ -433,12 +433,12 @@
       "version": "0.1.2",
       "sha256": "6b513bdf19724d335cfcbd1c9a4ffefb8023ec8ff416eb9937aac925a60be5ae"
     },
-    "sourceTreeSha256": "7fb8c73851b18250cd18dc0ed0e73ed1889b1859639e5021dcc5609891efa4e0"
+    "sourceTreeSha256": "c07ad17b8722fcc30cf5cd643cd299396e2e65737c58c0225520a11b8d60a926"
   },
   {
     "slug": "checkpoint_elect",
     "module": "checkpoint_elect",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Checkpoint Elect",
     "repository": "https://github.com/Blyx-lang-space/blyx-checkpoint-elect",
     "license": "MIT",
@@ -449,12 +449,12 @@
       "version": "0.1.2",
       "sha256": "416e568fee652dec5d9baa02ad2407cddb63e5a6533ca33893fd8115b5ecaebe"
     },
-    "sourceTreeSha256": "569bf9097cc753dc225279006131240b9bb1a4ab60df4a1dd4905bde9a24c99b"
+    "sourceTreeSha256": "a6fdf6e220ff56be42b546dcc5ce3038cc25dfa195398b0be8c5cfce073e0afd"
   },
   {
     "slug": "comment_appeals",
     "module": "comment_appeals",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Comment Appeals",
     "repository": "https://github.com/Blyx-lang-space/blyx-comment-appeals",
     "license": "MIT",
@@ -465,12 +465,12 @@
       "version": "0.1.2",
       "sha256": "048fd59b456bb206fc46914ff0084db3921451a2e8735b96d2d31b1dbc648e97"
     },
-    "sourceTreeSha256": "95eea4f4692d22e8d1a2308652f0918d6499168f75cb9a9f8a6f8ccd5e256d73"
+    "sourceTreeSha256": "37a4bc1360f463039c46010821b8274bcbf4fb2822e506ed0547b9cf87893004"
   },
   {
     "slug": "compaction_swap",
     "module": "compaction_swap",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Compaction Swap",
     "repository": "https://github.com/Blyx-lang-space/blyx-compaction-swap",
     "license": "MIT",
@@ -481,12 +481,12 @@
       "version": "0.1.2",
       "sha256": "8bb6772759d611f3d5fd086407ac4e628ae64676e5c068b5b095f16554f1c6ef"
     },
-    "sourceTreeSha256": "2a389a1d55192793a5bfe99aaca0f6d2d6768d4be5fee7c26ce5f70f0d30dfeb"
+    "sourceTreeSha256": "8f2709af3e22d6117344e92fe605952802ec14617fbc91a027488f3e1dd9734f"
   },
   {
     "slug": "conformal",
     "module": "conformal",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Conformal",
     "repository": "https://github.com/Blyx-lang-space/blyx-conformal",
     "license": "MIT OR Apache-2.0",
@@ -497,12 +497,12 @@
       "version": "0.1.0",
       "sha256": "0164b500f520d1f4c0977ca7b69c251bca93ae1204cec931f2de34df8ec59a97"
     },
-    "sourceTreeSha256": "03650da749e6f97a0e6ef8fce60580016fb838d66391e591ee49c35cbcfe8090"
+    "sourceTreeSha256": "2891d92eaa156bd2484da45be96fd21b947130462b220cc14f0c46c71f79dbe4"
   },
   {
     "slug": "cormorant",
     "module": "cormorant",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Cormorant",
     "repository": "https://github.com/Blyx-lang-space/blyx-cormorant",
     "license": "MIT OR Apache-2.0",
@@ -513,12 +513,12 @@
       "version": "0.1.0",
       "sha256": "afffcd6172512627e2059fce61174122a60115704d37806423679a0aa0fd01d8"
     },
-    "sourceTreeSha256": "84f98da98ff3bdebe57162a5f35c658e316a925a8a372f5b7840dee16d84d17e"
+    "sourceTreeSha256": "837cfa3048dac94591bebcf67d3e2d4921cbcc8904375d9172d5666ad1507ccb"
   },
   {
     "slug": "coupon_pool",
     "module": "coupon_pool",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Coupon Pool",
     "repository": "https://github.com/Blyx-lang-space/blyx-coupon-pool",
     "license": "MIT",
@@ -529,12 +529,12 @@
       "version": "0.1.2",
       "sha256": "6f400239751666867711a4a025a5b5bbf7548ee2903ceee5707de5c9e83cd260"
     },
-    "sourceTreeSha256": "cea9ca2abb5e1a35ce9ba15dfe0bc53e40877f00ad61ed0bc6f93bafc596935b"
+    "sourceTreeSha256": "0fdf39079b0cf41b479c184068d6ffa24699601fe85d2e29eb81437a9b323b24"
   },
   {
     "slug": "crs_handoff",
     "module": "crs_handoff",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Crs Handoff",
     "repository": "https://github.com/Blyx-lang-space/blyx-crs-handoff",
     "license": "MIT",
@@ -545,12 +545,12 @@
       "version": "0.1.2",
       "sha256": "f44c407775a84efa256a183b09237df6c7e594e0bde66633359c01cc81468b3e"
     },
-    "sourceTreeSha256": "a26be5933f188a03c141028d02efdd187f0ca6865c9da0c3a6f60451008da9c1"
+    "sourceTreeSha256": "6e0b16889d7d160e429eefd5c02ab4af7cdd1118545b92374764067866391d88"
   },
   {
     "slug": "curlew",
     "module": "curlew",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Curlew",
     "repository": "https://github.com/Blyx-lang-space/blyx-curlew",
     "license": "MIT OR Apache-2.0",
@@ -561,12 +561,12 @@
       "version": "0.1.0",
       "sha256": "43207c29fdf34b715e0f49f8f8433aa3426e6df3b93347acf32f491cda596edb"
     },
-    "sourceTreeSha256": "1bc16db7343118a19e0502111f7d848b16cf49b5ee85fe465bb95c702818a61a"
+    "sourceTreeSha256": "23aadaf1601d186d97a6e75610996e1bf3831ec0ad6959e7d63e9ac8d23aa982"
   },
   {
     "slug": "cycle_count",
     "module": "cycle_count",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Cycle Count",
     "repository": "https://github.com/Blyx-lang-space/blyx-cycle-count",
     "license": "MIT",
@@ -577,12 +577,12 @@
       "version": "0.1.2",
       "sha256": "8135e120d7d18dd714a2a7327aa86b6ecd4160f1fe13f5ee68837b27ac35a8e7"
     },
-    "sourceTreeSha256": "ccac3ed1f2f6192fad6e714b51df28c73e4000e2462091879ad3485cbe97c9d5"
+    "sourceTreeSha256": "2386a190993f0a0bd9679e9e0b5f10f433b06fb5b69be9730806907d2ea82e04"
   },
   {
     "slug": "dark_frame_stack",
     "module": "dark_frame_stack",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Dark Frame Stack",
     "repository": "https://github.com/Blyx-lang-space/blyx-dark-frame-stack",
     "license": "MIT",
@@ -593,12 +593,12 @@
       "version": "0.1.2",
       "sha256": "96efb3d73faf2580dfe2ef0cc882b9e94eeffc3b339458292129636f7b774c54"
     },
-    "sourceTreeSha256": "89f1752db028a6e6779fe416bad77e06d11b5947da4d9983e648e12f769d8312"
+    "sourceTreeSha256": "842c3e2af6727401841f03accad2cc862701ba6dd6afb54d58f9ea5d93ad2fbd"
   },
   {
     "slug": "deadletter_replay",
     "module": "deadletter_replay",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Deadletter Replay",
     "repository": "https://github.com/Blyx-lang-space/blyx-deadletter-replay",
     "license": "MIT",
@@ -609,12 +609,12 @@
       "version": "0.1.2",
       "sha256": "86255d30008784ed56fb9d875a6e62c2ee7325017e0e6e4a35283d9f5c440749"
     },
-    "sourceTreeSha256": "e620ea93b946d30a3c4b3450f43c0460d7078aeea44ec02f17cdad7cc7acfba2"
+    "sourceTreeSha256": "b3c59b9f70e3273e99c9813ce1863b0faf3d519aca84dc8ab794e5d9547fbbec"
   },
   {
     "slug": "device_pairing",
     "module": "device_pairing",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Device Pairing",
     "repository": "https://github.com/Blyx-lang-space/blyx-device-pairing",
     "license": "MIT",
@@ -625,12 +625,12 @@
       "version": "0.1.2",
       "sha256": "a747919c6949eadfb8f6f81e2e8fc0c7bb6d32294c43dae7316ac7a9d2abc8c4"
     },
-    "sourceTreeSha256": "8b01697a8e32f07aba2548669e9ec55be8a7d77789a1630730cdbc2000394154"
+    "sourceTreeSha256": "75d8aa7e20a78f0a18e45365e11d3cc6f7c2e489f9ccb133fabf5faab5c49787"
   },
   {
     "slug": "dipper",
     "module": "dipper",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Dipper",
     "repository": "https://github.com/Blyx-lang-space/blyx-dipper",
     "license": "MIT OR Apache-2.0",
@@ -641,12 +641,12 @@
       "version": "0.1.0",
       "sha256": "8ebea95fae166205a2f52faa08aec4f5014dde13b89e68dc542e4512150b598d"
     },
-    "sourceTreeSha256": "afcd63e5ea991a68d410da1342011dc623874560120e60207535c89ebf427081"
+    "sourceTreeSha256": "386b21b96fa7910cf1663bfc15137da3ac32fdb8990e8c278173487e7569227c"
   },
   {
     "slug": "dispatch_manifest",
     "module": "dispatch_manifest",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Dispatch Manifest",
     "repository": "https://github.com/Blyx-lang-space/blyx-dispatch-manifest",
     "license": "MIT",
@@ -657,12 +657,12 @@
       "version": "0.1.2",
       "sha256": "89e2ab9954a81c3a973ae2d0609351c33f1cc0bfd384fca622fc059a4fae46c5"
     },
-    "sourceTreeSha256": "23f994169957d56e9d6173d86c3379389900389673b4ecd6635e305cbc3ff1f5"
+    "sourceTreeSha256": "f2a6a0d0e1540f1e666150716021cd2f0bcc1365b671c9dc0efd864330f6e760"
   },
   {
     "slug": "distill_cache",
     "module": "distill_cache",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Distill Cache",
     "repository": "https://github.com/Blyx-lang-space/blyx-distill-cache",
     "license": "MIT",
@@ -673,12 +673,12 @@
       "version": "0.1.2",
       "sha256": "3c178d85990724e0de88b2ab2c9eeda447670b47331e1c898d4c1cf9c7e1544c"
     },
-    "sourceTreeSha256": "f3da9ffef86514d285dc051a3c4fd31de6ae0a738d543ce133aba26c25d47250"
+    "sourceTreeSha256": "2ac2ac3a6a1f5a30b604228bde3ffba91c2384fb3b4b84399999d03ab44a1543"
   },
   {
     "slug": "dock_appointments",
     "module": "dock_appointments",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Dock Appointments",
     "repository": "https://github.com/Blyx-lang-space/blyx-dock-appointments",
     "license": "MIT",
@@ -689,12 +689,12 @@
       "version": "0.1.2",
       "sha256": "fa63ad423aad72748304bc7660e7ae1ff8961672f034d070c29f2eb5d449bacf"
     },
-    "sourceTreeSha256": "4f89cca4a7c2192a8608db3fb5476aed280a05c769c8028f7aeddce29d83b704"
+    "sourceTreeSha256": "0653a524eb4bd902ccd9244ed1f0366519ee9e40729c81a2e3a1e546eb44c0d3"
   },
   {
     "slug": "drag_capture",
     "module": "drag_capture",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Drag Capture",
     "repository": "https://github.com/Blyx-lang-space/blyx-drag-capture",
     "license": "MIT",
@@ -705,12 +705,12 @@
       "version": "0.1.2",
       "sha256": "9ed1d60b70f477d1e38393b6cf1a17010511f0b75e0df0ad7081821f6e29e831"
     },
-    "sourceTreeSha256": "2eba5a2d0003f0423a34c5d02fbf8682db7156271ab7411d8f7b2aba6f3febbf"
+    "sourceTreeSha256": "7778c8de20d8869ff3d0ed8b7b4bae73de044313ec3d72dee45ecff68c36bce0"
   },
   {
     "slug": "drain_workers",
     "module": "drain_workers",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Drain Workers",
     "repository": "https://github.com/Blyx-lang-space/blyx-drain-workers",
     "license": "MIT",
@@ -721,12 +721,12 @@
       "version": "0.1.2",
       "sha256": "33c3dd2365f7b4a64529fdaaecd6569da0a5567afa70f318d4098936ba93d1ff"
     },
-    "sourceTreeSha256": "b56b4309b03733f18b11c33c1d4c22a9d72246ee3ed1c5d5a8356fcaf7b673c7"
+    "sourceTreeSha256": "e6655d0f3cae2b65c7fbb52aa0468eaeeb665c4276174cb8089a1ed1217bf79e"
   },
   {
     "slug": "dunlin",
     "module": "dunlin",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Dunlin",
     "repository": "https://github.com/Blyx-lang-space/blyx-dunlin",
     "license": "MIT OR Apache-2.0",
@@ -737,12 +737,12 @@
       "version": "0.1.0",
       "sha256": "2ef34622febdf6873fa9d98add579f6c67740c8abeff9db6703992b28f2b7b81"
     },
-    "sourceTreeSha256": "99ed9a3b44b84986085bc02603082afc5d743ce99a3dadbb13534db63df2c0e3"
+    "sourceTreeSha256": "75571f807ea8f928634db3f5cd112f2c910d1c9c886839c1a363a7751ace3ebc"
   },
   {
     "slug": "early_plateau",
     "module": "early_plateau",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Early Plateau",
     "repository": "https://github.com/Blyx-lang-space/blyx-early-plateau",
     "license": "MIT",
@@ -753,12 +753,12 @@
       "version": "0.1.2",
       "sha256": "f6c337c1f7be7a1c2b3b0e3222b12aec844ff696d6fa012392af38e9fcc6a877"
     },
-    "sourceTreeSha256": "3935bdbea511fda8669fcd17d1e2db00dbceec8adf9126c1bc9ff8426c7bdfbf"
+    "sourceTreeSha256": "886ace58646144fb5ac2ba935dee5c987f3154e2550c489b76ce948bf49509bd"
   },
   {
     "slug": "edit_lease",
     "module": "edit_lease",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Edit Lease",
     "repository": "https://github.com/Blyx-lang-space/blyx-edit-lease",
     "license": "MIT",
@@ -769,12 +769,12 @@
       "version": "0.1.2",
       "sha256": "f12dd12b808c7f56b08e66503d01f7cf8128858eddfd6c74b1f2216c6da4d62f"
     },
-    "sourceTreeSha256": "cd18e4a3071f420c91eb1bb198dfd0e2fa6e134e4a22eab39de6dda7849c969b"
+    "sourceTreeSha256": "2f9362f5bf46032fc2018ec184c0a41040e4e14f5dd8395448fceb1feef717a4"
   },
   {
     "slug": "edition_review",
     "module": "edition_review",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Edition Review",
     "repository": "https://github.com/Blyx-lang-space/blyx-edition-review",
     "license": "MIT",
@@ -785,12 +785,12 @@
       "version": "0.1.2",
       "sha256": "23c42b04767a03b108f2d0fbf7ea29b7cb1e7b8c5a53700968448b49eeae9d68"
     },
-    "sourceTreeSha256": "5ed12eca5e76712e30dd59f8e0396f56385a808aba061f243edf4b2cc1509d5f"
+    "sourceTreeSha256": "3f6e1770a22da0503f04b112305aafc899f4474f4b85ed5234a3cd2bbce35b9b"
   },
   {
     "slug": "egret",
     "module": "egret",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Egret",
     "repository": "https://github.com/Blyx-lang-space/blyx-egret",
     "license": "MIT OR Apache-2.0",
@@ -801,12 +801,12 @@
       "version": "0.1.0",
       "sha256": "e57b7c917623879b245f2c0732717bcca3322e7be5231a2bef5ab3cea7a50747"
     },
-    "sourceTreeSha256": "6d77f5851ef36e771cbf19dfc7a78d2b586fd00d8e6dadd242544d8bcc35a71c"
+    "sourceTreeSha256": "9ffe6e2c9ad299bac6acc14de7a4247ef7b8ab57be09113323b8a9caa558ec44"
   },
   {
     "slug": "embargo_clock",
     "module": "embargo_clock",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Embargo Clock",
     "repository": "https://github.com/Blyx-lang-space/blyx-embargo-clock",
     "license": "MIT",
@@ -817,12 +817,12 @@
       "version": "0.1.2",
       "sha256": "284c2cac591b74f620c7cd351513820112d87fbe2d95e0c7c8801d63ef795e86"
     },
-    "sourceTreeSha256": "59c1d097d2a531689df5a40eca8bb57155035aa9ad40bd94f3bcf92956e2b58a"
+    "sourceTreeSha256": "1f0e1d3f74a144865786c5f9ba3b136c5a09ac0c0b92018b3515fab79b274ef9"
   },
   {
     "slug": "embedding_reindex",
     "module": "embedding_reindex",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Embedding Reindex",
     "repository": "https://github.com/Blyx-lang-space/blyx-embedding-reindex",
     "license": "MIT",
@@ -833,12 +833,12 @@
       "version": "0.1.2",
       "sha256": "26abd1c0c7d360f37a4e7bd63a08cd7fa271364aeea6ae67b602ee425c6ab877"
     },
-    "sourceTreeSha256": "082b9c92949a599fe6f232080d31c8604dfef68566fac0d438ddae5a8434bf1b"
+    "sourceTreeSha256": "214432dfd4bfd147f7a511c43cf08581f4b7efc10db6ee6aaf2d357daee12876"
   },
   {
     "slug": "exchange_stock",
     "module": "exchange_stock",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Exchange Stock",
     "repository": "https://github.com/Blyx-lang-space/blyx-exchange-stock",
     "license": "MIT",
@@ -849,12 +849,12 @@
       "version": "0.1.2",
       "sha256": "3228f0e4b3f75daee89a1f92e97debacbd6c9e8bbfce9a5751003a243e6c7e3b"
     },
-    "sourceTreeSha256": "828a28033dcdbc863f5fc795734dade85b9a9da175941e969d97979bf771d922"
+    "sourceTreeSha256": "9b6091402a08279c10e79e06f8d7c015afb1fab5e4e3378ac00546adafa30749"
   },
   {
     "slug": "fantail",
     "module": "fantail",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Fantail",
     "repository": "https://github.com/Blyx-lang-space/blyx-fantail",
     "license": "MIT OR Apache-2.0",
@@ -865,612 +865,612 @@
       "version": "0.1.0",
       "sha256": "c5998420f9b5e929aabe04e81dee244b9a52ae130797572c5231cb05f191067c"
     },
-    "sourceTreeSha256": "f21ed86a2824e3bcfb0b5ac29594eed030b6e78c79460e2e363a8b7fbdca7a28"
+    "sourceTreeSha256": "58ff6e9734d31488ebb5831826b080f80b762c97f08d56c39c565c326875c69e"
   },
   {
     "slug": "fd_adadelta_step",
     "module": "adadelta_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Adadelta Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-adadelta-step",
     "description": "Track gradient and update energies for AdaDelta with decay 0.95. Return both histories for the next batch.",
     "icon": "website/public/flightdeck/adadelta-step.png",
-    "sourceTreeSha256": "ba66e08bedd1613225da4c02c5bbe8970c9b4ddbf66902242e98d2886648a445"
+    "sourceTreeSha256": "4f16852819f3100cb6149b0ef09222aa9895d7ebd86217743e7b021b18927c78"
   },
   {
     "slug": "fd_adagrad_step",
     "module": "adagrad_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Adagrad Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-adagrad-step",
     "description": "Accumulate squared gradients and normalize each parameter update by its own history.",
     "icon": "website/public/flightdeck/adagrad-step.png",
-    "sourceTreeSha256": "c1ecd9eea5052787d7e39c95fef842d74d02bf1397e827be681d8831495be9a4"
+    "sourceTreeSha256": "12c847d59ff7f043df06a0f9faad3d1499b2fe696b712634a535e70f73b3720d"
   },
   {
     "slug": "fd_adamw_step",
     "module": "adamw_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Adamw Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-adamw-step",
     "description": "Apply AdamW with decoupled decay, beta1=0.9 and beta2=0.999. Pass bias denominators 1-beta^step and nonnegative second moments.",
     "icon": "website/public/flightdeck/adamw-step.png",
-    "sourceTreeSha256": "9a6fbf6dfdb85708e73e51f3cedf55550090d44b06d85700a5832525fc421093"
+    "sourceTreeSha256": "cc58b28e98f6332278ab9a0a54d3b21f36f66ade82c2525ac18ab317f0b1fa83"
   },
   {
     "slug": "fd_adaptive_clip",
     "module": "adaptive_clip",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Adaptive Clip (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-adaptive-clip",
     "description": "Clip a gradient relative to the parameter-row norm. Supply a positive clipping factor fixed within the row.",
     "icon": "website/public/flightdeck/adaptive-clip.png",
-    "sourceTreeSha256": "65e143e6530f78cbae824f8f1979accb3b93108fb89148601a30abe886de8d02"
+    "sourceTreeSha256": "681e0c46a13a732f2b99a6fbe07a450d4c7ca882794e9eb67f42c4a28342b889"
   },
   {
     "slug": "fd_affine_quantize",
     "module": "affine_quantize",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Affine Quantize (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-affine-quantize",
     "description": "Simulate 8-bit asymmetric activation quantization with zero included in the range and integer zero point. Outputs use FP32 storage.",
     "icon": "website/public/flightdeck/affine-quantize.png",
-    "sourceTreeSha256": "31f28c99255340e6c9b34d18e1e4dba54efbf217ed767c2f79f91c146a359916"
+    "sourceTreeSha256": "1339d4bb37c37ed7594a9a10a2c9a8fcbc73d0a296cf823f1485003ba86534ad"
   },
   {
     "slug": "fd_amsgrad_step",
     "module": "amsgrad_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Amsgrad Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-amsgrad-step",
     "description": "Track the maximum uncorrected second moment for AMSGrad and apply the bias-corrected step.",
     "icon": "website/public/flightdeck/amsgrad-step.png",
-    "sourceTreeSha256": "492bd977b3927eb11b7413a29da9bfb096c359736701ca3455b4798bce861c4d"
+    "sourceTreeSha256": "959be3624e074948da9609d0e2202bdfea7ced82084ed25b11c300f868746628"
   },
   {
     "slug": "fd_brier_fit",
     "module": "brier_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Brier Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-brier-fit",
     "description": "Score binary probability calibration from logits with the Brier loss and its chain-rule gradient.",
     "icon": "website/public/flightdeck/brier-fit.png",
-    "sourceTreeSha256": "a1a9139e5407f3fa2cd392f9b5a932e588d9aaf2f088d6ac1efc37b60e59a96c"
+    "sourceTreeSha256": "85eff67f9f0cdd520b7d95f993dbdfc864003a964c74782e313b4b959fe04fed"
   },
   {
     "slug": "fd_cauchy_fit",
     "module": "cauchy_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Cauchy Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-cauchy-fit",
     "description": "Downweight large regression residuals using a unit-scale Cauchy objective.",
     "icon": "website/public/flightdeck/cauchy-fit.png",
-    "sourceTreeSha256": "38bb43658a7bc3202f8f2a56f4b2bdf1223d3bd89c9a4a47ea8204e6a66837f1"
+    "sourceTreeSha256": "ed36f9f35e249fd4519064034ebc9eaaac40397a94ead16a64cb4439b96d6ec5"
   },
   {
     "slug": "fd_centralize_grad",
     "module": "centralize_grad",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Centralize Grad (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-centralize-grad",
     "description": "Subtract each filter row’s mean gradient and measure its remaining RMS magnitude.",
     "icon": "website/public/flightdeck/centralize-grad.png",
-    "sourceTreeSha256": "42c447da8174ceb8160099754ea7b474381c0cfffb453c2e604e4398390bd7d8"
+    "sourceTreeSha256": "c9395047f0fe2c305b2cbd01faf95dd2e99e55821098b2516ed62d3d80c05978"
   },
   {
     "slug": "fd_clip_row_grad",
     "module": "clip_row_grad",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Clip Row Grad (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-clip-row-grad",
     "description": "Clip each gradient row to a supplied positive L2 bound. Repeat the same bound across features in a row.",
     "icon": "website/public/flightdeck/clip-row-grad.png",
-    "sourceTreeSha256": "5da5a1ccfa3a77364458511cc626a04af44ec9c4819ff198dd46c5f423283f0e"
+    "sourceTreeSha256": "606b5ec704de42dff641dafb7b23feb3dac0bc3dd58c29f655c1f296687ad601"
   },
   {
     "slug": "fd_cosine_fit",
     "module": "cosine_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Cosine Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-cosine-fit",
     "description": "Train an embedding direction against a target row. A squared-norm epsilon stabilizes empty signal.",
     "icon": "website/public/flightdeck/cosine-fit.png",
-    "sourceTreeSha256": "34a4504b9a8b2346d5bb2ce1555871f2147f8d2e92860e87557209a74ad7af6c"
+    "sourceTreeSha256": "15377c4888a71414001b733cd03b83377483523307fd487afcd3c526cc3d6315"
   },
   {
     "slug": "fd_dice_fit",
     "module": "dice_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Dice Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-dice-fit",
     "description": "Compute smoothed soft Dice loss over a row and its probability-space gradient. Use targets and predictions in [0,1].",
     "icon": "website/public/flightdeck/dice-fit.png",
-    "sourceTreeSha256": "a4b7433fcd8ea1b8d6e1a5b35898db082a226b3773de62ef44521584f6ed7ab5"
+    "sourceTreeSha256": "87b7c2632ebbeec72f72f3cbc8e91ac1637c876964641988640db9109b96519a"
   },
   {
     "slug": "fd_error_feedback",
     "module": "error_feedback",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Error Feedback (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-error-feedback",
     "description": "Compress a gradient to one sign and one row scale and carry the untransmitted residual to the next step.",
     "icon": "website/public/flightdeck/error-feedback.png",
-    "sourceTreeSha256": "569af2aaabf9b11cdee758777d711d43fe8700d219c206e4115ab1e798e56d01"
+    "sourceTreeSha256": "2616edffe7de2d43de3e3073714b4586b2ad1c7433c7370bf696e34a29671a60"
   },
   {
     "slug": "fd_geglu_backward",
     "module": "geglu_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Geglu Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-geglu-backward",
     "description": "Use a tanh-approximate GELU gate and propagate both value and gate derivatives.",
     "icon": "website/public/flightdeck/geglu-backward.png",
-    "sourceTreeSha256": "ca1d3196c34fd15a30b3e4f77453afb955d25e5814bceba059b225aebb83b90b"
+    "sourceTreeSha256": "de2066dac48bbc693a380c74df67937f48a7fe728db72c7171cb9eefb41c4aa3"
   },
   {
     "slug": "fd_glu_backward",
     "module": "glu_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Glu Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-glu-backward",
     "description": "Apply a sigmoid gate and return both activation and gate gradients for a gated linear unit.",
     "icon": "website/public/flightdeck/glu-backward.png",
-    "sourceTreeSha256": "72172b412fbd7a74f44663baa0958ceb2a0f5c546e073263fc2fb8efe89df12c"
+    "sourceTreeSha256": "1a09fe2e81fabef9fa7f76f913108c28d94e65befcf32dc1f0375d075f95d488"
   },
   {
     "slug": "fd_gradient_conflict",
     "module": "gradient_conflict",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Gradient Conflict (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-gradient-conflict",
     "description": "Project one task gradient away from a conflicting task gradient. Output the projected gradient and original row dot product.",
     "icon": "website/public/flightdeck/gradient-conflict.png",
-    "sourceTreeSha256": "756100662a894ea6af1ea3aeb51ce4eafac080e4c438c445fa2b9ff872836af6"
+    "sourceTreeSha256": "543c613b2dc938aa2521b41a1d4fce0a33dda7d226e29ea01897a10a6e43b80a"
   },
   {
     "slug": "fd_guidance_mix",
     "module": "guidance_mix",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Guidance Mix (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-guidance-mix",
     "description": "Apply classifier-free guidance and report the RMS size of the conditional correction relative to the unconditional prediction.",
     "icon": "website/public/flightdeck/guidance-mix.png",
-    "sourceTreeSha256": "cb767a577f6385c463965fa552ab8e238fb47158893502c2a873e97d9f66ffb6"
+    "sourceTreeSha256": "bbb3e1cff7b5b433240cb2cfd34331e57b7393b037d19daf48ed3a783ab5f2b1"
   },
   {
     "slug": "fd_huber_fit",
     "module": "huber_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Huber Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-huber-fit",
     "description": "Fit continuous targets with unit-transition Huber loss. Clip the residual influence of large errors.",
     "icon": "website/public/flightdeck/huber-fit.png",
-    "sourceTreeSha256": "0b09e27c12e61283760084bf243604179454b0412bbdc59e734bf0ac8029ad50"
+    "sourceTreeSha256": "5bbda63249839b16165119154ed74bba88d6cbf4784c79e408547fa6af6df89d"
   },
   {
     "slug": "fd_int8_roundtrip",
     "module": "int8_roundtrip",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Int8 Roundtrip (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-int8-roundtrip",
     "description": "Simulate symmetric per-row INT8 weight quantization with nearest-even rounding. Return FP32 codes, reconstruction and scale for error analysis.",
     "icon": "website/public/flightdeck/int8-roundtrip.png",
-    "sourceTreeSha256": "082e89128d02a0ab01502cda346b0289ee9015efa4bdede1f147feeac3a50bf0"
+    "sourceTreeSha256": "4dd5fc01e82b9827908b00e57e93f3bc24c2b24c3c1aa9f2c5a930576873e279"
   },
   {
     "slug": "fd_lars_step",
     "module": "lars_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Lars Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-lars-step",
     "description": "Scale each parameter row by a LARS trust ratio before an SGD step. Zero norms fall back to unit scaling.",
     "icon": "website/public/flightdeck/lars-step.png",
-    "sourceTreeSha256": "a84c08faa022066afd3fe4f4cf635a05c88fd986c12927358d7aaa3d2c9e8a46"
+    "sourceTreeSha256": "e044fa4bac6e65f3c55dbb4dc0d7b6143777eb2cbb5519ce4e8845ee16962310"
   },
   {
     "slug": "fd_layernorm_backward",
     "module": "layernorm_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Layernorm Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-layernorm-backward",
     "description": "Normalize each embedding row, add affine gain and bias, and propagate an upstream derivative. Sum gain contributions across rows externally.",
     "icon": "website/public/flightdeck/layernorm-backward.png",
-    "sourceTreeSha256": "32bdc6638c59cf445bad4ade1f91773cb9ce629c1012e14cd4cef0800ddb85b6"
+    "sourceTreeSha256": "02e34d800f9fe1266e6db5c20a74995471ccb044e6021036932f6cbf1e176874"
   },
   {
     "slug": "fd_lion_step",
     "module": "lion_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Lion Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-lion-step",
     "description": "Use a signed interpolated momentum update and decoupled weight decay. The persistent buffer uses beta2=0.99.",
     "icon": "website/public/flightdeck/lion-step.png",
-    "sourceTreeSha256": "b2605fe703052623ce86ac3b8d8a878475e7371f76371e3890806a1abe303d38"
+    "sourceTreeSha256": "d8f489ec75e9addf7119ed5221df766a26bd9ad660a876b3d4cf47d3141a581e"
   },
   {
     "slug": "fd_listwise_fit",
     "module": "listwise_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Listwise Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-listwise-fit",
     "description": "Train a row of logits against a normalized nonnegative target distribution. Return row cross entropy and its logit gradient.",
     "icon": "website/public/flightdeck/listwise-fit.png",
-    "sourceTreeSha256": "7fd626482af0e4c3485a447b381abaa28796649e159678db4367d561ea5b17c7"
+    "sourceTreeSha256": "bd51d7863519e0183d713e695e3b5ce2173f5743f0f47f852c39a27be8fef0a2"
   },
   {
     "slug": "fd_log_cosh",
     "module": "log_cosh",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Log Cosh (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-log-cosh",
     "description": "Measure robust regression error in log space and compute its bounded tanh derivative.",
     "icon": "website/public/flightdeck/log-cosh.png",
-    "sourceTreeSha256": "05bbe088fb33e9570fdc4495a636d49559de89348882772fa7351aec50644d71"
+    "sourceTreeSha256": "89a83ba10b02b7a5ce0c63ddb5bbea864d4cdbc417f519df75fb0cb923fb629a"
   },
   {
     "slug": "fd_logistic_loss",
     "module": "logistic_loss",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Logistic Loss (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-logistic-loss",
     "description": "Compute stable binary cross entropy from logits and its derivative. Supply binary or soft targets in [0,1].",
     "icon": "website/public/flightdeck/logistic-loss.png",
-    "sourceTreeSha256": "5cc06db2431688ff00dcd46ae53db73581a463ed89ae44b8298f725f613259ed"
+    "sourceTreeSha256": "314a72836b2ffe91edde3ba028ffbfea04b7de54c73ff64f4e4f629fdaa023d7"
   },
   {
     "slug": "fd_logit_ensemble",
     "module": "logit_ensemble",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Logit Ensemble (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-logit-ensemble",
     "description": "Ensemble two model distributions by a probability-space mixture. Supply a row-constant mixing weight in [0,1].",
     "icon": "website/public/flightdeck/logit-ensemble.png",
-    "sourceTreeSha256": "ca8d15265176d7928d0232923c36520d2de19b59df015af8bc95bde2ca2cd096"
+    "sourceTreeSha256": "a97ac52391b44f43660c8e8f63c927998f99b23bd9a41e9ee22caa9d0af77c5a"
   },
   {
     "slug": "fd_logsoftmax_backward",
     "module": "logsoftmax_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Logsoftmax Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-logsoftmax-backward",
     "description": "Compute stable log probabilities and propagate an upstream derivative through row log-softmax.",
     "icon": "website/public/flightdeck/logsoftmax-backward.png",
-    "sourceTreeSha256": "b27345a73aa534102be99a300d1bf98c32173daa1f7c7536f91963ccc171ed31"
+    "sourceTreeSha256": "81f6aaebab64736221884cb61392eded64b6f46e7d26c22990fb6377c7ae7e69"
   },
   {
     "slug": "fd_lookahead_sync",
     "module": "lookahead_sync",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Lookahead Sync (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-lookahead-sync",
     "description": "Synchronize fast and slow weights at a caller-selected Lookahead boundary and measure the correction.",
     "icon": "website/public/flightdeck/lookahead-sync.png",
-    "sourceTreeSha256": "97d8e3e8152de4667b9490e39fd681f93a5c96807d1bb8dc5317ddedcde1c8b2"
+    "sourceTreeSha256": "c176f344b0d57bff7465cf8c2390dfb72a50672cf79d407acec9521c0806c4fa"
   },
   {
     "slug": "fd_masked_attention",
     "module": "masked_attention",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Masked Attention (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-masked-attention",
     "description": "Normalize only unmasked attention scores and propagate through allowed positions. Fully masked rows return zeros. Use a binary mask.",
     "icon": "website/public/flightdeck/masked-attention.png",
-    "sourceTreeSha256": "0f4b08ccc50f628e1fceeebf2852e6e50b1c2206e5efadce4e881b38913388f4"
+    "sourceTreeSha256": "d1555a0c885689737f59d71184b91f17a980907ebe2c9d400ed64bbfb7867048"
   },
   {
     "slug": "fd_momentum_step",
     "module": "momentum_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Momentum Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-momentum-step",
     "description": "Advance weights and their velocity with classical momentum 0.9. Supply the learning rate as an input.",
     "icon": "website/public/flightdeck/momentum-step.png",
-    "sourceTreeSha256": "2e402d6c87755611550019fd8245f26404e5857ee1663a76297d281c62dd6829"
+    "sourceTreeSha256": "86ca0585d546b35539ce0eddb1c4940e789527ac3157aa554515fd17091d2db5"
   },
   {
     "slug": "fd_nesterov_step",
     "module": "nesterov_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Nesterov Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-nesterov-step",
     "description": "Advance a momentum buffer and apply the look-ahead gradient used by Nesterov SGD. Momentum is 0.9.",
     "icon": "website/public/flightdeck/nesterov-step.png",
-    "sourceTreeSha256": "03f3c1af69d9df58b6954f65f8ee68f38784f7fbe279a98c8a9f6603300d03fe"
+    "sourceTreeSha256": "66def119594840aaa85fe672b713759258e213a7fd5aae99c2bdd39cbcc65b13"
   },
   {
     "slug": "fd_pairwise_rank",
     "module": "pairwise_rank",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Pairwise Rank (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-pairwise-rank",
     "description": "Train a pairwise ranker on preferred and rejected scores and return both gradients.",
     "icon": "website/public/flightdeck/pairwise-rank.png",
-    "sourceTreeSha256": "3eacb4d3328bb347a76097fd1cd0d1c59316da2f82851a0817fbf076fca04b55"
+    "sourceTreeSha256": "33ee2748a5231ea7ab9d3fcc512c6b0f0689e0c341dd9876f67c059680074f59"
   },
   {
     "slug": "fd_poisson_fit",
     "module": "poisson_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Poisson Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-poisson-fit",
     "description": "Fit nonnegative counts using a log-rate prediction. Returns Poisson NLL without the target-only factorial term and the log-rate gradient.",
     "icon": "website/public/flightdeck/poisson-fit.png",
-    "sourceTreeSha256": "19b0c0a61c54daef436f19b45807212d35d23cac1b49eabc512cbf8c027bee83"
+    "sourceTreeSha256": "4cfa298cb6585fe43c991dc7d1c734d633d1163dc4b4f3390ea7beba97bb467d"
   },
   {
     "slug": "fd_policy_ratio",
     "module": "policy_ratio",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Policy Ratio (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-policy-ratio",
     "description": "Compute the clipped PPO surrogate and clipping fraction using sampled-token log probabilities. Supply a fixed positive clip radius in each row.",
     "icon": "website/public/flightdeck/policy-ratio.png",
-    "sourceTreeSha256": "f04860e6fac76a99ef6f87881bf0d84af711f4a08ed261efcf06bcc02b60e776"
+    "sourceTreeSha256": "db85e1ec8a40c14155e3f6758e40372eee7eed20464fa7e1b2b6ed979e3e4cba"
   },
   {
     "slug": "fd_preference_dpo",
     "module": "preference_dpo",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Preference Dpo (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-preference-dpo",
     "description": "Score a preferred/rejected response pair against a reference policy. Return the DPO loss and gradient to the policy log-ratio.",
     "icon": "website/public/flightdeck/preference-dpo.png",
-    "sourceTreeSha256": "5ef79818f6dec966b4eedfb8fe634c72f8f2ca02e1c567d68ac18b5f06887e25"
+    "sourceTreeSha256": "82f0a2a23a7aaf281ffd69a6121ae20697e062b6dcf0e2e886fd0f5f987e82e2"
   },
   {
     "slug": "fd_pseudo_huber",
     "module": "pseudo_huber",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Pseudo Huber (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-pseudo-huber",
     "description": "Use a smooth robust regression objective and its bounded influence function with scale one.",
     "icon": "website/public/flightdeck/pseudo-huber.png",
-    "sourceTreeSha256": "b49cd4f4fcae1991f8eebbc3ac4d4ad1b2b8ca2fe3de471ee6eeb35d8a692280"
+    "sourceTreeSha256": "50bca472da3295fc39ca0391cf7138c9275b3393d8f3c010a529f41875768617"
   },
   {
     "slug": "fd_quantile_fit",
     "module": "quantile_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Quantile Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-quantile-fit",
     "description": "Train conditional quantiles with pinball loss. Supply a quantile between zero and one. Use zero subgradient at a tie.",
     "icon": "website/public/flightdeck/quantile-fit.png",
-    "sourceTreeSha256": "87c2b8c3f8ac68b3b077cd8424f2f35f09b44f2e38d2c2722ff450d657d500f7"
+    "sourceTreeSha256": "ca3a68b49fcbfdb47fcef3e852688c729ed99ca746aaa8ec84947c2729f3e8ab"
   },
   {
     "slug": "fd_reglu_backward",
     "module": "reglu_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Reglu Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-reglu-backward",
     "description": "Route feed-forward activations through a ReLU gate. At a zero gate choose the zero subgradient.",
     "icon": "website/public/flightdeck/reglu-backward.png",
-    "sourceTreeSha256": "673ba40331911ea5cd0832f8a2cae1499da55532532719d696adcb8020cb3f3b"
+    "sourceTreeSha256": "b0ed46502cbf6e09234e9346b060c8decb730c2862f49d48385e856234e994fd"
   },
   {
     "slug": "fd_residual_rms",
     "module": "residual_rms",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Residual Rms (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-residual-rms",
     "description": "Fuse a residual addition with pre-normalization and return the combined residual stream and scaled output.",
     "icon": "website/public/flightdeck/residual-rms.png",
-    "sourceTreeSha256": "66637519876670614781e26efa1958a8cd7faf55dca80fa9246d5e77c75e2426"
+    "sourceTreeSha256": "fb29c5fd2ff2bbc40961d325b7a417d351ba4a01b891a25d6cdda25eaee17e13"
   },
   {
     "slug": "fd_rmsnorm_backward",
     "module": "rmsnorm_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Rmsnorm Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-rmsnorm-backward",
     "description": "Apply row RMS normalization with per-feature gain and return the input gradient and per-row gain contribution.",
     "icon": "website/public/flightdeck/rmsnorm-backward.png",
-    "sourceTreeSha256": "8875192d7fc26b208bce9666499be065030d6e277b79d476cb798ef57a7b64e9"
+    "sourceTreeSha256": "f54df91b988220907cb6faaf7471f1c2149fa932345d4062706a8dc00728f862"
   },
   {
     "slug": "fd_rmsprop_step",
     "module": "rmsprop_step",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Rmsprop Step (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-rmsprop-step",
     "description": "Smooth squared gradients with decay 0.99 and update parameters with a scale-adjusted step.",
     "icon": "website/public/flightdeck/rmsprop-step.png",
-    "sourceTreeSha256": "b5b9183885c351035006abf27d9d121942cbef20fd4eed30f0ff3dd9090fc0d8"
+    "sourceTreeSha256": "8f6b6f7510a2ed18f8775ea123dcdf5cdb9814643c32c378cce262e0785ebe49"
   },
   {
     "slug": "fd_rope_pairs",
     "module": "rope_pairs",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Rope Pairs (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-rope-pairs",
     "description": "Rotate even and odd feature pairs with supplied sine and cosine tables and backpropagate to the input pair.",
     "icon": "website/public/flightdeck/rope-pairs.png",
-    "sourceTreeSha256": "75a0b6c40d40a26e76b978bc8d9d3bacbd61870ff83b802c5b507f7b9a2d33f6"
+    "sourceTreeSha256": "524e30cc877044b2855ab42f9bc28d843673457bbf0684da9943824ca0771773"
   },
   {
     "slug": "fd_softmax_backward",
     "module": "softmax_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Softmax Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-softmax-backward",
     "description": "Normalize attention scores along each row and compute the softmax vector-Jacobian product.",
     "icon": "website/public/flightdeck/softmax-backward.png",
-    "sourceTreeSha256": "a8a45ed7b7cd953e2258a103b2309d0cc37b8b362b1650a3b806465a1c249be1"
+    "sourceTreeSha256": "d4b18571eca90c296b4583401a66804c57de912f8a1adc7e9ac784b24b321a0d"
   },
   {
     "slug": "fd_squared_hinge",
     "module": "squared_hinge",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Squared Hinge (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-squared-hinge",
     "description": "Train a margin classifier with labels minus one or plus one and a squared margin deficit.",
     "icon": "website/public/flightdeck/squared-hinge.png",
-    "sourceTreeSha256": "578e2ab5c082f300e9917f3be0dac591650bec8160b27b69f924aad93189ac71"
+    "sourceTreeSha256": "f6396699c5e369ce7b773f2563f6131671bb1e265e760b50b5424af6efb01242"
   },
   {
     "slug": "fd_swiglu_backward",
     "module": "swiglu_backward",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Swiglu Backward (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-swiglu-backward",
     "description": "Run a SwiGLU gate and return gradients to both halves of a transformer feed-forward projection.",
     "icon": "website/public/flightdeck/swiglu-backward.png",
-    "sourceTreeSha256": "d7c5aea6c6e94c0f564e671a1559ad28a985a15864f06963de90bbfbd748d347"
+    "sourceTreeSha256": "d030f072385a55812f8c39b7e0dbcb399ddef73ae5c686c41cfd2da3c0e79404"
   },
   {
     "slug": "fd_teacher_ema",
     "module": "teacher_ema",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Teacher Ema (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-teacher-ema",
     "description": "Advance an exponential-moving-average teacher and track the mean squared gap from the current student. Decay lies in [0,1].",
     "icon": "website/public/flightdeck/teacher-ema.png",
-    "sourceTreeSha256": "58e44ed39b1330895229e3836dd4f156a9a19715646ac37a9104d2dd647150b5"
+    "sourceTreeSha256": "03c3ece5b95e21dfd784247646432e61a4c009354ff200cec83ebbc9569a27b3"
   },
   {
     "slug": "fd_teacher_fit",
     "module": "teacher_fit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Teacher Fit (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-teacher-fit",
     "description": "Distil a teacher into student logits with temperature two and the temperature-squared loss convention.",
     "icon": "website/public/flightdeck/teacher-fit.png",
-    "sourceTreeSha256": "9cfe97ec2ef2eb36decf9beb228de76d0f1c1f7ec13f04aca708622d15b112b1"
+    "sourceTreeSha256": "43aa189a2b7dca1c5c489e395218b64d9077a4ae0006cbc07e707bb0ce3a337c"
   },
   {
     "slug": "fd_ternary_compress",
     "module": "ternary_compress",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Ternary Compress (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-ternary-compress",
     "description": "Threshold small gradient coordinates and reconstruct retained signs with their mean absolute magnitude. Supply a nonnegative per-row threshold.",
     "icon": "website/public/flightdeck/ternary-compress.png",
-    "sourceTreeSha256": "5ab47d9b51337c6380c083ed398c01d62b0e0633ab7f02e1072ec0bd42ac6573"
+    "sourceTreeSha256": "c202ca995e086ad680ecceda3364c98de056dae3b6c559f72de128f3f3f952e9"
   },
   {
     "slug": "fd_unit_embeddings",
     "module": "unit_embeddings",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Unit Embeddings (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-unit-embeddings",
     "description": "Normalize retrieval embeddings to near-unit length and differentiate a row objective through the normalization.",
     "icon": "website/public/flightdeck/unit-embeddings.png",
-    "sourceTreeSha256": "b95b3480e9fee2d884db6d13f5c6d1dfe9c426f361bdc299e862fd03f1447cbb"
+    "sourceTreeSha256": "5ceacbe097dd8aad291221427119648ccc4113e1fb7347f2f2f8870ce76cd343"
   },
   {
     "slug": "fd_weighted_accumulation",
     "module": "weighted_accumulation",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "title": "Weighted Accumulation (Flightdeck)",
-    "repository": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "repository": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "name": "blyx-fd-weighted-accumulation",
     "description": "Merge two per-example mean gradients using their counts, then emit the merged mean and new count. Nonnegative counts are row constants.",
     "icon": "website/public/flightdeck/weighted-accumulation.png",
-    "sourceTreeSha256": "c12ee0cf6088cc0bea7a27b101e342ae27d21fdeb645b8ca27cec72fa5a58332"
+    "sourceTreeSha256": "41de0dbb0653761f6f9ee04f0034399f4043d73298639cf0782d70c3051267a3"
   },
   {
     "slug": "feature_freeze",
     "module": "feature_freeze",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Feature Freeze",
     "repository": "https://github.com/Blyx-lang-space/blyx-feature-freeze",
     "license": "MIT",
@@ -1481,12 +1481,12 @@
       "version": "0.1.2",
       "sha256": "586d79e3d63f9a8c7e122b92475f97e4efa6535b9924e9aa178f5b9b99823c05"
     },
-    "sourceTreeSha256": "bf165644e217e413cc9410859bc7a2a463e306b1c0ce17fab137219d2573a41b"
+    "sourceTreeSha256": "ffff12f219346740431de17db75a881e906d1e48c747421165c44bba04b90ee7"
   },
   {
     "slug": "flamingo",
     "module": "flamingo",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Flamingo",
     "repository": "https://github.com/Blyx-lang-space/blyx-flamingo",
     "license": "MIT OR Apache-2.0",
@@ -1497,12 +1497,12 @@
       "version": "0.1.0",
       "sha256": "4f80751d148b3961ccfe3733626af287b4e46a4170d4cbcb1c9f53515a7ed78e"
     },
-    "sourceTreeSha256": "feb39dbe2a5a3e6c38f681af191e960a1bb5517d467038d6395b1255b741bc11"
+    "sourceTreeSha256": "c5c239fb1caa609f72f83a9424fdcd4666ab1c73c3876e9e20ec3dec2dfd9d49"
   },
   {
     "slug": "focus_trap",
     "module": "focus_trap",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Focus Trap",
     "repository": "https://github.com/Blyx-lang-space/blyx-focus-trap",
     "license": "MIT",
@@ -1513,12 +1513,12 @@
       "version": "0.1.2",
       "sha256": "c8d3b8eb83661d21ea920136c7bb780c3d017e8b900ac3f7ccc62d6f0eeabead"
     },
-    "sourceTreeSha256": "56740135fbbcafc491ac24ae72762e51c5d444d8646a367fd7de124924f97cd6"
+    "sourceTreeSha256": "b63f4a772d8227ee1deed4d9c00ab2d1ed8992736bb63198d6a3b0861074c476"
   },
   {
     "slug": "fold_holdout",
     "module": "fold_holdout",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Fold Holdout",
     "repository": "https://github.com/Blyx-lang-space/blyx-fold-holdout",
     "license": "MIT",
@@ -1529,12 +1529,12 @@
       "version": "0.1.2",
       "sha256": "f35146e44c9b615dc848cee748b6829914edd5f625f51c10b3705d0cf4200f9c"
     },
-    "sourceTreeSha256": "f2b22e0186d6e03773913404a777ea01415066e75099306e1224c35163433620"
+    "sourceTreeSha256": "39dbe863da89bd3d3af1a137cdb704e642937b3fcc0d787efe70c8fe6b97d853"
   },
   {
     "slug": "footnote_bind",
     "module": "footnote_bind",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Footnote Bind",
     "repository": "https://github.com/Blyx-lang-space/blyx-footnote-bind",
     "license": "MIT",
@@ -1545,12 +1545,12 @@
       "version": "0.1.2",
       "sha256": "89c4d542c8d88781b760b7684dc05b8f62ee43ac0a181ad93ac5bcdb26895508"
     },
-    "sourceTreeSha256": "f70f4ef8a815da107f3274712fdaf23f1ab8ff8a71ac1d15c1fdbc51104874f0"
+    "sourceTreeSha256": "6c4ddcb77fc6d3625f2f6d3bbf895400b7962509c4acc10b41b3f168fb2d6139"
   },
   {
     "slug": "frame_reorder",
     "module": "frame_reorder",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Frame Reorder",
     "repository": "https://github.com/Blyx-lang-space/blyx-frame-reorder",
     "license": "MIT",
@@ -1561,12 +1561,12 @@
       "version": "0.1.2",
       "sha256": "f69424981dcf50d24d6d7c15f2215b736e69dc75849336ec7f0d0954ea781853"
     },
-    "sourceTreeSha256": "71d6983bee5656fdf78f05f2845ef3f415112eb629931318f25190a672a29a88"
+    "sourceTreeSha256": "d2a2c5b27acbce4bc36981d4f9942fa8cc17813587f77fff78bf655f7bcdadea"
   },
   {
     "slug": "fulmar",
     "module": "fulmar",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Fulmar",
     "repository": "https://github.com/Blyx-lang-space/blyx-fulmar",
     "license": "MIT OR Apache-2.0",
@@ -1577,12 +1577,12 @@
       "version": "0.1.0",
       "sha256": "2ef75b54f3fa452e3e69de66cd7e5bc0d6c75acaaa226e8f9c23e637a6692d4a"
     },
-    "sourceTreeSha256": "f3ac068cbb1abf1010e71bb978240536f55f204855f59bcdc7e35d08ec2199b1"
+    "sourceTreeSha256": "fede757532c546f8dbd835f7e48a904b5273f7665651be689c8a4974e3f32741"
   },
   {
     "slug": "game_rounds",
     "module": "game_rounds",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Game Rounds",
     "repository": "https://github.com/Blyx-lang-space/blyx-game-rounds",
     "license": "MIT",
@@ -1593,12 +1593,12 @@
       "version": "0.1.2",
       "sha256": "bf0f2f40d2cdccf2b318465771df15d4348c5dba2d36a339f6a76c74479eb8a2"
     },
-    "sourceTreeSha256": "2905b45ee96d44488484eacacaba83ad9b49aa1e9b7cf580b9805d9bb9fdf9c3"
+    "sourceTreeSha256": "540370ab6114dc0dad65057c408e75380303d8f2af2fa4b4fe18b2a20a69f8b8"
   },
   {
     "slug": "gauge_hysteresis",
     "module": "gauge_hysteresis",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Gauge Hysteresis",
     "repository": "https://github.com/Blyx-lang-space/blyx-gauge-hysteresis",
     "license": "MIT",
@@ -1609,12 +1609,12 @@
       "version": "0.1.2",
       "sha256": "2c1968e0960e0a55d59b960dfb82ad1adee418b5a9ab75c6a90013e72e1b668c"
     },
-    "sourceTreeSha256": "ecfa1f7ef6b700ee86c0b321bcca95424d2f55fc8f561a7d8d7232b6246e3ebf"
+    "sourceTreeSha256": "d0c103a67fd762dd855b86b538576e48e4ad59657fcc0b1e69c5d30080af469e"
   },
   {
     "slug": "gesture_hold",
     "module": "gesture_hold",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Gesture Hold",
     "repository": "https://github.com/Blyx-lang-space/blyx-gesture-hold",
     "license": "MIT",
@@ -1625,12 +1625,12 @@
       "version": "0.1.2",
       "sha256": "d778a8a91b94891d25d069d1bdb3a2180decfa4c431a1809fe87da1214f932a7"
     },
-    "sourceTreeSha256": "6a1dabec947467cd6d3eb65e17764ca386394d3585e138546be9a9c4d7e4689c"
+    "sourceTreeSha256": "a4c765916039eceeb4d2de22257c7fb5eafbe0f3a6a3fe887ea7df381322879e"
   },
   {
     "slug": "gift_balance",
     "module": "gift_balance",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Gift Balance",
     "repository": "https://github.com/Blyx-lang-space/blyx-gift-balance",
     "license": "MIT",
@@ -1641,12 +1641,12 @@
       "version": "0.1.2",
       "sha256": "7d6626a0887cf2f10679e9d94464207345dd023ac97318c32c109fde551e1263"
     },
-    "sourceTreeSha256": "84773b3e300a1897e9f7d88aa9edfd4337ecaf48ab3bcd51d65465ebeb453482"
+    "sourceTreeSha256": "17f921e2901189b6bf76b4550336f24397123af77a6c034abf32d89ba4fb4f1a"
   },
   {
     "slug": "gradient_barrier",
     "module": "gradient_barrier",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Gradient Barrier",
     "repository": "https://github.com/Blyx-lang-space/blyx-gradient-barrier",
     "license": "MIT",
@@ -1657,12 +1657,12 @@
       "version": "0.1.2",
       "sha256": "4f1982d734beffcfbfedda12e40f37a1ed919a96895aba75bd23320e338cd21b"
     },
-    "sourceTreeSha256": "850f52832b4ecb623ac7685e399be2535ff3a88592f9b1ef5a53e893e66bd265"
+    "sourceTreeSha256": "e5a7cdecca49aef84218c2e703dcea5474cd8d3c47560928dd956ffa4b9a987d"
   },
   {
     "slug": "grebe",
     "module": "grebe",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Grebe",
     "repository": "https://github.com/Blyx-lang-space/blyx-grebe",
     "license": "MIT OR Apache-2.0",
@@ -1673,12 +1673,12 @@
       "version": "0.1.0",
       "sha256": "a01bfd2ebd69b1cd1b9fbaac641ab0849cf00096244bb63f7faf971d73892fa0"
     },
-    "sourceTreeSha256": "8a28e23dfb5478e976226a0e59867f3cb985be85fbaa9b02023f225cf2453411"
+    "sourceTreeSha256": "6e6be6cd023683b04d34c889d0b379ea86788b96f5398b175256e9c4349ba182"
   },
   {
     "slug": "grid_resample",
     "module": "grid_resample",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Grid Resample",
     "repository": "https://github.com/Blyx-lang-space/blyx-grid-resample",
     "license": "MIT",
@@ -1689,12 +1689,12 @@
       "version": "0.1.2",
       "sha256": "0b750e7a8cf998c5784457008e339c47cffaee6a69b669a3f1edf9b007ad7025"
     },
-    "sourceTreeSha256": "ca984876affabb9f68dd957449067c0451a7d51b29842fe0a360dbf777eda5f4"
+    "sourceTreeSha256": "323683445aa19e432606036b8c1ecd3ae0369367fabdf1727ecfdd8d8cf19ac3"
   },
   {
     "slug": "harrier",
     "module": "harrier",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Harrier",
     "repository": "https://github.com/Blyx-lang-space/blyx-harrier",
     "license": "MIT OR Apache-2.0",
@@ -1705,12 +1705,12 @@
       "version": "0.1.0",
       "sha256": "1a37bd21026182f8436727253c4f1217be6d4039a1f5e26e5fa0ed058c4694ad"
     },
-    "sourceTreeSha256": "50eb769eae49c6f2dd62bd582cd4bc264cc03f03922ba4a779e9cb79e2c60827"
+    "sourceTreeSha256": "04e8b835c45e71e2561aeaea068466258228e81bd1965be83a971e05b74ed008"
   },
   {
     "slug": "heron",
     "module": "heron",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Heron",
     "repository": "https://github.com/Blyx-lang-space/blyx-heron",
     "license": "MIT OR Apache-2.0",
@@ -1721,12 +1721,12 @@
       "version": "0.1.0",
       "sha256": "0453a8d4dac1561ae6442182280f2736343f55f9bfca50538ea3eaf981f1f18b"
     },
-    "sourceTreeSha256": "7b11e056a1e2b23dfc6140e016ec2f1d0f312382faa69551f2bf6f2ed197c6cd"
+    "sourceTreeSha256": "5cd13ecced6b5643e3c7e976252b6011be7af622eb2730236aebea8d53c48369"
   },
   {
     "slug": "hoopoe",
     "module": "hoopoe",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Hoopoe",
     "repository": "https://github.com/Blyx-lang-space/blyx-hoopoe",
     "license": "MIT OR Apache-2.0",
@@ -1737,12 +1737,12 @@
       "version": "0.1.0",
       "sha256": "b774e767b8ea0880afdde3c24aec12c37d10b853a7a1c4dbf658f2f867bb2d99"
     },
-    "sourceTreeSha256": "5b768e6788581254ca7f51fb4f77491785da923fb61a74ef87e83bf390a79eae"
+    "sourceTreeSha256": "553ff09c109a86f1e56b45caa93bc214a3ba32922a33ac2d0166a3fcc9303e3c"
   },
   {
     "slug": "ibis",
     "module": "ibis",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Ibis",
     "repository": "https://github.com/Blyx-lang-space/blyx-ibis",
     "license": "MIT OR Apache-2.0",
@@ -1753,12 +1753,12 @@
       "version": "0.1.0",
       "sha256": "ad7d40f36899922752a13ea550319d25d1e29a999e8f920060a56016444e2063"
     },
-    "sourceTreeSha256": "ac9f7ce101b50175f6cf4ce4ff2f21f8c458c71b21fe5c97bc642b40bedba9cd"
+    "sourceTreeSha256": "d8dd3f87334ecb2a0ee06f41d6e9ba2480637d15ef9be2603975351172855822"
   },
   {
     "slug": "incident_silence",
     "module": "incident_silence",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Incident Silence",
     "repository": "https://github.com/Blyx-lang-space/blyx-incident-silence",
     "license": "MIT",
@@ -1769,12 +1769,12 @@
       "version": "0.1.2",
       "sha256": "0db8a0860b732d2eb3987e19ad17d3a2617a903ac693aa1abf083da7374ce04c"
     },
-    "sourceTreeSha256": "ac9942a4e23be5f8a634a01b785502c90e15797ad1e3b6ce72e881e5b3f67a0c"
+    "sourceTreeSha256": "2f1773345871dfe4882f51c907c3dfd5e1cc9a89931c003158b01601ff2dd653"
   },
   {
     "slug": "inference_batch",
     "module": "inference_batch",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Inference Batch",
     "repository": "https://github.com/Blyx-lang-space/blyx-inference-batch",
     "license": "MIT",
@@ -1785,12 +1785,12 @@
       "version": "0.1.2",
       "sha256": "864536beacf83850e578b24f38646f9a61caa0978c216781412297ac55cfaee7"
     },
-    "sourceTreeSha256": "1f659241f85dcad6d1ca98f16198e60238699871fdc579ed41874257d87243ef"
+    "sourceTreeSha256": "878c756cf5183449edc41dc461a9db1b76ffbe4604cc0462a33600f9b3597273"
   },
   {
     "slug": "inspection_lot",
     "module": "inspection_lot",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Inspection Lot",
     "repository": "https://github.com/Blyx-lang-space/blyx-inspection-lot",
     "license": "MIT",
@@ -1801,12 +1801,12 @@
       "version": "0.1.2",
       "sha256": "e22df845f69bcbc0f048241209291317dc7db500a1f17b4017c3a7d20dc66682"
     },
-    "sourceTreeSha256": "a364539674c821ef5f90c6e8fb362906d9b1a5b9769cb4b267fd23afb5190a7a"
+    "sourceTreeSha256": "f75208ce46ffd3cece521c18b55f1601e291affb0a2f57d87400dfcfd4d1748a"
   },
   {
     "slug": "instrument_zero",
     "module": "instrument_zero",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Instrument Zero",
     "repository": "https://github.com/Blyx-lang-space/blyx-instrument-zero",
     "license": "MIT",
@@ -1817,12 +1817,12 @@
       "version": "0.1.2",
       "sha256": "9be326f66fbf9f40c39bdf762678b2f3d11e78574c29aa0af7bd2707615c0a5e"
     },
-    "sourceTreeSha256": "cb95d8bac9cfb67b8e355ff8951de8880abe19e651c389cf1e6c5c05d533a9ea"
+    "sourceTreeSha256": "27fe5eef9ec05c0b91c636bc006c17bc543e610eec64ce1271d60f0c0257b759"
   },
   {
     "slug": "jacana",
     "module": "jacana",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Jacana",
     "repository": "https://github.com/Blyx-lang-space/blyx-jacana",
     "license": "MIT OR Apache-2.0",
@@ -1833,12 +1833,12 @@
       "version": "0.1.0",
       "sha256": "0c7f4b6e2131935547303a770292a0fdbb67fe2e8faea3f84bff71399c7e52a5"
     },
-    "sourceTreeSha256": "0eec8eb1f43de73b23b209561c1f4a2b99086eceea63c3a051aea5df2bb16cb4"
+    "sourceTreeSha256": "f3c0d2700a6c257e3faf75b9062c00969f0aa4c72938676a43b87a01eb6854ca"
   },
   {
     "slug": "kestrel",
     "module": "kestrel",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Kestrel",
     "repository": "https://github.com/Blyx-lang-space/blyx-kestrel",
     "license": "MIT OR Apache-2.0",
@@ -1849,12 +1849,12 @@
       "version": "0.1.0",
       "sha256": "6ade650f3cf7ed7f7797a66a07d4325ef5feadfca5761cd81d48bdffcfcddd29"
     },
-    "sourceTreeSha256": "23b1649b31f294c3ab275f81e125da406fa1dd8b017445e1b5ed91674268cfb1"
+    "sourceTreeSha256": "8316b379840fab0cfd29131714d6e31bea858d36322e02bd7cc55202f003ef64"
   },
   {
     "slug": "kinglet",
     "module": "kinglet",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "title": "Kinglet",
     "repository": "https://github.com/Blyx-lang-space/blyx-kinglet",
     "license": "MIT OR Apache-2.0",
@@ -1865,12 +1865,12 @@
       "version": "0.2.0",
       "sha256": "71ae2c7bc00dc1f43492569d6944fd08b80e8ed44e91b626a60e233ba5f97c29"
     },
-    "sourceTreeSha256": "738a1fc86b884ed9ab14dc2d9fdbe66ee3ba263edcb887d72f935ffe57803535"
+    "sourceTreeSha256": "b9512a79817ce317d0b43bbcea450ba4c67e3b9c1b4a4b5e44bcb6c68c8715f9"
   },
   {
     "slug": "kit_assembly",
     "module": "kit_assembly",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Kit Assembly",
     "repository": "https://github.com/Blyx-lang-space/blyx-kit-assembly",
     "license": "MIT",
@@ -1881,12 +1881,12 @@
       "version": "0.1.2",
       "sha256": "5101379a9433758fd04ac7a9511ba7200042219f044e5065a5657f8d0dec4b43"
     },
-    "sourceTreeSha256": "4481973b847e70b4965fb6c01e0d8ec640661a33a5de7cd0a934002020dd5e3a"
+    "sourceTreeSha256": "23c5a14ebd6da6b5af332e19cbea7f72abc706ff7b1916d256a5979a2798f638"
   },
   {
     "slug": "label_consensus",
     "module": "label_consensus",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Label Consensus",
     "repository": "https://github.com/Blyx-lang-space/blyx-label-consensus",
     "license": "MIT",
@@ -1897,12 +1897,12 @@
       "version": "0.1.2",
       "sha256": "52ec6cc68ded67782bd3ca1ec01f15ef95ecde4a7ab1fcc9ca4d1062bedd5372"
     },
-    "sourceTreeSha256": "07aeaae2ce76a982f922ab972dd2200ec0deced02b631ca9d23a4b9b45ecce94"
+    "sourceTreeSha256": "94431e79d72ca4b13cf7d333f1d679d105739038bc9cadca944c71aebddb6e38"
   },
   {
     "slug": "lapwing",
     "module": "lapwing",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Lapwing",
     "repository": "https://github.com/Blyx-lang-space/blyx-lapwing",
     "license": "MIT OR Apache-2.0",
@@ -1913,12 +1913,12 @@
       "version": "0.1.0",
       "sha256": "4eb9194b06ea8220deb8f322bfffbc3674d23bf8545df49b9a008cae6ef7508d"
     },
-    "sourceTreeSha256": "ccc316b778ee8f8246a8fe6df31949d8f59ecc68889859f1cbb59fb23136cff6"
+    "sourceTreeSha256": "43a2ee70bb73599429ae879c084dcac5f058437e161f3085d3e203f27f33cb49"
   },
   {
     "slug": "level_checkpoint",
     "module": "level_checkpoint",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Level Checkpoint",
     "repository": "https://github.com/Blyx-lang-space/blyx-level-checkpoint",
     "license": "MIT",
@@ -1929,12 +1929,12 @@
       "version": "0.1.2",
       "sha256": "deb37a912191214649f4923e7140c993ab09553efd38284d4e3237be18c22e38"
     },
-    "sourceTreeSha256": "0b903553a9d0812bb4d0fbe266fa29cd65baa5003299341ea017661b49ac976a"
+    "sourceTreeSha256": "052dc1c96914d66e4efe3239656f119acf16dbe7696dd64888afa0808c341642"
   },
   {
     "slug": "linearfit",
     "module": "linearfit",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "title": "LinearFit",
     "repository": "https://github.com/Blyx-lang-space/blyx-linearfit",
     "license": "MIT OR Apache-2.0",
@@ -1945,12 +1945,12 @@
       "version": "0.2.0",
       "sha256": "c5e73250d7c8c92906821a19bbf71183049247afe5c365fb20d7dcda91f92e23"
     },
-    "sourceTreeSha256": "9e1f6fc4039655d948f15da4c823eb990a1b3ae8f8fedc39524d919335395ba5"
+    "sourceTreeSha256": "ab58daf6c86fe08ce310dca1a524295c459efd7315a14fb61e32e4331cc6419c"
   },
   {
     "slug": "linnet",
     "module": "linnet",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Linnet",
     "repository": "https://github.com/Blyx-lang-space/blyx-linnet",
     "license": "MIT OR Apache-2.0",
@@ -1961,12 +1961,12 @@
       "version": "0.1.0",
       "sha256": "94cdd92a658cc6ef1ede0df74d506e44c009fd62137ba436532105cb2daaeaca"
     },
-    "sourceTreeSha256": "5ce09b519537c56a825d14a57988ab9c3959aa0755cad65e27c7d58f71e75175"
+    "sourceTreeSha256": "9ffde9074834b06b263b77434be7c7ad6f386e92dea9a32a4f2f6f371ee4bf9b"
   },
   {
     "slug": "locale_bundle",
     "module": "locale_bundle",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Locale Bundle",
     "repository": "https://github.com/Blyx-lang-space/blyx-locale-bundle",
     "license": "MIT",
@@ -1977,12 +1977,12 @@
       "version": "0.1.2",
       "sha256": "6fef6d4f2284609453392c22b70518765df3897c10d28fcc2ece49737d39d3b4"
     },
-    "sourceTreeSha256": "7c8de33440dca0c5b1d6369052ffbd18cefc228dbdc1b45accf24b9b8c519afa"
+    "sourceTreeSha256": "5157e9a5d1aceac056424433b372e7768cab114f762df6bd29807aa9e3ab76e1"
   },
   {
     "slug": "loudness_pass",
     "module": "loudness_pass",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Loudness Pass",
     "repository": "https://github.com/Blyx-lang-space/blyx-loudness-pass",
     "license": "MIT",
@@ -1993,12 +1993,12 @@
       "version": "0.1.2",
       "sha256": "4fe4adaa4777186f2954ae2c90db3f13ebd1c3009e6778ddc9182c834025f3c4"
     },
-    "sourceTreeSha256": "5289d153d66d28df4c5a6d6c3b5a309aaceff1b125f1fafb360ab5978e60da59"
+    "sourceTreeSha256": "56b4bfecca8f1d33a8980d9f3838c5f080797fa6536c5e4a4174b922aaeba9a1"
   },
   {
     "slug": "magpie",
     "module": "magpie",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Magpie",
     "repository": "https://github.com/Blyx-lang-space/blyx-magpie",
     "license": "MIT OR Apache-2.0",
@@ -2009,12 +2009,12 @@
       "version": "0.1.0",
       "sha256": "d81b25b022bb77f89f4bde242542f18e28258b7bb6bf4d8f3ec4b947532bc5e9"
     },
-    "sourceTreeSha256": "3b7e351ba6f06063423494b27f9caa47613fb95ecc47ab65a0ee24c2c49ab1cd"
+    "sourceTreeSha256": "df8dc663d2452483ac167359d2f5bc83497ad822bb37ce04c2e5357d241962b8"
   },
   {
     "slug": "mail_merge_batch",
     "module": "mail_merge_batch",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Mail Merge Batch",
     "repository": "https://github.com/Blyx-lang-space/blyx-mail-merge-batch",
     "license": "MIT",
@@ -2025,12 +2025,12 @@
       "version": "0.1.2",
       "sha256": "0061136cd20c1a1b4a414f4284eda69b18d3d1c843573d053f3c826827ed5ea6"
     },
-    "sourceTreeSha256": "68e47ce22bea4cff0d537bf8a583957711bed01a8aa7626d4388aa87a886a960"
+    "sourceTreeSha256": "b8c22f5feda39c2a0903e204e0595f22d225ec2bb97b38cab1ddf249dc9a6b5e"
   },
   {
     "slug": "maintenance_slot",
     "module": "maintenance_slot",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Maintenance Slot",
     "repository": "https://github.com/Blyx-lang-space/blyx-maintenance-slot",
     "license": "MIT",
@@ -2041,12 +2041,12 @@
       "version": "0.1.2",
       "sha256": "fc821bd1400dd4ad6c56f170eb58878717fdad7e4a22feb346e2e35f5665e5cb"
     },
-    "sourceTreeSha256": "f76fb5761fb69986da5df0f9fbe694113fb2f84f4b51c4456837634120c6e095"
+    "sourceTreeSha256": "0187992862f7e082e887408d112f89c752ea090c498bea951d081e46c4e83444"
   },
   {
     "slug": "martin",
     "module": "martin",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Martin",
     "repository": "https://github.com/Blyx-lang-space/blyx-martin",
     "license": "MIT OR Apache-2.0",
@@ -2057,12 +2057,12 @@
       "version": "0.1.0",
       "sha256": "0f9d93726020850ce90c70cf00799d6b671b96bfb498a4683232b3827d43c59a"
     },
-    "sourceTreeSha256": "df6abfe9395641f1aced70b9819488c3b9f78216e99048b1c24c193a23512af2"
+    "sourceTreeSha256": "79d070891f0e0a8bb4076377b1f2d3003540bc6f7ff89cde0e551b5b1298a3c6"
   },
   {
     "slug": "media_rights",
     "module": "media_rights",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Media Rights",
     "repository": "https://github.com/Blyx-lang-space/blyx-media-rights",
     "license": "MIT",
@@ -2073,12 +2073,12 @@
       "version": "0.1.2",
       "sha256": "ee385df2180c53dede8b3a0d83aaaf3b79b1a73f8f5d778b78362637a57ab8b8"
     },
-    "sourceTreeSha256": "60aeb5e03c044b7672ff58fd087fffd1694057e05dd574ed6a592e1cd27ab5bf"
+    "sourceTreeSha256": "fdd0a1ad22c41209ae5ee3ffefe75579da9819133a5294890535def3289c153e"
   },
   {
     "slug": "merganser",
     "module": "merganser",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Merganser",
     "repository": "https://github.com/Blyx-lang-space/blyx-merganser",
     "license": "MIT OR Apache-2.0",
@@ -2089,12 +2089,12 @@
       "version": "0.1.0",
       "sha256": "8eec38f0b2260951b616825b46b3144ef7021891299026eec587e9504346b515"
     },
-    "sourceTreeSha256": "a8d6681c15e3fd0a0f3a9532211cbf1ffc66febeaae945734e874dde9dcde3b5"
+    "sourceTreeSha256": "71188bf1e7583792b099060aa374eb16ba2f1aede138faa6627c966d7dda0187"
   },
   {
     "slug": "meter_rollover",
     "module": "meter_rollover",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Meter Rollover",
     "repository": "https://github.com/Blyx-lang-space/blyx-meter-rollover",
     "license": "MIT",
@@ -2105,12 +2105,12 @@
       "version": "0.1.2",
       "sha256": "66eed2a6e4fd181e74ca80f034878e5f907459b183391b9670a22acde3736730"
     },
-    "sourceTreeSha256": "4700ca9fb10f9f238a00d4d93322402a2946d820f377bf38f97b998778ad15b4"
+    "sourceTreeSha256": "9ece05abbee1bd0b463b11aac91ac72a1dbb2bc7ac5aefbf82523277727e8c73"
   },
   {
     "slug": "microbatch_seal",
     "module": "microbatch_seal",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Microbatch Seal",
     "repository": "https://github.com/Blyx-lang-space/blyx-microbatch-seal",
     "license": "MIT",
@@ -2121,12 +2121,12 @@
       "version": "0.1.2",
       "sha256": "baef99ff9c81199562904138f99cf32ec89b4050caf52e74abe535fc11809226"
     },
-    "sourceTreeSha256": "e889d3f80dfe043298cb659c5f22ba1bbc091c75eb7220e6dfbe0911d13011c8"
+    "sourceTreeSha256": "10ae597b364fa3ef7cda32e5a4d112cc1e507fd4c086d6bec962d6da93e4eba5"
   },
   {
     "slug": "mirror_repair",
     "module": "mirror_repair",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Mirror Repair",
     "repository": "https://github.com/Blyx-lang-space/blyx-mirror-repair",
     "license": "MIT",
@@ -2137,12 +2137,12 @@
       "version": "0.1.2",
       "sha256": "592b0a12838bd93fa87ad4300ba1feb8e1e3f62d81e305ab992712e0ecfbc9c7"
     },
-    "sourceTreeSha256": "5dceaeaea3b13935af6b8666ec93929242886fed75208e0aa285cfd4ccfbaab7"
+    "sourceTreeSha256": "139f7b1d1e0064351d07468223eaf3b48df01b07e20c6248f0bab4a86bf65c31"
   },
   {
     "slug": "modelgate",
     "module": "gate",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "ModelGate",
     "repository": "https://github.com/Blyx-lang-space/blyx-modelgate",
     "license": "MIT OR Apache-2.0",
@@ -2153,12 +2153,12 @@
       "version": "0.1.0",
       "sha256": "48efb0fe51664af785da2049489da2ed3e4987303aa77af5c4ccbfb181578a12"
     },
-    "sourceTreeSha256": "14da9218fc5f6fa1166b2e035862a6efb5a2391b6b3676d86286a809062b1021"
+    "sourceTreeSha256": "d3bce9cf3a2a52bc5844400acbfa3cea52ddd4815f0df96fff6e07bd605db7cf"
   },
   {
     "slug": "newsletter_proof",
     "module": "newsletter_proof",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Newsletter Proof",
     "repository": "https://github.com/Blyx-lang-space/blyx-newsletter-proof",
     "license": "MIT",
@@ -2169,12 +2169,12 @@
       "version": "0.1.2",
       "sha256": "8780aded68ee3b8d15dffc6cb00d43ebebce0b4590d9fedace1f90925279853d"
     },
-    "sourceTreeSha256": "b496058034abcce9487eda22a3e70df88677702c187e4765cf3c96c0998fb0b5"
+    "sourceTreeSha256": "b0278b59a56ebabfac78fabc0f217111b19435f3b9115b46930c47f4c3253666"
   },
   {
     "slug": "nightingale",
     "module": "nightingale",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Nightingale",
     "repository": "https://github.com/Blyx-lang-space/blyx-nightingale",
     "license": "MIT OR Apache-2.0",
@@ -2185,12 +2185,12 @@
       "version": "0.1.0",
       "sha256": "a2ffb81354b533fa4a825086e691bd9ec6ed50106493b5fefb5c23ba8bd3fd3c"
     },
-    "sourceTreeSha256": "52e11a41ce71d42793f241474d33ee59c33d962dddc52a56dc24d78b914b3ed6"
+    "sourceTreeSha256": "ca47615b8344d7a3657ba3e7a4805cfbb869880b0199f25b7c1b685bc2ba7654"
   },
   {
     "slug": "nuthatch",
     "module": "nuthatch",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Nuthatch",
     "repository": "https://github.com/Blyx-lang-space/blyx-nuthatch",
     "license": "MIT OR Apache-2.0",
@@ -2201,12 +2201,12 @@
       "version": "0.1.0",
       "sha256": "8e34d3440c1643ea16bb98cfb83672950122cdcb4ffe638da5f4b9abe89b1508"
     },
-    "sourceTreeSha256": "142d43497af61ec5df66090742fe9cbbe230183c1afe5ea81bfc003739b2acf6"
+    "sourceTreeSha256": "21f68b50f3c7dc54669c1231a965a7a655fe7f72863bb6a89bf70ceb19e7e10c"
   },
   {
     "slug": "ocr_review",
     "module": "ocr_review",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Ocr Review",
     "repository": "https://github.com/Blyx-lang-space/blyx-ocr-review",
     "license": "MIT",
@@ -2217,12 +2217,12 @@
       "version": "0.1.2",
       "sha256": "15b9c5dc1cd063a6cc82d1c05d7683641e8e222b3734c5632663079be4bb2a54"
     },
-    "sourceTreeSha256": "955d1b70a4fb36f3b24b7b0fb8bd5d3091e1302d266c73394de85fa9a50f244a"
+    "sourceTreeSha256": "466aef885e5e2e2483360abbd799b7067d8b251681bbda23b83917def3aaa031"
   },
   {
     "slug": "offline_drafts",
     "module": "offline_drafts",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Offline Drafts",
     "repository": "https://github.com/Blyx-lang-space/blyx-offline-drafts",
     "license": "MIT",
@@ -2233,12 +2233,12 @@
       "version": "0.1.2",
       "sha256": "a077ddab2f6afd82c6accd5781d2ae9fb156ca409e1dec42b451e9f9142daef2"
     },
-    "sourceTreeSha256": "444551b2d7614cd33e1d6ab2faf83b70733c0cd8e72118304dcda8903895cea4"
+    "sourceTreeSha256": "fef2c66834059795d98cf65451d591b4b01d6a66c439951ac87e543940ce011b"
   },
   {
     "slug": "oriole",
     "module": "oriole",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Oriole",
     "repository": "https://github.com/Blyx-lang-space/blyx-oriole",
     "license": "MIT OR Apache-2.0",
@@ -2249,12 +2249,12 @@
       "version": "0.1.0",
       "sha256": "49634f92a1e45b72431eb6f6959bdffb6494d393ec51384e2694b023eaadffad"
     },
-    "sourceTreeSha256": "d15e309267d0b241bd425f46e5a93a8316486c85238d75304ecbaaddaa2484b9"
+    "sourceTreeSha256": "dae8c20363c1d4482f554e2018db81118f4984c2658bce498d202750611aaf90"
   },
   {
     "slug": "osprey",
     "module": "osprey",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Osprey",
     "repository": "https://github.com/Blyx-lang-space/blyx-osprey",
     "license": "MIT OR Apache-2.0",
@@ -2265,12 +2265,12 @@
       "version": "0.1.0",
       "sha256": "af59cd6fc19b14958ca9e866651b23fd641aad183c8ab451eb5b675cc1241646"
     },
-    "sourceTreeSha256": "40e75f0d9264d0bcc0eace018349fdb340dffc9a54e66fe6149a5b184452bf91"
+    "sourceTreeSha256": "bd73d0385b6a4a5f80dbaba81a9f0cb488fe998c9bfdef3481e45e658857a373"
   },
   {
     "slug": "outbox_delivery",
     "module": "outbox_delivery",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Outbox Delivery",
     "repository": "https://github.com/Blyx-lang-space/blyx-outbox-delivery",
     "license": "MIT",
@@ -2281,12 +2281,12 @@
       "version": "0.1.2",
       "sha256": "5338f04d530116eeba1655302cd67c3d934e76f839b542baf3c7639765986fd4"
     },
-    "sourceTreeSha256": "6c033d77c54e7906b5567cceba61fce629be26fdf7cc1efefc3502c53a703f76"
+    "sourceTreeSha256": "1017d84b091a4d58f9c94e32a631e886af35d13abae5645bfa0105a1f0d75747"
   },
   {
     "slug": "outline_depth",
     "module": "outline_depth",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Outline Depth",
     "repository": "https://github.com/Blyx-lang-space/blyx-outline-depth",
     "license": "MIT",
@@ -2297,12 +2297,12 @@
       "version": "0.1.2",
       "sha256": "cf65298b8ced0369cbb9fcd86fcbe0630db218c27951b15924ee9869689b9d73"
     },
-    "sourceTreeSha256": "4a9ac8b5167438ab4cee5abaa2542702d14b4590f13169965468a89bfd1b8cf4"
+    "sourceTreeSha256": "1e7800b27634fa5683500dc11f438108aa4487077d9c74b69f2b23faf47a8fe9"
   },
   {
     "slug": "pallet_break",
     "module": "pallet_break",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Pallet Break",
     "repository": "https://github.com/Blyx-lang-space/blyx-pallet-break",
     "license": "MIT",
@@ -2313,12 +2313,12 @@
       "version": "0.1.2",
       "sha256": "54b9317a3078206bec47288e889a7b49eeaedb1fc94097b3f733cd255caace85"
     },
-    "sourceTreeSha256": "6f71a3bb1cbb4dbd5796ea3e2ee295676fdaa4ec1b9503eb4db13eeef49a8f55"
+    "sourceTreeSha256": "ad92191b434fb1fd17f5b1a2df714d47a3b607c1e16d87de6bfcbeeb3d2f6b82"
   },
   {
     "slug": "panorama_stitch",
     "module": "panorama_stitch",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Panorama Stitch",
     "repository": "https://github.com/Blyx-lang-space/blyx-panorama-stitch",
     "license": "MIT",
@@ -2329,12 +2329,12 @@
       "version": "0.1.2",
       "sha256": "b8e4db892f736a173d888877dddfbf6909eec42f72a799b75d045c0ac847aa46"
     },
-    "sourceTreeSha256": "1d159d569cde8cbd3178d618b46e2539043cdaff3b3763a76b11a64b0966d80a"
+    "sourceTreeSha256": "091e59386ac73b26dddcbb73cb23065b937f3e4de1ba89d975cf28a64443e157"
   },
   {
     "slug": "parcel_claim",
     "module": "parcel_claim",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Parcel Claim",
     "repository": "https://github.com/Blyx-lang-space/blyx-parcel-claim",
     "license": "MIT",
@@ -2345,12 +2345,12 @@
       "version": "0.1.2",
       "sha256": "b23c72ac5d58fcc6ad574461eead447b5b25ddd2e47cc34e48dd5c8440f53c52"
     },
-    "sourceTreeSha256": "7737a0c54574361f0888f96a411f93c388dc930907bd32bef5f9ade3722e6678"
+    "sourceTreeSha256": "fe9c6cdf47c0dadfa0364a7445231a0672bdc9d2a2dc97437ad198d20f2bcdde"
   },
   {
     "slug": "pdf_signature_set",
     "module": "pdf_signature_set",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Pdf Signature Set",
     "repository": "https://github.com/Blyx-lang-space/blyx-pdf-signature-set",
     "license": "MIT",
@@ -2361,12 +2361,12 @@
       "version": "0.1.2",
       "sha256": "366c9d76da84013a0a4b9effa3f390c8f4bb6ddaf1f115cf820bcdc52d094c77"
     },
-    "sourceTreeSha256": "6c7fc5cc5c70e95702a19d20c3e5c469408e9214755cab682bd1248e811a10e9"
+    "sourceTreeSha256": "dc2a0e4074bb8c652a503d3329ed7342e9c0bf8e74c987d3468cced5f4cf3bd9"
   },
   {
     "slug": "pelican",
     "module": "pelican",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Pelican",
     "repository": "https://github.com/Blyx-lang-space/blyx-pelican",
     "license": "MIT OR Apache-2.0",
@@ -2377,12 +2377,12 @@
       "version": "0.1.0",
       "sha256": "bfd02a82dbac7a11e6331b32176fbf7bef4bb96f48978a0225cddd59899c22c9"
     },
-    "sourceTreeSha256": "d79e209aa94a6f86baa36c02af1d9cfbea8db6ce44be3bdda378f0d6c15b036e"
+    "sourceTreeSha256": "338c064feb336c651bcba6c30a8f651b4b404aff790695c9257de0cb22ab84af"
   },
   {
     "slug": "petrel",
     "module": "petrel",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Petrel",
     "repository": "https://github.com/Blyx-lang-space/blyx-petrel",
     "license": "MIT OR Apache-2.0",
@@ -2393,12 +2393,12 @@
       "version": "0.1.0",
       "sha256": "5c5b0dfc55a60b98f2346a6fcd9a66df9ccfceac85bfb2f2f3b380571b56537e"
     },
-    "sourceTreeSha256": "58e8d60bb8e28ebd5814bb6c0d9744a537c7ae9624826128dfff91481d329748"
+    "sourceTreeSha256": "8e1280632f7dd231d09bd218b01596ae487e69d9c03a2441c0f307053f109da1"
   },
   {
     "slug": "pintail",
     "module": "pintail",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Pintail",
     "repository": "https://github.com/Blyx-lang-space/blyx-pintail",
     "license": "MIT OR Apache-2.0",
@@ -2409,12 +2409,12 @@
       "version": "0.1.0",
       "sha256": "f3b8e340691fa3b9e637f313e0846ac94a363af8299f22f445bde47dc0e580e2"
     },
-    "sourceTreeSha256": "83869c0a1e1a95e167a58d403680b8aa7b1726dafb5001613a10ca56980781b1"
+    "sourceTreeSha256": "124b9706b50de2d94569da9a667f4cd855e6ab0e54e78b8ec0ff1ae273d9fa69"
   },
   {
     "slug": "pipit",
     "module": "pipit",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Pipit",
     "repository": "https://github.com/Blyx-lang-space/blyx-pipit",
     "license": "MIT OR Apache-2.0",
@@ -2425,12 +2425,12 @@
       "version": "0.1.0",
       "sha256": "c8f106b6c745d5be57ee219c59f8bd683d9849549b139e2d7f08d85fb9a5a6a3"
     },
-    "sourceTreeSha256": "79ff892e063a94a16e1fdafaa14b56eaeff74a677471bb7aa55ee8a97e3aabc5"
+    "sourceTreeSha256": "a13a2437385d57be52c4a79ba557f0cd4f920786a506583a0a707e80950e9513"
   },
   {
     "slug": "plover",
     "module": "plover",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Plover",
     "repository": "https://github.com/Blyx-lang-space/blyx-plover",
     "license": "MIT OR Apache-2.0",
@@ -2441,12 +2441,12 @@
       "version": "0.1.0",
       "sha256": "0d910e16e7d6ed6af39b23b859b7726046c1f7c236b4042f4be78f9da6a04a03"
     },
-    "sourceTreeSha256": "6a797dd2c307957532aef8a3217f93f5f56e10154edd81d524e1a3731d8c847c"
+    "sourceTreeSha256": "332d9b16da12bc4a59f1e7b2dbed3dfe2d5333c1616f5b3535333f468869caa9"
   },
   {
     "slug": "print_imposition",
     "module": "print_imposition",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Print Imposition",
     "repository": "https://github.com/Blyx-lang-space/blyx-print-imposition",
     "license": "MIT",
@@ -2457,12 +2457,12 @@
       "version": "0.1.2",
       "sha256": "339c9970320cbb7b79b5aa243817b993cc7638ee1129a0640da36bd1afc41f73"
     },
-    "sourceTreeSha256": "fd5c8dfcb40bece03e830e889035faace942663d26519bf6ab813bcaf38fc434"
+    "sourceTreeSha256": "c00b9ec0598790106a9e061a7100e2d948aef4ece3ac90d0cdb5f61b1f49d923"
   },
   {
     "slug": "proxy_encode",
     "module": "proxy_encode",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Proxy Encode",
     "repository": "https://github.com/Blyx-lang-space/blyx-proxy-encode",
     "license": "MIT",
@@ -2473,12 +2473,12 @@
       "version": "0.1.2",
       "sha256": "e1e3872a0b313c9a7889b90c5b7ad8bdc1b69f92f3effb41415b774cda4491ff"
     },
-    "sourceTreeSha256": "3d68a6f243e430c03ab3c86b3d21285fb5034dca5035ab8bc34eb3016f1404e4"
+    "sourceTreeSha256": "b9c8346a5e88a3a2767c90d7a4f9693102a9a6cfca6b5067bce59c89b4374402"
   },
   {
     "slug": "quail",
     "module": "quail",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Quail",
     "repository": "https://github.com/Blyx-lang-space/blyx-quail",
     "license": "MIT OR Apache-2.0",
@@ -2489,12 +2489,12 @@
       "version": "0.1.0",
       "sha256": "d6e24ac82be2e4d6535b621d5eed67ea644313234f1bb1521f66435da403ec60"
     },
-    "sourceTreeSha256": "64cf1d5ec6da3aab700cc199a1fe1c6d239c043afd5aa379486e634aa6ce437e"
+    "sourceTreeSha256": "ae07dfee80cd1fba9070bbf02298fb25ddcbf2ee06c63477d573592872cfd0c6"
   },
   {
     "slug": "raven",
     "module": "raven",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Raven",
     "repository": "https://github.com/Blyx-lang-space/blyx-raven",
     "license": "MIT OR Apache-2.0",
@@ -2505,12 +2505,12 @@
       "version": "0.1.0",
       "sha256": "ec4d8da59176e55ad3ab70611bb765254f1fdfe711fdecc7b0de1900a2291faf"
     },
-    "sourceTreeSha256": "6f1dcb9069514aeb428ad6e53fabd10c8ea569143c63932a3e8ab7588c5be09a"
+    "sourceTreeSha256": "4adeef33d900e7a2fb8774d290a7b97b5f20dc4aba66bf59ee4bf5c28f49af0d"
   },
   {
     "slug": "reboot_ring",
     "module": "reboot_ring",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Reboot Ring",
     "repository": "https://github.com/Blyx-lang-space/blyx-reboot-ring",
     "license": "MIT",
@@ -2521,12 +2521,12 @@
       "version": "0.1.2",
       "sha256": "a610b6f630ae3b27c2d78360dfe2e9f5b0375aab4cc1544726df9f342e075657"
     },
-    "sourceTreeSha256": "e8842154c989b5fcbf85364ae2b5979e1f9ba0de3de103614dbaae57fd16a995"
+    "sourceTreeSha256": "55671f85557f3e987bc9e326afe260742d89b96a7930f709ad51b3fa1738ac60"
   },
   {
     "slug": "redstart",
     "module": "redstart",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Redstart",
     "repository": "https://github.com/Blyx-lang-space/blyx-redstart",
     "license": "MIT OR Apache-2.0",
@@ -2537,12 +2537,12 @@
       "version": "0.1.0",
       "sha256": "394c593e5331f9644e02ecd07120f79e692cc97309f4dfdb0ecbb06053cb7f43"
     },
-    "sourceTreeSha256": "035c6207c520c8cde8c8b0dbb8a214af5589145deafb668258d810641a58be2e"
+    "sourceTreeSha256": "7a5ee85d5638f328b76afccf85acc1c8dd586ddd4f2a0276f2744f0a166d1903"
   },
   {
     "slug": "rental_turnaround",
     "module": "rental_turnaround",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Rental Turnaround",
     "repository": "https://github.com/Blyx-lang-space/blyx-rental-turnaround",
     "license": "MIT",
@@ -2553,12 +2553,12 @@
       "version": "0.1.2",
       "sha256": "49128fc098d78c356206c71da422e59880266f0ee27c1654d65c361e99a6b29e"
     },
-    "sourceTreeSha256": "033f4c22dbcf61d3a32c375e8b5e421ea908668743f04abc55099a5f559f32eb"
+    "sourceTreeSha256": "5896823da2fd129d2787a23cb66e35b0096833d2a4ac806fa555dce8b6518731"
   },
   {
     "slug": "replica_promote",
     "module": "replica_promote",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Replica Promote",
     "repository": "https://github.com/Blyx-lang-space/blyx-replica-promote",
     "license": "MIT",
@@ -2569,12 +2569,12 @@
       "version": "0.1.2",
       "sha256": "84b4c2741e09c9cd2e9c96da2cec3eff4aa785de674923c6c9ce240a7645791e"
     },
-    "sourceTreeSha256": "872e257908f49ec29a08a9e7dfd4c55ae1fcf66cffd879f05af4721234f78e90"
+    "sourceTreeSha256": "9b6949e2fd96c60fd1e21004480037bc802c13d8fcda5c7a3912aeb770cf6509"
   },
   {
     "slug": "residualwatch",
     "module": "residualwatch",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "ResidualWatch",
     "repository": "https://github.com/Blyx-lang-space/blyx-residualwatch",
     "license": "MIT OR Apache-2.0",
@@ -2585,12 +2585,12 @@
       "version": "0.1.0",
       "sha256": "6539b427b16302fdb478e4dbe15227dd268adec834c078cbc5c762d41eae7fd9"
     },
-    "sourceTreeSha256": "9bb2ad2d6ab365648584e205f3769db17069d6cc59ec1f3c97e85be83916527b"
+    "sourceTreeSha256": "442c0fabb17a10b7ca537cceb295f88970f784c03b4638d47eb8223f1cb0963c"
   },
   {
     "slug": "restore_drill",
     "module": "restore_drill",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Restore Drill",
     "repository": "https://github.com/Blyx-lang-space/blyx-restore-drill",
     "license": "MIT",
@@ -2601,12 +2601,12 @@
       "version": "0.1.2",
       "sha256": "0e371908db5a8c7fa97ab06920174fef96368fa01a479e15aa2e37ac06079b43"
     },
-    "sourceTreeSha256": "bcc0b8b5af801e3d870b34b5df87c9c39de50958e2e2165d3e759d790872c3af"
+    "sourceTreeSha256": "7f604caa11ba7da391df54e45934a247322e2e6c4fa6b046b80af8c607e57407"
   },
   {
     "slug": "return_triage",
     "module": "return_triage",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Return Triage",
     "repository": "https://github.com/Blyx-lang-space/blyx-return-triage",
     "license": "MIT",
@@ -2617,12 +2617,12 @@
       "version": "0.1.2",
       "sha256": "4a3cbee5359669c9c4a696aa7adb33e3afbd55d1040f5dbe4174cee139d581ef"
     },
-    "sourceTreeSha256": "d9416e3723c6c6b2a048e71ba1a79a126681e494c1b600a1be2f7522dc7f4d3d"
+    "sourceTreeSha256": "6ade4fe367a8420131578cf9e8a9e7ef49b0f7e00920f1458929f51dfd6148f4"
   },
   {
     "slug": "robin",
     "module": "robin",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Robin",
     "repository": "https://github.com/Blyx-lang-space/blyx-robin",
     "license": "MIT OR Apache-2.0",
@@ -2633,12 +2633,12 @@
       "version": "0.1.0",
       "sha256": "b11e54b42e5b9bb85089da30cd1f869e51120422ffb5df8274dfce5759b62182"
     },
-    "sourceTreeSha256": "4a5cf47e90c47c045573f4bfe23dcf9b1ab3cd199e2501e27ef27967ee7e2533"
+    "sourceTreeSha256": "0ea99e47d83578a45215aa73ba7a18511c3fbfde82714de6026abafd93e02b29"
   },
   {
     "slug": "sample_custody",
     "module": "sample_custody",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Sample Custody",
     "repository": "https://github.com/Blyx-lang-space/blyx-sample-custody",
     "license": "MIT",
@@ -2649,12 +2649,12 @@
       "version": "0.1.2",
       "sha256": "f7896bb440b9d1e4730b518474f1db2785fd50dfb1dd43c1d99f600ef58dcca4"
     },
-    "sourceTreeSha256": "b2542fb96f124032b6ecdbad013df32d32f9266254c6587cb90245bd95eaf5d0"
+    "sourceTreeSha256": "f2c9189e5beba39461376f1f4698ee7414f90e2d8642d9269516acfb9c75761d"
   },
   {
     "slug": "sanderling",
     "module": "sanderling",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Sanderling",
     "repository": "https://github.com/Blyx-lang-space/blyx-sanderling",
     "license": "MIT OR Apache-2.0",
@@ -2665,12 +2665,12 @@
       "version": "0.1.0",
       "sha256": "a076735cd92a293c942d86d61d01e73031fdf2a307ed3102b21919b5d2494ee0"
     },
-    "sourceTreeSha256": "35e308dfd0bbda7bebe0713c5cf3be29662c6eb9a184e134182024e6cc2e2616"
+    "sourceTreeSha256": "4978420562179a37e82ce2d8d4292c44d440412326b8993aa99ca95c0ba365e5"
   },
   {
     "slug": "sandpiper",
     "module": "sandpiper",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Sandpiper",
     "repository": "https://github.com/Blyx-lang-space/blyx-sandpiper",
     "license": "MIT OR Apache-2.0",
@@ -2681,12 +2681,12 @@
       "version": "0.1.0",
       "sha256": "0b5877268741411337767544f0576478436981d71c6c4b985396b0a9db0b33ff"
     },
-    "sourceTreeSha256": "d868cf2b8d4df9a5a6701e40f0883d1ffd95770e2073a272471b26ceccaa3680"
+    "sourceTreeSha256": "c28e8d448bcde0fa3fa4a0edd756d61b18087a8932c68b8e5be653ce1df14932"
   },
   {
     "slug": "savepoint_batch",
     "module": "savepoint_batch",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Savepoint Batch",
     "repository": "https://github.com/Blyx-lang-space/blyx-savepoint-batch",
     "license": "MIT",
@@ -2697,12 +2697,12 @@
       "version": "0.1.2",
       "sha256": "e8495680b21f88159f8063651a9a2b7ae69e850384f16b03c4944a8355b487bd"
     },
-    "sourceTreeSha256": "7f65b8a567a1239a8ad2581ef416d4903d6682b5826456d6c31729066fadc131"
+    "sourceTreeSha256": "8d87dfbc3fbbf8b154f1925eb79d655a71effd3842eda7dc9d77457b05fcaa56"
   },
   {
     "slug": "scene_stream",
     "module": "scene_stream",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Scene Stream",
     "repository": "https://github.com/Blyx-lang-space/blyx-scene-stream",
     "license": "MIT",
@@ -2713,12 +2713,12 @@
       "version": "0.1.2",
       "sha256": "29775065152dd854a86a326f4d5679bd56a6e0d97bb5b177917308a1130d656d"
     },
-    "sourceTreeSha256": "e4eaa6c04350de36ec8b795aafaded8ce36abbd392bf35323f1d101e360c6ef6"
+    "sourceTreeSha256": "771aca3ef5a1ad34a748308c6db325d1b57681bcde8ee87586bbe65883a8e990"
   },
   {
     "slug": "schema_shadow",
     "module": "schema_shadow",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Schema Shadow",
     "repository": "https://github.com/Blyx-lang-space/blyx-schema-shadow",
     "license": "MIT",
@@ -2729,12 +2729,12 @@
       "version": "0.1.2",
       "sha256": "17f06352e478582e6697ab3ccd8a3acd031e5ffbc32e8a2004b8fd0a805e175f"
     },
-    "sourceTreeSha256": "627878db953da42aa37020c92cc55c6161dd3d4543f134391dd49e8e406f3f5d"
+    "sourceTreeSha256": "624f728e86a074b711a8777c26677dc5c7fdea044a001f7c978853835b3b9d65"
   },
   {
     "slug": "segment_roll",
     "module": "segment_roll",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Segment Roll",
     "repository": "https://github.com/Blyx-lang-space/blyx-segment-roll",
     "license": "MIT",
@@ -2745,12 +2745,12 @@
       "version": "0.1.2",
       "sha256": "1d1505932ef23ae94656fb54cd8c53b725f6b2e33e6fa4acc168a7030b2a58fe"
     },
-    "sourceTreeSha256": "4a1b40221507b58305d81e5bccb6cd8e20c99bebcd1b88a8049b3c60181100d3"
+    "sourceTreeSha256": "0c5eb200b5eb72fc3deb02a38f160d51be4bf30737e4776d1e04250ec9a32ed4"
   },
   {
     "slug": "sensor_warmup",
     "module": "sensor_warmup",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Sensor Warmup",
     "repository": "https://github.com/Blyx-lang-space/blyx-sensor-warmup",
     "license": "MIT",
@@ -2761,12 +2761,12 @@
       "version": "0.1.2",
       "sha256": "f3370922e6782db7b19ceac3f4a027825d59173d03c4624ef8e237fedcc1e8b0"
     },
-    "sourceTreeSha256": "55e6816f8b2b7fd89089feb0370e587a2ca8e54e086d5bbafd54096164a7ab0e"
+    "sourceTreeSha256": "a11c30a2064431744b3467fe245ff4afae124ce558e1dec624a2c0af1fcdc016"
   },
   {
     "slug": "sheet_recalc",
     "module": "sheet_recalc",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Sheet Recalc",
     "repository": "https://github.com/Blyx-lang-space/blyx-sheet-recalc",
     "license": "MIT",
@@ -2777,12 +2777,12 @@
       "version": "0.1.2",
       "sha256": "4b1ef35bc722821b7b3584b879a61508522f09fe9d9789d4d0726b732b5a2652"
     },
-    "sourceTreeSha256": "4e0bb206a459d84ddaca5da0abef8f741feb43a3750b61fa8c2bb2b4c9e29f19"
+    "sourceTreeSha256": "e1e6f5e6097528854c583b2a775da159ddd11a97aa42a13b6394a1ac5b8008f0"
   },
   {
     "slug": "shrike",
     "module": "shrike",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Shrike",
     "repository": "https://github.com/Blyx-lang-space/blyx-shrike",
     "license": "MIT OR Apache-2.0",
@@ -2793,12 +2793,12 @@
       "version": "0.1.0",
       "sha256": "3ac70396050a1892e3db4374651bfdaf67f3758989143f334fbef4d1222fb406"
     },
-    "sourceTreeSha256": "e928bde0847cdbfd11bb98b0c195fabc8910b44caffb0389430fb605b204d7e5"
+    "sourceTreeSha256": "37d58e4d6cbfe51022159a856a6a030f02eb8b8a8a742bb8ea01df58897f50e8"
   },
   {
     "slug": "silence_gate",
     "module": "silence_gate",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Silence Gate",
     "repository": "https://github.com/Blyx-lang-space/blyx-silence-gate",
     "license": "MIT",
@@ -2809,12 +2809,12 @@
       "version": "0.1.2",
       "sha256": "5bc8f9a2380ed3ed5d0e6961fff07b5455c2eaf2bf50f7fa1d0100716fc5ea99"
     },
-    "sourceTreeSha256": "bea9f771c7f2c99c125e9cbd580b7783e725f96687de90eb19261230ade8e23c"
+    "sourceTreeSha256": "b73f4f9aaa5a16d84d97195d8c88fc11aa47c81744cd87084d49c46a21fe9967"
   },
   {
     "slug": "siskin",
     "module": "siskin",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Siskin",
     "repository": "https://github.com/Blyx-lang-space/blyx-siskin",
     "license": "MIT OR Apache-2.0",
@@ -2825,12 +2825,12 @@
       "version": "0.1.0",
       "sha256": "4f8c37796468dd5d026cc85050668a70f440d132d30f47a9e24514b9567b7d5e"
     },
-    "sourceTreeSha256": "531df4a0c0eb242caf0460d7a77fd78a62d06a5b6eebc1ad567f9d6cf6d91a11"
+    "sourceTreeSha256": "fc40418e3ccf1cc052bc396ec84dca791f6afe650e7382f0f2326fcf2fda66d0"
   },
   {
     "slug": "skimmer",
     "module": "skimmer",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Skimmer",
     "repository": "https://github.com/Blyx-lang-space/blyx-skimmer",
     "license": "MIT OR Apache-2.0",
@@ -2841,12 +2841,12 @@
       "version": "0.1.0",
       "sha256": "07a8e965c10fee59e7f33cca83c17e8335650010a52c0ad315659b10e090fd94"
     },
-    "sourceTreeSha256": "1f1b7a2a10ee9baf3783b19b9394dbf5c9e9ded70edc54dfa33eed50a0c83ae2"
+    "sourceTreeSha256": "5288349a22f977c4017a23e06b1c5139c16ffc7c5f48f6ce85c5fa23c65524ca"
   },
   {
     "slug": "snapshot_fence",
     "module": "snapshot_fence",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Snapshot Fence",
     "repository": "https://github.com/Blyx-lang-space/blyx-snapshot-fence",
     "license": "MIT",
@@ -2857,12 +2857,12 @@
       "version": "0.1.2",
       "sha256": "00cd9b50a3b0ae13511cdcc0e120edbf520a4dfa34643b15504577ebbf0ffc2d"
     },
-    "sourceTreeSha256": "af4c3bbda9134794e57a7e8283bc237f759d8debb0814acb0ac1349d2eb93647"
+    "sourceTreeSha256": "808650a8c90f0de697e59eb8f4b4988cc0f6a7261c0f69d5b67f066358b96f0d"
   },
   {
     "slug": "split_tender",
     "module": "split_tender",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Split Tender",
     "repository": "https://github.com/Blyx-lang-space/blyx-split-tender",
     "license": "MIT",
@@ -2873,12 +2873,12 @@
       "version": "0.1.2",
       "sha256": "1c425f397e9c2b18fef587c1e5cc4cf81d3cd9ea2dc7d5717b24478fd5cf03f4"
     },
-    "sourceTreeSha256": "8c8ac36a7c7117ea3c842e2795ebb95057afea268150100b18978ac92f8c0606"
+    "sourceTreeSha256": "051b0dd1dc00edd046eb14be5d893a202650b1f9b091aa94fcd44f82434e0813"
   },
   {
     "slug": "spoonbill",
     "module": "spoonbill",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Spoonbill",
     "repository": "https://github.com/Blyx-lang-space/blyx-spoonbill",
     "license": "MIT OR Apache-2.0",
@@ -2889,12 +2889,12 @@
       "version": "0.1.0",
       "sha256": "95103444503a65d815b3d8ffab578a262da1628aab2ae2d3224922ab33c62ec0"
     },
-    "sourceTreeSha256": "9fb58980cb84bcf5dd91f88f5bd36a165f0c290f84cee5d984165b280375fce4"
+    "sourceTreeSha256": "9dea2430c4d9fa809c582f07f8378539fde85130bd48c414a919a8c3b127642a"
   },
   {
     "slug": "sprite_sheet",
     "module": "sprite_sheet",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Sprite Sheet",
     "repository": "https://github.com/Blyx-lang-space/blyx-sprite-sheet",
     "license": "MIT",
@@ -2905,12 +2905,12 @@
       "version": "0.1.2",
       "sha256": "3da645b0428dd2a2dd18304075a9f74f9fad6dde0272859e317ef7cf16bc88fc"
     },
-    "sourceTreeSha256": "8479531894aee3a29aed8d22d67b091165baf2c9570eadb8a59d752cc4bbc4b3"
+    "sourceTreeSha256": "ed588bab9920af8f40cd4d65e24987e73495736159693868fcaf44dea302f1f8"
   },
   {
     "slug": "starling",
     "module": "starling",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Starling",
     "repository": "https://github.com/Blyx-lang-space/blyx-starling",
     "license": "MIT OR Apache-2.0",
@@ -2921,12 +2921,12 @@
       "version": "0.1.0",
       "sha256": "76afae31b8098481c5fe43fa09c1a3378f8f51bee0dd4f5d66c94c3151bae561"
     },
-    "sourceTreeSha256": "e6a0c6b83392534f54fc53e186333bc504db9c2e4de534813a2abc6a357d138b"
+    "sourceTreeSha256": "99c3bbce2eeca9b0659b8b7d6c56ce17985e931bdcab99800882f8dc602f42be"
   },
   {
     "slug": "stream_watermark",
     "module": "stream_watermark",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Stream Watermark",
     "repository": "https://github.com/Blyx-lang-space/blyx-stream-watermark",
     "license": "MIT",
@@ -2937,12 +2937,12 @@
       "version": "0.1.2",
       "sha256": "950fc3162ba23bcafd3d06d24453fcbd41b0341e5a38b0ed52be75eedd93f3e2"
     },
-    "sourceTreeSha256": "63d5576d543031704bc2914b4dc5facc82f03325f7b41b9a3762ceb3cfdb29eb"
+    "sourceTreeSha256": "251e337a3b4153e8a000f14da4fe01eb2542d7c90e8a28ae4edd72ac203fc92b"
   },
   {
     "slug": "subscription_grace",
     "module": "subscription_grace",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Subscription Grace",
     "repository": "https://github.com/Blyx-lang-space/blyx-subscription-grace",
     "license": "MIT",
@@ -2953,12 +2953,12 @@
       "version": "0.1.2",
       "sha256": "becd98d82f32160e166853a1f3c9bc3e8014e5e5b25cc3618a6221e57997fbcc"
     },
-    "sourceTreeSha256": "e0109a9ebaa066480e1f8f1fdf22f9c072b8330653d452526b261fb33fe01af6"
+    "sourceTreeSha256": "e900b2c77e8bc2636e938416a518a978659f92226360534f8408d1abcff66dd6"
   },
   {
     "slug": "subtitle_clock",
     "module": "subtitle_clock",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Subtitle Clock",
     "repository": "https://github.com/Blyx-lang-space/blyx-subtitle-clock",
     "license": "MIT",
@@ -2969,12 +2969,12 @@
       "version": "0.1.2",
       "sha256": "1f456593053437da3d4e27e92fc5437b30119b54331f4cf0f68b2a9dc8d466a4"
     },
-    "sourceTreeSha256": "f113c2e159014d7038cf4155b17a60e8677e79a6c4de2c75241463e26f41a793"
+    "sourceTreeSha256": "32aa8427dbe3b2cc995925a0c1cc844065050fe3c121d38e8ed5a2ce3ddba9ee"
   },
   {
     "slug": "survey_closure",
     "module": "survey_closure",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Survey Closure",
     "repository": "https://github.com/Blyx-lang-space/blyx-survey-closure",
     "license": "MIT",
@@ -2985,12 +2985,12 @@
       "version": "0.1.2",
       "sha256": "91bc0dbf89bbc23adf6bb358c62276c09fd45ebba26b23b5ed5c7a31ab55f851"
     },
-    "sourceTreeSha256": "7e229cf0a5c72ca1612d7e1a45b16ffab87ffa49cb769c9e111a4a1c9243a848"
+    "sourceTreeSha256": "02c723e7050a77f56a0f1c096bf5266519617a1655f7e8a1a406342da4354a00"
   },
   {
     "slug": "survey_transect",
     "module": "survey_transect",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Survey Transect",
     "repository": "https://github.com/Blyx-lang-space/blyx-survey-transect",
     "license": "MIT",
@@ -3001,12 +3001,12 @@
       "version": "0.1.2",
       "sha256": "c415131eb46c7d1e574cc2e42402f0f5a9b25455790fc106bae77970a8478df3"
     },
-    "sourceTreeSha256": "fde1daf4ada0e00a2cef4355af118bc093f6945b4cfef4a943a751b9c2f49ccf"
+    "sourceTreeSha256": "405569b731af7dad6668e18876cb2cf815364b749c30e5a0ac85362ac99ecee3"
   },
   {
     "slug": "swallow",
     "module": "swallow",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Swallow",
     "repository": "https://github.com/Blyx-lang-space/blyx-swallow",
     "license": "MIT OR Apache-2.0",
@@ -3017,12 +3017,12 @@
       "version": "0.1.0",
       "sha256": "945ed59aa5b488c71f151323702783c00b69b466bf2b264501bb193fb13b443e"
     },
-    "sourceTreeSha256": "8c07f851001b1cc146cd1cfd3de8548c40e21ffc60a8591bf512c5fd286a1f2d"
+    "sourceTreeSha256": "a724da3d9bdbea8f686631b579aa518f891ae57e9386824a0bf4c5f062162b1a"
   },
   {
     "slug": "swiftlet",
     "module": "swiftlet",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Swiftlet",
     "repository": "https://github.com/Blyx-lang-space/blyx-swiftlet",
     "license": "MIT OR Apache-2.0",
@@ -3033,12 +3033,12 @@
       "version": "0.1.0",
       "sha256": "4e851e79f013f7ef4fa588b522e2cc5046e3f116e5a2e85e58f19de4117fbab9"
     },
-    "sourceTreeSha256": "850691616dfe7c6354e98bc65c50cc3afd62190981ef950d0894244b4bd04d82"
+    "sourceTreeSha256": "aa8c4fe999a4853c4fb5c680512bbf2160c8f41bf95865e6589b49bcabc41a6a"
   },
   {
     "slug": "take_punch",
     "module": "take_punch",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Take Punch",
     "repository": "https://github.com/Blyx-lang-space/blyx-take-punch",
     "license": "MIT",
@@ -3049,12 +3049,12 @@
       "version": "0.1.2",
       "sha256": "d11c365c6a8c5c32f3b4543191dc93d48f56e96484218e08390d1b2156b66c89"
     },
-    "sourceTreeSha256": "99b7e7244a79bec5488725130c8fc87b20f30f9c991495ecce65a47ce2195569"
+    "sourceTreeSha256": "acb680c3b28a26d5e03358e35df6198502921223e99b7bfc8e6b31848d31cf1e"
   },
   {
     "slug": "tanager",
     "module": "tanager",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Tanager",
     "repository": "https://github.com/Blyx-lang-space/blyx-tanager",
     "license": "MIT OR Apache-2.0",
@@ -3065,12 +3065,12 @@
       "version": "0.1.0",
       "sha256": "98356284186857daf9afc2cccd52ed743cdf4ab23c6678367f0ff47c83f8f0e7"
     },
-    "sourceTreeSha256": "086e92a37f3b25c22409b299255d016bd44fa4c8a4f51293ffc8fcb185d964fb"
+    "sourceTreeSha256": "205cdd55c31c39e1a3141383ee731405de22fedec562747872dfdfe32fcebb3b"
   },
   {
     "slug": "tank_replenish",
     "module": "tank_replenish",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Tank Replenish",
     "repository": "https://github.com/Blyx-lang-space/blyx-tank-replenish",
     "license": "MIT",
@@ -3081,12 +3081,12 @@
       "version": "0.1.2",
       "sha256": "d5f1cf74141aab76d4935e9b5bceac68d0401da7acca75dabd8832d6acd20fd3"
     },
-    "sourceTreeSha256": "fe313da67f4b313ef304a5dd17d3469f55e2c1ceab187dd5f291480bdaa4ec8c"
+    "sourceTreeSha256": "fad76c6538f85e0d0bc86eeac5ad5b4b3d40027747a846915867c587f5b07791"
   },
   {
     "slug": "tile_pyramid",
     "module": "tile_pyramid",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Tile Pyramid",
     "repository": "https://github.com/Blyx-lang-space/blyx-tile-pyramid",
     "license": "MIT",
@@ -3097,12 +3097,12 @@
       "version": "0.1.2",
       "sha256": "d91d369a014a2bb1fe0d8c0a8607e1954fe672e31c11937b82f5475c34c54b5a"
     },
-    "sourceTreeSha256": "38093d40c5c916bba4c4dd0950ae0492bfa10b209361c0d546c47eb2d3269f31"
+    "sourceTreeSha256": "bb53140a3f7e88bbf7fa162f472ef3d1c24835f2968228ca69e299498ca8a8cf"
   },
   {
     "slug": "towhee",
     "module": "towhee",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Towhee",
     "repository": "https://github.com/Blyx-lang-space/blyx-towhee",
     "license": "MIT OR Apache-2.0",
@@ -3113,12 +3113,12 @@
       "version": "0.1.0",
       "sha256": "ae33ca9d28200eaaeea095edc52f8d5893f87de6f4c319ce48ce8c25f7ffc9cb"
     },
-    "sourceTreeSha256": "bcc64bb1b30c77b932ea610a1d00b9b83e8621072c468100dbced29baa21e33a"
+    "sourceTreeSha256": "0bdcdfbcdf2e057fd540ede51694d720f3de7214aeccc812dc4be5e95c3a0eb9"
   },
   {
     "slug": "translation_memory",
     "module": "translation_memory",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Translation Memory",
     "repository": "https://github.com/Blyx-lang-space/blyx-translation-memory",
     "license": "MIT",
@@ -3129,12 +3129,12 @@
       "version": "0.1.2",
       "sha256": "1ce81c3ac0114d4333e8b6867f55994cb984d822fcd71c14fb4360a8d1886cff"
     },
-    "sourceTreeSha256": "58d57cf097a707d8ad45939c958d26f20244ffa17e60c95a07c6e94b932e5b44"
+    "sourceTreeSha256": "219e4efeec64e9795c51b83d534240355c616ba48e4029886d70eb00136b3597"
   },
   {
     "slug": "turnstone",
     "module": "turnstone",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Turnstone",
     "repository": "https://github.com/Blyx-lang-space/blyx-turnstone",
     "license": "MIT OR Apache-2.0",
@@ -3145,12 +3145,12 @@
       "version": "0.1.0",
       "sha256": "eb094a34aa7c6174c0c61ea41cbca3d796a44a6c85f9800ddfb5eacd6b5016c7"
     },
-    "sourceTreeSha256": "bcc1ad1e6bb53515196173d1355651fb279f1470248a8eb89070053a22b688c1"
+    "sourceTreeSha256": "9b0d29aba88a96f4a3c32084e37e94a3102cd5406324779aa533b2767176a17a"
   },
   {
     "slug": "undo_cursor",
     "module": "undo_cursor",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Undo Cursor",
     "repository": "https://github.com/Blyx-lang-space/blyx-undo-cursor",
     "license": "MIT",
@@ -3161,12 +3161,12 @@
       "version": "0.1.2",
       "sha256": "e413a543ab372424e7ccd0fa076a3805275064063aa2ba1f8747467e97756d9b"
     },
-    "sourceTreeSha256": "4c8db9363d3d42ddffec5f96e1030af127a4c1e36a17dc41dc851b0abb7abe51"
+    "sourceTreeSha256": "6dea9b4199dc480c5b6a323662d715e9a2bc06fe9c5eb3ad53a0eaeecc863d7e"
   },
   {
     "slug": "video_keycut",
     "module": "video_keycut",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Video Keycut",
     "repository": "https://github.com/Blyx-lang-space/blyx-video-keycut",
     "license": "MIT",
@@ -3177,12 +3177,12 @@
       "version": "0.1.2",
       "sha256": "af2125fc05dea90b58377dfc121af264f2404b7f7376d10a8fcf6cc466da276e"
     },
-    "sourceTreeSha256": "bd09233cd93b54bbf3b975a3ae9ca0996673079c858190d8367bc89521345bc4"
+    "sourceTreeSha256": "e74d2a3be88670ef720f9540c9ecddc070a262bf5622f98630764174cab6ff5a"
   },
   {
     "slug": "warbler",
     "module": "warbler",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Warbler",
     "repository": "https://github.com/Blyx-lang-space/blyx-warbler",
     "license": "MIT OR Apache-2.0",
@@ -3193,12 +3193,12 @@
       "version": "0.1.0",
       "sha256": "e881fbf2bce60fed32e0768f7cdc245fc15dc3c62b0addfec769d95957aff79a"
     },
-    "sourceTreeSha256": "3deb03ca389204e4090be5e0132008643aca29edf0e1c9632d817d11d7cbe78f"
+    "sourceTreeSha256": "ad439a0db50f007f2ecd2b94ae0b4e210f00764edf68622008438f839e268ae2"
   },
   {
     "slug": "waxwing",
     "module": "waxwing",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Waxwing",
     "repository": "https://github.com/Blyx-lang-space/blyx-waxwing",
     "license": "MIT OR Apache-2.0",
@@ -3209,12 +3209,12 @@
       "version": "0.1.0",
       "sha256": "1e12f20bc79a6ba9ebaeb3c87dd8029682410e4e26080afb346b00996b8ce720"
     },
-    "sourceTreeSha256": "d3556fc67a60f5ba31eebb7deebc63faf1e11953039b1864f932b60bbd4633ac"
+    "sourceTreeSha256": "b32172c48923506d0491eaa0b9a42c1e4dabd804278e071681bfb35649597c0a"
   },
   {
     "slug": "weaver",
     "module": "weaver",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Weaver",
     "repository": "https://github.com/Blyx-lang-space/blyx-weaver",
     "license": "MIT OR Apache-2.0",
@@ -3225,12 +3225,12 @@
       "version": "0.1.0",
       "sha256": "2d6890dde8c3243b5bf829d39428e4bcf8a20b7f782bef61848503315f63d49a"
     },
-    "sourceTreeSha256": "a4496551e0dd50fb645fd640653da04652538d219ba03716b1bf3b173f26de64"
+    "sourceTreeSha256": "8e78615c34c708abd48f9b94b6af7790b272bee12f2b123917fcdaf49493745d"
   },
   {
     "slug": "wren",
     "module": "wren",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "title": "Wren",
     "repository": "https://github.com/Blyx-lang-space/blyx-wren",
     "license": "MIT OR Apache-2.0",
@@ -3241,6 +3241,6 @@
       "version": "0.1.0",
       "sha256": "91d84246245d62e52e01f12296ee9a85816274ba434341777b9be0f49a2d53e0"
     },
-    "sourceTreeSha256": "6c168cd8cbdf14bda0f1eff61054a7c35c1453453a1df50bfaec634e02665695"
+    "sourceTreeSha256": "dc87fdd20a65c81851427644c221731b250dd074fa966342dbc6726b5f0123c4"
   }
 ]

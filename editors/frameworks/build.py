@@ -98,7 +98,8 @@ def package_sources(row, directory):
     prefix = f"vendor/{slug}/"
     if not all(prefix+x in files for x in ("verify_install.blyx", "verification.blyx", row["module"] + ".blyx",
                                             "batch_example.blyx", "batch_example.expected.txt",
-                                            "window_example.blyx", "window_example.expected.txt")):
+                                            "window_example.blyx", "window_example.expected.txt",
+                                            "batch_tests.blyx", "window_tests.blyx")):
         raise ValueError(f"Incomplete package: {slug}")
     if "main.blyx" not in files or "expected.txt" not in files:
         raise ValueError(f"Missing runnable project or expected output for {slug}")
@@ -118,6 +119,16 @@ def check_tasks(row):
     ]
     tasks = [{"label": label, "type": "process", "command": "blyxc", "args": ["native-run", source],
               "options": {"cwd": workspace}, "problemMatcher": []} for label, source in entries]
+    # Test the developer's editable project, including local changes to its vendor directory.
+    labels = []
+    for suite in ("batch", "window"):
+        label = f"Blyx: Test {display} {suite} behavior"
+        labels.append(label)
+        tasks.append({"label": label, "type": "process", "command": "blyxc",
+                      "args": ["native-run", f"{workspace}/vendor/{slug}/{suite}_tests.blyx"],
+                      "options": {"cwd": workspace}, "problemMatcher": []})
+    tasks.append({"label": f"Blyx: Test {display} project", "group": "test",
+                  "dependsOrder": "sequence", "dependsOn": labels, "problemMatcher": []})
     return {"version": "2.0.0", "tasks": tasks}
 
 
@@ -151,7 +162,11 @@ def task_snippets(row, tasks):
 
 def readme(row):
     name, slug, version = row["title"], row["slug"], row["version"]
-    return f"""## Run {name} {version} examples
+    return f"""## Test your {name} project
+
+Copy the bundled `starter` directory to a writable folder and open it in VS Code. Choose **Tasks: Run Test Task → Blyx: Test {name} project**. The task runs the batch and window regression suites against your local framework source. A failed assertion stops the task and returns a nonzero exit code. Install the general Blyx CLI to run these native tests. [Blyx CLI downloads](https://www.blyx-lang.space/download)
+
+## Run {name} {version} examples
 
 In a trusted workspace, choose **Blyx: Run Installed Framework Example** with Blyx Language 1.6.0 or later. Select **{name}**, then the starter, batch or window example. The general Blyx CLI executes a temporary copy and compares stdout with the shipped expected output. A mismatch identifies the first differing line and column. [Language editor](https://github.com/Rahulchaube1/blyxxxx/releases/tag/editor-v1.6.0)
 
@@ -190,6 +205,10 @@ def assemble(row, cache, directory):
         if "Apache" in row["license"]:
             files["LICENSE-APACHE"] = (ROOT / "LICENSE-APACHE").read_bytes()
     package["version"] = row["version"]
+    language_id = "RahulChaube.blyx-language"
+    dependencies = package.setdefault("extensionDependencies", [])
+    if language_id.casefold() not in {dep.casefold() for dep in dependencies}:
+        dependencies.append(language_id)
     package["repository"] = {"type": "git", "url": row["repository"] + ".git"}
     package["blyxFramework"] = {"slug": row["slug"], "examples": ["starter", "batch", "window"]}
     contributions = package.setdefault("contributes", {})

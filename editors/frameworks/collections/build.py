@@ -23,7 +23,7 @@ def create(which, frameworks, output, vsce, packages=None):
             raise ValueError("Workbench baseline differs from the release")
     else:
         data = (ROOT / "website/public/flightdeck/blyx-flightdeck-0.1.1.vsix").read_bytes()
-    target = "0.3.0"
+    target = "0.4.0"
     files = zip_files(data, "extension/")
     package = json.loads(files["package.json"])
     source_catalog = json.loads(files["catalog.json"])
@@ -61,6 +61,10 @@ def create(which, frameworks, output, vsce, packages=None):
             if key in p and p[key] not in files:
                 raise ValueError(f"Missing {name} {key}: {p[key]}")
     package["version"] = target
+    language = "RahulChaube.blyx-language"
+    dependencies = package.setdefault("extensionDependencies", [])
+    if language.casefold() not in {dep.casefold() for dep in dependencies}:
+        dependencies.append(language)
     prefix = "blyxWorkbench" if workbench else "blyxFlightdeck"
     label = package["displayName"]+": "
     package["contributes"]["commands"].extend([
