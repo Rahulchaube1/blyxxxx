@@ -1,0 +1,97 @@
+name: Publish December 4 and 5 framework editor updates
+run-name: Blyx Marketplace updates ${{ github.run_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Verify files and list eligible updates without publishing
+        type: boolean
+        default: true
+  workflow_run:
+    workflows: ["Publish the December 3 framework editors"]
+    types: [completed]
+    branches: [blyx-main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blyx-checked-editor-publishing
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'Rahulchaube1/blyxxxx' && github.ref == 'refs/heads/blyx-main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+      sha: ${{ steps.bundle.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - id: check
+        run: python3 -B tools/publish-frameworks-dec05.py prepare "$RUNNER_TEMP/editors/vsix"
+      - id: bundle
+        if: steps.check.outputs.ready == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.preview)
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/editors"
+          mkdir -p "$stage/tools" "$stage/editors/frameworks"
+          cp tools/publish-{frameworks-dec03,frameworks-dec05,checked-editors}.py "$stage/tools/"
+          cp editors/frameworks/publish-lock.json "$stage/editors/frameworks/"
+          cp "$(command -v node)" "$stage/node"
+          npm install --prefix "$stage/client" --no-audit --no-fund @vscode/vsce@4.1.1
+          "$stage/node" "$stage/client/node_modules/@vscode/vsce/vsce" publish --help | grep -F -- '--oidc'
+          tar -C "$stage" -czf "$RUNNER_TEMP/editors.tgz" .
+          sha=$(sha256sum "$RUNNER_TEMP/editors.tgz")
+          echo "sha=${sha%% *}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.bundle.outputs.sha != ''
+        with:
+          name: checked-release-inputs
+          path: ${{ runner.temp }}/editors.tgz
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.ready == 'true' && needs.prepare.outputs.sha != ''
+    environment: framework-editors-2026-12-05
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ''
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ''
+        with:
+          name: checked-release-inputs
+          path: ${{ runner.temp }}/inputs
+      - name: Submit checksummed updates to existing listings
+        env:
+          BUNDLE_SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          set -euo pipefail
+          request_url=$ACTIONS_ID_TOKEN_REQUEST_URL
+          request_token=$ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          cd "$RUNNER_TEMP/inputs"
+          printf '%s  editors.tgz\n' "$BUNDLE_SHA" | sha256sum --check --status
+          mkdir extract
+          tar xzf editors.tgz -C extract
+          cd extract
+          ACTIONS_ID_TOKEN_REQUEST_URL="$request_url" ACTIONS_ID_TOKEN_REQUEST_TOKEN="$request_token" \
+            exec python3 -B tools/publish-frameworks-dec05.py publish "$PWD/vsix"
