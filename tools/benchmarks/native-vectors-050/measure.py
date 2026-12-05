@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -30,17 +31,48 @@ def executable(name):
     return path
 
 
-def make_input(target):
-    scales = [1 + (index * 17) % 29 for index in range(1024)]
-    a = [float(s) for s in scales for _ in range(4)]
-    b = [(-v if i % 4 == 3 else v) for i, v in enumerate(a)]
+def write_program(target, a, b):
     program = (HERE / "score.blyx.in").read_text()
     program = program.replace("LEFT_VALUES", ",".join(map(str, a)))
     program = program.replace("RIGHT_VALUES", ",".join(map(str, b)))
     target.write_text(program)
+
+
+def make_input(target):
+    scales = [1 + (index * 17) % 29 for index in range(1024)]
+    a = [float(s) for s in scales for _ in range(4)]
+    b = [(-v if i % 4 == 3 else v) for i, v in enumerate(a)]
+    write_program(target, a, b)
     # dot = 2*sum(s²), squared distance = 4*sum(s²), cosine = 1/2.
     # Alternating the vectors gives left-hand sums of 4*sum(s) and 2*sum(s).
     return 10000 * (6 * sum(s * s for s in scales) + 3 * sum(scales)) + 5000
+
+
+def measure_fractional(folder, compiler, env):
+    source = folder / "fractional.blyx"
+    binary = folder / "fractional"
+    a = [((i * 37) % 257 - 128) / 79 + 0.1 for i in range(4096)]
+    b = [((i * 53) % 251 - 125) / 83 - 0.2 for i in range(4096)]
+    write_program(source, a, b)
+    dot = math.fsum(x * y for x, y in zip(a, b))
+    distance = math.fsum((x - y) ** 2 for x, y in zip(a, b))
+    cosine = dot / (math.hypot(*a) * math.hypot(*b))
+    expected = 10000 * math.fsum([dot, distance, cosine, math.fsum(a) / 2, math.fsum(b) / 2])
+    subprocess.run([compiler, "build", source, "-o", binary], env=env, check=True, timeout=120)
+    binary.chmod(0o755)
+    samples = []
+    tolerance = 2e-11
+    for run in range(NATIVE_RUNS + 1):
+        start = time.perf_counter_ns()
+        result = subprocess.run([binary], env=env, check=True, capture_output=True, timeout=90)
+        duration = (time.perf_counter_ns() - start) / 1e6
+        observed = float(result.stdout.strip())
+        if result.stderr or not math.isclose(observed, expected, rel_tol=tolerance, abs_tol=0):
+            raise ValueError(f"Fractional input: expected {expected}, received {result.stdout!r} {result.stderr!r}")
+        if run:
+            samples.append(duration)
+    return {"expected_checksum": expected, "observed_checksum": observed, "relative_tolerance": tolerance,
+            "input_sha256": digest(source), "wall_ms": samples, "median_ms": statistics.median(samples)}
 
 
 def main():
@@ -117,6 +149,7 @@ def main():
             "sample_order": order, "wall_ms": samples,
             "median_ms": {name: statistics.median(series) for name, series in samples.items()},
         }
+        report["fractional_blyx"] = measure_fractional(folder, compiler, clean_path)
         ticker = folder / "deadlines"
         subprocess.run([compiler, "build", HERE / "deadlines.blyx", "-o", ticker],
                        check=True, env=clean_path, timeout=30)
