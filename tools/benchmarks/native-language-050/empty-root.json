@@ -1,0 +1,300 @@
+{
+  "host_kernel": "6.18.33.1-microsoft-standard-WSL2",
+  "architecture": "x86_64",
+  "uid": 65534,
+  "gid": 65534,
+  "path": "",
+  "network_interfaces": [
+    "lo"
+  ],
+  "archive_sha256": {
+    "0.6.0": "b32125428e372ce74f492e852985789f3683bf40519dc0d33dd18c66d45bf618"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/seed",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "blyxc direct 0.6.0\n"
+    },
+    {
+      "argv": [
+        "/seed",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage1"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage1",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage2"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage2",
+        "build",
+        "/compiler.blyx",
+        "-o",
+        "/scratch/stage3"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "blyxc direct 0.6.0\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "check",
+        "/scratch/main.blyx",
+        "/scratch/labels.blyx"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/main.blyx",
+        "/scratch/labels.blyx",
+        "-o",
+        "/scratch/reading-labels"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/reading-labels"
+      ],
+      "exit": 0,
+      "stdout": "Log the reading\nReview the change\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/packed-reading.blyx",
+        "-o",
+        "/scratch/packed"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/packed"
+      ],
+      "exit": 0,
+      "stdout": "ready: true\nchannel: 10\nreading: 300\nready after toggle: false\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/status-policy.blyx",
+        "-o",
+        "/scratch/policy"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/policy"
+      ],
+      "exit": 0,
+      "stdout": "accept\nretry\ninvestigate\nretry budget exhausted\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/branch-count.blyx",
+        "-o",
+        "/scratch/branch-count"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/branch-count"
+      ],
+      "exit": 0,
+      "stdout": "3\n3\n2\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/range-windows.blyx",
+        "-o",
+        "/scratch/range-windows"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/range-windows"
+      ],
+      "exit": 0,
+      "stdout": "0\n4\n8\n12\n9223372036854775807\n"
+    },
+    {
+      "argv": [
+        "/scratch/stage3",
+        "build",
+        "/scratch/native-values.blyx",
+        "-o",
+        "/scratch/native-values"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/scratch/native-values"
+      ],
+      "exit": 0,
+      "stdout": "0.00000000000000000001\n-1\n20\ntrue\n"
+    }
+  ],
+  "main_language_release": "0.5.0",
+  "initial_inventory": {
+    "/compiler.blyx": {
+      "bytes": 110656,
+      "sha256": "74ce80d2ea6ac546b197374def69dc5952cf99c3e6ef65db1309b7f30b6020bf"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/seed": {
+      "bytes": 61307,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13"
+    }
+  },
+  "published_compiler_sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586",
+  "inventory_after_self_build": {
+    "/compiler.blyx": {
+      "bytes": 110656,
+      "sha256": "74ce80d2ea6ac546b197374def69dc5952cf99c3e6ef65db1309b7f30b6020bf"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/scratch/stage1": {
+      "bytes": 109690,
+      "sha256": "40c2bf3dfd5535e82cfc64600db1256ca023d84cc99c924433ae478fdd70ace0"
+    },
+    "/scratch/stage2": {
+      "bytes": 109890,
+      "sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586"
+    },
+    "/scratch/stage3": {
+      "bytes": 109890,
+      "sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586"
+    },
+    "/seed": {
+      "bytes": 61307,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13"
+    }
+  },
+  "final_inventory": {
+    "/compiler.blyx": {
+      "bytes": 110656,
+      "sha256": "74ce80d2ea6ac546b197374def69dc5952cf99c3e6ef65db1309b7f30b6020bf"
+    },
+    "/scratch": {
+      "type": "directory"
+    },
+    "/scratch/branch-count": {
+      "bytes": 5365,
+      "sha256": "78021fb10fb5801191ffdf2626cc41e28e3014c4543f5b0daeca9e5cf21ca0c9"
+    },
+    "/scratch/branch-count.blyx": {
+      "bytes": 503,
+      "sha256": "c71ca6159fa8af483b7c270f52142c3a3eec6eea10e9a2cdd2bca9947029da38"
+    },
+    "/scratch/labels.blyx": {
+      "bytes": 156,
+      "sha256": "afe7271f5c373ef59288e39e0acd87986a3873cbc45b113da3468a28e5238015"
+    },
+    "/scratch/main.blyx": {
+      "bytes": 163,
+      "sha256": "36b9e2ec5c5c93cdb45f0035da291dca5a9c6d5126a9bb115c93383bce6faa0d"
+    },
+    "/scratch/native-values": {
+      "bytes": 9441,
+      "sha256": "032e84bd2d7c5c027f68d667f419a5a03d7ea99c20b0d17942921a892d3d340e"
+    },
+    "/scratch/native-values.blyx": {
+      "bytes": 273,
+      "sha256": "cee424e16e55f35a1d00c9eb446426e634a50060e5bd0300d63df92613bb930c"
+    },
+    "/scratch/packed": {
+      "bytes": 5489,
+      "sha256": "e63f70dc28605b676ff6dd8033ecf379917acf95852d3250e6d917b05da196cd"
+    },
+    "/scratch/packed-reading.blyx": {
+      "bytes": 564,
+      "sha256": "0c1c3a1d2a3ec99363985b1e7629bc0a48f5e8e8ce9d1c35268b1e5fac208aba"
+    },
+    "/scratch/policy": {
+      "bytes": 5459,
+      "sha256": "362e0385570fab357688ff91f59ce361b0ca9bf8e811624582beb39d5f4f66e0"
+    },
+    "/scratch/range-windows": {
+      "bytes": 5450,
+      "sha256": "807d26c4d0d5cea6b417351c2d81833f96cc3e698e4d61757a219e5499af839e"
+    },
+    "/scratch/range-windows.blyx": {
+      "bytes": 433,
+      "sha256": "8fbacddc3d75476b8823fb7ab681340568a2006ce8c22178886f90d59144561c"
+    },
+    "/scratch/reading-labels": {
+      "bytes": 5355,
+      "sha256": "fc118bf932eb17f174f09a2f4812a829f7e4c19409bb65fd554c283546e1bbc7"
+    },
+    "/scratch/stage1": {
+      "bytes": 109690,
+      "sha256": "40c2bf3dfd5535e82cfc64600db1256ca023d84cc99c924433ae478fdd70ace0"
+    },
+    "/scratch/stage2": {
+      "bytes": 109890,
+      "sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586"
+    },
+    "/scratch/stage3": {
+      "bytes": 109890,
+      "sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586"
+    },
+    "/scratch/status-policy.blyx": {
+      "bytes": 393,
+      "sha256": "b35d4267b53eb02c91b3188271266527d6f1cdc6cd11e2fda2066beaf0fd3a4e"
+    },
+    "/seed": {
+      "bytes": 61307,
+      "sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13"
+    }
+  }
+}

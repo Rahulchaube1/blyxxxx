@@ -1,0 +1,10 @@
+use std::rt;
+
+fn main() {
+    println!(1e-20);
+    println!(cosine_similarity([5e-324], [-1e300]));
+    println!(dot([1.0, 2.0, 3.0, 4.0], [4.0, 3.0, 2.0, 1.0]));
+    let deadline = clock_ns() + 1000000;
+    deadline_wait(deadline);
+    println!(clock_ns() >= deadline);
+}

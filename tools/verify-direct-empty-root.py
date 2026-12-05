@@ -1,4 +1,4 @@
-"""Rebuild two consecutive published Linux Direct versions in an empty, offline chroot.
+"""Rebuild successive Direct releases or the primary language self-host in an offline chroot.
 
 Run from the repository root on a Linux x86-64 host with Python 3:
   base=https://github.com/Rahulchaube1/blyxxxx/releases/download
@@ -62,7 +62,8 @@ def inventory(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("previous", type=Path)
-    parser.add_argument("current", type=Path)
+    parser.add_argument("current", type=Path, help="current Direct archive or main-language compiler source directory")
+    parser.add_argument("--main-language", choices=["0.5.0"], help="verify the primary language's source and bundled self-host")
     args = parser.parse_args()
     if platform.system() != "Linux" or platform.machine() != "x86_64" or os.geteuid() != 0:
         parser.error("Use root on Linux x86-64 to create the temporary chroot")
@@ -72,10 +73,15 @@ def main():
 
     by_digest = {checksum: version for version, checksum in ARCHIVES.items()}
     previous_version = by_digest.get(digest(args.previous.read_bytes()))
-    current_version = by_digest.get(digest(args.current.read_bytes()))
     releases = list(ARCHIVES)
-    if (previous_version, current_version) not in zip(releases, releases[1:]):
-        parser.error("Expected checksum-verified archives for two consecutive published releases")
+    if args.main_language:
+        if previous_version != "0.6.0":
+            parser.error("The main 0.5.0 language release uses the archived Direct 0.6.0 seed")
+        current_version = previous_version
+    else:
+        current_version = by_digest.get(digest(args.current.read_bytes()))
+        if (previous_version, current_version) not in zip(releases, releases[1:]):
+            parser.error("Expected checksum-verified archives for two consecutive published releases")
     previous = release_files(previous_version, args.previous, ["blyxc"])
     names = ["blyxc", "compiler.blyx", EXAMPLE + "main.blyx", EXAMPLE + "labels.blyx"]
     samples = [
@@ -87,12 +93,27 @@ def main():
     available = [(name, binary, stdout) for first, name, binary, stdout in samples
                  if releases.index(first) <= releases.index(current_version)]
     names.extend(f"examples/{name}.blyx" for name, _, _ in available)
-    current = release_files(current_version, args.current, names)
+    if args.main_language:
+        repo = Path(__file__).resolve().parents[1]
+        evidence = repo / "tools/benchmarks/native-language-050"
+        receipt = json.loads((evidence / "linux-x86_64.json").read_bytes())
+        current = {"blyxc": (args.current / "prebuilt/linux-x86_64.bin").read_bytes(),
+                   "compiler.blyx": (args.current / "compiler.blyx").read_bytes()}
+        if digest(current["blyxc"]) != receipt["compiler_sha256"] or digest(current["compiler.blyx"]) != receipt["source_sha256"]:
+            parser.error("Compiler or source differs from the primary language release receipt")
+        for name in names[2:]:
+            current[name] = (repo / "examples/direct" / name.removeprefix("examples/")).read_bytes()
+        current["examples/native-values.blyx"] = (evidence / "native-values.blyx").read_bytes()
+        available.append(("native-values", "native-values", b"0.00000000000000000001\n-1\n20\ntrue\n"))
+    else:
+        current = release_files(current_version, args.current, names)
     report = {"host_kernel": platform.release(), "architecture": platform.machine(),
               "uid": UNPRIVILEGED_ID, "gid": UNPRIVILEGED_ID, "path": "",
               "network_interfaces": interfaces, "archive_sha256": {
                   previous_version: ARCHIVES[previous_version], current_version: ARCHIVES[current_version]
               }, "commands": []}
+    if args.main_language:
+        report["main_language_release"] = args.main_language
     with tempfile.TemporaryDirectory(prefix="blyx-empty-root-") as tmp:
         root = Path(tmp)
         root.chmod(0o555)
