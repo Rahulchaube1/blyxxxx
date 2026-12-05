@@ -1,0 +1,724 @@
+{
+  "version": "0.3.1",
+  "compiler": "0.3.0",
+  "baseline": {
+    "url": "https://github.com/Rahulchaube1/blyxxxx/releases/download/ecosystem-v0.1.0/blyx-ecosystem-0.1.0-source.zip",
+    "sha256": "ebe0a9f9672af1466e1366299f6850156ca9ae2cca94a4ea20efefeb6c31f7d7"
+  },
+  "projects": [
+    {
+      "slug": "albatross",
+      "version": "0.4.1",
+      "title": "Albatross",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-albatross",
+      "commit": "5c48ab975d31aeb0f8aaed3883c734fd486102bb",
+      "archive": "https://nest.blyx-lang.space/files/albatross/0.4.1.zip",
+      "sha256": "b8b992e1694218ae3260a4496ad3a6159668907a5e462fe322f5ce1adccea5b5",
+      "batchSha256": "60765ba915e6cd9bb057ca8d178e54d6754af7c6976d64dbeca3d398cf381441"
+    },
+    {
+      "slug": "avocet",
+      "version": "0.3.1",
+      "title": "Avocet",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-avocet",
+      "commit": "f97e13ac9df257959d9745debdad05bfe7a6560c",
+      "archive": "https://nest.blyx-lang.space/files/avocet/0.3.1.zip",
+      "sha256": "85170427a55fd4c33a4c856469f815c6c1cb27b813b59ec1886c1741b65d14fa",
+      "batchSha256": "1c3714db20160290432435395d7f15a832e06439af423bda10adab43ac14a4fc"
+    },
+    {
+      "slug": "barnowl",
+      "version": "0.3.1",
+      "title": "Barnowl",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-barnowl",
+      "commit": "9b10c953a16c20e57857c594469f248cca77d31f",
+      "archive": "https://nest.blyx-lang.space/files/barnowl/0.3.1.zip",
+      "sha256": "ab596a9533da8fc38e20df0ef114bd48753d42be79b0053f33fc679c13f0d651",
+      "batchSha256": "119eb98c7a10d59edb6b6d43225b2b4fd94b1665b9f6d251c5548ced430d1fd8"
+    },
+    {
+      "slug": "bittern",
+      "version": "0.3.1",
+      "title": "Bittern",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-bittern",
+      "commit": "055d8ccf4b6c027dc7a1f9478b3ddfb8273b5332",
+      "archive": "https://nest.blyx-lang.space/files/bittern/0.3.1.zip",
+      "sha256": "62557185ff61eb18f21785e95aab2167786b566ae665178d8421311f57df125f",
+      "batchSha256": "ac52ea7cd0ffed92301b6ce33d0301cb86b76da666258b2967d15691bf6b10cc"
+    },
+    {
+      "slug": "blackbird",
+      "version": "0.3.1",
+      "title": "Blackbird",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-blackbird",
+      "commit": "567400460262c14f0bfc1baf33b46eefe5554f43",
+      "archive": "https://nest.blyx-lang.space/files/blackbird/0.3.1.zip",
+      "sha256": "ad22804d4142e7042a1196cacc3624108d773b8df90dfd7b73bd6f2b1172ab1e",
+      "batchSha256": "2e78a3475bd4f5245ae927387257f2eadb49d62d1cf4f56478833fd32114de9e"
+    },
+    {
+      "slug": "bowerbird",
+      "version": "0.3.1",
+      "title": "Bowerbird",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-bowerbird",
+      "commit": "644680027115a0039776be25785177cbdb0ff107",
+      "archive": "https://nest.blyx-lang.space/files/bowerbird/0.3.1.zip",
+      "sha256": "524b5a9ceb3e514a02b9db784880072ad679ed77c53683848f8a1a2ff8635a2c",
+      "batchSha256": "7ca821cc426faa065b6209039983cfe1cbc5774915c40a83abcc7ef069b1d7c0"
+    },
+    {
+      "slug": "bulbul",
+      "version": "0.3.1",
+      "title": "Bulbul",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-bulbul",
+      "commit": "259ec7aee4c15150156393555cf86855a9d68574",
+      "archive": "https://nest.blyx-lang.space/files/bulbul/0.3.1.zip",
+      "sha256": "80675534857ff9257a4b7cd3af02704094db5ee93d9ccbf715bc8c07a9eeb025",
+      "batchSha256": "42638402138fba1e45d11b442715de435738585f61ce9efd19ccb7f0e68fb7b1"
+    },
+    {
+      "slug": "bunting",
+      "version": "0.3.1",
+      "title": "Bunting",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-bunting",
+      "commit": "cc2d16a117cb9d6bbb2281fb3e0eed98eee55d11",
+      "archive": "https://nest.blyx-lang.space/files/bunting/0.3.1.zip",
+      "sha256": "e6dc5b7e9d35fb4a7311cb21417b12b7be3dfc33d1c7e0c7440033f64b4740d9",
+      "batchSha256": "1ae411dc5efc7ae848d7f1ddecf85a2e87ed2eb8e46279d2a4e8e9d4836a24c7",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "13d6d460d5cf15ada24b4c6ac91d46b82ae76e5591be11516ca7e513f66c49e7",
+          "expected/project.txt": "4fdc50cf75d21cfdcdfdf02d8ad3e9832bbfd86e76caf4029cc4699613e4cc1d"
+        }
+      }
+    },
+    {
+      "slug": "chaffinch",
+      "version": "0.4.1",
+      "title": "Chaffinch",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-chaffinch",
+      "commit": "add1040a5f3597959de90c188ec136f545ff3f7c",
+      "archive": "https://nest.blyx-lang.space/files/chaffinch/0.4.1.zip",
+      "sha256": "8a9e7b100073caae3f62317f3d875a349d7f4cd1e7e2edc328fff614afc06799",
+      "batchSha256": "9122ee6a8857e7070299ede80def3628ab29c5cf91b7f553f74e285c502cdee0"
+    },
+    {
+      "slug": "cormorant",
+      "version": "0.3.1",
+      "title": "Cormorant",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-cormorant",
+      "commit": "d8462f858f72bb16376b3e55fb8d9c83475978a8",
+      "archive": "https://nest.blyx-lang.space/files/cormorant/0.3.1.zip",
+      "sha256": "a29b794c007bbc6959892d46d429b7c16b2a6e48987e4c54ac79c5b5336798c5",
+      "batchSha256": "8d53b41006f0f66347356a590d8329dd38753dea230dd149ac267d4a9881ed65"
+    },
+    {
+      "slug": "curlew",
+      "version": "0.3.1",
+      "title": "Curlew",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-curlew",
+      "commit": "4ea018cb533f9ccfc4ba4abdb107ee3ec8f3e275",
+      "archive": "https://nest.blyx-lang.space/files/curlew/0.3.1.zip",
+      "sha256": "9c32eba9fe6167b38e3c4dbede5658cb66a6087cc977ad2b723b1db584cc9400",
+      "batchSha256": "0fc88ce6be406d55f159a63e319e0ba1dfc0e21ae6bf9c2e047aa29af1ec9f47"
+    },
+    {
+      "slug": "dipper",
+      "version": "0.3.1",
+      "title": "Dipper",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-dipper",
+      "commit": "2cec3852da6a26cb95737d9666e11bed42a7595a",
+      "archive": "https://nest.blyx-lang.space/files/dipper/0.3.1.zip",
+      "sha256": "20bf717f629660c64afc40da0bd614c9e78ddde7377b03d7a83c578e0e84ffd7",
+      "batchSha256": "2b2c9334f7d973c9094c996c61b693cab2618b1d3ba6ad93505a242bfd47e1a4",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "1579375f2edcea7bd6df5a2d41ed110527c14440ba47891e154299ef0035afeb",
+          "expected/project.txt": "0d4514c535ea9217163874e07ab02202288b883e4525dc150448d53e7bdf1168"
+        }
+      }
+    },
+    {
+      "slug": "dunlin",
+      "version": "0.3.1",
+      "title": "Dunlin",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-dunlin",
+      "commit": "99af2920d5120b8bb1e0ff4bf2649fe674512176",
+      "archive": "https://nest.blyx-lang.space/files/dunlin/0.3.1.zip",
+      "sha256": "7c3ab1fed224fc03a555e5252630f6c413d22b59980f687e1ee364d13ae01ce4",
+      "batchSha256": "5792d1f30a75e694ac0beb1b147264d16e6ccca59db542a96c7d2bf0ab2806a5"
+    },
+    {
+      "slug": "egret",
+      "version": "0.3.1",
+      "title": "Egret",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-egret",
+      "commit": "9aa15e6f066fe83963fb01e9d19a75f2a7f17ca6",
+      "archive": "https://nest.blyx-lang.space/files/egret/0.3.1.zip",
+      "sha256": "6f35884c42f37ba3ebed77a2737a909eac4c126478e6905f36c868c78993e3b5",
+      "batchSha256": "d9b658e392094dc0ba2e378a3c5316f8da3d8a79ab8fd6f271b3a6ab17c82222"
+    },
+    {
+      "slug": "fantail",
+      "version": "0.3.1",
+      "title": "Fantail",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-fantail",
+      "commit": "0ae0460502b3efd7becbc1450a1060c560815c43",
+      "archive": "https://nest.blyx-lang.space/files/fantail/0.3.1.zip",
+      "sha256": "2d17a16a02dfebdb10b2eb4be96146c56f102e4e2109d82d35791135c98e7a7a",
+      "batchSha256": "17d25ac3ec70cb27542bd34776d555c2c675aac6e6f9aa963d0758fe953e9327"
+    },
+    {
+      "slug": "flamingo",
+      "version": "0.3.1",
+      "title": "Flamingo",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-flamingo",
+      "commit": "958c56bec89afd0e8085a0a2b914a243138d346b",
+      "archive": "https://nest.blyx-lang.space/files/flamingo/0.3.1.zip",
+      "sha256": "f34a788897a0dacca55c2babf90b9a0ed635130498552a56f53dfb04fa7592df",
+      "batchSha256": "bd0aa43ad91a612e6e02d9ca824f1955b872f198bc6577cd195df3f0815a6c6d"
+    },
+    {
+      "slug": "fulmar",
+      "version": "0.3.1",
+      "title": "Fulmar",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-fulmar",
+      "commit": "28393f7cac6df190d1eea46aae24ba733b36917b",
+      "archive": "https://nest.blyx-lang.space/files/fulmar/0.3.1.zip",
+      "sha256": "ed5afecbdf8d5dfa8561c7409d18fc45306e0b7e9701881cfe9cf50fd9764e65",
+      "batchSha256": "12f31b1ff4da7e954eeda9b249700f1221648119fa57978b4c61092da9047ed6"
+    },
+    {
+      "slug": "grebe",
+      "version": "0.3.1",
+      "title": "Grebe",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-grebe",
+      "commit": "90a69ffc1432f306c29f437fe0af2130cdc20f8d",
+      "archive": "https://nest.blyx-lang.space/files/grebe/0.3.1.zip",
+      "sha256": "39adcdf5f3de515ffdc762a1460cddf5f8f1d156166a2fe2ab00cb307ed65188",
+      "batchSha256": "7e2745c427df4b260c6de1875e0a51319f77d9302ec1b4f50e6203c99b139cdd"
+    },
+    {
+      "slug": "harrier",
+      "version": "0.3.1",
+      "title": "Harrier",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-harrier",
+      "commit": "a0bfd8e5b05428161fdc7fc62f96fd33633fcdad",
+      "archive": "https://nest.blyx-lang.space/files/harrier/0.3.1.zip",
+      "sha256": "656847121388b07584def7325e05d73afc453174ebb06a074547baa072362c9a",
+      "batchSha256": "568bcdf5bb164520e40e8048881bb15dbd977606cc3f890014367ef03a90b00e"
+    },
+    {
+      "slug": "heron",
+      "version": "0.3.1",
+      "title": "Heron",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-heron",
+      "commit": "8176ac554dbf86882338116b2113bcedbeefad33",
+      "archive": "https://nest.blyx-lang.space/files/heron/0.3.1.zip",
+      "sha256": "ca45ddc1fd7082768e74f50fd584d9dd3d873d23f0b7400ec087a1774958e53b",
+      "batchSha256": "e00c65f6a0eb5dd437799ca16196bb4e40d4145f424a9586cd9dd100723f4b5c",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-heron/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "2f54cf62797e977780e14267dee1e99f1b77e9e19ae09d6a594d4e23f1fe0f69",
+          "expected/project.txt": "c812fce163778173e7e9d0299a5ae8a272771159d7ca5120807aec4dd8e3b37d"
+        }
+      }
+    },
+    {
+      "slug": "hoopoe",
+      "version": "0.3.1",
+      "title": "Hoopoe",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-hoopoe",
+      "commit": "702ab46e41b520e3f7e17892be4796d316918976",
+      "archive": "https://nest.blyx-lang.space/files/hoopoe/0.3.1.zip",
+      "sha256": "d98efcfd92c6e017d679dece5102011a49f9fecef9ab832d3444d1286a4b9e42",
+      "batchSha256": "c5a086a1961099769352b372e57095c1422471d9f25b44c35a3ce0c5e821ea0e"
+    },
+    {
+      "slug": "ibis",
+      "version": "0.3.1",
+      "title": "Ibis",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-ibis",
+      "commit": "45c5e7c7d1cba8484a349329415b336bc280cd8c",
+      "archive": "https://nest.blyx-lang.space/files/ibis/0.3.1.zip",
+      "sha256": "daea37cf6d7abd51ee5f783b0bfd89968c5ed058399e662bf1f9b451b682ac72",
+      "batchSha256": "84fca67b910fd9cf3c38932dcfd42d04191648cbd2a722b93fb1b0f922fbca8f"
+    },
+    {
+      "slug": "jacana",
+      "version": "0.3.1",
+      "title": "Jacana",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-jacana",
+      "commit": "1fe3ec1040ef4849a27923ddfd2d209214642da4",
+      "archive": "https://nest.blyx-lang.space/files/jacana/0.3.1.zip",
+      "sha256": "852b4b7989b4a4dc85ec5c9b8e2876f1b0d738a603c0778ce72a9392a1e71b29",
+      "batchSha256": "f9850de64156de40c656af46cd6faf0da6b6a82bc8b18f4e135696bc7e4fb2d7"
+    },
+    {
+      "slug": "kestrel",
+      "version": "0.3.1",
+      "title": "Kestrel",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-kestrel",
+      "commit": "3a31d27afbe70216cd895cf17718d1b0cec7528c",
+      "archive": "https://nest.blyx-lang.space/files/kestrel/0.3.1.zip",
+      "sha256": "6ef0f320f4be7d621f54a55559ad2fafb238767658c13874ada2fcbe3ace1640",
+      "batchSha256": "ef7f3efff5d0eab20120789df524f967cea4ae7d67bc36e14cc2e33e235795ea",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "5801d27e7aa628d70116b02e5f660de6ba06dde4e412af404c0872df20dd4721",
+          "expected/project.txt": "30dfa472549551e1b20f407484de2d29a0330f849f9f96a73d15613c2ffa4f7b"
+        }
+      }
+    },
+    {
+      "slug": "kinglet",
+      "version": "0.4.1",
+      "title": "Kinglet",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-kinglet",
+      "commit": "031920842624751d3b88e2aab3268f5293600fa2",
+      "archive": "https://nest.blyx-lang.space/files/kinglet/0.4.1.zip",
+      "sha256": "d2de982cbcfe5be7d1543def2a006888a26ef13f705c2131637e5319d0e749ad",
+      "batchSha256": "246c25034c5955a2ed2a701805aac57198bce74c32e2aa5d758d2de500d475f9"
+    },
+    {
+      "slug": "lapwing",
+      "version": "0.3.1",
+      "title": "Lapwing",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-lapwing",
+      "commit": "1677a2f565284260759c90ed42f6697f16c857fb",
+      "archive": "https://nest.blyx-lang.space/files/lapwing/0.3.1.zip",
+      "sha256": "388f405960d9da95f3b53c03d47fda614401f614f3123be08bfc873a7c09d7ee",
+      "batchSha256": "760f695fc26b76f534a5d85c664fd2c0cbda0efc1c9e73a264093f3a84f33335"
+    },
+    {
+      "slug": "linnet",
+      "version": "0.3.1",
+      "title": "Linnet",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-linnet",
+      "commit": "6e34a9ababf502715cf3d84ea3b1e6d47727af86",
+      "archive": "https://nest.blyx-lang.space/files/linnet/0.3.1.zip",
+      "sha256": "473acf01ddabc44642340672530067cb6a42942743eda6ee6c14a004717f197f",
+      "batchSha256": "f8bd0158a4a48c39f0fac63424bbc275755234ae1071bd8e59d5b07859338680"
+    },
+    {
+      "slug": "magpie",
+      "version": "0.3.1",
+      "title": "Magpie",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-magpie",
+      "commit": "07d8f1e3607b07f49792c88445e3a57a3c227ece",
+      "archive": "https://nest.blyx-lang.space/files/magpie/0.3.1.zip",
+      "sha256": "83836b3b04eea12c7c1857163567c4558d9b63608d97aa4b29ea7e421c6d436e",
+      "batchSha256": "2c083244e9cf0fc93045df12930af19906a0cda5d19b699a518c712a7ce7db47"
+    },
+    {
+      "slug": "martin",
+      "version": "0.3.1",
+      "title": "Martin",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-martin",
+      "commit": "f5a39d2d8092e4df100821b06bd72a28e9b8a098",
+      "archive": "https://nest.blyx-lang.space/files/martin/0.3.1.zip",
+      "sha256": "0874d148460fa3757bf5a7359de931f2135d0a0d894fb4580e298948996a8253",
+      "batchSha256": "f4a81c9556a5c58fbf3cfaf78b92fe0ddfbaea06bd24cebef566dd86a41a1183"
+    },
+    {
+      "slug": "merganser",
+      "version": "0.3.1",
+      "title": "Merganser",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-merganser",
+      "commit": "fd5d016335a7f94bfd27ee919c9c00d71470875f",
+      "archive": "https://nest.blyx-lang.space/files/merganser/0.3.1.zip",
+      "sha256": "9edaa3f9b769de2c1762a652b57fa10cab072605edb1a941752db4cfa43903d4",
+      "batchSha256": "36ade2dab584be297a7c4fabe008105016099b6bb7b2effa460bb97eba22c9f9"
+    },
+    {
+      "slug": "nightingale",
+      "version": "0.3.1",
+      "title": "Nightingale",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-nightingale",
+      "commit": "7cff6507e6f2bd688731182be9312ae01f166097",
+      "archive": "https://nest.blyx-lang.space/files/nightingale/0.3.1.zip",
+      "sha256": "99dcc2fe7e68266da7c2943304fbd19cd8e5a5e302e2b0273cb9ae1394df5cf3",
+      "batchSha256": "bf833a239ccce1d21c190a376ca381182f0d7318c32269b0035dab0262da754d"
+    },
+    {
+      "slug": "nuthatch",
+      "version": "0.3.1",
+      "title": "Nuthatch",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-nuthatch",
+      "commit": "a282d33a03cb8c911deb7225b92f877089bcc7b2",
+      "archive": "https://nest.blyx-lang.space/files/nuthatch/0.3.1.zip",
+      "sha256": "9101c3bc27153f1347e395b31e9c61bdabf79465b1e664c0dae08e430c265b00",
+      "batchSha256": "4ed8c03cab65a267e579b0553e28185d0b89a302b6bde02e29d63eaf218ddb39"
+    },
+    {
+      "slug": "oriole",
+      "version": "0.3.1",
+      "title": "Oriole",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-oriole",
+      "commit": "985a8b8e96d742f2d76067c5fa61fadeab77dd46",
+      "archive": "https://nest.blyx-lang.space/files/oriole/0.3.1.zip",
+      "sha256": "5e253c9091ba864d042efd5c222195a13ef652d162c19103aad5ae2d4e4170ee",
+      "batchSha256": "fab962ae4acc5e37731713464e6e821e5e8e2e3d8ad7635ffa048853b8f6f1f1"
+    },
+    {
+      "slug": "osprey",
+      "version": "0.3.1",
+      "title": "Osprey",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-osprey",
+      "commit": "041278a8f7124f2b4ec1bd8189afd05414879039",
+      "archive": "https://nest.blyx-lang.space/files/osprey/0.3.1.zip",
+      "sha256": "365fe195fbb503a96f887ed3640f81743cf92a2d23f67beece8ecd52374d983d",
+      "batchSha256": "d789141d25211f5ef8b95033c977887541626cd647c114a73ce09ad2b30143b6"
+    },
+    {
+      "slug": "pelican",
+      "version": "0.3.1",
+      "title": "Pelican",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-pelican",
+      "commit": "571cecf45e178d6676901158f10cf449e0ca90f4",
+      "archive": "https://nest.blyx-lang.space/files/pelican/0.3.1.zip",
+      "sha256": "917686b3a8be2f08dc25fa30b7ff7dc6dca468cf85d349d2191cd3939af11eb7",
+      "batchSha256": "5ec6c17e9470f9b15a9ec8e28aae17909699d569936a7a894935f5c73384b415"
+    },
+    {
+      "slug": "petrel",
+      "version": "0.3.1",
+      "title": "Petrel",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-petrel",
+      "commit": "107ea1f7d220f9fc9719c0949ac5a46a998be278",
+      "archive": "https://nest.blyx-lang.space/files/petrel/0.3.1.zip",
+      "sha256": "0a9ea1debd67437eb1327b0871d882a22b7b354f7839ca2ce4aa538037d08fa4",
+      "batchSha256": "7cb03b6d26e944782237f1141e0e971763e130b19223a6fa21d08c1ff7516684"
+    },
+    {
+      "slug": "pintail",
+      "version": "0.3.1",
+      "title": "Pintail",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-pintail",
+      "commit": "adad3eadee1e7866937c95d4255ade7b16999fcf",
+      "archive": "https://nest.blyx-lang.space/files/pintail/0.3.1.zip",
+      "sha256": "a96d76f4f4cfee1542182ca133e07c97a9d0ebfada8dcd83292b3389d9b5d23a",
+      "batchSha256": "e819baaeaaf34dada8337b131eeb00e485f0346ca7c2c9740802190f2c9df6c2"
+    },
+    {
+      "slug": "pipit",
+      "version": "0.3.1",
+      "title": "Pipit",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-pipit",
+      "commit": "cda191b312b71e6f400f76260e34146ae9244689",
+      "archive": "https://nest.blyx-lang.space/files/pipit/0.3.1.zip",
+      "sha256": "aca148cb70875365b6c93e99ba2078bbff7f2ae6474e182e0dc4036dbfde7655",
+      "batchSha256": "a16fcdcab8a1950b84f969f6e3f0ae9c703b1497d701e1c6a78e5e801ac97e47"
+    },
+    {
+      "slug": "plover",
+      "version": "0.3.1",
+      "title": "Plover",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-plover",
+      "commit": "17152e39215ea653897f8cc841a8db0b622ed472",
+      "archive": "https://nest.blyx-lang.space/files/plover/0.3.1.zip",
+      "sha256": "d1832e023b47a7b5badabe6c4c36e4f959e7ebf2c761a53a8e13d99cf44965e3",
+      "batchSha256": "d71384e0973e70d7ea20e7fc7aa3969d44c2e8a756ccb4c7d203a2ad8a7a0629"
+    },
+    {
+      "slug": "quail",
+      "version": "0.3.1",
+      "title": "Quail",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-quail",
+      "commit": "52590e30675a403421e189c18109b42e0f8f22af",
+      "archive": "https://nest.blyx-lang.space/files/quail/0.3.1.zip",
+      "sha256": "c45fb22299c557d20fa1b31fe95b1766a83fc7341692ee86e00ef263599c4cd4",
+      "batchSha256": "3be8c525158b59171ab37c642eb615f919725f179c597f64b5ebba373c45ca14"
+    },
+    {
+      "slug": "raven",
+      "version": "0.3.1",
+      "title": "Raven",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-raven",
+      "commit": "8f48ebe8c41bf80fc40da322ab6197cc4b02126a",
+      "archive": "https://nest.blyx-lang.space/files/raven/0.3.1.zip",
+      "sha256": "81192a9d276a2ef5b9824dbfb7edcd836f2d41ce7703c787dc69f3672f8c5aae",
+      "batchSha256": "3c4aeebfe2191263db31c4a93be423eee55912707ec049905e5869494e646421"
+    },
+    {
+      "slug": "redstart",
+      "version": "0.3.1",
+      "title": "Redstart",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-redstart",
+      "commit": "7cefcee8c4221089477cb1db585939f235fa3c50",
+      "archive": "https://nest.blyx-lang.space/files/redstart/0.3.1.zip",
+      "sha256": "712745cdf16754e948e58a4a975de24553c77b97856f08be69f5b20774bca097",
+      "batchSha256": "36580b1aafc4cd39800839653286fb93049930c8f42bb2d6532b607e308870a0"
+    },
+    {
+      "slug": "robin",
+      "version": "0.3.1",
+      "title": "Robin",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-robin",
+      "commit": "1b3f3ea74282eda54e876a14cc46fa26717ab8f9",
+      "archive": "https://nest.blyx-lang.space/files/robin/0.3.1.zip",
+      "sha256": "9dbf7e7e0b5999517018e5c0b9afa959464ebddf52c9b277a5cab910f759c3aa",
+      "batchSha256": "bee65a462eeeb4570c21e3821a168318e2d0d3952cd0b0745a6a527bc7300c5f"
+    },
+    {
+      "slug": "sanderling",
+      "version": "0.3.1",
+      "title": "Sanderling",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-sanderling",
+      "commit": "fed598418958ceecb17c0e3572a037d5544086d1",
+      "archive": "https://nest.blyx-lang.space/files/sanderling/0.3.1.zip",
+      "sha256": "b491cf4fb8711910318cfd68b3af5ed97120861572b2d84115440d51dcc4b705",
+      "batchSha256": "b82d87e670bcd3da2262cbc1a28dc30865dea4e941a23284eea29cf67742ec45"
+    },
+    {
+      "slug": "sandpiper",
+      "version": "0.3.1",
+      "title": "Sandpiper",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-sandpiper",
+      "commit": "687d4755c863036435a50849eda8e83e2535dcc9",
+      "archive": "https://nest.blyx-lang.space/files/sandpiper/0.3.1.zip",
+      "sha256": "dfb90a7b87962140ec6f7aced47edac467870e1b17d21bfa7667e64b2bc3a4f6",
+      "batchSha256": "5551bcd58ac469ba57894d7d5bd661c26aa8f31d054f3fcdc881fd047167627e"
+    },
+    {
+      "slug": "shrike",
+      "version": "0.3.1",
+      "title": "Shrike",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-shrike",
+      "commit": "1b1839ad2a1fbb6f6efab85ddb2c9a138bcb5832",
+      "archive": "https://nest.blyx-lang.space/files/shrike/0.3.1.zip",
+      "sha256": "7657d63dcc8ebf3c54c4ba1990c91f9e27259207dc5662ed75bf1a2065868d36",
+      "batchSha256": "9efa54b0776de7faed8fc29957ebf57e6d388da4bc383341ca91eafc17899036",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "895ae761fe350357b5fef6002ef9fc699d1aa7ad42a33da6180a0147c3f8fd50",
+          "expected/project.txt": "1d00774bb2292b4011227ab5b9c0666216d48e4ff86a3f16111777dec9a9a2c2"
+        }
+      }
+    },
+    {
+      "slug": "siskin",
+      "version": "0.3.1",
+      "title": "Siskin",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-siskin",
+      "commit": "b281654794cfce2cf9a9ad1ef7d5546fc333274e",
+      "archive": "https://nest.blyx-lang.space/files/siskin/0.3.1.zip",
+      "sha256": "a0250b368bfbc2952eb0d9792286dbf0d77a09f210c96432208ad2c60290d853",
+      "batchSha256": "a882a8c2ac4f8ce9e28eee9b38fb3ae11b3c3d286127d9a35f075c2e39e65304"
+    },
+    {
+      "slug": "skimmer",
+      "version": "0.3.1",
+      "title": "Skimmer",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-skimmer",
+      "commit": "a3a8f2d5621dad3bb07a0bac38cfaa40b47549d0",
+      "archive": "https://nest.blyx-lang.space/files/skimmer/0.3.1.zip",
+      "sha256": "a6821afc604551458337c2da0913ef82e06ee8d6555d2ea49b6f16f844dd98b6",
+      "batchSha256": "c84061d8f6c1c98e2d2766d58785b8b7b6bb458083123a098e6131563731430d"
+    },
+    {
+      "slug": "spoonbill",
+      "version": "0.3.1",
+      "title": "Spoonbill",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-spoonbill",
+      "commit": "b3dc3914f8b0a8283a4fdded9eb29c435988f914",
+      "archive": "https://nest.blyx-lang.space/files/spoonbill/0.3.1.zip",
+      "sha256": "29b32b7fd8fc036d102be9f46b2db5a2094a518d4504ff6bbda5879c08d0e5ad",
+      "batchSha256": "5a55061a70cc457650242b817b85b718eb5360c49c5d94da82aeaa6f02ee313a"
+    },
+    {
+      "slug": "starling",
+      "version": "0.3.1",
+      "title": "Starling",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-starling",
+      "commit": "0cf07ce72fd1a64138eddec64d16e3578869c737",
+      "archive": "https://nest.blyx-lang.space/files/starling/0.3.1.zip",
+      "sha256": "ccdfc6daefeb06ddbca1204879313716564f52cd3b1d8d7ecf77880b90ae2a19",
+      "batchSha256": "05c6b7ca3072cf529f4c6fa13e9819fbf6003b600fcdbb81a4f456bdb49912ee"
+    },
+    {
+      "slug": "swallow",
+      "version": "0.3.1",
+      "title": "Swallow",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-swallow",
+      "commit": "cbacda95511818360532281d2bb7518ae2214b3d",
+      "archive": "https://nest.blyx-lang.space/files/swallow/0.3.1.zip",
+      "sha256": "08f56f56bc59bd6111aecc1e9eb67a253305ec9995eb2e69be34236bce457add",
+      "batchSha256": "3deeac5f99dde995b8c94429b9bda361d0cdf2809b433864835040413c2c0e59"
+    },
+    {
+      "slug": "swiftlet",
+      "version": "0.3.1",
+      "title": "Swiftlet",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-swiftlet",
+      "commit": "95710b07bbae22448b9f768a8c59b942827b2071",
+      "archive": "https://nest.blyx-lang.space/files/swiftlet/0.3.1.zip",
+      "sha256": "e91bd52824c4afd352fb40eb601c9b17f33dfc900dbfa9df1fc7b8811ce5c1b0",
+      "batchSha256": "43c1e8bdab8b9c654b2f208d0021ac76a4769605822c57bfd60dc242e72bd663",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "29548f0edbfa2d2438728a4f40f53afd66178e47223eed4f9dadc1e1a3a76369",
+          "expected/project.txt": "c2feef0cd1da7199ff762dbbf446323e9c8c29b7f1de27f1b7a2daa7b7a6aede"
+        }
+      }
+    },
+    {
+      "slug": "tanager",
+      "version": "0.3.1",
+      "title": "Tanager",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-tanager",
+      "commit": "c7d02e1dde1b3e2143d37de14ea544b37b4db31f",
+      "archive": "https://nest.blyx-lang.space/files/tanager/0.3.1.zip",
+      "sha256": "062d4f8aab373744ff2567975ce4f44a07422691404f9ef975a1d4113859c288",
+      "batchSha256": "104c6bf7784462aff93917db29e62c5ef9798231645ae09efb51a79c5a12b118"
+    },
+    {
+      "slug": "towhee",
+      "version": "0.3.1",
+      "title": "Towhee",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-towhee",
+      "commit": "fbecbf3f74ce9cd5915dc658739e21fd33fcb39f",
+      "archive": "https://nest.blyx-lang.space/files/towhee/0.3.1.zip",
+      "sha256": "344eef91badcfdb2364f77dd7fcee47f1b0ed678605501e82511f3ca08e03307",
+      "batchSha256": "25d4483f365a60f6c7990255ed079f81e6c53b5659666a614dbd113336252342"
+    },
+    {
+      "slug": "turnstone",
+      "version": "0.3.1",
+      "title": "Turnstone",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-turnstone",
+      "commit": "ec03d60627c42c14ddbddab3d9f0e490ade61f3f",
+      "archive": "https://nest.blyx-lang.space/files/turnstone/0.3.1.zip",
+      "sha256": "beffafe740599d96080fccb7f7ea287b3ab82f8da3e4a199f7cb1dfc3c381823",
+      "batchSha256": "62decce627007fd7839acd00c6d3d7a976d7b09448f05bfdb202716a0c14648b"
+    },
+    {
+      "slug": "warbler",
+      "version": "0.3.1",
+      "title": "Warbler",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-warbler",
+      "commit": "7c116303879da419a3e2d15fb19645f8b1588b39",
+      "archive": "https://nest.blyx-lang.space/files/warbler/0.3.1.zip",
+      "sha256": "5fa783e48685fef2bc6167d9f1640afcc5ac08983a5c95584bdc2416e2542743",
+      "batchSha256": "fa82cefac8e30873a251ff7fcd72fcd105606d86b19cbe3d629ec2c3b998ea6f"
+    },
+    {
+      "slug": "waxwing",
+      "version": "0.3.1",
+      "title": "Waxwing",
+      "distribution": "bundle",
+      "repository": "https://github.com/Blyx-lang-space/blyx-waxwing",
+      "commit": "96dd87434ae91dcceaae491a257ef27fcbae297d",
+      "archive": "https://nest.blyx-lang.space/files/waxwing/0.3.1.zip",
+      "sha256": "a71664b6d4223fb2375ce0a2f820cc0c8fa3495be8ac9eb85c64cfb24b3a1f45",
+      "batchSha256": "d142d770534d686dafe212104c1501ef39f4fb28a6947527085efbaa199ae594"
+    },
+    {
+      "slug": "weaver",
+      "version": "0.3.1",
+      "title": "Weaver",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-weaver",
+      "commit": "8e0de107bd06cbf2efd51eb759431086797cec0b",
+      "archive": "https://nest.blyx-lang.space/files/weaver/0.3.1.zip",
+      "sha256": "4453c47c1a7341009c9504de0ebd852f0af93bbc46acad4a0a35fac74e5f4b3f",
+      "batchSha256": "2fa9be7d02df17c3c6c04153a92b80e1f9dc7bcc5ea029894181131bf6c9d684",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "6b82600bfea6b1a774bf7dce33e82758149c8a4c9bb2fab4560f8528af5353ba",
+          "expected/project.txt": "d1bc157bc4fa972ce61b44f455fbdb51b347c3b3e536202a3ac4d962770b4dc1"
+        }
+      }
+    },
+    {
+      "slug": "wren",
+      "version": "0.3.1",
+      "title": "Wren",
+      "distribution": "individual",
+      "repository": "https://github.com/Blyx-lang-space/blyx-wren",
+      "commit": "78a6146e92609032bfd8e4d8ca3b1c6daa535cc3",
+      "archive": "https://nest.blyx-lang.space/files/wren/0.3.1.zip",
+      "sha256": "7e004919cc74372b81a94898c762cb8125e2b960b40fafc14f507019e202de8d",
+      "batchSha256": "0ee1f38240209c54af0c382d0060ac3212ac952a9188a07ea7fba5738cd82a0b",
+      "previousDemo": {
+        "tag": "v0.1.0",
+        "release": "https://github.com/Blyx-lang-space/blyx-wren/releases/tag/v0.1.0",
+        "sha256": {
+          "project.blyx": "693b3deee61bd9a3abc2a8110153acc225d20774e948684023c7071172eaefb3",
+          "expected/project.txt": "48c3cfe32644c2336999d2ec56580d0263a825fc16eeff7c5ba3b4338ff38a12"
+        }
+      }
+    }
+  ],
+  "utf8Bom": true
+}

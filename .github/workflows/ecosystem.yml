@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: Fetch the pinned source packages and their previous commands
         run: |
-          python tools/prepare-workflow-demos.py tools/workflow-demos-v0.3.0.json --cache .source-cache --out dist/blyx-ecosystem-0.3.0-source.zip
+          python tools/prepare-workflow-demos.py tools/workflow-demos-v0.3.1.json --cache .source-cache --out dist/blyx-ecosystem-0.3.1-source.zip
       - uses: actions/upload-artifact@v4
         with:
           name: workflow-sources
@@ -49,7 +49,7 @@ jobs:
           path: source
       - run: cargo install --locked --version 0.3.0 blyxc
       - name: Compile and run all 59 workflow commands on the host target
-        run: python tools/build-ecosystem.py source/blyx-ecosystem-0.3.0-source.zip --out dist
+        run: python tools/build-ecosystem.py source/blyx-ecosystem-0.3.1-source.zip --out dist
       - uses: actions/upload-artifact@v4
         with:
           name: workflow-clis-${{ matrix.os }}
@@ -72,13 +72,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$GITHUB_REF_NAME" = "ecosystem-v0.3.0"
+          test "$GITHUB_REF_NAME" = "ecosystem-v0.3.1"
           cd dist
           test "$(find . -type f -name 'blyx-ecosystem-*.zip' | wc -l)" -eq 4
           test "$(find . -type f -name 'workflow-checks-*.json' | wc -l)" -eq 3
           test "$(find . -maxdepth 1 -type f | wc -l)" -eq 31
           sha256sum *.tar.gz *.zip *.json > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
-            --title "Blyx workflow CLIs 0.3.0" \
-            --notes "The shared native download contains all 51 existing workflow commands. Eight separately packaged demo projects use the same release procedure. Each executable preserves its original example and accepts --batch-file FILE.tsv. The CLI resolves TSV columns by name, accepts reordered headers and reports malformed rows while processing later rows. The source bundle retains the earlier 102 library snapshots and pins every updated framework to its released source. The three workflow-checks files contain the compiler, source commit, executable and output digests for each host target." \
+            --title "Blyx workflow CLIs 0.3.1" \
+            --notes "The shared native download contains all 51 existing workflow commands. Eight separately packaged demo projects use the same release procedure. Each executable preserves its original example and accepts --batch-file FILE.tsv. The CLI resolves TSV columns by name, accepts reordered headers and UTF-8 byte order marks, and reports malformed rows while processing later rows. The source bundle retains the earlier 102 library snapshots and pins every updated framework to its released source. The three workflow-checks files contain the compiler, source commit, executable and output digests for each host target." \
             *.tar.gz *.zip *.json SHA256SUMS

@@ -57,6 +57,11 @@ def build_workflows(root, manifest, out, compiler, target, selected=None):
         assert not err, slug
         reordered, err = command([exe, "--batch-file", vendor / "window_sample.tsv"], directory)
         assert not err and reordered == standard and sha(reordered) == project["batchSha256"], slug
+        if manifest.get("utf8Bom"):
+            marked = directory / "window-bom.tsv"
+            marked.write_bytes(b"\xef\xbb\xbf" + (vendor / "window_sample.tsv").read_bytes())
+            marked_output, err = command([exe, "--batch-file", marked], directory)
+            assert not err and marked_output == reordered, slug
         lines = (vendor / "window_sample.tsv").read_text(encoding="utf-8").splitlines()
         mixed = directory / "mixed.tsv"
         mixed.write_bytes(("\r\n".join([lines[0], lines[1], "x", lines[2]]) + "\r\n").encode())
