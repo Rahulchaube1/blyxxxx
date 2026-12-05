@@ -36,3 +36,13 @@ jobs:
           if ((& $cli --version) -ne "blyxc $($manifest.Name)") { throw 'Unexpected compiler version' }
           $actual = (& $cli run examples/ml/linear_fit.blyx) -join ','
           if ($actual -ne '2,10') { throw "Unexpected model output: $actual" }
+          $source = (Resolve-Path 'examples/direct/branch-count.blyx').Path
+          $binary = Join-Path $env:RUNNER_TEMP 'branch-count.exe'
+          Push-Location $env:RUNNER_TEMP
+          try {
+            & $cli build --backend selfhost $source -o $binary
+            $counts = (& $binary) -join ','
+            if ($counts -ne '3,3,2') { throw "Unexpected native output: $counts" }
+          } finally {
+            Pop-Location
+          }
