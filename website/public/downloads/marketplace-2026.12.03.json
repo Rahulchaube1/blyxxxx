@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-04T14:56:16.258850+00:00",
-  "packagesVerified": 81,
+  "verifiedAt": "2026-12-05T11:05:46.159519+00:00",
+  "packagesVerified": 87,
   "packagesExpected": 220,
   "packages": [
     {
@@ -94,6 +94,15 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-avocet/0.2.0/1796324918795/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-backorder-fill",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 105077,
+      "sha256": "549261729b5311c881d97cbbb3c78863f4210efe26906e16df2bab6f60fd5d06",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-backorder-fill-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-backorder-fill/0.2.0/1796468572076/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-backtest",
       "version": "0.2.0",
       "platform": "universal",
@@ -148,6 +157,15 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-bowerbird/0.2.0/1796326072763/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-breaker-probe",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 56440,
+      "sha256": "ecbb211c30d6fbf5e7d586bb92c47c8dfaada233342b3091a5f6a069af49931f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-breaker-probe-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-breaker-probe/0.2.0/1796468574135/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-bulbul",
       "version": "0.2.0",
       "platform": "universal",
@@ -166,6 +184,15 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-bunting/0.2.0/1796326122369/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-canary-traffic",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 88821,
+      "sha256": "7957433ceda84f16136e9a3cc814e3c231d56ad6ed0762f9a253daa49c4be351",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-canary-traffic-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-canary-traffic/0.2.0/1796468576012/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-caption-review",
       "version": "0.2.0",
       "platform": "universal",
@@ -175,6 +202,15 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-caption-review/0.2.0/1796327628926/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-cart-reserve",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 67750,
+      "sha256": "1dbab73869a41edb3e65d95263cc4c0d24fdcff3fb6a813c310177d52cb362c4",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-cart-reserve-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-cart-reserve/0.2.0/1796468577910/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-chaffinch",
       "version": "0.3.0",
       "platform": "universal",
@@ -182,6 +218,24 @@
       "sha256": "ab954bae6d3c2277b4a22113bf919a2e129cf1047096b9be324a6bb33d7489dc",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-chaffinch-0.3.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-chaffinch/0.3.0/1796326173323/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-chapter-lock",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 125530,
+      "sha256": "7dff9add85a202524c04057df48e3ba83d15b4a6fe76ad3ebdd19ee9c0947b13",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-chapter-lock-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-chapter-lock/0.2.0/1796468580116/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-charge-session",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 104619,
+      "sha256": "b103819107440a94ff1e36dbcb98267fa2b46526995588a7129e1283487e4e3a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-charge-session-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-charge-session/0.2.0/1796468582138/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-conformal",
