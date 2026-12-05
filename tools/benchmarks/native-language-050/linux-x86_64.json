@@ -1,0 +1,53 @@
+{
+  "host": "linux-x86_64",
+  "kernel": "6.18.33.1-microsoft-standard-WSL2",
+  "empty_path": true,
+  "source_sha256": "74ce80d2ea6ac546b197374def69dc5952cf99c3e6ef65db1309b7f30b6020bf",
+  "compiler_sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586",
+  "compiler_bytes": 109890,
+  "image": {
+    "format": "ELF64 x86-64",
+    "program_header_types": [
+      1,
+      1,
+      1685382481
+    ],
+    "interpreter": null,
+    "shared_libraries": []
+  },
+  "version_banner": "blyxc direct 0.6.0",
+  "formatter_sha256": "b1e80b6e4fef39b2dfc38445dad2a7ac90fae441fef54dc677c676ab3e35ddfb",
+  "compensated_dot_sha256": "c3a9ab29d46e205a6ced6ed7a9f6440817501e1e516c1a27fc253ae8f620fd06",
+  "seed_sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13",
+  "generations": [
+    {
+      "bytes": 109690,
+      "sha256": "40c2bf3dfd5535e82cfc64600db1256ca023d84cc99c924433ae478fdd70ace0"
+    },
+    {
+      "bytes": 109890,
+      "sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586"
+    },
+    {
+      "bytes": 109890,
+      "sha256": "bb3f4d18a062861bd0556fea5452ad0096811ed665dade8b4793278f9d3c2586"
+    }
+  ],
+  "scalar_vector_clock": [
+    "6765",
+    "20",
+    "true",
+    "true"
+  ],
+  "decimal_round_trips": 538,
+  "cosine_results": [
+    "-1",
+    "-1",
+    "-1",
+    "0",
+    "0.000000000000000040824829046386305"
+  ],
+  "cosine_invalid_inputs": 6,
+  "wide_cosine_cases": 22,
+  "max_relative_cosine_error": 2.2194503335331606e-16
+}

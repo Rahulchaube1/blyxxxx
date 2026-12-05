@@ -373,7 +373,78 @@ fn i64_to_f64_bits(n: i64) -> i64 {
     if neg { return bits | sign_bit; }
     return bits;
 }
-// Convert decimal/scientific float literal to exact IEEE-754 f64 bits using 116-bit (2x58-bit) integer limbs.
+// Compare a decimal literal to the exact midpoint above an unsigned binary64 bit pattern.
+// Expand the midpoint as a base-1e9 integer times a power of ten. Even the smallest
+// subnormal boundary needs fewer than 90 limbs. The literal itself can span the source.
+fn compare_decimal_midpoint(start:i64, end:i64, order:i64, lower:i64) -> i64 {
+    let scratch = 1580000;
+    let exp = lower >> 52;
+    let mut m = lower & ((1 << 52) - 1);
+    if exp != 0 { m = m | (1 << 52); }
+    m = m * 2 + 1;
+    let e2 = if exp == 0 { -1075 } else { exp - 1076 };
+    let mut count = 0;
+    while m != 0 {
+        boot_set(scratch+count, m % 1000000000); m = m / 1000000000; count += 1;
+    }
+    let mut steps = if e2 < 0 { -e2 } else { e2 };
+    let radix = if e2 < 0 { 5 } else { 2 };
+    let max_step = if e2 < 0 { 13 } else { 30 };
+    while steps > 0 {
+        let width = if steps < max_step { steps } else { max_step };
+        let mut factor = 1; let mut j = 0;
+        while j < width { factor *= radix; j += 1; }
+        let mut carry = 0; j = 0;
+        while j < count {
+            let x = boot_get(scratch+j)*factor+carry;
+            boot_set(scratch+j, x % 1000000000); carry = x / 1000000000; j += 1;
+        }
+        while carry > 0 {
+            boot_set(scratch+count, carry % 1000000000); carry = carry / 1000000000; count += 1;
+        }
+        steps -= width;
+    }
+    let mut limb = count-1; let mut divisor = 1;
+    let mut boundary_order = 9*limb + 1 + if e2 < 0 { e2 } else { 0 };
+    let top = boot_get(scratch+limb);
+    while divisor*10 <= top { divisor *= 10; boundary_order += 1; }
+    if order < boundary_order { return -1; }
+    if order > boundary_order { return 1; }
+    let mut i = start; let mut significant = false;
+    while i < end {
+        let c = source(i); i += 1;
+        if c == 101 || c == 69 { break; }
+        if !digit(c) { continue; }
+        let d = c-48;
+        if !significant && d == 0 { continue; }
+        significant = true;
+        let other = if limb >= 0 { (boot_get(scratch+limb)/divisor) % 10 } else { 0 };
+        if d < other { return -1; }
+        if d > other { return 1; }
+        divisor = divisor/10;
+        if divisor == 0 { divisor=100000000; limb-=1; }
+    }
+    if limb >= 0 && boot_get(scratch+limb) % (divisor*10) != 0 { return -1; }
+    while limb > 0 { limb -= 1; if boot_get(scratch+limb) != 0 { return -1; } }
+    return 0;
+}
+fn rounded_float(start:i64, end:i64, order:i64, candidate:i64, negative:bool) -> i64 {
+    let inf = 2047 << 52;
+    let mut bits = candidate;
+    loop {
+        if bits > 0 {
+            let c = compare_decimal_midpoint(start,end,order,bits-1);
+            if c < 0 || (c == 0 && (bits & 1) != 0) { bits -= 1; continue; }
+        }
+        if bits < inf {
+            let c = compare_decimal_midpoint(start,end,order,bits);
+            if c > 0 || (c == 0 && (bits & 1) != 0) { bits += 1; continue; }
+        }
+        break;
+    }
+    if negative { return bits | (-9223372036854775807-1); } return bits;
+}
+// Start with a 116-bit approximation and resolve the final rounding from the original digits.
 fn float_value(negative: bool) -> i64 {
     boot_set(33, 1);
     let start = boot_get(2); let mut end = boot_get(1); let mut i = start;
@@ -400,7 +471,7 @@ fn float_value(negative: bool) -> i64 {
                 let ec = source(i);
                 if ec != 95 {
                     if !digit(ec) { reject_at("invalid digit in float exponent", i); }
-                    if exp_val < 100000 { exp_val = exp_val * 10 + (ec - 48); }
+                    if exp_val < 1000000 { exp_val = exp_val * 10 + (ec - 48); }
                     exp_digits += 1;
                 }
                 i += 1;
@@ -436,6 +507,7 @@ fn float_value(negative: bool) -> i64 {
     if hi == 0 && lo == 0 { if negative { return sign_bit; } return 0; }
     if exp10 > 350 { if negative { return inf_bits | sign_bit; } return inf_bits; }
     if exp10 < -380 { if negative { return sign_bit; } return 0; }
+    let order = digits + exp10;
     let mut exp2 = 0;
     while hi >= b58 {
         sticky = sticky | (lo & 1);
@@ -474,11 +546,11 @@ fn float_value(negative: bool) -> i64 {
         exp10 += 1;
     }
     let mut biased = exp2 + 115 + 1023;
-    if biased >= 2047 { if negative { return inf_bits | sign_bit; } return inf_bits; }
+    if biased >= 2047 { return rounded_float(start,end,order,inf_bits,negative); }
     let mask52 = (1 << 52) - 1;
     if biased <= 0 {
         let shift = 1 - biased;
-        if shift > 53 { if negative { return sign_bit; } return 0; }
+        if shift > 53 { return rounded_float(start,end,order,0,negative); }
         let total = 5 + shift;
         let mut sig = hi >> total;
         let round_bit = (hi >> (total - 1)) & 1;
@@ -486,7 +558,7 @@ fn float_value(negative: bool) -> i64 {
         if round_bit != 0 && (rest != 0 || (sig & 1) != 0) { sig += 1; }
         let sub_exp = if sig >= (1 << 52) { 1 } else { 0 };
         let bits = (sub_exp << 52) | (sig & mask52);
-        if negative { return bits | sign_bit; } return bits;
+        return rounded_float(start,end,order,bits,negative);
     }
     let mut sig = hi >> 5;
     let round_bit = (hi >> 4) & 1;
@@ -495,11 +567,11 @@ fn float_value(negative: bool) -> i64 {
         sig += 1;
         if sig == (1 << 53) {
             sig = sig >> 1; biased += 1;
-            if biased >= 2047 { if negative { return inf_bits | sign_bit; } return inf_bits; }
+            if biased >= 2047 { return rounded_float(start,end,order,inf_bits,negative); }
         }
     }
     let bits = (biased << 52) | (sig & mask52);
-    if negative { return bits | sign_bit; } return bits;
+    return rounded_float(start,end,order,bits,negative);
 }
 fn integer_value(negative: bool) -> i64 {
     let start = boot_get(2); let mut end = boot_get(1); let mut i = start;
@@ -1652,39 +1724,403 @@ fn emit_vec_binop_rt(op: i64) -> i64 {
     resolve(done, pos()); hex("58 c3");
     return start;
 }
+// Format an IEEE-754 binary64 value with the shortest round-tripping decimal in fixed notation.
+// The routine takes raw bits in RAX, a 350-byte destination in RDI, and returns length in RAX.
+// No OS/library calls or floating-point operations are required. Three local byte arrays hold
+// the decimal expansions of the exact value and the two midpoints to adjacent binary64 values.
+// Increase precision until the nearest decimal is inside this interval (even significands own
+// the boundary). Preserve both signed zeros. The eight-byte label and length identify the
+// position-independent instructions shared with the hosted emitter and checked by the release test.
+fn emit_decimal_formatter() -> i64 {
+    hex("426c797846363400"); let size = pos(); little(0,4); let start = pos();
+
+    // Save preserved registers and provide fixed local decimal buffers.
+    hex("55 4889e5 53"); // push rbp, mov rbp, rsp, push rbx.
+    hex("4154 4155 4156"); // push r12, push r13, push r14.
+    hex("4157 57 56"); // push r15, push rdi, push rsi.
+    hex("4881ec900a0000 fc 4989fc"); // sub rsp, 2704, cld, mov r12,rdi.
+    hex("4989c5 4889c1 48d1e1"); // mov r13,rax, mov rcx,rax, shl rcx,1.
+    hex("48c1e935 48bbffffffffffff0f00 4821c3"); // shr rcx,53, mov rbx,0xfffffffffffff, and rbx,rax.
+    hex("81f9ff070000"); // cmp ecx,2047.
+    let to_lfinite_0 = branch("0f85");
+    hex("4885db"); // test rbx,rbx.
+    let to_linf_0 = branch("0f84");
+    hex("66c7074e61 c647024e 4883c703"); // mov word ptr [rdi],0x614e, mov byte ptr [rdi+2],0x4e, add rdi,3.
+    let to_lexit_0 = branch("e9");
+    let pc_linf = pos();
+    resolve(to_linf_0, pc_linf);
+    hex("4d85ed"); // test r13,r13.
+    let to_lpositiveinf_0 = branch("0f89");
+    hex("c6072d 48ffc7"); // mov byte ptr [rdi],45, inc rdi.
+    let pc_lpositiveinf = pos();
+    resolve(to_lpositiveinf_0, pc_lpositiveinf);
+    hex("66c707696e c6470266 4883c703"); // mov word ptr [rdi],0x6e69, mov byte ptr [rdi+2],0x66, add rdi,3.
+    let to_lexit_1 = branch("e9");
+
+    // Keep the sign separately and distinguish zero, subnormal and normal coefficients.
+    let pc_lfinite = pos();
+    resolve(to_lfinite_0, pc_lfinite);
+    hex("4d85ed"); // test r13,r13.
+    let to_lpositive_0 = branch("0f89");
+    hex("c6072d 48ffc7"); // mov byte ptr [rdi],45, inc rdi.
+    let pc_lpositive = pos();
+    resolve(to_lpositive_0, pc_lpositive);
+    hex("48897dc0 4189ce 85c9"); // mov [rbp-64],rdi, mov r14d,ecx, test ecx,ecx.
+    let to_lnormal_0 = branch("0f85");
+    hex("4885db"); // test rbx,rbx.
+    let to_lsubnormal_0 = branch("0f85");
+    hex("c60730 48ffc7"); // mov byte ptr [rdi],48, inc rdi.
+    let to_lexit_2 = branch("e9");
+    let pc_lsubnormal = pos();
+    resolve(to_lsubnormal_0, pc_lsubnormal);
+    hex("41beccfbffff 41bf02000000"); // mov r14d,-1076, mov r15d,2.
+    let to_lbounds_0 = branch("e9");
+    let pc_lnormal = pos();
+    resolve(to_lnormal_0, pc_lnormal);
+    hex("4181ee35040000 41bf02000000 4885db"); // sub r14d,1077, mov r15d,2, test rbx,rbx.
+    let to_limplicit_0 = branch("0f85");
+    hex("83f901"); // cmp ecx,1.
+    let to_limplicit_1 = branch("0f86");
+    hex("41bf01000000"); // mov r15d,1.
+    let pc_limplicit = pos();
+    resolve(to_limplicit_0, pc_limplicit);
+    resolve(to_limplicit_1, pc_limplicit);
+    hex("480fbaeb34"); // bts rbx,52.
+
+    // At scale 2^(e-2), form m*4, its lower midpoint and its upper midpoint. Only an exact positive power of two above minimum normal has asymmetric spacing.
+    let pc_lbounds = pos();
+    resolve(to_lbounds_0, pc_lbounds);
+    hex("89d8 83e001 8945b8"); // mov eax,ebx, and eax,1, mov [rbp-72],eax.
+    hex("48c1e302 31c0 488dbd80f5ffff"); // shl rbx,2, xor eax,eax, lea rdi,[rbp-2688].
+    hex("b92c010000 f348ab"); // mov ecx,300, rep stosq.
+    hex("31d2 4489f0 f7d8"); // xor edx,edx, mov eax,r14d, neg eax.
+    hex("0f48c2 8945b4 4889d8"); // cmovs eax,edx, mov [rbp-76],eax, mov rax,rbx.
+    hex("4c29f8 488dbdc0fbffff 4489f1"); // sub rax,r15, lea rdi,[rbp-1088], mov ecx,r14d.
+    let to_expand_0 = branch("e8");
+    hex("488dbdc0fbffff"); // lea rdi,[rbp-1088].
+    let to_trailing_0 = branch("e8");
+    hex("8945b0 488d4302 488dbd80f5ffff"); // mov [rbp-80],eax, lea rax,[rbx+2], lea rdi,[rbp-2688].
+    hex("4489f1"); // mov ecx,r14d.
+    let to_expand_1 = branch("e8");
+    hex("488dbd80f5ffff"); // lea rdi,[rbp-2688].
+    let to_trailing_1 = branch("e8");
+    hex("8945ac 4889d8 4489f1"); // mov [rbp-84],eax, mov rax,rbx, mov ecx,r14d.
+    hex("488dbda0f8ffff"); // lea rdi,[rbp-1888].
+    let to_expand_2 = branch("e8");
+    hex("4189c7 488dbda0f8ffff"); // mov r15d,eax, lea rdi,[rbp-1888].
+    let to_trailing_2 = branch("e8");
+    hex("8945a8 420fb6843dc0fbffff 488945a0"); // mov [rbp-88],eax, movzx eax,byte ptr [rbp+r15-1088], mov [rbp-96],rax.
+    hex("420fb6843d80f5ffff 48894590 48c7459800000000"); // movzx eax,byte ptr [rbp+r15-2688], mov [rbp-112],rax, mov qword ptr [rbp-104],0.
+
+    // Read one more high-order decimal digit of all three boundaries in lockstep. The quotient/remainder comparisons use exact integer arithmetic.
+    let pc_lprecision = pos();
+    hex("41ffcf 488b45a0 486bc00a"); // dec r15d, mov rax,[rbp-96], imul rax,rax,10.
+    hex("420fb6943dc0fbffff 4801d0 488945a0"); // movzx edx,byte ptr [rbp+r15-1088], add rax,rdx, mov [rbp-96],rax.
+    hex("488b4590 486bc00a 420fb6943d80f5ffff"); // mov rax,[rbp-112], imul rax,rax,10, movzx edx,byte ptr [rbp+r15-2688].
+    hex("4801d0 48894590 488b4598"); // add rax,rdx, mov [rbp-112],rax, mov rax,[rbp-104].
+    hex("486bc00a 420fb6943da0f8ffff 4801d0"); // imul rax,rax,10, movzx edx,byte ptr [rbp+r15-1888], add rax,rdx.
+    hex("48894598 488d5801 4585ff"); // mov [rbp-104],rax, lea rbx,[rax+1], test r15d,r15d.
+    let to_lchosen_0 = branch("0f84");
+    hex("420fb6943d9ff8ffff 83fa05"); // movzx edx,byte ptr [rbp+r15-1889], cmp edx,5.
+    let to_ltry_0 = branch("0f82");
+    let to_lroundup_0 = branch("0f87");
+    let pc_lroundup = pos();
+    resolve(to_lroundup_0, pc_lroundup);
+    hex("4893"); // xchg rax,rbx.
+    let pc_ltry = pos();
+    resolve(to_ltry_0, pc_ltry);
+    let to_in_interval_0 = branch("e8");
+    hex("85d2"); // test edx,edx.
+    let to_lchosen_1 = branch("0f85");
+    hex("4889d8"); // mov rax,rbx.
+    let to_in_interval_1 = branch("e8");
+    hex("85d2"); // test edx,edx.
+    resolve(branch("0f84"), pc_lprecision);
+
+    // Remove trailing decimal zeroes and adjust the decimal exponent by the same amount.
+    let pc_lchosen = pos();
+    resolve(to_lchosen_0, pc_lchosen);
+    resolve(to_lchosen_1, pc_lchosen);
+    hex("442b7db4 b90a000000"); // sub r15d,[rbp-76], mov ecx,10.
+    let pc_ltrim = pos();
+    hex("4889c3 31d2 48f7f1"); // mov rbx,rax, xor edx,edx, div rcx.
+    hex("85d2"); // test edx,edx.
+    let to_ldigits_0 = branch("0f85");
+    hex("41ffc7"); // inc r15d.
+    resolve(branch("e9"), pc_ltrim);
+
+    // Convert the selected significand to ASCII, then place the radix point and zero padding.
+    let pc_ldigits = pos();
+    resolve(to_ldigits_0, pc_ldigits);
+    hex("4889d8 488db548ffffff 4531f6"); // mov rax,rbx, lea rsi,[rbp-184], xor r14d,r14d.
+    let pc_ldigit = pos();
+    hex("31d2 48f7f1 80c230"); // xor edx,edx, div rcx, add dl,48.
+    hex("48ffce 8816 41ffc6"); // dec rsi, mov [rsi],dl, inc r14d.
+    hex("4885c0"); // test rax,rax.
+    resolve(branch("0f85"), pc_ldigit);
+    hex("488b7dc0 4585ff"); // mov rdi,[rbp-64], test r15d,r15d.
+    let to_lfraction_0 = branch("0f88");
+    hex("4489f1 f3a4"); // mov ecx,r14d, rep movsb.
+    hex("4489f9 b030 f3aa"); // mov ecx,r15d, mov al,48, rep stosb.
+    let to_lexit_3 = branch("e9");
+    let pc_lfraction = pos();
+    resolve(to_lfraction_0, pc_lfraction);
+    hex("4501f7"); // add r15d,r14d.
+    let to_lpoint_0 = branch("0f8f");
+    hex("66c707302e 4883c702 41f7df"); // mov word ptr [rdi],0x2e30, add rdi,2, neg r15d.
+    hex("4489f9 b030 f3aa"); // mov ecx,r15d, mov al,48, rep stosb.
+    let to_lrest_0 = branch("e9");
+    let pc_lpoint = pos();
+    resolve(to_lpoint_0, pc_lpoint);
+    hex("4489f9 f3a4"); // mov ecx,r15d, rep movsb.
+    hex("c6072e 48ffc7 4529fe"); // mov byte ptr [rdi],46, inc rdi, sub r14d,r15d.
+    let pc_lrest = pos();
+    resolve(to_lrest_0, pc_lrest);
+    hex("4489f1 f3a4"); // mov ecx,r14d, rep movsb.
+    let pc_lexit = pos();
+    resolve(to_lexit_0, pc_lexit);
+    resolve(to_lexit_1, pc_lexit);
+    resolve(to_lexit_2, pc_lexit);
+    resolve(to_lexit_3, pc_lexit);
+    hex("4889f8 4c29e0 488d65c8"); // mov rax,rdi, sub rax,r12, lea rsp,[rbp-56].
+    hex("5e 5f 415f"); // pop rsi, pop rdi, pop r15.
+    hex("415e 415d 415c"); // pop r14, pop r13, pop r12.
+    hex("5b 5d c3"); // pop rbx, pop rbp, ret.
+
+    // Compare the candidate against each boundary, including exact equality only when the binary significand is even.
+    let pc_in_interval = pos();
+    resolve(to_in_interval_0, pc_in_interval);
+    resolve(to_in_interval_1, pc_in_interval);
+    hex("483b45a0"); // cmp rax,[rbp-96].
+    let to_loutside_0 = branch("0f82");
+    let to_lupper_0 = branch("0f87");
+    hex("443b7db0"); // cmp r15d,[rbp-80].
+    let to_loutside_1 = branch("0f87");
+    hex("837db800"); // cmp dword ptr [rbp-72],0.
+    let to_loutside_2 = branch("0f85");
+    let pc_lupper = pos();
+    resolve(to_lupper_0, pc_lupper);
+    hex("483b4590"); // cmp rax,[rbp-112].
+    let to_loutside_3 = branch("0f87");
+    let to_linside_0 = branch("0f82");
+    hex("443b7dac"); // cmp r15d,[rbp-84].
+    let to_linside_1 = branch("0f87");
+    hex("837db800"); // cmp dword ptr [rbp-72],0.
+    let to_loutside_4 = branch("0f85");
+    let pc_linside = pos();
+    resolve(to_linside_0, pc_linside);
+    resolve(to_linside_1, pc_linside);
+    hex("ba01000000 c3"); // mov edx,1, ret.
+    let pc_loutside = pos();
+    resolve(to_loutside_0, pc_loutside);
+    resolve(to_loutside_1, pc_loutside);
+    resolve(to_loutside_2, pc_loutside);
+    resolve(to_loutside_3, pc_loutside);
+    resolve(to_loutside_4, pc_loutside);
+    hex("31d2 c3"); // xor edx,edx, ret.
+
+    // Count trailing decimal zeroes so boundary remainders can be tested in constant time.
+    let pc_trailing = pos();
+    resolve(to_trailing_0, pc_trailing);
+    resolve(to_trailing_1, pc_trailing);
+    resolve(to_trailing_2, pc_trailing);
+    hex("31c0"); // xor eax,eax.
+    let pc_lzeros = pos();
+    hex("803c0700"); // cmp byte ptr [rdi+rax],0.
+    let to_lzerosdone_0 = branch("0f85");
+    hex("ffc0"); // inc eax.
+    resolve(branch("e9"), pc_lzeros);
+    let pc_lzerosdone = pos();
+    resolve(to_lzerosdone_0, pc_lzerosdone);
+    hex("c3"); // ret.
+
+    // Expand a 55-bit integer times 2^e into least-significant-first decimal digits. For e below zero, multiply by 5 per step and carry the inverse power of ten separately.
+    let pc_expand = pos();
+    resolve(to_expand_0, pc_expand);
+    resolve(to_expand_1, pc_expand);
+    resolve(to_expand_2, pc_expand);
+    hex("4189c8 41b902000000 85c9"); // mov r8d,ecx, mov r9d,2, test ecx,ecx.
+    let to_lexpanddigits_0 = branch("0f89");
+    hex("41f7d8 41b905000000"); // neg r8d, mov r9d,5.
+    let pc_lexpanddigits = pos();
+    resolve(to_lexpanddigits_0, pc_lexpanddigits);
+    hex("4531d2 b90a000000"); // xor r10d,r10d, mov ecx,10.
+    let pc_ldecompose = pos();
+    hex("31d2 48f7f1 42881417"); // xor edx,edx, div rcx, mov [rdi+r10],dl.
+    hex("41ffc2 4885c0"); // inc r10d, test rax,rax.
+    resolve(branch("0f85"), pc_ldecompose);
+    hex("4585c0"); // test r8d,r8d.
+    let to_lexpanded_0 = branch("0f84");
+    let pc_lscale = pos();
+    hex("4531db 31f6"); // xor r11d,r11d, xor esi,esi.
+    let pc_lmul = pos();
+    hex("420fb6141f 410fafd1 01f2"); // movzx edx,byte ptr [rdi+r11], imul edx,r9d, add edx,esi.
+    hex("69c2cd000000 c1e80b 8d0c80"); // imul eax,edx,205, shr eax,11, lea ecx,[rax+rax*4].
+    hex("01c9 29ca 4288141f"); // add ecx,ecx, sub edx,ecx, mov [rdi+r11],dl.
+    hex("89c6 41ffc3 4539d3"); // mov esi,eax, inc r11d, cmp r11d,r10d.
+    resolve(branch("0f82"), pc_lmul);
+    hex("85f6"); // test esi,esi.
+    let to_lncarry_0 = branch("0f84");
+    hex("42883417 41ffc2"); // mov [rdi+r10],sil, inc r10d.
+    let pc_lncarry = pos();
+    resolve(to_lncarry_0, pc_lncarry);
+    hex("41ffc8"); // dec r8d.
+    resolve(branch("0f85"), pc_lscale);
+    let pc_lexpanded = pos();
+    resolve(to_lexpanded_0, pc_lexpanded);
+    hex("4489d0 c3"); // mov eax,r10d, ret.
+    patch(size, pos()-start); return start;
+}
 fn emit_print_f64_rt() {
-    boot_set(65, pos());
-    hex("55 4889e5 4883ec50");
+    let formatter = emit_decimal_formatter();
+    boot_set(65, pos()); hex("55 4889e5 4881ec60010000");
     if boot_get(13) != 0 { invoke_builtin(18); }
-    hex("488b4510 66480f6ec0 660f2ec0"); let is_nan = branch("0f8a");
-    hex("4989c2 48d1e0 48d1e8 66480f6ec0 48b9"); little(9218868437227405312, 8);
-    hex("4839c8"); let is_inf = branch("0f84");
-    hex("48b9"); little(4845873199050653696, 8);
-    hex("66480f6ec9 660f2ec1"); let too_big = branch("0f83");
-    hex("f24c0f2cc0 f2490f2ac8 f20f10d0 f20f5cd1 48b9"); little(4786511204640096256, 8);
-    hex("66480f6ed9 f20f59d3 48b9"); little(4602678819172646912, 8);
-    hex("66480f6ed9 f20f58d3 f24c0f2cca 48b9"); little(1000000000000, 8);
-    hex("4939c9"); let no_carry = branch("0f8c"); hex("4929c9 49ffc0");
-    let fmt = pos(); resolve(no_carry, fmt);
-    hex("4c8d5df8 4d85c9"); let no_frac = branch("0f84");
-    hex("be0c000000 b90a000000");
-    let strip = pos();
-    hex("4c89c8 31d2 48f7f1 4885d2"); let emit_f = branch("0f85");
-    hex("4989c1 48ffce"); resolve(branch("e9"), strip);
-    resolve(emit_f, pos());
-    let fdig = pos();
-    hex("4c89c8 31d2 48f7f1 4989c1 80c230 49ffcb 418813 48ffce"); resolve(branch("0f85"), fdig);
-    hex("49ffcb 41c6032e");
-    resolve(no_frac, pos()); hex("b90a000000");
-    let idig = pos();
-    hex("4c89c0 31d2 48f7f1 4989c0 80c230 49ffcb 418813 4d85c0"); resolve(branch("0f85"), idig);
-    hex("4d85d2"); let no_sign = branch("0f89"); hex("49ffcb 41c6032d");
-    resolve(no_sign, pos());
-    hex("4c89de 488d55f8 4c29da"); invoke_builtin(19); hex("c9c3");
-    resolve(too_big, pos()); hex("f24c0f2cc0 4531c9"); resolve(branch("e9"), fmt);
-    resolve(is_nan, pos()); hex("c9"); fixed_text("NaN");
-    resolve(is_inf, pos()); hex("4d85d2"); let pos_inf = branch("0f89");
-    hex("c9"); fixed_text("-inf"); resolve(pos_inf, pos()); hex("c9"); fixed_text("inf");
+    hex("488b4510 4889e7"); resolve(branch("e8"), formatter);
+    hex("4889e6 4889c2"); invoke_builtin(19); hex("c9c3");
+}
+// Compute a finite, scale-independent cosine. Divide by each vector's largest absolute
+// component before multiplication; a reciprocal can overflow on subnormals. Compensate
+// the dot product with Neumaier summation, then clamp the quotient to the closed unit interval.
+fn emit_scaled_cosine() {
+    hex("488b7c2410 488b742408 488b0f"); // mov rdi,[rsp+16], mov rsi,[rsp+8], mov rcx,[rdi].
+    hex("483b0e"); // cmp rcx,[rsi].
+    trap_if("0f85");
+    hex("4885c9"); // test rcx,rcx.
+    trap_if("0f84");
+    hex("4883c720 4883c620 4531c9"); // add rdi,32, add rsi,32, xor r9d,r9d.
+    hex("4531d2 4531c0 49bbffffffffffffef7f"); // xor r10d,r10d, xor r8d,r8d, mov r11,0x7fefffffffffffff.
+
+    // Find both absolute maxima and reject NaN and infinity.
+    let lscan=pos();
+    hex("4a8b04c7 480fbaf03f 4c39d8"); // mov rax,[rdi+r8*8], btr rax,63, cmp rax,r11.
+    trap_if("0f87");
+    hex("4c39c8 4c0f47c8 4a8b14c6"); // cmp rax,r9, cmova r9,rax, mov rdx,[rsi+r8*8].
+    hex("480fbaf23f 4c39da"); // btr rdx,63, cmp rdx,r11.
+    trap_if("0f87");
+    hex("4c39d2 4c0f47d2 49ffc0"); // cmp rdx,r10, cmova r10,rdx, inc r8.
+    hex("4939c8"); // cmp r8,rcx.
+    resolve(branch("0f82"), lscan);
+    hex("4d85c9"); // test r9,r9.
+    trap_if("0f84");
+    hex("4d85d2"); // test r10,r10.
+    trap_if("0f84");
+    hex("4883ec30 4c890c24 4c89542408"); // sub rsp,48, mov [rsp],r9, mov [rsp+8],r10.
+    hex("660f57c0 f20f11442410 f20f11442418"); // xorpd xmm0,xmm0, movsd [rsp+16],xmm0, movsd [rsp+24],xmm0.
+    hex("f20f11442420 4531c0"); // movsd [rsp+32],xmm0, xor r8d,r8d.
+
+    // Divide before squaring so all accumulation inputs have magnitude at most one.
+    let lproducts=pos();
+    hex("f2420f100cc7 f2420f1014c6 f20f5e0c24"); // movsd xmm1,[rdi+r8*8], movsd xmm2,[rsi+r8*8], divsd xmm1,[rsp].
+    hex("f20f5e542408 660f28d9 f20f59da"); // divsd xmm2,[rsp+8], movapd xmm3,xmm1, mulsd xmm3,xmm2.
+    hex("f20f59c9 f20f584c2418 f20f114c2418"); // mulsd xmm1,xmm1, addsd xmm1,[rsp+24], movsd [rsp+24],xmm1.
+    hex("f20f59d2 f20f58542420 f20f11542420"); // mulsd xmm2,xmm2, addsd xmm2,[rsp+32], movsd [rsp+32],xmm2.
+    hex("660f28e0 f20f58e3 66490f7ec1"); // movapd xmm4,xmm0, addsd xmm4,xmm3, movq r9,xmm0.
+    hex("66490f7eda 490fbaf13f 490fbaf23f"); // movq r10,xmm3, btr r9,63, btr r10,63.
+    hex("4d39d1"); // cmp r9,r10.
+    let largerproduct_jump_0=branch("0f82");
+    hex("660f28e8 f20f5cec f20f58eb"); // movapd xmm5,xmm0, subsd xmm5,xmm4, addsd xmm5,xmm3.
+    let lcorrect_jump_1=branch("e9");
+    let largerproduct=pos();
+    resolve(largerproduct_jump_0, largerproduct);
+    hex("660f28eb f20f5cec f20f58e8"); // movapd xmm5,xmm3, subsd xmm5,xmm4, addsd xmm5,xmm0.
+
+    // Add the recovered low-order term to the compensation.
+    let lcorrect=pos();
+    resolve(lcorrect_jump_1, lcorrect);
+    hex("f20f586c2410 f20f116c2410 660f28c4"); // addsd xmm5,[rsp+16], movsd [rsp+16],xmm5, movapd xmm0,xmm4.
+    hex("49ffc0 4939c8"); // inc r8, cmp r8,rcx.
+    resolve(branch("0f82"), lproducts);
+    hex("f20f58442410 f20f104c2418 f20f594c2420"); // addsd xmm0,[rsp+16], movsd xmm1,[rsp+24], mulsd xmm1,[rsp+32].
+    hex("f20f51c9 f20f5ec1 48b8000000000000f03f"); // sqrtsd xmm1,xmm1, divsd xmm0,xmm1, mov rax,0x3ff0000000000000.
+    hex("66480f6ec8 f20f5dc1 480fbae83f"); // movq xmm1,rax, minsd xmm0,xmm1, bts rax,63.
+    hex("66480f6ec8 f20f5fc1 66480f7ec0"); // movq xmm1,rax, maxsd xmm0,xmm1, movq rax,xmm0.
+    hex("4883c430 c3"); // add rsp,48, ret.
+}
+// RDI and RSI point to finite f64 components; RCX is their length. XMM1 and XMM2
+// retain the first-pass norm sums. Each lane recovers both multiplication error
+// with FMA and addition error with TwoSum. Horizontally merge all eight expansion
+// components with compensation before incorporating any scalar tail.
+fn emit_compensated_dot() -> i64 {
+    hex("426c797843444f54"); let size = pos(); little(0,4); let start = pos();
+    hex("c5fd57c0 c5e557db"); // vxorpd ymm0,ymm0,ymm0, vxorpd ymm3,ymm3,ymm3.
+    let lpoints=pos();
+    hex("4883f904"); // cmp rcx,4.
+    let lmerge_jump_0=branch("0f82");
+    hex("c5fd1027 c5fd102e c5dd59f5"); // vmovupd ymm4,[rdi], vmovupd ymm5,[rsi], vmulpd ymm6,ymm4,ymm5.
+    hex("c57d28d6 c462ddbad5 c5fd58fe"); // vmovapd ymm10,ymm6, vfmsub231pd ymm10,ymm4,ymm5, vaddpd ymm7,ymm0,ymm6.
+    hex("c5455cc0 c441455cc8 c4417d5cc9"); // vsubpd ymm8,ymm7,ymm0, vsubpd ymm9,ymm7,ymm8, vsubpd ymm9,ymm0,ymm9.
+    hex("c4414d5cc0 c4413558c8 c4413558ca"); // vsubpd ymm8,ymm6,ymm8, vaddpd ymm9,ymm9,ymm8, vaddpd ymm9,ymm9,ymm10.
+    hex("c4c16558d9 c5fd28c7 4883c720"); // vaddpd ymm3,ymm3,ymm9, vmovapd ymm0,ymm7, add rdi,32.
+    hex("4883c620 4883e904"); // add rsi,32, sub rcx,4.
+    resolve(branch("e9"), lpoints);
+    let lmerge=pos();
+    resolve(lmerge_jump_0, lmerge);
+    hex("4883ec40 c5fd110424 c5fd115c2420"); // sub rsp,64, vmovupd [rsp],ymm0, vmovupd [rsp+32],ymm3.
+    hex("c5f957c0 c5e157db 31d2"); // vxorpd xmm0,xmm0,xmm0, vxorpd xmm3,xmm3,xmm3, xor edx,edx.
+    let llanes=pos();
+    hex("c5fb1034d4"); // vmovsd xmm6,[rsp+rdx*8].
+    let accumulate_jump_1=branch("e8");
+    hex("ffc2 83fa08"); // inc edx, cmp edx,8.
+    resolve(branch("0f82"), llanes);
+    hex("4883c440"); // add rsp,64.
+    let ltail=pos();
+    hex("4885c9"); // test rcx,rcx.
+    let ldone_jump_2=branch("0f84");
+    hex("c5fb1027 c5fb102e c5db59f5"); // vmovsd xmm4,[rdi], vmovsd xmm5,[rsi], vmulsd xmm6,xmm4,xmm5.
+    hex("c57928d6 c462d9bbd5"); // vmovapd xmm10,xmm6, vfmsub231sd xmm10,xmm4,xmm5.
+    let accumulate_jump_3=branch("e8");
+    hex("c4c16358da 4883c708 4883c608"); // vaddsd xmm3,xmm3,xmm10, add rdi,8, add rsi,8.
+    hex("48ffc9"); // dec rcx.
+    resolve(branch("e9"), ltail);
+    let ldone=pos();
+    resolve(ldone_jump_2, ldone);
+    hex("c5fb58c3 c5f877 c3"); // vaddsd xmm0,xmm0,xmm3, vzeroupper, ret.
+    let accumulate=pos();
+    resolve(accumulate_jump_1, accumulate);
+    resolve(accumulate_jump_3, accumulate);
+    hex("c5fb58fe c5435cc0 c441435cc8"); // vaddsd xmm7,xmm0,xmm6, vsubsd xmm8,xmm7,xmm0, vsubsd xmm9,xmm7,xmm8.
+    hex("c4417b5cc9 c4414b5cc0 c4413358c8"); // vsubsd xmm9,xmm0,xmm9, vsubsd xmm8,xmm6,xmm8, vaddsd xmm9,xmm9,xmm8.
+    hex("c4c16358d9 c5f928c7 c3"); // vaddsd xmm3,xmm3,xmm9, vmovapd xmm0,xmm7, ret.
+    patch(size,pos()-start); return start;
+}
+// Exact SIMD reductions need no compensation. Inspect the architectural sticky flags only
+// inside this kernel, then restore the caller's MXCSR before finishing or taking the slow path.
+fn emit_cosine_dispatch() {
+    let compensated = emit_compensated_dot();
+    boot_set(70, pos());
+    let scalar = avx2_disp();
+    hex("488b7c2410 488b742408 488b0f 483b0e"); trap_if("0f85");
+    hex("4883f910"); let short = branch("0f82");
+    hex("4883c720 4883c620");
+    hex("4883ec10 0fae1c24 8b0424 25807fffff 0d801f0000 89442404 0fae542404");
+    vxorpd_y(0, 0); vxorpd_y(1, 1); vxorpd_y(2, 2);
+    let cos4 = pos();
+    hex("4883f904"); let cos_hr = branch("0f8c");
+    vmovupd_ld(4, 7, 0); vmovupd_ld(5, 6, 0);
+    vfma_r(0, 4, 5); vfma_r(1, 4, 4); vfma_r(2, 5, 5);
+    hex("4883c720 4883c620 4883e904"); resolve(branch("e9"), cos4);
+    resolve(cos_hr, pos()); hsum_y(0, 0, 3); hsum_y(1, 1, 3); hsum_y(2, 2, 3);
+    hex("c5f877");
+    let cos_t1 = pos();
+    hex("4885c9"); let cos_fin = branch("0f84");
+    hex("f20f101f f20f1026 f20f10eb f20f59ec f20f58c5 f20f59db f20f58cb f20f59e4 f20f58d4");
+    hex("4883c708 4883c608 48ffc9"); resolve(branch("e9"), cos_t1);
+    resolve(cos_fin, pos());
+    hex("0fae5c2404 0fae1424 8b442404 4883c410"); // Restore MXCSR before either continuation.
+    hex("a81f"); let exceptional = branch("0f85"); hex("4189c3");
+    // Bounds on both individual squared norms ensure their product is normal and finite.
+    hex("49b9"); little(573 << 52,8); hex("49ba"); little(900 << 52,8);
+    hex("66480f7ec8 4c29c8 4c39d0"); let small_a = branch("0f87");
+    hex("66480f7ed0 4c29c8 4c39d0"); let small_b = branch("0f87");
+    // Precision alone calls for a compensated dot. Invalid, underflow, overflow or
+    // non-normal squared norms use a completely scaled, checked calculation below.
+    hex("41f6c320"); let exact = branch("0f84");
+    hex("488b7c2410 488b742408 488b0f 4883c720 4883c620"); resolve(branch("e8"), compensated);
+    resolve(exact,pos()); hex("f20f59ca f20f51c9 f20f5ec1");
+    hex("48b8"); little(1023 << 52,8); hex("66480f6ec8 f20f5dc1 480fbaf83f 66480f6ec8 f20f5fc1 66480f7ec0 c3");
+    resolve(scalar,pos()); resolve(short,pos()); resolve(exceptional,pos());
+    resolve(small_a,pos()); resolve(small_b,pos());
+    emit_scaled_cosine();
 }
 fn simd_runtime() {
     // 1. Runtime CPUID + XGETBV detection for AVX2 + FMA -> [r10 + 40].
@@ -1779,27 +2215,7 @@ fn simd_runtime() {
     boot_set(69, pos());
     hex("488b7c2408 57 57"); resolve(branch("e8"), boot_get(67));
     hex("4883c410 66480f6ec0 f20f51c0 66480f7ec0 c3");
-    // 8. vec_cosine([rsp+16] = a, [rsp+8] = b) -> fused single-pass AVX2+FMA
-    boot_set(70, pos());
-    hex("488b7c2410 488b742408 488b0f 483b0e"); trap_if("0f85");
-    hex("4885c9"); trap_if("0f84");
-    hex("4883c720 4883c620"); let cos_sse = avx2_disp();
-    vxorpd_y(0, 0); vxorpd_y(1, 1); vxorpd_y(2, 2);
-    let cos4 = pos();
-    hex("4883f904"); let cos_hr = branch("0f8c");
-    vmovupd_ld(4, 7, 0); vmovupd_ld(5, 6, 0);
-    vfma_r(0, 4, 5); vfma_r(1, 4, 4); vfma_r(2, 5, 5);
-    hex("4883c720 4883c620 4883e904"); resolve(branch("e9"), cos4);
-    resolve(cos_hr, pos()); hsum_y(0, 0, 3); hsum_y(1, 1, 3); hsum_y(2, 2, 3);
-    hex("c5f877"); let cos_t1j = branch("e9");
-    resolve(cos_sse, pos()); hex("660f57c0 660f57c9 660f57d2");
-    let cos_t1 = pos(); resolve(cos_t1j, cos_t1);
-    hex("4885c9"); let cos_fin = branch("0f84");
-    hex("f20f101f f20f1026 f20f10eb f20f59ec f20f58c5 f20f59db f20f58cb f20f59e4 f20f58d4");
-    hex("4883c708 4883c608 48ffc9"); resolve(branch("e9"), cos_t1);
-    resolve(cos_fin, pos());
-    hex("f20f59ca f20f51c9 660f57db 660f2ecb"); trap_if("0f84");
-    hex("f20f5ec1 66480f7ec0 c3");
+    emit_cosine_dispatch();
     // 9 & 10. vec_add & vec_sub
     boot_set(71, emit_vec_binop_rt(88));
     boot_set(72, emit_vec_binop_rt(92));
