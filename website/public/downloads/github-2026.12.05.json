@@ -1,0 +1,1743 @@
+{
+  "verifiedAt": "2026-12-05T09:58:32.276154+00:00",
+  "packagesVerified": 217,
+  "packagesExpected": 217,
+  "packages": [
+    {
+      "name": "blyx-accessible-images",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 79097,
+      "sha256": "53eeca8124a57912fd4537bf334fe5f065e79318a2cd56a7ddf2af00956a045e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-accessible-images-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-albatross",
+      "version": "0.4.1",
+      "platform": "universal",
+      "bytes": 132232,
+      "sha256": "08c31f957185b38d9371990ad60e28fe109d18f07f14281338727066dcd62b52",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-albatross-0.4.1.vsix"
+    },
+    {
+      "name": "blyx-alias-cutover",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 69412,
+      "sha256": "e581ec904af7b7ba0508d6e55cca34781b0f248b5034a29cb7145f942b4d424c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-alias-cutover-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-animation-scrub",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 99254,
+      "sha256": "6897a836d7df56be6b8a959bbaf5c81460a6d5938b361f2edd77fc5f14b8854c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-animation-scrub-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-annotation-budget",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 105336,
+      "sha256": "34dade60e31a6b794b2a846bec6b230db31a801fe6fd0de44a9af1a74047a284",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-annotation-budget-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-archive-verify",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 111498,
+      "sha256": "e01106cdab3814c9fa15836a0acdad2c69a4f6c2d42c36eecf689b7552ec1536",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-archive-verify-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-artifact-promote",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 82553,
+      "sha256": "694b65cd2d145c9557d0c21546be4742d1d9d7b1a9915eb4ad6f6a24a52d6ec2",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-artifact-promote-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-auction-close",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 92743,
+      "sha256": "df3da42d43c31cadb6bf4d6b0d118ea6e10fa783d8646cf242a59dd84c55b0f7",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-auction-close-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-audio-preroll",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 69303,
+      "sha256": "4fc5b75d4963f6b65fdd43d9d036495bd65645892cae35ce5ec181ee45dca61b",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-audio-preroll-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-avocet",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 120743,
+      "sha256": "36286cf88dacadc25dcc8a2ec3a1080c8959c2a4740f6795b6e880f55a20ea5f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-avocet-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-backorder-fill",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 108503,
+      "sha256": "a81c4bb03f19e8a8ee126c5b39ee0f39b42caa014e0cf7b8624baf63088ba8f2",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-backorder-fill-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-backtest",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 132504,
+      "sha256": "7f234dd7a152225a289b3086eb52f9ffdc2a8bfd36580998f8e485913f937939",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-backtest-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-backup-chain",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 106547,
+      "sha256": "8fc355b405b31c7b1e8bc2cac88f0276e4970fd405c94af8505b78c0618aacce",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-backup-chain-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-barnowl",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 151768,
+      "sha256": "39de691484167716aada97446cb913a64dcffc7cac2212337135885d751b3205",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-barnowl-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-bittern",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 130183,
+      "sha256": "ea402517966b857a0f89d3483356ed673b9df638338558747c2ba5c0f7573ad0",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-bittern-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-blackbird",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 138692,
+      "sha256": "1e3a5803f6c0d3211cca06ccef448eedf1db177c4f777a9c04e7e1310c806664",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-blackbird-0.3.1.vsix"
+    },
+    {
+      "name": "blyxtorch",
+      "version": "0.7.0",
+      "platform": "universal",
+      "bytes": 1214927,
+      "sha256": "738aff653d199f164a54cc2fcac47b0263712e94db4adb50c61071d4f2577e6b",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyxtorch-0.7.0.vsix"
+    },
+    {
+      "name": "blyx-bowerbird",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 145831,
+      "sha256": "6c5068690b4a3721d80ca40ef0222869d7bbfada07e382238d235151e1e253a3",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-bowerbird-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-breaker-probe",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 59857,
+      "sha256": "e13395e758338f4f2291027ee485c399f1df4a0a597540769d2384116427c317",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-breaker-probe-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-bulbul",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 123917,
+      "sha256": "197eaac7014466379447a2417778bdc5462a9edf98cb0c96bc857668ff7595b0",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-bulbul-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-bunting",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 141197,
+      "sha256": "bcb07ed63d3d13b87e4a8e77a08f413083c8faef7281e09e0bc06101b896a6f1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-bunting-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-canary-traffic",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 92270,
+      "sha256": "8648049a024d0a9bd326e93117b482bbc6e1b2a3bef1061c450665e30baa16fa",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-canary-traffic-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-caption-review",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 69832,
+      "sha256": "36580829922ad7b581c4dd5fa61c21a6418e7d35379639d1a09b8112be7abe25",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-caption-review-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-cart-reserve",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 71140,
+      "sha256": "7a52a5bc62f2a22c166d974d9dfa20ce61055bf74ef5311ad2c9df689e266cb6",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-cart-reserve-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-chaffinch",
+      "version": "0.4.1",
+      "platform": "universal",
+      "bytes": 145194,
+      "sha256": "a09545aa7642d255290caa77c7dfc171dc823d2438c3bfa69aa3e0cd507b0ce1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-chaffinch-0.4.1.vsix"
+    },
+    {
+      "name": "blyx-chapter-lock",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 128931,
+      "sha256": "7f9954c3954b7a27fcc530e988774e82b954d0468a56ee51b5a7b646649da776",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-chapter-lock-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-charge-session",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 108059,
+      "sha256": "6197264a7cadcdf23f1b10726f29a112c6527fa494040b5c20953dad3128d403",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-charge-session-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-checkpoint-elect",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 86227,
+      "sha256": "b16e6a4c4c0412707a914933cf284207c0fd17cf10d3ff5dbf5b7b1225427337",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-checkpoint-elect-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-comment-appeals",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 178237,
+      "sha256": "b31c7623365ab99bceafa9b3d9c0de291dc441565bdd6202c60cbf29495a0642",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-comment-appeals-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-compaction-swap",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 79906,
+      "sha256": "e8482bca3909cf0cc81c46bcb506ffcbc8901de76a1698cf6eca20f7274b03b2",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-compaction-swap-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-conformal",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 180147,
+      "sha256": "12f2695a6629ae4653a5f1e582f40271dec217f52b19d79cb74f3bd1bd44324d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-conformal-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-cormorant",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 156912,
+      "sha256": "550630e2f4140522f85bceafeb3eabd3b5451481e4b0b655bb97a2f477516925",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-cormorant-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-coupon-pool",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 102911,
+      "sha256": "d722e41c9630c0023950dbab25d8a9bfe1877b4a58081275b49b87325c0696ca",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-coupon-pool-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-crs-handoff",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 127384,
+      "sha256": "e4c0bfcfa09a753791fb1e27e498b077fb5891a714d7f092a3605ac5ded0ff62",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-crs-handoff-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-curlew",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 148270,
+      "sha256": "bdd3bc9a090443d13b4790727ab7fd182fa42f105584e18bc0a1c46c29780655",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-curlew-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-cycle-count",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 89494,
+      "sha256": "6bd43433dd4e1faef84212bb55981853862dfa4cd07a63b67a99c0b2cc1c775f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-cycle-count-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-dark-frame-stack",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 100714,
+      "sha256": "4c01b204fbc345a6adaabafabcf5eacccec37b1ccbd1f045422d9651d28f8783",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dark-frame-stack-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-deadletter-replay",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 79532,
+      "sha256": "11a1dce9955657af973a56a787caabadd63aff912e4653ff27f6b01ae869d61f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-deadletter-replay-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-device-pairing",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 103714,
+      "sha256": "820258b402f474f522293b98400959601444c8494bdf866d6b70e4ba049b9a97",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-device-pairing-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-dipper",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 127841,
+      "sha256": "057a8428d35775efdded32de081b584c78e6c6d6a31675b7cec10c8de3436c1c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dipper-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-dispatch-manifest",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 94163,
+      "sha256": "6719324c5683baf17113e48f60f18fca827003e7d9ee227fe0f0e65aeb4deee9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dispatch-manifest-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-distill-cache",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 125626,
+      "sha256": "db2ef940ce8e73b9ae03bb2ceadd3875b1064428c8c690c85105b9ea49684bdf",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-distill-cache-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-dock-appointments",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 77432,
+      "sha256": "9ca40b14387780595d44d11c46b697303c33da811edc46574dbfcbda32b8ba66",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dock-appointments-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-drag-capture",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 96959,
+      "sha256": "35b9465fae13db179e4f872eb277048ea87eff5a46299081f6d28c9889b68f78",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-drag-capture-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-drain-workers",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 109293,
+      "sha256": "a4db3b3539f8a6e9970757273fedc060b561952a1293aa1701a10b08b29ca55a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-drain-workers-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-dunlin",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 128849,
+      "sha256": "14a3bcc4172e69cd9e485dc034bd3ff8f0a9ea8d47aa92c9d262da90dad06723",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dunlin-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-early-plateau",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 94418,
+      "sha256": "056b97e3e7dbde4f067c03719356a424ce7215966031d51b351ee0273745a508",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-early-plateau-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-edit-lease",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 78570,
+      "sha256": "297a7111df146aedde0d34bd6c764b33ddb735f19b5e28a555022bb4c3e8b238",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-edit-lease-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-edition-review",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 76858,
+      "sha256": "adb8ff7927e40a90135dadf9a30f081e4c2dfdbb6508872a323553b044a41967",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-edition-review-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-egret",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 142318,
+      "sha256": "73819b3ff9641fad6c9f22c8e361028f6ba08253c8af0b8bd077cea7a67ca961",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-egret-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-embargo-clock",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 89643,
+      "sha256": "4f0bf3d68ea8242368a7a59134e4cd6cf4821deb9d4e350c1c9a56b10a6d5960",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-embargo-clock-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-embedding-reindex",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 118415,
+      "sha256": "767b13b7079b25d2046bb7798f3384542b004367d2ae1d3e522025d9128ae47f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-embedding-reindex-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-exchange-stock",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 85253,
+      "sha256": "974acc8023a7f603d4cf1a81998e67a209d32268beb2b76451c53ad1ecb27c6e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-exchange-stock-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-fantail",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 167874,
+      "sha256": "06ffb978220071de142f2cbee774ee88c9158b0288a0e837865a622f093fcbdc",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fantail-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-fd-adadelta-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 115420,
+      "sha256": "a68691fed77bd3bda5bb5b9923b456211b021669d85404e53ac829fe5a6c87cc",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-adadelta-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-adagrad-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 104613,
+      "sha256": "1215add530cbb53e0e56b7936ef7164e8cbe6fdfdf8d25cd5f727bb29ce5f1a0",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-adagrad-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-adamw-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 73333,
+      "sha256": "2df5fedb316846778fc9aa7057e78387bf33490115c77c4eae19253ff583cf73",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-adamw-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-adaptive-clip",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 112868,
+      "sha256": "5fa97e0b0dedfd35e80b6619088e78c1369ff79553d3a5cefbc65399401b0766",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-adaptive-clip-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-affine-quantize",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 81292,
+      "sha256": "84e1d50657e979ea9cf1e0bbf90f20d9fb52e910274e44467418425155e0243d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-affine-quantize-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-amsgrad-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 65682,
+      "sha256": "79cb07632e36c06fbc34907c4c4fdf12258b4a512c5d269f32100c68cff3d9d8",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-amsgrad-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-brier-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 93034,
+      "sha256": "5d3eb3acd3fbcc4bbff6d0e8428c7da8949c5e4700b8727d7415a10a25026ea8",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-brier-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-cauchy-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 96708,
+      "sha256": "834c9664dbe20043cb2a2973af519d960150bb22aee08dcdf9b57eee12f6f9ac",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-cauchy-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-centralize-grad",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 108198,
+      "sha256": "cb079673b1689d805c81c6a23c31d57deae96fb44114a5cfa3e2e60faa85b161",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-centralize-grad-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-clip-row-grad",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 94919,
+      "sha256": "609e3039e4dbbfe509446b48031cc37810aee956d5090c8e133569d7f6234fa4",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-clip-row-grad-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-cosine-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 107945,
+      "sha256": "648c78212acd685c9ecf82111c8432c4a321a70415fec2d9d086c3043f2b376d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-cosine-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-dice-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 93495,
+      "sha256": "b6cf0ea268118ccdcaba4768e73a42ea8274cc7c6ad6a45efd29d8d9e9a9370a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-dice-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-error-feedback",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 83246,
+      "sha256": "08765708829664c0767fcdab37d773a1dfbdaa17f58200b35ba204df2501f573",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-error-feedback-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-geglu-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 75978,
+      "sha256": "eef1cb77fa054269bac8830d475f21d33fe11d852949dc719ba9231382c04c0b",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-geglu-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-glu-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 88237,
+      "sha256": "b065c66552a9d133aa810d4885aad6251bef2cc37be48b033d695d6d8f74e68c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-glu-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-gradient-conflict",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 130511,
+      "sha256": "b882fe2ed422b004b5383ef8ba9e76a313b0fd5e0dd9afdbe801ff339e4d814c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-gradient-conflict-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-guidance-mix",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 77849,
+      "sha256": "708fbaf8d3a3a75cc31bda9c5d68c43d267dacc00cf3a295a4873843a2a1f00c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-guidance-mix-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-huber-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 112576,
+      "sha256": "f516f0a5946e5b93af5a2c2b61166c9f15c4476a2d42997e3665343eda7f933a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-huber-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-int8-roundtrip",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 101823,
+      "sha256": "806d228723c54d48fbf84c5159b7062f8f0b583756cbc1f7b3dc0e5e8e45d4b1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-int8-roundtrip-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-lars-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 67013,
+      "sha256": "8636aba59f48ce8f43252fde52752f05993596bd1757dfb721a4e060260fc266",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-lars-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-layernorm-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 108397,
+      "sha256": "fe4d1722b3dd36680c6ad2f5e2f1f2ed1ced5e538c1966dc10c67cd5e8235dab",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-layernorm-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-lion-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 84346,
+      "sha256": "52603632e7f3ca72c980d7d5eb0e9b6ecf7424ec0dbc5742637a38a62d07d539",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-lion-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-listwise-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 76895,
+      "sha256": "68ae8a706567c2b57c64df2d60ecd6b85659464edffc6bdeff8187dfe6162caa",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-listwise-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-log-cosh",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 89538,
+      "sha256": "86efd94ac0d25262185b21b53476edf318cdc383e17a6db0ef65512138644c3c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-log-cosh-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-logistic-loss",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 74357,
+      "sha256": "8e2ec3cf1f67e6fdd9aaddc7de6429ff080710dc5a1a7f0864b9370d8284b3c4",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-logistic-loss-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-logit-ensemble",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 93697,
+      "sha256": "012c0e2327a671033c3887e147f9d090458834a301b1fda63b3bac2245044b59",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-logit-ensemble-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-logsoftmax-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 100087,
+      "sha256": "3692bb46979dac629f49cf5b3536bc2ecf6f404308a4a80cd66d2e9d30efde74",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-logsoftmax-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-lookahead-sync",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 95039,
+      "sha256": "b504ba8cd86b933e3a322ae50a9c9cf61f9e75d906587c2dd4b566f30fd464c4",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-lookahead-sync-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-masked-attention",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 99920,
+      "sha256": "2aba5e4be7114d6908d5a615219d4b4a1bb36b0d485a2a76a7212c32c7a9c505",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-masked-attention-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-momentum-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 94882,
+      "sha256": "99a3063cb9d3c07a0c5bb65a3159e992ddc5682b94be0c03bb990778f0b9b5c1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-momentum-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-nesterov-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 86904,
+      "sha256": "1983126ada76e232086e0b087af088762f38562c5712ade7414dc6e319425adf",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-nesterov-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-pairwise-rank",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 72482,
+      "sha256": "910253583bf091db579aabb9977340dafc6ba650e40f49a892fa63e345e1bb9d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-pairwise-rank-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-poisson-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 112089,
+      "sha256": "00731f410a4766600c881e32e66eb8bcd39865aa4dcd84134478380704fede1c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-poisson-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-policy-ratio",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 95535,
+      "sha256": "dd76c935527b5b1e4c33d636afb1da54b164d6c293e293d8c03420d9ce56e3ff",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-policy-ratio-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-preference-dpo",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 74146,
+      "sha256": "d3bd4225860c15227ecee416d9db550a96a2233d35a7eab641466efb39eda9f9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-preference-dpo-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-pseudo-huber",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 66735,
+      "sha256": "73644fed41f7668bc969f286f79272b98482a428b7622d65011954623456e285",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-pseudo-huber-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-quantile-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 90720,
+      "sha256": "d5d222a87f774ebbd84e6a3d81585801809b86efffcdd04f1a24067c29ee78b7",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-quantile-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-reglu-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 105676,
+      "sha256": "abf90daed61c20e31053b7c2f5a93616e226a353ca561e804adfdfc936d65137",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-reglu-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-residual-rms",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 93691,
+      "sha256": "eb372870713d7712458fd6bc13ba75ebca2dfc244dce6e5afa19cebedd38aa70",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-residual-rms-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-rmsnorm-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 145458,
+      "sha256": "284b19f901562d4f99d40e3b453421d4f2acef46db4a8899ab69b75d5afbf974",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-rmsnorm-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-rmsprop-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 92056,
+      "sha256": "0abc0262dd948aa853eac5aa92d4da86b7101dc174f3e2c42652f3be08af9367",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-rmsprop-step-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-rope-pairs",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 87709,
+      "sha256": "fa9c49f2ad155acf789018f450d7868ec96a6254eccabeb574839b9f4d7bde76",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-rope-pairs-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-softmax-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 70119,
+      "sha256": "c776749ab7ea8c879150c99b0788a0929ffe6125958db5c8673428a454daacee",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-softmax-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-squared-hinge",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 107681,
+      "sha256": "70c6816ad43ab678d6ebe5823db74ec435c64e35503b917da3099a7eff00ac8f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-squared-hinge-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-swiglu-backward",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 90328,
+      "sha256": "d7baf64da7b686784342f0308587d19250df3e1839f7846102d80b9c0ebbbde0",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-swiglu-backward-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-teacher-ema",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 93574,
+      "sha256": "87bef989f8c0f95659f473eab04de060bf74b1613690baaf87107daeaa4396dc",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-teacher-ema-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-teacher-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 75716,
+      "sha256": "1279e6db07d83769be4651fb76d55d429d13a67bffadbde5bca2d2d430ab25b9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-teacher-fit-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-ternary-compress",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 93366,
+      "sha256": "527c816b76c6a1055270c5b16ede609d6dae150e4a905d2355c54c641faaab2f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-ternary-compress-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-unit-embeddings",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 84015,
+      "sha256": "ee7e6dd032ba95f22975e25cffd4786407dbb7fb3acca35c178320a441fdee2d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-unit-embeddings-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-fd-weighted-accumulation",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 71355,
+      "sha256": "5c0a3db719562ae6ce106907e6e6cda3b9f15430bc5b186d517f4ca416531701",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-weighted-accumulation-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-feature-freeze",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 154944,
+      "sha256": "1bca40221a77242ece2400c8ac3edfdefd20472dd17fa8f47d420c9de75e6276",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-feature-freeze-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-flamingo",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 144968,
+      "sha256": "e41ce228ed3341a230d221c826367fafcaec383574619fe8cd8aa72a02000e36",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-flamingo-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-focus-trap",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 106755,
+      "sha256": "744b1f2838bf10f05a95345015742e45cfdede0faf505d3565961fde52957748",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-focus-trap-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-fold-holdout",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 104295,
+      "sha256": "569d542f3e26717ca199039700da9278e5fa36a02dc9d768c47db8edfea3b991",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fold-holdout-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-footnote-bind",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 98044,
+      "sha256": "64f0b1c7a73678209611abd1fa3e9cf6b16f9c9a22525827d73fd4c8254ca8da",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-footnote-bind-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-frame-reorder",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 109879,
+      "sha256": "28715087633d2f83a052cf1bba5c45e7bee8417da053753a0d261d6340f2862f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-frame-reorder-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-fulmar",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 114127,
+      "sha256": "9fc917cea4b263920b65be2299dd870640536a23756ca7038f55b0684c7ea81d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fulmar-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-game-rounds",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 93271,
+      "sha256": "00036fb5d196dafc529da8cbdca57a23924df6fc75f91a30dbd643e25c7fac16",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-game-rounds-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-gauge-hysteresis",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 78658,
+      "sha256": "10a751943f825ca18dfa3e0a1c66870dc6fae9ffaf4004038e9c6e681ec4541a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-gauge-hysteresis-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-gesture-hold",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 102341,
+      "sha256": "bd0ee800504842902e55ee1587118cef36cb7bf436217b5f7299bb4c9b3b1e54",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-gesture-hold-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-gift-balance",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 88948,
+      "sha256": "69413e5caed901ae9bf90da4ad090fc60e1c148df7b7c7692eddef9556c81d79",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-gift-balance-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-gradient-barrier",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 84787,
+      "sha256": "3c2de88105e676f632063a9eea2777c3407e53f467407fa01da58b350094aaa1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-gradient-barrier-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-grebe",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 124975,
+      "sha256": "d242ac0767aa2a4aa71595e8d094c3846662857bba58c891f195ea1d5f231429",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-grebe-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-grid-resample",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 146578,
+      "sha256": "278543dbfe8d6f5355ea17b446dfcfcbb94965976e55a89836948166fd68914a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-grid-resample-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-harrier",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 126671,
+      "sha256": "bb1acb0c87e280dfecffb5a18fe0f6bfd5c0103c54e30932bf354956f9bc6e62",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-harrier-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-heron",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 137168,
+      "sha256": "624740acbaa1dcebb9b00b6f435dae0cb0ce06998868ad83a8b6eba2ee3bb13e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-heron-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-hoopoe",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 139839,
+      "sha256": "a062e5c4abb02c86fd183a8be190a6749ba2fe20f3937337eb5b2d08337eb680",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-hoopoe-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-ibis",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 136369,
+      "sha256": "76b6c90ee6616f411b2b111aaf40819411b58808596522b81afdce3c2ed9dc9c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-ibis-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-incident-silence",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 107960,
+      "sha256": "9339d5397d84acf798de931ed21953f24c931176dfd9b8f4be716f59d5011267",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-incident-silence-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-inference-batch",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 91392,
+      "sha256": "04e700765121d3380f461392c593792ba64067dcce188587c195eead40f43c04",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-inference-batch-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-inspection-lot",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 159986,
+      "sha256": "4824583bf851aa1bbda3d9c0f8a97642dfe334cf75c50e7903ca759e59cc169f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-inspection-lot-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-instrument-zero",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 70943,
+      "sha256": "49a9823ffc063304716da54d1aec833200531cd5849012b619f2faaff84ba380",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-instrument-zero-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-jacana",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 119253,
+      "sha256": "345259f317b8dfa8c9e46b69bb5404edb80425cc9b0b82af8f9a71049952b588",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-jacana-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-kestrel",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 142222,
+      "sha256": "a7388bd779bce0b3eb8c970004a1f59f187733163673a2ffa90b525d18d92529",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-kestrel-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-kinglet",
+      "version": "0.4.1",
+      "platform": "universal",
+      "bytes": 173625,
+      "sha256": "41af0570e9368b7740e322d3f3267e2599a431fc1ac68950c9b19e4358692175",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-kinglet-0.4.1.vsix"
+    },
+    {
+      "name": "blyx-kit-assembly",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 108057,
+      "sha256": "4661dde5bc8040ba02bef30a591a34726ac1b2f61939f16584c18c80b12e509d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-kit-assembly-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-label-consensus",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 94172,
+      "sha256": "7f44b1e503e40c4d499f0e9a15a338df1d0483d533af7e65d312abe95e84a809",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-label-consensus-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-lapwing",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 133303,
+      "sha256": "49dc72d31be4ef14602b768cc10b87963d8b4ec109fd160bdd09f3030f10b645",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-lapwing-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-level-checkpoint",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 117541,
+      "sha256": "e1c4303574a470c6857bbd21838ed33bd735e0ce791ab352894b28d0ec059f90",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-level-checkpoint-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-linearfit",
+      "version": "0.4.1",
+      "platform": "universal",
+      "bytes": 129593,
+      "sha256": "e58e48c56f55af31834b60dde00c0952927d4333e4d68fcfb1a4d3b571bb8d01",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-linearfit-0.4.1.vsix"
+    },
+    {
+      "name": "blyx-linnet",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 154194,
+      "sha256": "b8e0f7454c9026c103cc54699667d4aa654e3ab2d613874d59f92190ef360a56",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-linnet-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-locale-bundle",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 86690,
+      "sha256": "636778cab34ee8540866e1b5fcbd5af16429b8fdc961b8da6f42aea410e7af7c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-locale-bundle-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-loudness-pass",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 94771,
+      "sha256": "76b8b58e7dfcefb34804e8f03515ff5e15b4bd5ac943594423ae16b176daa9b7",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-loudness-pass-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-magpie",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 146771,
+      "sha256": "410eb994e179c1ee118c917ecd06bf809dc4b4efd7fa66f5a8ec355115ce9a44",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-magpie-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-mail-merge-batch",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 77895,
+      "sha256": "52b5c2387c7340c14a76f5b93da726679309b8894b6b16050da720a410f2cd51",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-mail-merge-batch-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-maintenance-slot",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 81836,
+      "sha256": "6eb8ac7d849ed089faac55d2f953dea342888cb69b47c6c1eb16906a655b8e96",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-maintenance-slot-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-martin",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 127707,
+      "sha256": "62a7b8c96183782c58e249a5da66bddcf7d2ad2ded8ff13387fc1b0334ee5a1e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-martin-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-media-rights",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 99636,
+      "sha256": "877ca9ee308643adf65086203945b1aa09861d27aae12fb6e93235cf2c8525d6",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-media-rights-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-merganser",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 138147,
+      "sha256": "b5bf6cd6d6787fd5a59a4244ac7c555bb4257fcf98ad54011205c12297f53ad4",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-merganser-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-meter-rollover",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 121869,
+      "sha256": "9088929d2214c9717e3f50df31ed4f23796c1f50cd87d30f519da494684e1675",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-meter-rollover-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-microbatch-seal",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 75738,
+      "sha256": "5d2095b905ce0fd563110b7b7fc6c7a5bbe2126e30352a222efeda0897487c1a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-microbatch-seal-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-mirror-repair",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 106663,
+      "sha256": "1812e9de16bbb44ef2fd45985d66e8cadda6c9eeb8a1553043cb37d76f30c5d1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-mirror-repair-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-modelgate",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 87501,
+      "sha256": "f45b55f26b99d673bcfb31fe9cbb9d23733a1e334c9a73890ae47031324f63b6",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-modelgate-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-newsletter-proof",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 91335,
+      "sha256": "cb8204e11e3a38be3f966b3f1e2cc573d245af31855a67875a80b7e84a311553",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-newsletter-proof-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-nightingale",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 159580,
+      "sha256": "a9a1b0f081cb669408f546f0bf1ed27aaddbdf14fa052fe36f03db259a56e5ad",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-nightingale-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-nuthatch",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 133828,
+      "sha256": "3530cebb087a08996bb7be3f2cc8393539054337e870f727f8f3066125dda742",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-nuthatch-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-ocr-review",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 77753,
+      "sha256": "1a19db9ee31c80398ea9947c30f8019d1aa9481a119acf797482c4a8ba5eccc7",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-ocr-review-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-offline-drafts",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 91988,
+      "sha256": "c75fb93ebc4cf8c8158027c047c8afaec07ec844269b8da00412bc890235debe",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-offline-drafts-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-oriole",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 155047,
+      "sha256": "4a274a0eec7e83e89f3cbca2ddbdd7684d734b5f97082c1de3fbb1f7c73a1a27",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-oriole-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-osprey",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 150913,
+      "sha256": "8c8787e2d8b32a3af8df6919231aa9fecf2060dc7d4f4bccfd04d1a86a95de51",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-osprey-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-outbox-delivery",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 125870,
+      "sha256": "397228762c7570b1f0b97946873093395bf6a62d86aa17ae0308940702d02d1a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-outbox-delivery-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-outline-depth",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 100279,
+      "sha256": "e0512278fc2012ddfa7765a71eac6a31c5e99ca033b87a4b2c2ad73fa677fc4c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-outline-depth-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-pallet-break",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 104331,
+      "sha256": "f29420192570703abc2d3f2a177f1da09e83fd55631a191f35a5fd7cf8b3582f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-pallet-break-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-panorama-stitch",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 153707,
+      "sha256": "492e1f07f98f6c2b8139e9a1cdfac7754b7b64a1ff41b8ae3aedfd5045851504",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-panorama-stitch-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-parcel-claim",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 108774,
+      "sha256": "480d6fac01fd169d0a23baebc7ea4472b950f8bc2c41be3d936077a936e09ec2",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-parcel-claim-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-pdf-signature-set",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 107172,
+      "sha256": "331090d5919999c4a496102fc7d5eff1fcaf9c1fa5c8b14b72f139fd1f10f5da",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-pdf-signature-set-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-pelican",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 163361,
+      "sha256": "a3c2400e35e36e8ef7a897c3eea390ce6b148b5399cf9708d3a646302c3bff9b",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-pelican-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-petrel",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 136863,
+      "sha256": "62e129da808cb54fdb64ff6ac98638b4e343bef77418307e30b57054281b4ee3",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-petrel-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-pintail",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 130562,
+      "sha256": "390f24a0de291de591dec622e2e573704f352d80d90ee52b46cda9330c2376b9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-pintail-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-pipit",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 146917,
+      "sha256": "6d36ef27fe3d4e1eb64ed9ddef703a635712892ed208501e6cc4cfbe1d3742ab",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-pipit-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-plover",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 127317,
+      "sha256": "dfbb15ca5d1349533cd9b9a8556c3e9c7ecbaf720267e0451a7bef081bf73dd3",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-plover-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-print-imposition",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 126649,
+      "sha256": "9cbe4f58c3e3a72a22785e374c21e8828041887ff0e27c93a0eed4ac1dd79897",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-print-imposition-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-proxy-encode",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 120442,
+      "sha256": "2fedcebb5a47407f57240271ec9ba03c6d5da59f3693b2f5e9de0658b5344f95",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-proxy-encode-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-quail",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 141302,
+      "sha256": "db6f279ff1261ee9649460e3fb990c03099cef1cea6be782a620321286c4e0ab",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-quail-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-raven",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 150963,
+      "sha256": "a15d11035885eaed1d931db31b5f94566b4987853a25294473a230cdba345fda",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-raven-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-reboot-ring",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 64793,
+      "sha256": "9b0e625a84ad09c816fdc7e77030f4c7dec2858d793f8f569ac609ee3eb7384a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-reboot-ring-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-redstart",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 149478,
+      "sha256": "ff3d5da327a32189512f7f177f3b726b894ff27d930492c5e55b7c4f6d8ef094",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-redstart-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-rental-turnaround",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 123991,
+      "sha256": "de852a4fd76b15f5a285f1dfd7e7db20294e5fc2fbf0f0ca4c829db7b7efae79",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-rental-turnaround-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-replica-promote",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 70408,
+      "sha256": "cb254261132fe8818aa55f9a283f881d2ea84707fb43d4563be1ca6b8edaac4d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-replica-promote-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-residualwatch",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 146975,
+      "sha256": "55246982010252d3f3c848d3c49150885947c41a80628d88f75c0a631d14f962",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-residualwatch-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-restore-drill",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 106605,
+      "sha256": "aeb35ea1933a792ee58aa6a2877e9993f012c0bbefba46165c07af57ad34156e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-restore-drill-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-return-triage",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 91175,
+      "sha256": "89dadb16e57d7e044d20f2517e76a7a45df9a8aa866c0ea9e8ee448421f8e3a9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-return-triage-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-robin",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 139056,
+      "sha256": "8b0b09468cd7d6d9b3703754ae4107f42126473e93b6c6291c4915ab0e904df1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-robin-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-sample-custody",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 85363,
+      "sha256": "7d98243b6c9e274dc0fcdecc76063b30df716ec83012a6abc9c7c770da6dccdb",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-sample-custody-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-sanderling",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 126093,
+      "sha256": "f9f41557efa086848459fa2b88e3b51272c1edb7e80bab990c16e30b3dd14eac",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-sanderling-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-sandpiper",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 134970,
+      "sha256": "f65567d6217f5825dc4b7da6a4c622604deba484b36be1bfeb0b58832703a34d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-sandpiper-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-savepoint-batch",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 75509,
+      "sha256": "701a3bb41b0f9a50fc767326e26af49bb7448696f9a13d1ed76bfad81554b8ea",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-savepoint-batch-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-scene-stream",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 158301,
+      "sha256": "fbcf956b2a656ca16e0e5662a2e7bc1700c7585e097358423dd532e229c6a19a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-scene-stream-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-schema-shadow",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 91486,
+      "sha256": "1c68b081f7ee5ff6a670e6b860ad4fc48245684755754c4d04539182d233be42",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-schema-shadow-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-segment-roll",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 75941,
+      "sha256": "12c0a3e7dfbdaed3bd6694d8a9aa6bdc9919ed96f5fae6ddb46348fcd0a53516",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-segment-roll-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-sensor-warmup",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 118029,
+      "sha256": "a17d10c167165e1ab6a018eb932e968a5829032d10ccebdba37997ecb8bf0b9c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-sensor-warmup-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-sheet-recalc",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 119493,
+      "sha256": "42573d2a412bae28e977f04f961a4bab75c9830883ba4e6e1a953ab2f9cae380",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-sheet-recalc-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-shrike",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 160671,
+      "sha256": "a1d261a3ac7cb9eb2517cb3d043075c03a18b3fc035923e924c7a24b3ae78f2f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-shrike-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-silence-gate",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 94434,
+      "sha256": "d1ae4db83e4b108a074686a0711de08e2ad94f64547f15cf34de97bd8907fec3",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-silence-gate-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-siskin",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 142064,
+      "sha256": "8b27ac7259b2e2364fe9992564e29e5b98ce17d48416bac46328eb778ff2931e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-siskin-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-skimmer",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 128308,
+      "sha256": "e7ceb30182b1baa328c09c0e92b7229a8bddfbaaff1a75b02d010db2d7f56efd",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-skimmer-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-snapshot-fence",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 105378,
+      "sha256": "63fbfad90adb39fd51255be86a54ec27636c8849f91207439c56e5c2fadc82d3",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-snapshot-fence-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-split-tender",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 85400,
+      "sha256": "aedc27f05a2d2b0a34a7f74e226de40fd09946998bfdab7e13390f8542c158e8",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-split-tender-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-spoonbill",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 145122,
+      "sha256": "3fb4221cb6b98efc5c85ef1ef58d432d7e47a84d7b41fbec063160e163c8e395",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-spoonbill-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-sprite-sheet",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 102938,
+      "sha256": "394fb305440137bdacd2a5e774d208b25970c6ffade532fd108387008dbaf806",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-sprite-sheet-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-starling",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 140143,
+      "sha256": "0e20db1007a7c4904e730b99e95276c29538a7a649b0e6451f10c066aafdbc1f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-starling-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-stream-watermark",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 86377,
+      "sha256": "bf0c05d168a5bd0b5933065cdf84a9cca5ca3e2f27302abec0c5b801bd1c392e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-stream-watermark-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-subscription-grace",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 105511,
+      "sha256": "465fc29afd1e063864f1fe43d2a90c2cabe45867dc63fea921aa8b66c393cc92",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-subscription-grace-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-subtitle-clock",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 119491,
+      "sha256": "eef08b30cff040320dcd11bb4511e9bc6cfabba68c40dd1d7252a2a9a360cf49",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-subtitle-clock-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-survey-closure",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 86701,
+      "sha256": "fcc80957b9b0e72dde4580a625c2c71f4dadab43af7a48982e42a233f027840f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-survey-closure-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-survey-transect",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 62038,
+      "sha256": "8af0667b18738d59d61dd2303269ab505160c05edcb27609fb9af2ca4f2cedd8",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-survey-transect-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-swallow",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 111682,
+      "sha256": "934516910546f7587139db6ec681b2b533092925de7ff043366e82afdf588357",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-swallow-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-swiftlet",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 106563,
+      "sha256": "03d82000f126c210a224cce44cbed96e6495833217dda2c2be0c1b30113668ad",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-swiftlet-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-take-punch",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 65303,
+      "sha256": "57477555535719a0c01dab0d474cb486f267ec15ea4acf2786d70e37ddc4c3e4",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-take-punch-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-tanager",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 134105,
+      "sha256": "1aa401090551d3eb60dde621adba3a0b658175085dc8b31c556dfe2bb691a633",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-tanager-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-tank-replenish",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 88169,
+      "sha256": "4cfed7cfa1061b5ca137c32645902a122f87978b6eed32286696a20ae740b46e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-tank-replenish-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-tile-pyramid",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 97193,
+      "sha256": "a4505a4f8cf1abd9b1b8cd85701d1115997062961b2ca7f35c78dc6cad00ccdd",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-tile-pyramid-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-towhee",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 158298,
+      "sha256": "f6decd06c89b3eaf716643bceab3d16dd22cb707c611d19cc30e37fe7d694861",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-towhee-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-translation-memory",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 110943,
+      "sha256": "034e83e3bf364b04aec419250616856d396c83260d5013e62a3082f4ad6948ae",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-translation-memory-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-turnstone",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 139506,
+      "sha256": "b3c0c773421836aad0a2af1c56bcdad41525c6f7bc56f64959ae251422b0d78c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-turnstone-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-undo-cursor",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 161706,
+      "sha256": "0f3cc49e24fb0e6cbd026322624ed5febae39cb0267c01fa0f1919413a6c676d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-undo-cursor-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-video-keycut",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 93520,
+      "sha256": "773fa97d73da3545094aa5dafdc08216dc618db844d2a9ae12510b35c7b52da8",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-video-keycut-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-warbler",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 155550,
+      "sha256": "016ef8b21ab2ef0ed01232ef9bc0105f2287fc74c401896f8e1f40283b4bfcba",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-warbler-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-waxwing",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 140395,
+      "sha256": "32c13ba46957df4e9e3e505122b142af6686cff29632440c0190f105aa8a171e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-waxwing-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-weaver",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 141123,
+      "sha256": "b41ec52239dba7a4e52807bc186f7609a94dc2aa3e872e7f32d82f4b76a4d3fb",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-weaver-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-wren",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 157136,
+      "sha256": "d806355c7c0d30388faef6ace2f6c66195ceb8ffe821c7a1f9ff26fc989d406d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-wren-0.3.1.vsix"
+    },
+    {
+      "name": "blyx-workbench",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 527664,
+      "sha256": "5b9888b9c32ed4ba74c064bc4284218f83db8b3303489cae52d54e74496479e9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-workbench-0.4.0.vsix"
+    },
+    {
+      "name": "blyx-flightdeck",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 1938473,
+      "sha256": "08aa39cc4c212b51d25341fb5bb338ff849c85ed91217164bb41970bbc6b401f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-flightdeck-0.4.0.vsix"
+    }
+  ]
+}

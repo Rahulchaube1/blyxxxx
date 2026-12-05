@@ -1160,26 +1160,26 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/blob/d2914a62d4e4719443056e325dafddf446d14eef/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/blob/3e36c3022f2f096c10a2cc63dd3acc59e0bcf160/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/cli-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./swiftlet-demo --batch-file examples/window_sample.tsv\n\n.\\swiftlet-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/blob/d2914a62d4e4719443056e325dafddf446d14eef/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-swiftlet/blob/95710b07bbae22448b9f768a8c59b942827b2071/window_sample.tsv"
                     }
                 ]
             },
@@ -1260,26 +1260,26 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/blob/355ed50b87affb309348bd9242717ffc04669bb5/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/blob/eff48ee4df7343bf463722149648e732e681fa3b/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/cli-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./shrike-demo --batch-file examples/window_sample.tsv\n\n.\\shrike-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/blob/355ed50b87affb309348bd9242717ffc04669bb5/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-shrike/blob/1b1839ad2a1fbb6f6efab85ddb2c9a138bcb5832/window_sample.tsv"
                     }
                 ]
             },
@@ -1356,11 +1356,11 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/blob/0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/blob/518afe0c9de056ecdbfa6733141193af7e4b2b50/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Open the generated example",
@@ -1370,16 +1370,16 @@
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bunting-demo --batch-file examples/window_sample.tsv\n\n.\\bunting-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/blob/0703bbe3cb107a6fe3e63ca80afabddf2c55b1d8/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bunting/blob/cc2d16a117cb9d6bbb2281fb3e0eed98eee55d11/window_sample.tsv"
                     }
                 ]
             },
@@ -1456,26 +1456,26 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-wren/blob/49e3096109b1c4224b8ebf1c13d38319881e05c2/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-wren/blob/5d633504d24267eb8a4626646baa9efa66faa8f6/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-wren/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-wren/releases/tag/cli-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./wren-demo --batch-file examples/window_sample.tsv\n\n.\\wren-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-wren/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-wren/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-wren/blob/49e3096109b1c4224b8ebf1c13d38319881e05c2/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-wren/blob/78a6146e92609032bfd8e4d8ca3b1c6daa535cc3/window_sample.tsv"
                     }
                 ]
             },
@@ -1556,11 +1556,11 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/blob/b979c841d783636f8ca28acc87f1fe4d9a0d6aee/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/blob/e1ae33b4ad022fc513bed8769cfcfd7fb22b1038/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Open the generated example",
@@ -1570,16 +1570,16 @@
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./weaver-demo --batch-file examples/window_sample.tsv\n\n.\\weaver-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/blob/b979c841d783636f8ca28acc87f1fe4d9a0d6aee/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-weaver/blob/8e0de107bd06cbf2efd51eb759431086797cec0b/window_sample.tsv"
                     }
                 ]
             },
@@ -1656,26 +1656,26 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/blob/11b8324cfcdbf04cd88194eb7b71090adcc61868/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/blob/96c2d3c0fc81c3dd29440cdc33d9eafbaa25f76e/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/cli-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./dipper-demo --batch-file examples/window_sample.tsv\n\n.\\dipper-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/blob/11b8324cfcdbf04cd88194eb7b71090adcc61868/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-dipper/blob/2cec3852da6a26cb95737d9666e11bed42a7595a/window_sample.tsv"
                     }
                 ]
             },
@@ -1756,26 +1756,26 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/blob/56a81a37f1984f416a3d85a3067d4672d2fb3271/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/blob/b249175344518e38b0641a289fb3f29014f115d7/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/cli-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./kestrel-demo --batch-file examples/window_sample.tsv\n\n.\\kestrel-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/blob/56a81a37f1984f416a3d85a3067d4672d2fb3271/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-kestrel/blob/3a31d27afbe70216cd895cf17718d1b0cec7528c/window_sample.tsv"
                     }
                 ]
             },
@@ -1852,26 +1852,26 @@
                 "links": [
                     {
                         "text": "Full project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-heron/blob/8e89ae2a5e60f0b666e33d56e593b2c0281b2055/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-heron/blob/525b2ac2992932aa302fd1de9d5cd73a64249caf/workflow_cli.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./heron-demo --batch-file examples/window_sample.tsv\n\n.\\heron-demo.exe --batch-file examples\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.0"
+                        "href": "https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-heron/blob/8e89ae2a5e60f0b666e33d56e593b2c0281b2055/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-heron/blob/8176ac554dbf86882338116b2113bcedbeefad33/window_sample.tsv"
                     }
                 ]
             },
@@ -1947,26 +1947,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-oriole/blob/0466eb330b657806ce1a09429e127f02b656a7f8/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-oriole/blob/985a8b8e96d742f2d76067c5fa61fadeab77dd46/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/oriole/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/oriole/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/oriole --batch-file examples/oriole/window_sample.tsv\n\n.\\bin\\oriole.exe --batch-file examples\\oriole\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-oriole/blob/0466eb330b657806ce1a09429e127f02b656a7f8/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-oriole/blob/985a8b8e96d742f2d76067c5fa61fadeab77dd46/window_sample.tsv"
                     }
                 ]
             },
@@ -2058,26 +2058,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-avocet/blob/24d33aafc56489b7d42b9c807d78086036440925/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-avocet/blob/f97e13ac9df257959d9745debdad05bfe7a6560c/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/avocet/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/avocet/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/avocet --batch-file examples/avocet/window_sample.tsv\n\n.\\bin\\avocet.exe --batch-file examples\\avocet\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-avocet/blob/24d33aafc56489b7d42b9c807d78086036440925/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-avocet/blob/f97e13ac9df257959d9745debdad05bfe7a6560c/window_sample.tsv"
                     }
                 ]
             },
@@ -2177,26 +2177,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-ibis/blob/76baee2d85317d98dc4ce3ebf03a79ff612f2455/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-ibis/blob/45c5e7c7d1cba8484a349329415b336bc280cd8c/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/ibis/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/ibis/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/ibis --batch-file examples/ibis/window_sample.tsv\n\n.\\bin\\ibis.exe --batch-file examples\\ibis\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-ibis/blob/76baee2d85317d98dc4ce3ebf03a79ff612f2455/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-ibis/blob/45c5e7c7d1cba8484a349329415b336bc280cd8c/window_sample.tsv"
                     }
                 ]
             },
@@ -2288,26 +2288,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-pipit/blob/706a7816e87fc5554fa1699413c5d75b6a1b5c72/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-pipit/blob/cda191b312b71e6f400f76260e34146ae9244689/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/pipit/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/pipit/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/pipit --batch-file examples/pipit/window_sample.tsv\n\n.\\bin\\pipit.exe --batch-file examples\\pipit\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-pipit/blob/706a7816e87fc5554fa1699413c5d75b6a1b5c72/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-pipit/blob/cda191b312b71e6f400f76260e34146ae9244689/window_sample.tsv"
                     }
                 ]
             },
@@ -2399,26 +2399,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-nuthatch/blob/aaaf51cc0eaaa3d98a070d1ac647242f65dcb277/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-nuthatch/blob/a282d33a03cb8c911deb7225b92f877089bcc7b2/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/nuthatch/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/nuthatch/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/nuthatch --batch-file examples/nuthatch/window_sample.tsv\n\n.\\bin\\nuthatch.exe --batch-file examples\\nuthatch\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-nuthatch/blob/aaaf51cc0eaaa3d98a070d1ac647242f65dcb277/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-nuthatch/blob/a282d33a03cb8c911deb7225b92f877089bcc7b2/window_sample.tsv"
                     }
                 ]
             },
@@ -2518,26 +2518,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-turnstone/blob/64396b28e2b11681fd0301ade006c90d9940a596/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-turnstone/blob/ec03d60627c42c14ddbddab3d9f0e490ade61f3f/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/turnstone/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/turnstone/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/turnstone --batch-file examples/turnstone/window_sample.tsv\n\n.\\bin\\turnstone.exe --batch-file examples\\turnstone\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-turnstone/blob/64396b28e2b11681fd0301ade006c90d9940a596/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-turnstone/blob/ec03d60627c42c14ddbddab3d9f0e490ade61f3f/window_sample.tsv"
                     }
                 ]
             },
@@ -2621,26 +2621,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-osprey/blob/61d22c21159e125692c961407b1bd614fae1d85d/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-osprey/blob/041278a8f7124f2b4ec1bd8189afd05414879039/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/osprey/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/osprey/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/osprey --batch-file examples/osprey/window_sample.tsv\n\n.\\bin\\osprey.exe --batch-file examples\\osprey\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-osprey/blob/61d22c21159e125692c961407b1bd614fae1d85d/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-osprey/blob/041278a8f7124f2b4ec1bd8189afd05414879039/window_sample.tsv"
                     }
                 ]
             },
@@ -2740,26 +2740,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-warbler/blob/f1401bea43a91eb81a21854e229a04a572f273a7/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-warbler/blob/7c116303879da419a3e2d15fb19645f8b1588b39/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/warbler/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/warbler/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/warbler --batch-file examples/warbler/window_sample.tsv\n\n.\\bin\\warbler.exe --batch-file examples\\warbler\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-warbler/blob/f1401bea43a91eb81a21854e229a04a572f273a7/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-warbler/blob/7c116303879da419a3e2d15fb19645f8b1588b39/window_sample.tsv"
                     }
                 ]
             },
@@ -2843,26 +2843,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-linnet/blob/f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-linnet/blob/6e34a9ababf502715cf3d84ea3b1e6d47727af86/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/linnet/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/linnet/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/linnet --batch-file examples/linnet/window_sample.tsv\n\n.\\bin\\linnet.exe --batch-file examples\\linnet\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-linnet/blob/f042a3c7393b9d0d20f10bf0a4e1e86cc0d1efa9/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-linnet/blob/6e34a9ababf502715cf3d84ea3b1e6d47727af86/window_sample.tsv"
                     }
                 ]
             },
@@ -2954,26 +2954,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-curlew/blob/a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-curlew/blob/4ea018cb533f9ccfc4ba4abdb107ee3ec8f3e275/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/curlew/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/curlew/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/curlew --batch-file examples/curlew/window_sample.tsv\n\n.\\bin\\curlew.exe --batch-file examples\\curlew\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-curlew/blob/a7f3075e7feb976b8ad17bcfc8e25c675aeeed8d/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-curlew/blob/4ea018cb533f9ccfc4ba4abdb107ee3ec8f3e275/window_sample.tsv"
                     }
                 ]
             },
@@ -3065,26 +3065,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-egret/blob/f266ecbabea4b98e3582192dfa5465d4f7bf5e65/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-egret/blob/9aa15e6f066fe83963fb01e9d19a75f2a7f17ca6/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/egret/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/egret/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/egret --batch-file examples/egret/window_sample.tsv\n\n.\\bin\\egret.exe --batch-file examples\\egret\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-egret/blob/f266ecbabea4b98e3582192dfa5465d4f7bf5e65/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-egret/blob/9aa15e6f066fe83963fb01e9d19a75f2a7f17ca6/window_sample.tsv"
                     }
                 ]
             },
@@ -3160,26 +3160,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-tanager/blob/53e317f37c8a0af17943026df3d25978d73b93a1/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-tanager/blob/c7d02e1dde1b3e2143d37de14ea544b37b4db31f/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/tanager/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/tanager/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/tanager --batch-file examples/tanager/window_sample.tsv\n\n.\\bin\\tanager.exe --batch-file examples\\tanager\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-tanager/blob/53e317f37c8a0af17943026df3d25978d73b93a1/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-tanager/blob/c7d02e1dde1b3e2143d37de14ea544b37b4db31f/window_sample.tsv"
                     }
                 ]
             },
@@ -3271,26 +3271,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-merganser/blob/a8101d4eb0d76773eea8765db2c6109fd64b1dea/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-merganser/blob/fd5d016335a7f94bfd27ee919c9c00d71470875f/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/merganser/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/merganser/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/merganser --batch-file examples/merganser/window_sample.tsv\n\n.\\bin\\merganser.exe --batch-file examples\\merganser\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-merganser/blob/a8101d4eb0d76773eea8765db2c6109fd64b1dea/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-merganser/blob/fd5d016335a7f94bfd27ee919c9c00d71470875f/window_sample.tsv"
                     }
                 ]
             },
@@ -3378,26 +3378,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-pintail/blob/f41fe354033728397d2454abc05273a679635838/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-pintail/blob/adad3eadee1e7866937c95d4255ade7b16999fcf/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/pintail/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/pintail/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/pintail --batch-file examples/pintail/window_sample.tsv\n\n.\\bin\\pintail.exe --batch-file examples\\pintail\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-pintail/blob/f41fe354033728397d2454abc05273a679635838/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-pintail/blob/adad3eadee1e7866937c95d4255ade7b16999fcf/window_sample.tsv"
                     }
                 ]
             },
@@ -3489,26 +3489,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-siskin/blob/5e542dc46d2e4097877854f2226d9b4c202ebda0/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-siskin/blob/b281654794cfce2cf9a9ad1ef7d5546fc333274e/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/siskin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/siskin/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/siskin --batch-file examples/siskin/window_sample.tsv\n\n.\\bin\\siskin.exe --batch-file examples\\siskin\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-siskin/blob/5e542dc46d2e4097877854f2226d9b4c202ebda0/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-siskin/blob/b281654794cfce2cf9a9ad1ef7d5546fc333274e/window_sample.tsv"
                     }
                 ]
             },
@@ -3596,26 +3596,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-sandpiper/blob/d7204ea2f7582ea09b7ba72ab772b715a346a5bd/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-sandpiper/blob/687d4755c863036435a50849eda8e83e2535dcc9/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/sandpiper/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/sandpiper/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/sandpiper --batch-file examples/sandpiper/window_sample.tsv\n\n.\\bin\\sandpiper.exe --batch-file examples\\sandpiper\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-sandpiper/blob/d7204ea2f7582ea09b7ba72ab772b715a346a5bd/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-sandpiper/blob/687d4755c863036435a50849eda8e83e2535dcc9/window_sample.tsv"
                     }
                 ]
             },
@@ -3711,26 +3711,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-petrel/blob/293dd3bcc15ba71e48770a71a38114880dc142ab/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-petrel/blob/107ea1f7d220f9fc9719c0949ac5a46a998be278/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/petrel/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/petrel/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/petrel --batch-file examples/petrel/window_sample.tsv\n\n.\\bin\\petrel.exe --batch-file examples\\petrel\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-petrel/blob/293dd3bcc15ba71e48770a71a38114880dc142ab/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-petrel/blob/107ea1f7d220f9fc9719c0949ac5a46a998be278/window_sample.tsv"
                     }
                 ]
             },
@@ -3830,26 +3830,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-fulmar/blob/fae834ee6b2496fccea2cebb225129ec9396f50b/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-fulmar/blob/28393f7cac6df190d1eea46aae24ba733b36917b/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/fulmar/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/fulmar/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/fulmar --batch-file examples/fulmar/window_sample.tsv\n\n.\\bin\\fulmar.exe --batch-file examples\\fulmar\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-fulmar/blob/fae834ee6b2496fccea2cebb225129ec9396f50b/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-fulmar/blob/28393f7cac6df190d1eea46aae24ba733b36917b/window_sample.tsv"
                     }
                 ]
             },
@@ -3941,26 +3941,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-waxwing/blob/a73bc7892922791a15d05ebd7fb5c941c973ede4/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-waxwing/blob/96dd87434ae91dcceaae491a257ef27fcbae297d/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/waxwing/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/waxwing/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/waxwing --batch-file examples/waxwing/window_sample.tsv\n\n.\\bin\\waxwing.exe --batch-file examples\\waxwing\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-waxwing/blob/a73bc7892922791a15d05ebd7fb5c941c973ede4/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-waxwing/blob/96dd87434ae91dcceaae491a257ef27fcbae297d/window_sample.tsv"
                     }
                 ]
             },
@@ -4068,26 +4068,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-martin/blob/13a1a2745d0cdca2134addb927271ef59f6a5457/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-martin/blob/f5a39d2d8092e4df100821b06bd72a28e9b8a098/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/martin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/martin/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/martin --batch-file examples/martin/window_sample.tsv\n\n.\\bin\\martin.exe --batch-file examples\\martin\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-martin/blob/13a1a2745d0cdca2134addb927271ef59f6a5457/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-martin/blob/f5a39d2d8092e4df100821b06bd72a28e9b8a098/window_sample.tsv"
                     }
                 ]
             },
@@ -4203,26 +4203,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-kinglet/blob/5844950b02c7a8ccd2e89cc7d86b715fed27257c/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-kinglet/blob/031920842624751d3b88e2aab3268f5293600fa2/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/kinglet/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/kinglet/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/kinglet --batch-file examples/kinglet/window_sample.tsv\n\n.\\bin\\kinglet.exe --batch-file examples\\kinglet\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-kinglet/blob/5844950b02c7a8ccd2e89cc7d86b715fed27257c/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-kinglet/blob/031920842624751d3b88e2aab3268f5293600fa2/window_sample.tsv"
                     }
                 ]
             },
@@ -4337,26 +4337,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-barnowl/blob/0005dd2d4f9099f4c90a876af4c06f0abf091621/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-barnowl/blob/9b10c953a16c20e57857c594469f248cca77d31f/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/barnowl/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/barnowl/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/barnowl --batch-file examples/barnowl/window_sample.tsv\n\n.\\bin\\barnowl.exe --batch-file examples\\barnowl\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-barnowl/blob/0005dd2d4f9099f4c90a876af4c06f0abf091621/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-barnowl/blob/9b10c953a16c20e57857c594469f248cca77d31f/window_sample.tsv"
                     }
                 ]
             },
@@ -4440,26 +4440,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-harrier/blob/36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-harrier/blob/a0bfd8e5b05428161fdc7fc62f96fd33633fcdad/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/harrier/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/harrier/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/harrier --batch-file examples/harrier/window_sample.tsv\n\n.\\bin\\harrier.exe --batch-file examples\\harrier\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-harrier/blob/36ba72f4fa8aa289854d6ecd5f6ebe1be4702b66/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-harrier/blob/a0bfd8e5b05428161fdc7fc62f96fd33633fcdad/window_sample.tsv"
                     }
                 ]
             },
@@ -4567,26 +4567,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-plover/blob/39d4b492aa3a50e9e36cb162c30f97c2d6b94294/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-plover/blob/17152e39215ea653897f8cc841a8db0b622ed472/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/plover/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/plover/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/plover --batch-file examples/plover/window_sample.tsv\n\n.\\bin\\plover.exe --batch-file examples\\plover\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-plover/blob/39d4b492aa3a50e9e36cb162c30f97c2d6b94294/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-plover/blob/17152e39215ea653897f8cc841a8db0b622ed472/window_sample.tsv"
                     }
                 ]
             },
@@ -4682,26 +4682,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-jacana/blob/f537bc4345debc631d051afcfab27fdadffd6e06/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-jacana/blob/1fe3ec1040ef4849a27923ddfd2d209214642da4/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/jacana/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/jacana/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/jacana --batch-file examples/jacana/window_sample.tsv\n\n.\\bin\\jacana.exe --batch-file examples\\jacana\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-jacana/blob/f537bc4345debc631d051afcfab27fdadffd6e06/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-jacana/blob/1fe3ec1040ef4849a27923ddfd2d209214642da4/window_sample.tsv"
                     }
                 ]
             },
@@ -4793,26 +4793,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-redstart/blob/087768b04abc75af07464a30d3e4a1a7a84b536f/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-redstart/blob/7cefcee8c4221089477cb1db585939f235fa3c50/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/redstart/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/redstart/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/redstart --batch-file examples/redstart/window_sample.tsv\n\n.\\bin\\redstart.exe --batch-file examples\\redstart\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-redstart/blob/087768b04abc75af07464a30d3e4a1a7a84b536f/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-redstart/blob/7cefcee8c4221089477cb1db585939f235fa3c50/window_sample.tsv"
                     }
                 ]
             },
@@ -4904,26 +4904,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-quail/blob/7fe42b6e99872bb128e6f83a7e13a4af79935226/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-quail/blob/52590e30675a403421e189c18109b42e0f8f22af/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/quail/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/quail/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/quail --batch-file examples/quail/window_sample.tsv\n\n.\\bin\\quail.exe --batch-file examples\\quail\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-quail/blob/7fe42b6e99872bb128e6f83a7e13a4af79935226/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-quail/blob/52590e30675a403421e189c18109b42e0f8f22af/window_sample.tsv"
                     }
                 ]
             },
@@ -5019,26 +5019,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-skimmer/blob/e154b9df336736b2dd416f5095a986cd576967a9/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-skimmer/blob/a3a8f2d5621dad3bb07a0bac38cfaa40b47549d0/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/skimmer/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/skimmer/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/skimmer --batch-file examples/skimmer/window_sample.tsv\n\n.\\bin\\skimmer.exe --batch-file examples\\skimmer\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-skimmer/blob/e154b9df336736b2dd416f5095a986cd576967a9/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-skimmer/blob/a3a8f2d5621dad3bb07a0bac38cfaa40b47549d0/window_sample.tsv"
                     }
                 ]
             },
@@ -5122,26 +5122,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-magpie/blob/16195822c6c63d81bdf7636b128a0471ea23ec14/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-magpie/blob/07d8f1e3607b07f49792c88445e3a57a3c227ece/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/magpie/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/magpie/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/magpie --batch-file examples/magpie/window_sample.tsv\n\n.\\bin\\magpie.exe --batch-file examples\\magpie\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-magpie/blob/16195822c6c63d81bdf7636b128a0471ea23ec14/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-magpie/blob/07d8f1e3607b07f49792c88445e3a57a3c227ece/window_sample.tsv"
                     }
                 ]
             },
@@ -5229,26 +5229,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-flamingo/blob/36c15cd860259181e2fc7441cb1b93694ab9023a/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-flamingo/blob/958c56bec89afd0e8085a0a2b914a243138d346b/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/flamingo/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/flamingo/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/flamingo --batch-file examples/flamingo/window_sample.tsv\n\n.\\bin\\flamingo.exe --batch-file examples\\flamingo\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-flamingo/blob/36c15cd860259181e2fc7441cb1b93694ab9023a/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-flamingo/blob/958c56bec89afd0e8085a0a2b914a243138d346b/window_sample.tsv"
                     }
                 ]
             },
@@ -5340,26 +5340,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bittern/blob/66d4871a3f1cd5a6e23eba018d6b5c737fa66029/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bittern/blob/055d8ccf4b6c027dc7a1f9478b3ddfb8273b5332/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/bittern/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/bittern/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/bittern --batch-file examples/bittern/window_sample.tsv\n\n.\\bin\\bittern.exe --batch-file examples\\bittern\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bittern/blob/66d4871a3f1cd5a6e23eba018d6b5c737fa66029/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bittern/blob/055d8ccf4b6c027dc7a1f9478b3ddfb8273b5332/window_sample.tsv"
                     }
                 ]
             },
@@ -5463,26 +5463,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-grebe/blob/81efe9fb1d489023fe07ae43da6f3a8fc2a98828/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-grebe/blob/90a69ffc1432f306c29f437fe0af2130cdc20f8d/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/grebe/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/grebe/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/grebe --batch-file examples/grebe/window_sample.tsv\n\n.\\bin\\grebe.exe --batch-file examples\\grebe\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-grebe/blob/81efe9fb1d489023fe07ae43da6f3a8fc2a98828/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-grebe/blob/90a69ffc1432f306c29f437fe0af2130cdc20f8d/window_sample.tsv"
                     }
                 ]
             },
@@ -5570,26 +5570,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-dunlin/blob/39701b67f6329a5f9280dcc2878fe85fbd81ed2c/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-dunlin/blob/99af2920d5120b8bb1e0ff4bf2649fe674512176/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/dunlin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/dunlin/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/dunlin --batch-file examples/dunlin/window_sample.tsv\n\n.\\bin\\dunlin.exe --batch-file examples\\dunlin\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-dunlin/blob/39701b67f6329a5f9280dcc2878fe85fbd81ed2c/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-dunlin/blob/99af2920d5120b8bb1e0ff4bf2649fe674512176/window_sample.tsv"
                     }
                 ]
             },
@@ -5673,26 +5673,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-sanderling/blob/84db427be58d4158e87a9d71cfe0f52cfafcce0e/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-sanderling/blob/fed598418958ceecb17c0e3572a037d5544086d1/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/sanderling/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/sanderling/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/sanderling --batch-file examples/sanderling/window_sample.tsv\n\n.\\bin\\sanderling.exe --batch-file examples\\sanderling\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-sanderling/blob/84db427be58d4158e87a9d71cfe0f52cfafcce0e/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-sanderling/blob/fed598418958ceecb17c0e3572a037d5544086d1/window_sample.tsv"
                     }
                 ]
             },
@@ -5788,26 +5788,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-cormorant/blob/215b6cde2ab506ab381e4181a9af4c47704d52fe/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-cormorant/blob/d8462f858f72bb16376b3e55fb8d9c83475978a8/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/cormorant/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/cormorant/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/cormorant --batch-file examples/cormorant/window_sample.tsv\n\n.\\bin\\cormorant.exe --batch-file examples\\cormorant\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-cormorant/blob/215b6cde2ab506ab381e4181a9af4c47704d52fe/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-cormorant/blob/d8462f858f72bb16376b3e55fb8d9c83475978a8/window_sample.tsv"
                     }
                 ]
             },
@@ -5895,26 +5895,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bulbul/blob/dd583c55144d466bd0d16b3de2953156d2675aff/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bulbul/blob/259ec7aee4c15150156393555cf86855a9d68574/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/bulbul/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/bulbul/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/bulbul --batch-file examples/bulbul/window_sample.tsv\n\n.\\bin\\bulbul.exe --batch-file examples\\bulbul\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bulbul/blob/dd583c55144d466bd0d16b3de2953156d2675aff/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bulbul/blob/259ec7aee4c15150156393555cf86855a9d68574/window_sample.tsv"
                     }
                 ]
             },
@@ -6010,26 +6010,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-fantail/blob/1c168a2e113953c36bccbdc71212c5d8b65d75d6/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-fantail/blob/0ae0460502b3efd7becbc1450a1060c560815c43/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/fantail/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/fantail/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/fantail --batch-file examples/fantail/window_sample.tsv\n\n.\\bin\\fantail.exe --batch-file examples\\fantail\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-fantail/blob/1c168a2e113953c36bccbdc71212c5d8b65d75d6/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-fantail/blob/0ae0460502b3efd7becbc1450a1060c560815c43/window_sample.tsv"
                     }
                 ]
             },
@@ -6125,26 +6125,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-swallow/blob/bb0a1ead1c7985a8ef206a248ccf408533619311/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-swallow/blob/cbacda95511818360532281d2bb7518ae2214b3d/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/swallow/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/swallow/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/swallow --batch-file examples/swallow/window_sample.tsv\n\n.\\bin\\swallow.exe --batch-file examples\\swallow\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-swallow/blob/bb0a1ead1c7985a8ef206a248ccf408533619311/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-swallow/blob/cbacda95511818360532281d2bb7518ae2214b3d/window_sample.tsv"
                     }
                 ]
             },
@@ -6244,26 +6244,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-lapwing/blob/b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-lapwing/blob/1677a2f565284260759c90ed42f6697f16c857fb/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/lapwing/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/lapwing/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/lapwing --batch-file examples/lapwing/window_sample.tsv\n\n.\\bin\\lapwing.exe --batch-file examples\\lapwing\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-lapwing/blob/b23d0fd92e0258ed75bc2df5e4ce13d0abfddb7a/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-lapwing/blob/1677a2f565284260759c90ed42f6697f16c857fb/window_sample.tsv"
                     }
                 ]
             },
@@ -6367,26 +6367,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-hoopoe/blob/e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-hoopoe/blob/702ab46e41b520e3f7e17892be4796d316918976/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/hoopoe/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/hoopoe/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/hoopoe --batch-file examples/hoopoe/window_sample.tsv\n\n.\\bin\\hoopoe.exe --batch-file examples\\hoopoe\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-hoopoe/blob/e2c1ffa4283fa1b2baeebd8a35f7c4bb9ecc4247/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-hoopoe/blob/702ab46e41b520e3f7e17892be4796d316918976/window_sample.tsv"
                     }
                 ]
             },
@@ -6502,26 +6502,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-spoonbill/blob/1b8b011dd2d30827f74708dde18f48fab9027dcd/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-spoonbill/blob/b3dc3914f8b0a8283a4fdded9eb29c435988f914/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/spoonbill/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/spoonbill/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/spoonbill --batch-file examples/spoonbill/window_sample.tsv\n\n.\\bin\\spoonbill.exe --batch-file examples\\spoonbill\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-spoonbill/blob/1b8b011dd2d30827f74708dde18f48fab9027dcd/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-spoonbill/blob/b3dc3914f8b0a8283a4fdded9eb29c435988f914/window_sample.tsv"
                     }
                 ]
             },
@@ -6613,26 +6613,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-raven/blob/8e54406e9359ac21f89537b0dc29a5b3b86e365f/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-raven/blob/8f48ebe8c41bf80fc40da322ab6197cc4b02126a/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/raven/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/raven/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/raven --batch-file examples/raven/window_sample.tsv\n\n.\\bin\\raven.exe --batch-file examples\\raven\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-raven/blob/8e54406e9359ac21f89537b0dc29a5b3b86e365f/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-raven/blob/8f48ebe8c41bf80fc40da322ab6197cc4b02126a/window_sample.tsv"
                     }
                 ]
             },
@@ -6716,26 +6716,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-robin/blob/eb12201db9a100c58cde3e4261a9446dd97e37b6/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-robin/blob/1b3f3ea74282eda54e876a14cc46fa26717ab8f9/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/robin/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/robin/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/robin --batch-file examples/robin/window_sample.tsv\n\n.\\bin\\robin.exe --batch-file examples\\robin\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-robin/blob/eb12201db9a100c58cde3e4261a9446dd97e37b6/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-robin/blob/1b3f3ea74282eda54e876a14cc46fa26717ab8f9/window_sample.tsv"
                     }
                 ]
             },
@@ -6819,26 +6819,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-starling/blob/b569d380fdbe24298f5ab3209c2659257c6ceb74/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-starling/blob/0cf07ce72fd1a64138eddec64d16e3578869c737/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/starling/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/starling/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/starling --batch-file examples/starling/window_sample.tsv\n\n.\\bin\\starling.exe --batch-file examples\\starling\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-starling/blob/b569d380fdbe24298f5ab3209c2659257c6ceb74/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-starling/blob/0cf07ce72fd1a64138eddec64d16e3578869c737/window_sample.tsv"
                     }
                 ]
             },
@@ -6926,26 +6926,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-blackbird/blob/c5b80b8a2f8150b446fd367ab1d73be1f03397d8/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-blackbird/blob/567400460262c14f0bfc1baf33b46eefe5554f43/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/blackbird/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/blackbird/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/blackbird --batch-file examples/blackbird/window_sample.tsv\n\n.\\bin\\blackbird.exe --batch-file examples\\blackbird\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-blackbird/blob/c5b80b8a2f8150b446fd367ab1d73be1f03397d8/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-blackbird/blob/567400460262c14f0bfc1baf33b46eefe5554f43/window_sample.tsv"
                     }
                 ]
             },
@@ -7037,26 +7037,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-towhee/blob/b160eb431ad080db6a41075e16fbc02f93f3af86/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-towhee/blob/fbecbf3f74ce9cd5915dc658739e21fd33fcb39f/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/towhee/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/towhee/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/towhee --batch-file examples/towhee/window_sample.tsv\n\n.\\bin\\towhee.exe --batch-file examples\\towhee\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-towhee/blob/b160eb431ad080db6a41075e16fbc02f93f3af86/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-towhee/blob/fbecbf3f74ce9cd5915dc658739e21fd33fcb39f/window_sample.tsv"
                     }
                 ]
             },
@@ -7148,26 +7148,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bowerbird/blob/8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bowerbird/blob/644680027115a0039776be25785177cbdb0ff107/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/bowerbird/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/bowerbird/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/bowerbird --batch-file examples/bowerbird/window_sample.tsv\n\n.\\bin\\bowerbird.exe --batch-file examples\\bowerbird\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-bowerbird/blob/8d8344adde0925cc4cbdbbd3c2ec3a1f2b8a8ae1/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-bowerbird/blob/644680027115a0039776be25785177cbdb0ff107/window_sample.tsv"
                     }
                 ]
             },
@@ -7255,26 +7255,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-albatross/blob/91881a2f674712a00546d8d8ff7c5b24b2e7b3d9/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-albatross/blob/5c48ab975d31aeb0f8aaed3883c734fd486102bb/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/albatross/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/albatross/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/albatross --batch-file examples/albatross/window_sample.tsv\n\n.\\bin\\albatross.exe --batch-file examples\\albatross\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-albatross/blob/91881a2f674712a00546d8d8ff7c5b24b2e7b3d9/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-albatross/blob/5c48ab975d31aeb0f8aaed3883c734fd486102bb/window_sample.tsv"
                     }
                 ]
             },
@@ -7385,26 +7385,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-chaffinch/blob/ecbddf92823514d3101a1bc2ec0f06c25fc47a4d/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-chaffinch/blob/add1040a5f3597959de90c188ec136f545ff3f7c/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/chaffinch/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/chaffinch/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/chaffinch --batch-file examples/chaffinch/window_sample.tsv\n\n.\\bin\\chaffinch.exe --batch-file examples\\chaffinch\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-chaffinch/blob/ecbddf92823514d3101a1bc2ec0f06c25fc47a4d/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-chaffinch/blob/add1040a5f3597959de90c188ec136f545ff3f7c/window_sample.tsv"
                     }
                 ]
             },
@@ -7507,26 +7507,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-pelican/blob/7bc63debd54e095b274762cf54f3826b36f854b6/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-pelican/blob/571cecf45e178d6676901158f10cf449e0ca90f4/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/pelican/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/pelican/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/pelican --batch-file examples/pelican/window_sample.tsv\n\n.\\bin\\pelican.exe --batch-file examples\\pelican\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-pelican/blob/7bc63debd54e095b274762cf54f3826b36f854b6/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-pelican/blob/571cecf45e178d6676901158f10cf449e0ca90f4/window_sample.tsv"
                     }
                 ]
             },
@@ -7626,26 +7626,26 @@
                 "links": [
                     {
                         "text": "Project source",
-                        "href": "https://github.com/Blyx-lang-space/blyx-nightingale/blob/de5f491ef86f13826905f7f113dd0cb2badda86c/project.blyx"
+                        "href": "https://github.com/Blyx-lang-space/blyx-nightingale/blob/7cff6507e6f2bd688731182be9312ae01f166097/project.blyx"
                     },
                     {
                         "text": "Native CLI downloads",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     }
                 ]
             },
             {
                 "heading": "Run a TSV file with the native command",
-                "text": "Extract the native download for your platform. Run the first command below on Linux or macOS, or the second in PowerShell. The sample includes its column names in the first row. Compare the output with examples/nightingale/batch.expected.tsv in the archive. A malformed row is reported and the next row still runs. The exit status is 1 if any row failed, or 2 if the file or its header could not be read.",
+                "text": "Extract the native download for your platform. Run the first command on Linux or macOS, or the second in PowerShell. The command accepts reordered columns and a leading UTF-8 byte order mark. Compare the output with examples/nightingale/batch.expected.tsv in the archive. A malformed row gives a diagnostic and later rows still run. Exit status 1 means a row failed. Exit status 2 means the file or its header could not be read.",
                 "command": "./bin/nightingale --batch-file examples/nightingale/window_sample.tsv\n\n.\\bin\\nightingale.exe --batch-file examples\\nightingale\\window_sample.tsv",
                 "links": [
                     {
                         "text": "Download the tested native command",
-                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.0"
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
                     },
                     {
                         "text": "Read the sample TSV",
-                        "href": "https://github.com/Blyx-lang-space/blyx-nightingale/blob/de5f491ef86f13826905f7f113dd0cb2badda86c/window_sample.tsv"
+                        "href": "https://github.com/Blyx-lang-space/blyx-nightingale/blob/7cff6507e6f2bd688731182be9312ae01f166097/window_sample.tsv"
                     }
                 ]
             },

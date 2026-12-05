@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-05T09:52:33.151666+00:00",
+  "packagesExpected": 217,
+  "packagesVerified": 1,
+  "packages": [
+    {
+      "name": "blyxtorch",
+      "version": "0.7.0",
+      "platform": "universal",
+      "bytes": 1214927,
+      "sha256": "738aff653d199f164a54cc2fcac47b0263712e94db4adb50c61071d4f2577e6b",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyxtorch-0.7.0.vsix",
+      "url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/RahulChaube/vsextensions/blyxtorch/0.7.0/vspackage"
+    }
+  ]
+}
