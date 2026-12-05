@@ -1,0 +1,13 @@
+fn main() {
+    let mut left = [LEFT_VALUES];
+    let mut right = [RIGHT_VALUES];
+    let mut checksum = 0.0;
+    for pass in 0..10000 {
+        checksum += dot(left, right) + squared_distance(left, right)
+                  + cosine_similarity(left, right) + sum(left);
+        let tmp = left;
+        left = right;
+        right = tmp;
+    }
+    println!(checksum);
+}

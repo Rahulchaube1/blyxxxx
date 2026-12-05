@@ -1,0 +1,10 @@
+use std::rt;
+
+fn main() {
+    let start = clock_ns();
+    for tick in 1..=64 {
+        let target = start + tick * 2000000;
+        deadline_wait(target);
+        println!(clock_ns() - target);
+    }
+}
