@@ -23,15 +23,15 @@ const sections = [
     },
     {
         heading: "Select a backend in blyxc " + cliVersion,
-        body: "On Linux x86-64, build --backend direct emits a compact ELF executable for supported scalar programs. Choose --backend rustc for vectors, floating-point arithmetic, imported modules and other supported host platforms. The default auto mode selects an available backend for your program.",
+        body: "On Windows and Linux x64, build --backend selfhost invokes the bundled compiler written in Blyx. On Linux x86-64, --backend direct also writes native scalar and vector code from the hosted CLI. Choose --backend rustc for package imports or native Apple silicon macOS builds.",
         label: "Native build guide",
         href: guideLink("native-builds"),
     },
     {
         heading: "Build with the self-hosted compiler",
-        body: "Blyx Direct " + directVersion + " checks explicitly listed .blyx files together and emits a Windows x64 or Linux x64 executable. Its scanner, type checker and machine-code generator are written in Blyx. Use it for integers, booleans, strings, control flow and packed data. The release compiler can rebuild itself from the included source.",
-        label: "Build and verify a program",
-        href: guideLink("native-builds"),
+        body: "The x64 language archives include blyxc-selfhost and its source. It handles supported floating-point calculations, vector reductions and monotonic deadlines. The earlier standalone Direct " + directVersion + " release remains available for projects pinned to that tool.",
+        label: "Compile the nearest-point example and inspect the measurements",
+        href: mainLink("/articles/native-vectors"),
     },
     {
         heading: "Explore compiler research",

@@ -11,6 +11,13 @@ export default function Articles() {
             <p>Experiments from the people building Blyx, with the code and data behind each result.</p>
         </header>
         <article className={styles.feature}>
+            <div><p className={styles.byline}><time dateTime="2026-12-05">5 December 2026</time> · Blyx 0.5.0</p>
+                <h2><a href="/articles/native-vectors">Compiling a vector program with Blyx</a></h2>
+                <p>Choose the nearest point, rebuild the x64 compiler and compare four vector operations across five languages. Explore the six original posters alongside the release measurements.</p>
+                <a href="/articles/native-vectors">Read the experiment and see the posters →</a>
+            </div><img src="/articles/native-vectors/blyx_post_05_pure_blyx_hero-480.webp" width="480" height="480" alt="The Blyx self-hosting poster showing the compiler’s original fixed-point fingerprint" />
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}><time dateTime="2026-12-05">5 December 2026</time> · Blyx language release</p>
                 <h2><a href="/articles/execution-paths">How Blyx 0.4.0 runs your code</a></h2>
                 <p>Follow one source file through a bytecode VM and two native backends. Inspect the executable sizes, measure a one-millisecond deadline and reproduce the compiler from its own source.</p>

@@ -59,6 +59,7 @@ export default function Article() {
             <h1>{title}</h1>
             <p className={styles.dek}>One short Blyx program prints 17,711. How long does it take to edit and run? How small can its executable be? And which build would you keep if the program had to do more work?</p>
         </header>
+        <p>Working with the newer compiler? <a href="/articles/native-vectors">Read the Blyx 0.5.0 native vector study and see its release posters</a>.</p>
         <nav className={styles.contents} aria-label="Article sections"><a href="#syntax">Language changes</a><a href="#run">Run from source</a><a href="#build">Build an executable</a><a href="#time">Measure a deadline</a><a href="#reproduce">Reproduce the study</a></nav>
 
         <h2 id="syntax">Track the status codes you actually saw</h2>

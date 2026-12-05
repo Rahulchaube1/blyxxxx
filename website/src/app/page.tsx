@@ -62,7 +62,7 @@ export default async function Home() {
                             >
                                 Learn Blyx
                             </a>
-                            <a href="/articles/execution-paths">What’s new in Blyx 0.4.0</a>
+                            <a href="/articles/native-vectors">What’s new in Blyx 0.5.0</a>
                         </div>
                     </div>
                     <picture className="hero-art">
@@ -136,6 +136,7 @@ export default async function Home() {
                 </section>
                 <section className="prose block">
                     <h2>Engineering articles</h2>
+                    <p><a href="/articles/native-vectors">Compile a native vector program with Blyx 0.5.0 and explore the six release posters</a></p>
                     <p><a href="/articles/execution-paths">How Blyx 0.4.0 runs your code, with worked examples and measured results</a></p>
                     <p><a href="/articles/range-windows">Find the last training window and measure stack space with Blyx Direct 0.5.0</a></p>
                     <p><a href="/articles/matching-status">Write a retry policy with Blyx Direct 0.4.0 and compare build times</a></p>

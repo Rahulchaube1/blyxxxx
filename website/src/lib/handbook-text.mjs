@@ -8,8 +8,8 @@ function block(body, language = "") {
 export function handbookText(guides, samples, full) {
     const parts = [
         "# The Blyx handbook",
-        "Blyx language 0.4.0 · Blyx Language editor 1.7.0 · Direct compiler 0.6.0",
-        "Run a single file with blyxc run FILE or use the playground. The hosted CLI supports numerical vectors and native project builds on Windows x64, Linux x64 and Apple Silicon macOS. For supported scalar programs on Linux x86-64, select --backend direct to produce an ELF executable. The separate Blyx Direct compiler rebuilds itself from Blyx on Windows x64 or Linux x64. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).",
+        "Blyx language 0.5.0 · Blyx Language editor 1.7.0",
+        "Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).",
         "[Learn Blyx](" +
             site +
             "/learn) · [Playground](" +

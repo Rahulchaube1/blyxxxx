@@ -1,0 +1,15 @@
+.title.title { max-width: 19ch; }
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.4rem;
+    margin: 1.5rem 0 2rem;
+}
+.poster { margin: 0; min-width: 0; }
+.poster > a { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.poster img { display: block; width: 100%; height: auto; }
+.poster figcaption { margin-top: 0.7rem; }
+.poster figcaption strong { display: block; margin-bottom: 0.2rem; color: var(--ink); }
+@media (max-width: 680px) {
+    .gallery { grid-template-columns: minmax(0, 1fr); }
+}

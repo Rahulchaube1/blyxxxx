@@ -1,8 +1,8 @@
 # The Blyx handbook
 
-Blyx language 0.4.0 · Blyx Language editor 1.7.0 · Direct compiler 0.6.0
+Blyx language 0.5.0 · Blyx Language editor 1.7.0
 
-Run a single file with blyxc run FILE or use the playground. The hosted CLI supports numerical vectors and native project builds on Windows x64, Linux x64 and Apple Silicon macOS. For supported scalar programs on Linux x86-64, select --backend direct to produce an ELF executable. The separate Blyx Direct compiler rebuilds itself from Blyx on Windows x64 or Linux x64. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds).
+Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).
 
 [Learn Blyx](https://www.blyx-lang.space/learn) · [Playground](https://www.blyx-lang.space/play) · [Executable subset](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/docs/executable-subset.md) · [Full handbook](https://doc.blyx-lang.space/llms-full.txt)
 
@@ -18074,13 +18074,13 @@ Choose a binary or package manager, locate the executable, and verify the exact 
 
 #### Choose how to run the course
 
-Use the browser for a single-file lesson or install the hosted CLI for local projects. The CLI runs bytecode on Windows, Linux and macOS. Use the rustc backend and a host linker for floating-point or imported native projects. The self-hosted Direct compiler for Windows x64 and Linux x64 writes supported executables itself.
+Use the browser for a single-file lesson or install the language CLI for local projects. The bytecode VM runs on Windows, Linux and macOS. The x64 Windows and Linux archives also include the native compiler written in Blyx. The rustc backend supports package imports and native Apple silicon macOS builds.
 
 #### Install the compiler written in Blyx
 
-On Windows x64 or Linux x64, extract the standalone Direct archive and run its version command. Direct 0.6.0 builds from the previous Blyx compiler. Its check and build commands work on explicitly supplied source files. Choose the numerical toolchain below for the floating-point, vector and imported package exercises.
+Extract the 0.5.0 language archive on Windows x64 or Linux x64. The directory contains blyxc and blyxc-selfhost. The latter reads supported Blyx source, including numerical vectors and timers, and emits the executable directly. Start with the sample that chooses the closest of two points.
 
-[Download Blyx Direct](https://www.blyx-lang.space/download#direct) · [Build a two-file program](https://doc.blyx-lang.space/guide/native-builds) · [Blyx Direct packages on Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html)
+[Main language downloads](https://www.blyx-lang.space/download#language) · [Build the nearest-point program](https://www.blyx-lang.space/articles/native-vectors#build)
 
 #### Download a release archive
 
@@ -18109,12 +18109,12 @@ blyxc --version
 With Rust, Cargo and a host linker installed, build the compiler from crates.io. The version flag selects the same release as this course. Cargo normally places the result in the bin directory under your Cargo home.
 
 ```
-cargo install --locked --version 0.4.0 blyxc
+cargo install --locked --version 0.5.0 blyxc
 ```
 
 #### Check your installation
 
-Open a fresh terminal after a PATH change. The version command should print blyxc 0.4.0. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.
+Open a fresh terminal after a PATH change. The version command should print blyxc 0.5.0. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.
 
 ```
 blyxc --version
@@ -18367,11 +18367,38 @@ false
 
 ### [Build a native executable](https://doc.blyx-lang.space/guide/native-builds)
 
-Compile a multi-file program, iterate over signed integer ranges, and reproduce Blyx Direct 0.6.0 on Windows x64 or Linux x64.
+Build a numerical executable with the compiler written in Blyx, select the backend for your target and check a self-hosted rebuild.
 
-#### Start with the native Blyx compiler
+#### Build the nearest-point example in Blyx 0.5.0
 
-Download the Direct 0.6.0 archive for Windows x64 or Linux x64 and verify it against the release SHA256SUMS. Extract it into its own directory. Its blyxc executable reads Blyx source and writes x86-64 machine code. This download includes the compiler source and examples. Run the version command from that directory. On Windows, use .\blyxc.exe --version.
+Download the main x64 Windows or Linux archive. Save the linked example as centroid.blyx. The two distances are 5 and 25, so the final comparison prints true. The compiler can produce this executable without an installed Rust compiler, C compiler or external linker. On PowerShell use .\blyxc.exe, give the output a .exe suffix and run .\centroid.exe.
+
+```
+./blyxc build centroid.blyx --backend selfhost -o centroid
+./centroid
+# 5
+# 25
+# true
+```
+
+[Read the example and open the playground](https://www.blyx-lang.space/articles/native-vectors#build) · [Download a language archive](https://www.blyx-lang.space/download#language)
+
+#### Rebuild the compiler included in the language release
+
+From the extracted Linux x64 archive, rebuild the included Blyx source twice and compare the outputs. The absolute compiler path allows the build to run with an empty PATH. Matching generations have identical bytes. On Windows x64 compare the SHA-256 hashes of the two PE files using Get-FileHash.
+
+```
+PATH="" ./blyxc-selfhost build share/blyx/compiler.blyx -o generation1
+chmod +x generation1
+PATH="" ./generation1 build share/blyx/compiler.blyx -o generation2
+cmp generation1 generation2
+```
+
+[Compiler fingerprints and measurement methodology](https://www.blyx-lang.space/articles/native-vectors#bootstrap)
+
+#### Run examples bundled with the standalone Direct 0.6.0 archive
+
+The range windows, reading labels and packed reading exercises below use the earlier standalone Direct 0.6.0 archive. Its checker accepts multiple source paths. Extract that archive into a separate directory before running the exercises. The commands in those exercises use the standalone executable named blyxc.
 
 ```
 ./blyxc --version
@@ -18442,18 +18469,18 @@ cmp blyxc generation2 && cmp generation2 generation3
 
 #### Choose a toolchain for numerical code
 
-Use the hosted CLI for floating-point data, numerical vectors and package imports. The separate self-hosted Direct compiler handles scalar programs and explicitly listed Blyx files on Windows x64 and Linux x64. The next commands use the hosted CLI.
+The 0.5.0 x64 language archives include a self-hosted compiler that accepts native f64 and vector operations. The hosted CLI can also resolve package imports using its rustc backend. Choose the mode that accepts your project and target.
 
 #### Choose a backend in the hosted CLI
 
-Blyx 0.4.0 defaults to auto. On Linux x86-64 it tries the direct ELF backend for supported scalar programs. Choose rustc explicitly for a numerical project using floats, vectors or imports. The rustc backend uses the installed Rust compiler and host linker. The resulting executable launches on its target operating system.
+For the bundled self-hosted backend use --backend selfhost on Windows or Linux x64. On Linux x86-64, --backend direct selects the hosted CLI’s native ELF emitter. Select --backend rustc to use package imports or to build natively on Apple silicon macOS with Rust and a linker installed.
 
 ```
 blyxc build src/main.blyx --backend rustc -o report
 ./report
 ```
 
-[Compare the backends on the same source](https://www.blyx-lang.space/articles/execution-paths#build)
+[See the 0.5.0 compiler source and tests](https://www.blyx-lang.space/articles/native-vectors)
 
 #### Choose the output location
 
@@ -18806,9 +18833,9 @@ Use the bytecode VM for a single source buffer. A native build creates an execut
 | --- | --- | --- |
 | Browser or desktop extension | A complete source buffer with fn main() | 256 KiB source, 64 KiB output and an eight-second worker deadline. |
 | Hosted CLI bytecode VM | A .blyx file and the blyxc executable | Default one million evaluation steps and at most 64 simultaneous calls. |
-| Hosted direct backend | Supported scalar program on Linux x86-64 | Emits an ELF executable. Choose --backend direct to require this path. |
+| Hosted direct backend | Supported scalar or numerical program on Linux x86-64 | Emits an ELF executable. Choose --backend direct to require this path. |
 | Hosted rustc backend | Typed numerical program or project imports, rustc and a host linker | Produces a native executable for a compatible host. |
-| Self-hosted Blyx Direct 0.6.0 | Blyx source and the standalone Windows x64 or Linux x64 compiler | Accepts explicitly listed source files. A previous Blyx compiler can rebuild it. |
+| Bundled self-hosted backend | Supported Blyx code on Windows x64 or Linux x64 | Select --backend selfhost. The archive includes the compiler, its Blyx source and native vector support. |
 
 #### Supported execution
 
@@ -18822,7 +18849,7 @@ Nest publishes versioned Blyx source archives. Use nest demo to run a reviewed e
 
 Measure the same workload, input size and output across the implementations you compare. Separate startup costs from computational work when they answer different questions. The project’s published Fibonacci benchmark includes startup and reports its machine, raw samples and methodology.
 
-[Inspect build times, executable bytes and all recorded samples](https://www.blyx-lang.space/articles/execution-paths)
+[Compare the 0.5.0 vector and deadline samples](https://www.blyx-lang.space/articles/native-vectors#measurements) · [Inspect build times, executable bytes and all recorded samples](https://www.blyx-lang.space/articles/execution-paths)
 
 #### Practice
 

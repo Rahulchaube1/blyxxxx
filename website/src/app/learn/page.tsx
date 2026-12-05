@@ -10,6 +10,10 @@ export default function Learn() {
     return (
         <GuideIndex course>
             <section className="prose first-lesson">
+                <h2>Choose the nearest point</h2>
+                <p>Compare the observation (2, 3) with two candidate points. <a href={playLink("nearest-centroid")}>Try the calculation in your browser</a>, then <a href="/articles/native-vectors#build">build the same program with Blyx 0.5.0</a> on Windows or Linux x64.</p>
+            </section>
+            <section className="prose first-lesson">
                 <h2>Compile two files with Blyx</h2>
                 <p>Write a function in one file and call it from another. Check the pair and build a native executable with Blyx Direct on Windows x64 or Linux x64.</p>
                 <a href={guideLink("native-builds")}>Follow the native build lesson →</a>

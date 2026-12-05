@@ -19,6 +19,11 @@ export default function Benchmarks() {
                     Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
                 </p>
             </header>
+            <section className="prose" id="native-vectors">
+                <h2>Four vector operations on 4,096 doubles</h2>
+                <p>The Blyx 0.5.0 release study measures seven fresh launches of each native executable, checks every result and records 64 deadline observations on Linux x86-64. The data includes compiler flags and a plain Python reference.</p>
+                <div className="actions"><a href="/articles/native-vectors#measurements">Inspect the graph and methodology →</a><a href="/articles/native-vectors/linux-x64.json">Download the samples</a></div>
+            </section>
             <section className="prose" id="execution-paths">
                 <h2>Bytecode, native builds and clock deadlines</h2>
                 <p>Compare nine process timings per compiler path, check the sizes of four executables and inspect 64 deadline observations. Every timed program was checked against its expected output on the same Linux x86-64 runner.</p>

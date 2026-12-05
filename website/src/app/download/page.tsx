@@ -23,7 +23,7 @@ export default function Download() {
                 </p>
             </header>
             <h2 id="language">Blyx {cliVersion} language downloads</h2>
-            <p>Run Blyx bytecode on all three platforms. On Linux x86-64, the CLI also emits native executables for supported scalar programs. The rustc backend builds numerical and multi-module projects.</p>
+            <p>Run Blyx bytecode on all three platforms. The Windows and Linux x64 archives also include a compiler written in Blyx. Use <code>blyxc build program.blyx --backend selfhost</code> for supported numerical programs, vectors and timers. Apple silicon macOS supports native builds through the rustc backend.</p>
             <div className="grid">
                 {targets.map(([os, arch, suffix]) => (
                     <article className="card" key={os}>
@@ -38,8 +38,8 @@ export default function Download() {
                     </article>
                 ))}
             </div>
-            <div className="actions"><a href={assets + "SHA256SUMS"}>Verify your download</a><a href="/articles/execution-paths">What changed in Blyx {cliVersion}</a><a href="/vscode">Blyx Language for VS Code</a><a href="https://nest.blyx-lang.space/tools/blyxc.html">Blyx compiler on Nest</a></div>
-            <p>The Windows language CLI passed a clean WinGet installation test. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47412631422">See the installed command and its output</a> · <a href="https://github.com/microsoft/winget-pkgs/pull/497267">Track Microsoft’s catalog review</a>.</p>
+            <div className="actions"><a href={assets + "SHA256SUMS"}>Verify your download</a><a href="/articles/native-vectors">What changed in Blyx {cliVersion}</a><a href="/vscode">Blyx Language for VS Code</a><a href="https://nest.blyx-lang.space/tools/blyxc.html">Blyx compiler on Nest</a></div>
+            <p>The Windows language CLI 0.4.0 passed a clean WinGet installation test. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47412631422">See the installed command and its output</a> · <a href="https://github.com/microsoft/winget-pkgs/pull/497267">Track Microsoft’s catalog review</a>.</p>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>
                 <p>Build native programs with a compiler written in Blyx. Direct {directVersion} buffers generated files in 4 KiB blocks and emits shorter instructions for common integer operations and branches. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
