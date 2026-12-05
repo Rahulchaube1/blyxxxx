@@ -1,6 +1,6 @@
 # Executable alpha subset
 
-The hosted CLI 0.4.0 runs single-file programs on a bytecode VM and offers two native build backends. Blyx Direct 0.6.0 is a separate self-hosted compiler for Windows x64 and Linux x64. It accepts explicitly listed source files, emits executables and can compile its own source. [Direct language coverage and bootstrap](../compiler/blyxc/bootstrap/README.md) · [Measured comparison](https://www.blyx-lang.space/articles/execution-paths)
+The Blyx 0.5.0 CLI runs single-file programs on a bytecode VM. On Windows and Linux x64, its self-hosted backend compiles supported numerical programs to native code using a compiler written in Blyx. The x64 release archives include that executable and its source. [Native build lesson](https://doc.blyx-lang.space/guide/native-builds) · [Worked example and measurements](https://www.blyx-lang.space/articles/native-vectors)
 
 The VM translates the parsed file to bytecode with numbered local slots and executes it under an instruction budget. Native builds produce a standalone executable for the selected operating system and architecture.
 
@@ -74,7 +74,7 @@ The release study records native build times, binary sizes, bytecode execution t
 
 Decimal literals use f64. Vector literals store contiguous f64 values and share immutable storage across function calls. Integers in vectors convert to f64. The interpreter promotes mixed integer/float arithmetic to f64. Floating-point division follows IEEE 754. Use `len(v)`, `at(v, index)`, `sum(v)` and `dot(left, right)`. Dot requires equal lengths. Indices start at zero. Interpreter reductions spend one step per element.
 
-`blyxc build path.blyx [-o executable] [--backend auto|direct|rustc]` defaults to auto. On Linux x86-64 the direct backend emits an ELF executable for supported scalar programs. For floating-point numbers, vectors, local module imports and other supported host platforms, the rustc backend translates the program to Rust and uses the installed compiler and linker. Native code uses explicit return types and matching scalar operand types. The resulting executable runs on a compatible machine independently of the compiler.
+`blyxc build path.blyx [-o executable] [--backend auto|direct|selfhost|rustc]` defaults to auto. Select `selfhost` on Windows or Linux x64 to use the compiler written in Blyx. It supports scalar control flow, floating-point calculations, numerical vectors and `std::rt` deadlines. On Linux x86-64, `direct` uses the hosted driver's x86-64 emitter. The `rustc` backend supports project imports and native Apple silicon macOS builds with an installed Rust compiler and linker. Native code uses explicit return types and matching scalar operand types. The resulting executable runs on a compatible machine independently of the compiler.
 
 Import `std::rt` for `clock_ns()` (monotonic nanoseconds), `sleep_us(duration)` (microseconds) and `deadline_wait(target)` (an absolute reading on the same clock). A wait may return late under load. The browser VM suspends the worker program during a wait and resumes it with its locals and remaining execution budget.
 

@@ -1,8 +1,21 @@
-# Blyx Direct 0.6.0
+# The self-hosted Blyx compiler
 
-Blyx Direct compiles a program to a Windows x64 PE executable or a Linux x64 ELF executable. The scanner, parser, type checker, x86-64 code generator, executable writer and native runtime live in [compiler.blyx](compiler.blyx). One of the programs it compiles is the compiler itself.
+The x64 archives of the main Blyx 0.5.0 language release include a self-hosted compiler. It writes Windows PE and Linux ELF executables. Its scanner, parser, type checker, x86-64 code generator, executable writer and native runtime live in [compiler.blyx](compiler.blyx). One of the programs it compiles is the compiler itself.
 
-## Check and run the example
+## Build numerical programs with the language release
+
+Extract the [Blyx 0.5.0 language archive](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.5.0) for Windows x64 or Linux x64. Save [the nearest-centroid example](../../../examples/ml/nearest_centroid.blyx) as `centroid.blyx`.
+
+```sh
+./blyxc build centroid.blyx --backend selfhost -o centroid
+./centroid
+```
+
+The program prints `5`, `25` and `true`. In PowerShell use `.\blyxc.exe`, give the output a `.exe` suffix and run `.\centroid.exe`. The same backend handles f64 vector reductions, elementwise arithmetic, checked vector access and `std::rt` deadlines.
+
+The main command reports `blyxc 0.5.0`. The bundled `blyxc-selfhost` retains the component banner `blyxc direct 0.6.0` for compatibility. Identify the component build by the main release tag and SHA-256 digest. The x64 archives include its corresponding `share/blyx/compiler.blyx`. [Compiler measurements and release posters](https://www.blyx-lang.space/articles/native-vectors)
+
+## Run the standalone Direct 0.6.0 examples
 
 Extract the [archive for your OS](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.6.0). Compare the archive's SHA-256 digest with `SHA256SUMS` on the same release. The executable is called `blyxc` inside the archive. Run the commands in the extracted directory.
 
@@ -73,7 +86,7 @@ investigate
 retry budget exhausted
 ```
 
-## Language coverage
+## Standalone Direct 0.6.0 language coverage
 
 The packed-reading example stores a readiness flag, channel and measurement in one integer. Run `./blyxc build examples/packed-reading.blyx -o packed` and then `./packed` on Linux. On Windows use `.\blyxc.exe build examples/packed-reading.blyx -o packed.exe` and `.\packed.exe`. It reports channel 10 and reading 300, then toggles the readiness bit. [Source](https://github.com/Blyx-lang-space/blyx-direct/blob/v0.6.0/examples/packed-reading.blyx)
 
@@ -120,7 +133,7 @@ Use `0b`, `0o` and `0x` for binary, octal and hexadecimal integer literals. Uppe
 
 Bitwise operators on integers are `&` (AND), `|` (OR), `^` (XOR), `<<` (left shift) and `>>` (arithmetic right shift). A left shift discards high bits. A right shift extends the sign. Shift counts are integers from 0 through 63. Arithmetic binds more tightly than shifts, followed by bitwise AND, XOR, OR and comparisons.
 
-Arithmetic overflow, division by zero, shift counts outside the supported range and invalid bootstrap memory accesses terminate the generated program with status 4. Floating-point arithmetic, numerical vectors, general package imports and GPU execution remain in the wider Blyx toolchain.
+Checked integer overflow, integer division by zero, shift counts outside the supported range and invalid bootstrap memory accesses terminate the generated program with status 4. The standalone Direct 0.6.0 archive covers scalar programs. The main language 0.5.0 archive adds self-hosted floating-point arithmetic, numerical vectors and native timers. Package imports use the main language driver's rustc backend.
 
 ## Rebuild the executable from Blyx
 

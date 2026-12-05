@@ -9,7 +9,7 @@ Blyx is an open-source programming language. Run a `.blyx` file on the bytecode 
 <!-- blyx-repository-traffic -->
 [![Blyx repository traffic for the last 14 days](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxxxx.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxxxx)
 
-Blyx 0.4.0 adds a bytecode VM, monotonic deadlines and a Linux x86-64 backend that writes ELF executables directly. Run a single file immediately or select a backend for a native project. [Try the four-deadline example](https://www.blyx-lang.space/play?example=timed-samples) · [Read the release study and reproduce its graphs](https://www.blyx-lang.space/articles/execution-paths)
+Blyx 0.5.0 builds supported numerical programs using a compiler written in Blyx on Windows and Linux x64. Use `blyxc build centroid.blyx --backend selfhost` to turn vector arithmetic into a native executable. The release study includes six original posters, raw timings and programs you can run yourself. [Try the nearest-centroid example](https://www.blyx-lang.space/play?example=nearest-centroid) · [Read the release study](https://www.blyx-lang.space/articles/native-vectors)
 
 ## Learn Blyx
 
@@ -55,13 +55,13 @@ On Apple Silicon macOS and x86-64 Linux, install the compiler with Homebrew.
 brew install rahulchaube1/blyx/blyx
 ```
 
-With Rust and a host linker installed, build the hosted CLI from its published source. It includes the bytecode VM, direct Linux ELF emitter, rustc backend and numerical routines including scale-safe cosine similarity. [Hosted CLI on crates.io](https://crates.io/crates/blyxc/0.4.0)
+With Rust and a host linker installed, build the hosted CLI from its published source. It includes the bytecode VM, Linux ELF emitter and selectable native backends. [Hosted CLI on crates.io](https://crates.io/crates/blyxc/0.5.0)
 
 ```sh
-cargo install --locked --version 0.4.0 blyxc
+cargo install --locked --version 0.5.0 blyxc
 ```
 
-Download the **Blyx 0.4.0** archive for Windows x86-64, Linux x86-64, or macOS on Apple Silicon. Verify its SHA-256 digest against the release, extract it and add the directory containing `blyxc` to your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.4.0)
+Download the **Blyx 0.5.0** archive for Windows x86-64, Linux x86-64, or macOS on Apple Silicon. Verify its SHA-256 digest against the release, extract it and add the directory containing `blyxc` to your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.5.0)
 
 ```sh
 blyxc --version
@@ -69,7 +69,7 @@ blyxc check readings.blyx
 blyxc run readings.blyx
 ```
 
-`check` checks syntax. `run` executes the program with the interpreter. To build a native executable, install `rustc` and a host linker, then run `blyxc build readings.blyx`. Start the result with `./readings` on Linux or macOS, or `.\readings.exe` in PowerShell. The resulting executable runs independently of the compiler. [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
+`check` checks syntax and `run` executes the program on the bytecode VM. For a native numerical program on Windows or Linux x64, use `blyxc build readings.blyx --backend selfhost`. Apple silicon macOS and projects using package imports can use `--backend rustc` with a Rust compiler and host linker installed. Start the result with `./readings` on Linux or macOS, or `.\readings.exe` in PowerShell. [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
 
 ## A small machine-learning example
 
@@ -159,7 +159,7 @@ The [forecast monitoring example](examples/ml/forecast-monitor) imports LinearFi
 
 Direct 0.6.0 compiles Blyx to standalone Windows x64 and Linux x64 executables. The new release specializes checked integer operations and can branch directly on a comparison. It writes output files in 4 KiB blocks and preserves immediate writes to inherited streams. Build the bundled branch-count example to classify eight delays into groups of 3, 3 and 2. The compiler rebuilds byte for byte from its Blyx source. [Download Direct 0.6.0](https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.6.0) · [Build a program and reproduce the checks](compiler/blyxc/bootstrap/README.md)
 
-Use Direct for checked integers, strings, booleans and control flow. The numerical toolchain and browser interpreter have separate implementations. They support floating-point vectors and package workflows that Direct does not yet compile.
+For the numerical self-hosted compiler, use the main 0.5.0 language archive. It ships `blyxc-selfhost` on x64 Linux and Windows and accepts vector operations and `std::rt`. The standalone 0.6.0 archive above contains the earlier scalar compiler. [Build and measure a native vector program](https://www.blyx-lang.space/articles/native-vectors)
 
 Homebrew on Linux x64 installs Direct with `brew install rahulchaube1/blyx/blyx-direct`. On Windows x64, add the Blyx Scoop bucket shown below and run `scoop install blyx/blyx-direct`. Both expose the executable as `blyxc-direct`. [Package files and platform downloads on Blyx Nest](https://nest.blyx-lang.space/tools/blyxc_direct.html) · [Native VS Code downloads](https://www.blyx-lang.space/vscode)
 
@@ -168,7 +168,7 @@ Homebrew on Linux x64 installs Direct with `brew install rahulchaube1/blyx/blyx-
 | Component | What you can use today |
 | --- | --- |
 | Language | Functions and recursion, block scope, mutable bindings, conditionals, loops, checked `i64` arithmetic, `f64`, and numeric vectors with `len`, `at`, `sum`, and `dot`. |
-| Hosted CLI 0.4.0 | Run single files on the bytecode VM, build supported scalar programs directly on Linux x86-64, or select the rustc backend for numerical and multi-file projects. |
+| Language CLI 0.5.0 | Run a single file on the bytecode VM. Select the bundled self-hosted compiler on Windows and Linux x64, the Linux hosted direct emitter, or the rustc backend for package imports and native macOS builds. |
 | Blyx Direct | Check and compile one or more Blyx files, including the compiler itself, to a Windows x64 or Linux x64 executable. |
 | Browser and editor | The playground and Blyx Language 1.7.0 run single files on the WebAssembly VM. Timed programs suspend and resume in the worker. Trusted desktop workspaces can run local module imports through the installed CLI. |
 
