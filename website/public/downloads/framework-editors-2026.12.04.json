@@ -28,9 +28,9 @@
     "sha256": "b6faad6e2e8ec6ee0275520a5f1ce7a49946ba0f307b4f8a7d8efb2060c19199",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-albatross",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.4.0",
@@ -128,9 +128,9 @@
     "sha256": "4ec224b063f737edf551d1a252bb9a3cca4666c7acb4cd2798089d8cabba371a",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-artifact-promote",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -148,9 +148,9 @@
     "sha256": "baa7bffaf9bfbf4b39c8c114ec6c9097a6ad3dc485b2283ef9401745c2d6b7ab",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-auction-close",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -168,9 +168,9 @@
     "sha256": "6ad310f911a2fb8467ae7bea4f90ab3fae52fc027882338627ff7d6574fd6d7e",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-audio-preroll",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -188,9 +188,9 @@
     "sha256": "a8035dbced6b6406db6e092fdd0db3d3d50134725f50e15a336d7426d607ec41",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-avocet",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -208,9 +208,9 @@
     "sha256": "913971eefe4f20028b813ff20a13c89ae7653fed3003ca2f59ee19f264607d2b",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-backorder-fill",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -228,9 +228,9 @@
     "sha256": "daf1dbdb4de6f20dc08b532444f897b75a9e6a9ed25463a1e5a9d24fe609c7e1",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-backtest",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -248,9 +248,9 @@
     "sha256": "35fc06743d522837a0d2a512f6c8cb8d78beeda200059077a22489e329226a9f",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-backup-chain",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -268,9 +268,9 @@
     "sha256": "12db22c060a160708efb2941a357ae58b9ea6eb3e83a636cc65fc07d75372cc0",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-barnowl",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -288,9 +288,9 @@
     "sha256": "63b2cdc772867c6f5dfd4bc0d8bae4e610d895da382bdf9027c331a0879a5090",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bittern",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -308,9 +308,9 @@
     "sha256": "9198b61ae51e9741dbf1ae5bcb6f15014da0bc3e30b51bd5c335a301adf1be30",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-blackbird",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -348,9 +348,9 @@
     "sha256": "737e27edc864684ee21fe73f51d129c5f97b259af9a7f615be94a360f68d3256",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bowerbird",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -368,9 +368,9 @@
     "sha256": "e719234a76b5cfcef77fd1fca79294c0dbd84c0bd01ceb923a010702267fe9f0",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-breaker-probe",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -388,9 +388,9 @@
     "sha256": "3e0cc9b2c9780c5ecf5acbff4eadf092776992c4383534ec8acf27c68fefeecd",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bulbul",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -408,9 +408,9 @@
     "sha256": "3e819a4366cd552eca0c3a833d3884415142bf6ed5513456195f39de72c30b97",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-bunting",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -428,9 +428,9 @@
     "sha256": "1956cc90e7d343aed5e1ecb73c458c3946231a6322c762aadaef8b966edcdd7a",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-canary-traffic",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -448,9 +448,9 @@
     "sha256": "660daf2af54fc394362c7f6cb48217fe8c0bc405bc6489867fdaeec0fcfa9467",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-caption-review",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -468,9 +468,9 @@
     "sha256": "d09327c5ef2be72ba4806d488a1a0483985828de15458ff658c7a4feeab48daf",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-cart-reserve",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -488,9 +488,9 @@
     "sha256": "62065ac7f7208ec7f51d7215882526a2f52dda7d7e99df8c06a812e683c49443",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-chaffinch",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.4.0",
@@ -508,9 +508,9 @@
     "sha256": "a9d396a7719ee233666f3f940d751320ab4efe780f21aabd11147531e24a1c3e",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-chapter-lock",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -528,9 +528,9 @@
     "sha256": "7fa11c9cd9674e639db4b1f1488ebb8b86841f4a94bbc6dfb74e2f4656fff5f4",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-charge-session",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -608,9 +608,9 @@
     "sha256": "d6b340e4bcb3fab9566d28f97b9bcecdaf59b5792a71d5fe00f8f2bc50963dc3",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-conformal",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -628,9 +628,9 @@
     "sha256": "e00ed0997dc9d6b16ed8d31fea88636ccced2575d71e1ce45b1738517b0f3128",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-cormorant",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -688,9 +688,9 @@
     "sha256": "49bafcd59c6f4a9e4e0bb237cff9f162c5e44afca1ed0826a867b4780ba60c56",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-curlew",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -788,9 +788,9 @@
     "sha256": "6fe9a7879f2362924a07d1c59a99072e9f67a6d928c16fe13b1ad391be903493",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dipper",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -908,9 +908,9 @@
     "sha256": "bbcf4c5f51debe0aab14d02bc068f364d57171c8e766a8de9ea7dc5231667f55",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dunlin",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -988,9 +988,9 @@
     "sha256": "9cf84875084d990aecabf58a7577d48fff690547051e997b0a008053c8643a32",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-egret",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -1068,9 +1068,9 @@
     "sha256": "1bddd33d52563b10f3e6a09588f246d9d665c017951d6e52d473e5e472306bfa",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fantail",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -1128,9 +1128,9 @@
     "sha256": "27d2242157d525b0271308bf19b9da18545e1851521e2ab1a3e63acd4a01eb8f",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fd-adamw-step",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2108,9 +2108,9 @@
     "sha256": "67d1aac7433e505fccf97190968bedebd3e48487da24bb1c0878768d69ae61fa",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-flamingo",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2208,9 +2208,9 @@
     "sha256": "c4723a96a0471e8cc50ef19bd52249af6810c6318affb5709e4fcb3b551737bc",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-fulmar",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2328,9 +2328,9 @@
     "sha256": "e93a9d5d1c34bd3b88f4656ee01bf8c71cf6ad0c7ba92f89ba87df1ab849efc1",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-grebe",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2368,9 +2368,9 @@
     "sha256": "eae28925b23a47420570915fdd7376b6845f52a1b02275dd3b2902621f0c7e6d",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-harrier",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2388,9 +2388,9 @@
     "sha256": "520e4c2be63bbb930bf906e5b39df7549d9aa28a8d5d44bd722d6b2246a8c192",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-heron",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2408,9 +2408,9 @@
     "sha256": "b85623b1ad01012ef1aa49661b917f4daefa9c17178551e01874a530043ec714",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-hoopoe",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2428,9 +2428,9 @@
     "sha256": "1c25b2c763a23e906b946a907d42fb0439cd7d90d3e51f639122440d933e2d10",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-ibis",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2528,9 +2528,9 @@
     "sha256": "a15fea43b16f09de1fd395d8e6f0903a0acb135e5191f7976f1e7f54bccbe63f",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-jacana",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2548,9 +2548,9 @@
     "sha256": "6e6913118005624289302cdfec3da7d8095ff76e02d2cb7e3c87f3a6c621a85d",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-kestrel",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2568,9 +2568,9 @@
     "sha256": "cb851cf1ae81f6453b318440d0b11cc285c50aa975cc1993114546d2544eecfd",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-kinglet",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.4.0",
@@ -2628,9 +2628,9 @@
     "sha256": "3ff4b97f609f506728e0a8e784bad0df45e6b129c96a8c3de5eba5365685721d",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-lapwing",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2668,9 +2668,9 @@
     "sha256": "0a6b48b801b86c879769787726633e70b77052a637716458c3d69af96bab7f7d",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-linearfit",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.4.0",
@@ -2688,9 +2688,9 @@
     "sha256": "241da11c1e4aaba898d52982b89c946be83e93d238e88e0c6a3070bc24a735cf",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-linnet",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2748,9 +2748,9 @@
     "sha256": "d3d7fb186f080a5481ec3c5e2e884ec540ff83c228f529faa19e8067450e4630",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-magpie",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2808,9 +2808,9 @@
     "sha256": "a3b14f5e56dda759615316c3c49baa9783ad7727d446df87fdbef89cf8b6cd1d",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-martin",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2848,9 +2848,9 @@
     "sha256": "bb76c1ab29c1952c7d2803d81a286b3ae79cb98e4744453126dfdf8ff5c1c558",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-merganser",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2928,9 +2928,9 @@
     "sha256": "f2a76cf4155da40124179493488cd554272a5b33ae63b6f1bc5061c5ba8b3860",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-modelgate",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2968,9 +2968,9 @@
     "sha256": "2b77467e84f2ae8dcb872a6ef70985dddef52182ede36642be3b30f4bef02840",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-nightingale",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -2988,9 +2988,9 @@
     "sha256": "344587de92561c9732ffa6aec3a6cd2c631266312c280ce5c6cec3a53e9a61b2",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-nuthatch",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3048,9 +3048,9 @@
     "sha256": "144198215969cd2d10a8c9ecd043d60c6cb1d26bc40ac0cc4791d98bc7f692b3",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-oriole",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3068,9 +3068,9 @@
     "sha256": "427fa67bdd8e47cbba22efb38578a69546f677222e63aee2828545a94a5f16de",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-osprey",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3208,9 +3208,9 @@
     "sha256": "0e22ac8b136143994157ca725816933e8909fbc1e5818f4298eccc8aed558b86",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pelican",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3228,9 +3228,9 @@
     "sha256": "4ce5fe5ce9b39b45a8f9ba12ec4104295790ca361a06e445ac2702f9ba8be5c7",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-petrel",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3248,9 +3248,9 @@
     "sha256": "3ec5bbb1bbae71bd1ed1b2dc414f7276550c62d3978ed95709a147ae7cb5a946",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pintail",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3268,9 +3268,9 @@
     "sha256": "a498079626a62c71f0a23680da0862e8ed186c3ddd247f6f7ebe3ede343ebb84",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-pipit",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3288,9 +3288,9 @@
     "sha256": "6d736d536d26fe5e77fa21b05472f573f792054db401b5b7af1d6d9476739504",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-plover",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3348,9 +3348,9 @@
     "sha256": "71f4084a2d5e605e264215c7964299ed2b53b17e24e5f3c5a446877e1006ec9d",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-quail",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3368,9 +3368,9 @@
     "sha256": "8072e403a08e333bdb7a7b2126f9bff42b4e23d10436362e99a1903ee5ac2dec",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-raven",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3408,9 +3408,9 @@
     "sha256": "df1a198c01d4cce56627522ffbc473482a698c0a67f0e877882f631dd818fe92",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-redstart",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3468,9 +3468,9 @@
     "sha256": "6408c5c46ef931cc17d422f6d688016baba555e3bf3104a3dbc2c22fe71c9002",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-residualwatch",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3528,9 +3528,9 @@
     "sha256": "e142d2b639109b7a387dbd41162c99c1078335922c537954b17580114a908808",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-robin",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3568,9 +3568,9 @@
     "sha256": "003954a59b8cbf3676088a53e63d7e31616dd15d85be348befb03556b6e85161",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-sanderling",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3588,9 +3588,9 @@
     "sha256": "e36d28b411d0034b2291d0b1b48e918b10365adcc7e26c01144ce522c9c3bce6",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-sandpiper",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3728,9 +3728,9 @@
     "sha256": "fb2bd464cc084e550a646cd96b60a7a53c4f5ef1db29dab0f929036f85b8fde2",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-shrike",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3768,9 +3768,9 @@
     "sha256": "2cbeb8ebcb1df1bd52dfc3730f76578330b238ac0460fe03500e025a6c99930f",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-siskin",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3788,9 +3788,9 @@
     "sha256": "acaf2014049725cc4155247b3cc75a6d79db55fc0d7edffaafdbb554f41eb23e",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-skimmer",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3848,9 +3848,9 @@
     "sha256": "e94dab9b2ed5065294a84a6ca7bc6f9ee1f4d1f4ed58b9398cda310b7469c6e6",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-spoonbill",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -3888,9 +3888,9 @@
     "sha256": "cc1ed1d9309ef6b99f2d74a0dbaf339ecc1b08e446eee48b83754360356e44e7",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-starling",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4008,9 +4008,9 @@
     "sha256": "9bb3dbb2c7fffac09e4f4a502be9afd30d71bb16510c3ecc871e636799953604",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-swallow",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4028,9 +4028,9 @@
     "sha256": "65a2d08a112b3039729eda9107a35a9b80129205e87f2c43917ce9236d976bc7",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-swiftlet",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4068,9 +4068,9 @@
     "sha256": "5536d325d84db71da00e651c15b721c88f1fd2ebc55fbaf8ec5732c386f797c0",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-tanager",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4128,9 +4128,9 @@
     "sha256": "5381d23309ff0f356005dfed22675efff91f7872f747bc62f716dc689e4738fd",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-towhee",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4168,9 +4168,9 @@
     "sha256": "d5ccbbe1eeb5862ee4a511bc9aedc1cec8fe8384c108462024e7f7afdb08ae5e",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-turnstone",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4228,9 +4228,9 @@
     "sha256": "ee4c6ec8b31c3d5a9310764e962dce2408ab769cbd956fbcee8b3434d67fb180",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-warbler",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4248,9 +4248,9 @@
     "sha256": "53b7bee728d28fb69fbb40944a9b912c0bf503a4426efc0d16f1cfee11e5f0cb",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-waxwing",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4268,9 +4268,9 @@
     "sha256": "513133d3a032b4a810134339fbed02173890217d0b730144e53d67ba0c76b496",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-weaver",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
@@ -4288,9 +4288,9 @@
     "sha256": "fd8bba53d4ba592acbb910894383e6523b8d6f4525e59a44b68fdeb664bbe8f3",
     "previousVersion": "0.2.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-wren",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.0",
