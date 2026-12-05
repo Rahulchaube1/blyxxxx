@@ -359,12 +359,6 @@ impl X64Asm {
         self.b(Self::modrm(3, subop, dst));
     }
 
-    pub(crate) fn inc_r(&mut self, dst: u8) {
-        self.b(Self::rex(true, 0, dst));
-        self.b(0xFF);
-        self.b(Self::modrm(3, 0, dst));
-    }
-
     pub(crate) fn dec_r(&mut self, dst: u8) {
         self.b(Self::rex(true, 0, dst));
         self.b(0xFF);
@@ -771,7 +765,6 @@ impl DirectCompiler {
             &mut self.asm,
             self.rt.trap,
             self.rt.write_all,
-            &mut self.rodata_blobs,
             &mut self.simd_fixups,
             self.uses_float_vec,
         );

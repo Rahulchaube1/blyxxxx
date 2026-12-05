@@ -10,6 +10,7 @@ mod direct_opt;
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 mod direct_simd;
 mod native;
+mod selfhost;
 use blyx_parser::BlyxParser;
 use blyxc::DEFAULT_MAX_STEPS;
 
@@ -27,9 +28,12 @@ fn print_usage() {
     println!();
     println!("Subcommands:");
     println!("  check <file.blyx>   Parse and validate a Blyx source file");
-    println!(
-        "  build <file.blyx> [-o executable] [--backend auto|direct|rustc]  Compile native binary"
-    );
+    println!("  build <file.blyx> [more.blyx ...] [-o executable] [--backend auto|direct|selfhost|rustc]");
+    println!("    auto      Use the hosted native backend available for this program and target");
+    println!("    direct    Emit a standalone ELF on Linux x86-64");
+    println!("    selfhost  Compile one or more files with the Blyx compiler on Windows or Linux x86-64");
+    println!("              Accepts one or more source files for its native subset");
+    println!("    rustc     Lower to Rust and invoke the host Rust compiler and linker");
     println!("  run <file.blyx> [--max-steps N]  Execute on the bytecode VM with bounded budget");
     println!("  native-run <file.blyx> [-- args...]  Build and execute a native program");
     println!("  new <project>       Create a minimal Blyx project");
@@ -121,7 +125,7 @@ fn cmd_check(args: &[String]) {
 }
 
 fn cmd_build(args: &[String]) {
-    let mut path: Option<String> = None;
+    let mut inputs = Vec::new();
     let mut output: Option<std::path::PathBuf> = None;
     let mut backend = native::Backend::Auto;
     let mut idx = 0;
@@ -135,43 +139,51 @@ fn cmd_build(args: &[String]) {
                 backend = match args[idx + 1].as_str() {
                     "auto" => native::Backend::Auto,
                     "direct" => native::Backend::Direct,
+                    "selfhost" => native::Backend::Selfhost,
                     "rustc" => native::Backend::Rustc,
                     other => {
                         print_error(&format!(
-                            "unknown backend '{other}' (expected auto, direct, or rustc)"
+                            "unknown backend '{other}' (expected auto, direct, selfhost, or rustc)"
                         ));
                         exit(2);
                     }
                 };
                 idx += 2;
             }
-            arg if !arg.starts_with('-') && path.is_none() => {
-                path = Some(arg.to_string());
+            arg if !arg.starts_with('-') => {
+                inputs.push(Path::new(arg));
                 idx += 1;
             }
             _ => {
                 print_error(
-                    "usage: blyxc build <file.blyx> [-o executable] [--backend auto|direct|rustc]",
+                    "usage: blyxc build <file.blyx> [more.blyx ...] [-o executable] [--backend auto|direct|selfhost|rustc]",
                 );
                 exit(2);
             }
         }
     }
-    let path = match path {
-        Some(p) => p,
-        None => {
-            print_error("no input file specified");
-            exit(2);
-        }
+    let Some(&path) = inputs.first() else {
+        print_error("no input file specified");
+        exit(2);
     };
-    if !Path::new(&path).is_file() {
-        print_error(&format!("file not found: {path}"));
-        exit(1);
+    if inputs.len() != 1 && backend != native::Backend::Selfhost {
+        print_error("multiple input files require --backend selfhost");
+        exit(2);
     }
-    let output =
-        output.unwrap_or_else(|| Path::new(&path).with_extension(std::env::consts::EXE_EXTENSION));
-    let file = parse_source(&path);
-    if let Err(e) = native::build_with_backend(&file, Path::new(&path), &output, backend) {
+    for input in &inputs {
+        if !input.is_file() {
+            print_error(&format!("file not found: {}", input.display()));
+            exit(1);
+        }
+    }
+    let output = output.unwrap_or_else(|| path.with_extension(std::env::consts::EXE_EXTENSION));
+    let result = if backend == native::Backend::Selfhost {
+        selfhost::build(&inputs, &output)
+    } else {
+        let file = parse_source(path.to_str().expect("CLI paths are validated UTF-8"));
+        native::build_with_backend(&file, path, &output, backend)
+    };
+    if let Err(e) = result {
         print_error(&e);
         exit(1);
     }

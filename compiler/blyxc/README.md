@@ -1,6 +1,6 @@
 # Blyx compiler
 
-This Cargo package contains the Rust-hosted Blyx driver. The separate [Blyx Direct compiler](https://github.com/Blyx-lang-space/blyx-direct) is written in Blyx and builds its own source on Windows x64 and Linux x64.
+This Cargo package contains the hosted Blyx driver. On Windows x64 and Linux x64 it also includes the Blyx-written native compiler. The release builds that compiler from its source with a published seed and verifies the resulting executable byte for byte. [Self-hosted compiler source](https://github.com/Rahulchaube1/blyxxxx/tree/v0.5.0/compiler/blyxc/bootstrap)
 
 `blyxc` checks, interprets, and compiles programs written in Blyx. Save this program as `main.blyx`.
 
@@ -12,7 +12,19 @@ fn main() {
 
 Run `blyxc check main.blyx` to check the syntax, then `blyxc run main.blyx` to print `23`. The run command compiles the program to bytecode and executes it on the built-in virtual machine.
 
-Use `blyxc build main.blyx -o example` for a standalone executable. On x86-64 Linux the driver tries its direct ELF backend for supported integer, control-flow and timing programs. It uses the Rust compiler and host linker for the wider native subset, including this floating-point vector example. Select `--backend direct` or `--backend rustc` to require a specific backend.
+Use `blyxc build main.blyx -o example` for a standalone executable. On x86-64 Linux the driver tries its direct ELF backend for supported integer, control-flow, timer, scalar float and vector programs. The wider hosted native subset lowers to Rust and requires a Rust compiler and host linker. On macOS, the driver uses this hosted path for native builds.
+
+## Choosing a native backend in 0.5.0
+
+| Command | Runs on | Output |
+| --- | --- | --- |
+| `blyxc build --backend direct main.blyx -o example` | Linux x86-64 | Standalone ELF from the hosted x86-64 emitter |
+| `blyxc build --backend selfhost main.blyx -o example` | Windows and Linux x86-64 | Standalone PE or ELF from the compiler written in Blyx |
+| `blyxc build --backend rustc main.blyx -o example` | Supported hosts with Rust and a linker | Standalone executable for the wider hosted native subset |
+
+The self-hosted backend accepts multiple source files, for example `blyxc build --backend selfhost main.blyx math.blyx -o example`. On Windows use an output name such as `example.exe`. The binary archives for Windows and Linux also include `blyxc-selfhost` and `share/blyx/compiler.blyx`. After a Cargo installation the driver can run its embedded copy. The component retains its `blyxc direct 0.6.0` banner. The version of this distribution is `blyxc 0.5.0`.
+
+The Linux numerical emitter selects its AVX2/FMA kernels when supported and uses SSE2 on other x86-64 CPUs. These kernels run on the CPU. Its native vector arena retains intermediate allocations for the lifetime of the process. Use the hosted Rust backend for numerical workloads that repeatedly create large, short-lived vectors. The VM and the hosted native backend continue to support their existing workflows.
 
 ## Timing and numeric inputs in 0.4.0
 

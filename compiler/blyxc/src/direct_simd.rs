@@ -5,15 +5,14 @@
 //! - Runtime CPUID + XGETBV feature detection for AVX2 + FMA
 //! - Fast `SYS_mmap` 32-byte aligned bump allocator for dynamic vectors
 //! - 16-`f64`/iteration 4-accumulator AVX2+FMA kernels (with clean SSE2 fallback) for:
-//!   `sum`, `dot`, `squared_distance`, `cosine_similarity` (single-pass fused!),
+//!   `sum`, `dot`, `squared_distance`,
 //!   `vec_norm`, `vec_add`, `vec_sub`, `vec_scale`, `at`
 //! - Single-syscall `print_f64` formatter matching Rust/Blyx `Display`
 
 #![cfg(all(target_os = "linux", target_arch = "x86_64"))]
 
 use super::direct_codegen::{
-    CC_AE, CC_E, CC_L, CC_LE, CC_NE, CC_NS, R8, R9, R10, R11, RAX, RBP, RBX, RCX, RDI, RDX, RSI,
-    RSP, X64Asm,
+    CC_AE, CC_E, CC_L, CC_LE, CC_NE, R8, R9, R10, R11, RAX, RBX, RCX, RDI, RDX, RSI, RSP, X64Asm,
 };
 
 pub const BSS_OFF_HAS_AVX2: i32 = 0;
@@ -245,14 +244,6 @@ impl X64Asm {
         self.b(Self::modrm(3, xmm, gpr64));
     }
 
-    pub fn cvttsd2si(&mut self, gpr64: u8, xmm: u8) {
-        self.b(0xF2);
-        self.b(Self::rex(true, gpr64, xmm));
-        self.b(0x0F);
-        self.b(0x2C);
-        self.b(Self::modrm(3, gpr64, xmm));
-    }
-
     fn emit_base_disp_modrm(&mut self, reg: u8, base: u8, disp: i32) {
         debug_assert!((base & 7) != 4, "base must not require SIB");
         if disp == 0 && (base & 7) != 5 {
@@ -369,7 +360,6 @@ pub fn emit_simd_runtime(
     asm: &mut X64Asm,
     trap: usize,
     write_all: usize,
-    rodata_blobs: &mut Vec<(usize, Vec<u8>)>,
     fixups: &mut SimdFixups,
     emit_float_vec: bool,
 ) -> SimdRuntimeSyms {
@@ -381,6 +371,10 @@ pub fn emit_simd_runtime(
     // 1. CPUID + XGETBV runtime detection for AVX2 + FMA
     syms.detect_cpu = asm.pos();
     asm.push_reg(RBX);
+    asm.mov_ri(RAX, 0);
+    asm.bytes(&[0x0F, 0xA2]); // CPUID(0) gives the highest supported basic leaf.
+    asm.alu_ri(7, RAX, 7);
+    let no_leaf7 = asm.jcc_placeholder(super::direct_codegen::CC_B);
     // Leaf 1: check OSXSAVE (bit 27) | AVX (bit 28) | FMA (bit 12) = 0x1800_1000
     asm.mov_ri(RAX, 1);
     asm.bytes(&[0x0F, 0xA2]); // cpuid
@@ -404,6 +398,7 @@ pub fn emit_simd_runtime(
     asm.lea_rip_bss(RAX, BSS_OFF_HAS_AVX2, fixups);
     asm.bytes(&[0x48, 0xC7, 0x00, 0x01, 0x00, 0x00, 0x00]); // mov qword [rax], 1
     let detect_done = asm.pos();
+    asm.patch_rel32(no_leaf7, detect_done);
     asm.patch_rel32(no_avx1, detect_done);
     asm.patch_rel32(no_avx2, detect_done);
     asm.patch_rel32(no_avx3, detect_done);
@@ -487,8 +482,8 @@ pub fn emit_simd_runtime(
     asm.sse_sd_rr(0x51, 0, 0); // sqrtsd xmm0, xmm0
     asm.b(0xC3);
 
-    // 7. vec_cosine(rdi = a, rsi = b) -> xmm0 (single-pass fused dot + na + nb!)
-    syms.vec_cosine = emit_vec_cosine(asm, trap, fixups);
+    // 7. vec_cosine(rdi = a, rsi = b) -> xmm0
+    syms.vec_cosine = emit_guarded_cosine(asm, trap, fixups);
 
     // 8. vec_add(rdi = a, rsi = b) -> rax
     syms.vec_add = emit_vec_binop(asm, trap, syms.alloc_vec, 0x58, fixups);
@@ -509,7 +504,7 @@ pub fn emit_simd_runtime(
     asm.b(0xC3);
 
     // 12. print_f64(xmm0 = val, rdi = newline_flag)
-    syms.print_f64 = emit_print_f64(asm, write_all, rodata_blobs, fixups);
+    syms.print_f64 = emit_print_f64(asm, write_all);
 
     syms
 }
@@ -742,16 +737,29 @@ fn emit_vec_sq_dist(asm: &mut X64Asm, trap: usize, fixups: &mut SimdFixups) -> u
     start
 }
 
-/// Single-pass fused `cosine_similarity(a, b)`: reads `a` and `b` once!
-fn emit_vec_cosine(asm: &mut X64Asm, trap: usize, fixups: &mut SimdFixups) -> usize {
+/// Exact reductions finish in one pass. Ordinary rounded products use a
+/// compensated SIMD dot. Extreme magnitudes use the scale-safe reference path.
+fn emit_guarded_cosine(asm: &mut X64Asm, trap: usize, fixups: &mut SimdFixups) -> usize {
+    let robust = emit_vec_cosine(asm, trap);
+    let compensated = asm.pos();
+    asm.bytes(include_bytes!("../bootstrap/runtime/cosine-normal-dot-x86_64.bin"));
     let start = asm.pos();
     asm.bytes(&[0x48, 0x8B, 0x0F, 0x48, 0x3B, 0x0E]);
     asm.jcc_to(CC_NE, trap);
     asm.test_rr(RCX, RCX);
     asm.jcc_to(CC_E, trap);
+    asm.mov_rr(R8, RDI);
+    asm.mov_rr(R9, RSI);
     asm.bytes(&[0x48, 0x83, 0xC7, 0x20]);
     asm.bytes(&[0x48, 0x83, 0xC6, 0x20]);
     let sse_fb = emit_avx2_dispatch(asm, fixups);
+    asm.alu_ri(5, RSP, 8);
+    asm.bytes(&[0x0F, 0xAE, 0x1C, 0x24]); // stmxcsr [rsp]
+    asm.bytes(&[0x8B, 0x04, 0x24]); // mov eax, [rsp]
+    asm.alu_ri(4, RAX, !0x807F); // clear FTZ, DAZ and flags
+    asm.alu_ri(1, RAX, 0x1F80); // mask all exceptions
+    asm.bytes(&[0x89, 0x44, 0x24, 0x04]); // mov [rsp+4], eax
+    asm.bytes(&[0x0F, 0xAE, 0x54, 0x24, 0x04]); // ldmxcsr [rsp+4]
 
     // AVX2+FMA fused single-pass: ymm0 = dot, ymm1 = na, ymm2 = nb
     asm.vxorpd_ymm(0, 0);
@@ -777,16 +785,8 @@ fn emit_vec_cosine(asm: &mut X64Asm, trap: usize, fixups: &mut SimdFixups) -> us
     asm.hsum_ymm_to_xmm(1, 1, 3);
     asm.hsum_ymm_to_xmm(2, 2, 3);
     asm.vzeroupper();
-    let tail_jmp = asm.jmp_placeholder();
-
-    let sse_pos = asm.pos();
-    asm.patch_rel32(sse_fb, sse_pos);
-    asm.xorpd_rr(0, 0);
-    asm.xorpd_rr(1, 1);
-    asm.xorpd_rr(2, 2);
 
     let tail1 = asm.pos();
-    asm.patch_rel32(tail_jmp, tail1);
     asm.test_rr(RCX, RCX);
     let finish = asm.jcc_placeholder(CC_E);
     asm.movsd_load_mem(3, RDI, 0);
@@ -806,15 +806,142 @@ fn emit_vec_cosine(asm: &mut X64Asm, trap: usize, fixups: &mut SimdFixups) -> us
     asm.dec_r(RCX);
     asm.jmp_to(tail1);
 
-    let fin_pos = asm.pos();
-    asm.patch_rel32(finish, fin_pos);
-    // denom = sqrt(na * nb); if denom == 0 -> trap
+    asm.patch_rel32(finish, asm.pos());
+    let mut slow = vec![sse_fb];
+    // Keep both the precision flag and the exceptional flags after restoring
+    // the caller's floating-point environment.
+    asm.bytes(&[0x0F, 0xAE, 0x5C, 0x24, 0x04]); // stmxcsr [rsp+4]
+    asm.bytes(&[0x8B, 0x44, 0x24, 0x04]); // mov eax, [rsp+4]
+    asm.bytes(&[0x0F, 0xAE, 0x14, 0x24]); // ldmxcsr [rsp]
+    asm.alu_ri(0, RSP, 8);
+    asm.mov_rr(RDX, RAX);
+    asm.bytes(&[0xA8, 0x1F]); // invalid, denormal, zero-divide, overflow, underflow
+    slow.push(asm.jcc_placeholder(CC_NE));
+
+    // Bounds on both squared norms also bound their product. This catches a
+    // quiet NaN even when the CPU raised no invalid-operation flag.
+    asm.mov_ri(R10, (573_i64) << 52); // 2^-450
+    asm.mov_ri(R11, (1473_i64) << 52); // 2^450
+    for value in [1, 2] {
+        asm.movq_gpr_xmm(RAX, value);
+        asm.alu_rr(0x39, RAX, R10);
+        slow.push(asm.jcc_placeholder(super::direct_codegen::CC_B));
+        asm.alu_rr(0x39, RAX, R11);
+        slow.push(asm.jcc_placeholder(super::direct_codegen::CC_A));
+    }
+    asm.bytes(&[0xF6, 0xC2, 0x20]); // test dl, precision flag
+    let exact = asm.jcc_placeholder(CC_E);
+    asm.mov_rr(RDI, R8);
+    asm.mov_rr(RSI, R9);
+    asm.bytes(&[0x48, 0x8B, 0x0F]); // mov rcx, [rdi] (coordinate count)
+    asm.alu_ri(0, RDI, 32);
+    asm.alu_ri(0, RSI, 32);
+    asm.call_to(compensated); // xmm0 = dot, xmm1 and xmm2 still contain squared norms
+    asm.patch_rel32(exact, asm.pos());
     asm.sse_sd_rr(0x59, 1, 2);
     asm.sse_sd_rr(0x51, 1, 1);
-    asm.xorpd_rr(3, 3);
-    asm.ucomisd_rr(1, 3);
+    asm.sse_sd_rr(0x5E, 0, 1);
+    for (bound, opcode) in [(-1.0_f64, 0x5F), (1.0_f64, 0x5D)] {
+        asm.mov_ri(RAX, bound.to_bits() as i64);
+        asm.movq_xmm_gpr(1, RAX);
+        asm.sse_sd_rr(opcode, 0, 1);
+    }
+    asm.b(0xC3);
+    for fixup in slow {
+        asm.patch_rel32(fixup, asm.pos());
+    }
+    asm.mov_rr(RDI, R8);
+    asm.mov_rr(RSI, R9);
+    asm.jmp_to(robust);
+    start
+}
+
+/// Two-pass cosine matching the VM. Separate scales handle subnormal inputs;
+/// Neumaier compensation preserves small terms across cancellation.
+fn emit_vec_cosine(asm: &mut X64Asm, trap: usize) -> usize {
+    let start = asm.pos();
+    asm.bytes(&[0x48, 0x8B, 0x0F, 0x48, 0x3B, 0x0E]); // rcx = a.len; cmp rcx, b.len
+    asm.jcc_to(CC_NE, trap);
+    asm.test_rr(RCX, RCX);
     asm.jcc_to(CC_E, trap);
-    asm.sse_sd_rr(0x5E, 0, 1); // divsd xmm0, xmm1
+    asm.alu_ri(0, RDI, 32);
+    asm.alu_ri(0, RSI, 32);
+    asm.mov_rr(R8, RDI);
+    asm.mov_rr(R9, RSI);
+    asm.mov_rr(RDX, RCX);
+    asm.mov_ri(R10, i64::MAX);
+    asm.mov_ri(R11, f64::INFINITY.to_bits() as i64);
+    let (left_scale, right_scale) = (1, 2);
+    asm.xorpd_rr(left_scale, left_scale);
+    asm.xorpd_rr(right_scale, right_scale);
+    let scale_loop = asm.pos();
+    for (ptr, scale) in [(RDI, left_scale), (RSI, right_scale)] {
+        asm.movsd_load_mem(7, ptr, 0);
+        asm.movq_gpr_xmm(RAX, 7);
+        asm.alu_rr(0x21, RAX, R10); // absolute value
+        asm.alu_rr(0x39, RAX, R11);
+        asm.jcc_to(CC_AE, trap); // reject infinity and NaN
+        asm.movq_xmm_gpr(7, RAX);
+        asm.sse_sd_rr(0x5F, scale, 7); // maxsd
+        asm.alu_ri(0, ptr, 8);
+    }
+    asm.dec_r(RCX);
+    asm.jcc_to(CC_NE, scale_loop);
+    asm.xorpd_rr(0, 0);
+    for scale in [left_scale, right_scale] {
+        asm.ucomisd_rr(scale, 0);
+        asm.jcc_to(CC_E, trap);
+    }
+
+    let (dot, correction, left_norm, right_norm) = (3, 4, 5, 6);
+    let (x, y, product, next, residual) = (7, 8, 9, 10, 11);
+    for acc in [dot, correction, left_norm, right_norm] {
+        asm.xorpd_rr(acc, acc);
+    }
+    let acc_loop = asm.pos();
+    asm.movsd_load_mem(x, R8, 0);
+    asm.movsd_load_mem(y, R9, 0);
+    asm.sse_sd_rr(0x5E, x, left_scale); // divide directly for subnormal scales
+    asm.sse_sd_rr(0x5E, y, right_scale);
+    asm.movsd_rr(product, x);
+    asm.sse_sd_rr(0x59, product, y);
+    asm.movsd_rr(next, dot);
+    asm.sse_sd_rr(0x58, next, product);
+    asm.movq_gpr_xmm(RAX, dot);
+    asm.alu_rr(0x21, RAX, R10);
+    asm.movq_gpr_xmm(RCX, product);
+    asm.alu_rr(0x21, RCX, R10);
+    asm.alu_rr(0x39, RAX, RCX);
+    let large_dot = asm.jcc_placeholder(CC_AE);
+    asm.movsd_rr(residual, product);
+    asm.sse_sd_rr(0x5C, residual, next);
+    asm.sse_sd_rr(0x58, residual, dot);
+    let add_correction = asm.jmp_placeholder();
+    asm.patch_rel32(large_dot, asm.pos());
+    asm.movsd_rr(residual, dot);
+    asm.sse_sd_rr(0x5C, residual, next);
+    asm.sse_sd_rr(0x58, residual, product);
+    asm.patch_rel32(add_correction, asm.pos());
+    asm.sse_sd_rr(0x58, correction, residual);
+    asm.movsd_rr(dot, next);
+    for (norm, component) in [(left_norm, x), (right_norm, y)] {
+        asm.sse_sd_rr(0x59, component, component);
+        asm.sse_sd_rr(0x58, norm, component);
+    }
+    asm.alu_ri(0, R8, 8);
+    asm.alu_ri(0, R9, 8);
+    asm.dec_r(RDX);
+    asm.jcc_to(CC_NE, acc_loop);
+    asm.movsd_rr(0, dot);
+    asm.sse_sd_rr(0x58, 0, correction);
+    asm.sse_sd_rr(0x59, left_norm, right_norm);
+    asm.sse_sd_rr(0x51, left_norm, left_norm);
+    asm.sse_sd_rr(0x5E, 0, left_norm);
+    for (bound, opcode) in [(-1.0_f64, 0x5F), (1.0_f64, 0x5D)] {
+        asm.mov_ri(RAX, bound.to_bits() as i64);
+        asm.movq_xmm_gpr(1, RAX);
+        asm.sse_sd_rr(opcode, 0, 1);
+    }
     asm.b(0xC3);
     start
 }
@@ -931,224 +1058,30 @@ fn emit_vec_scale(asm: &mut X64Asm, alloc_vec: usize, fixups: &mut SimdFixups) -
     start
 }
 
-fn push_str_blob(rodata_blobs: &mut Vec<(usize, Vec<u8>)>, s: &str) -> usize {
-    let id = rodata_blobs.len();
-    let mut blob = Vec::with_capacity(8 + s.len());
-    blob.extend_from_slice(&(s.len() as u64).to_le_bytes());
-    blob.extend_from_slice(s.as_bytes());
-    rodata_blobs.push((8, blob));
-    id
-}
-
-fn push_f64_blob(rodata_blobs: &mut Vec<(usize, Vec<u8>)>, v: f64) -> usize {
-    let id = rodata_blobs.len();
-    rodata_blobs.push((8, v.to_le_bytes().to_vec()));
-    id
-}
-
-/// Emit `print_f64(xmm0 = val, rdi = newline_flag)` matching Rust/Blyx `Display`
-/// in a single `write(1, buf, len)` syscall.
-fn emit_print_f64(
-    asm: &mut X64Asm,
-    write_all: usize,
-    rodata_blobs: &mut Vec<(usize, Vec<u8>)>,
-    fixups: &mut SimdFixups,
-) -> usize {
-    let s_nan_nl = push_str_blob(rodata_blobs, "NaN\n");
-    let s_nan = push_str_blob(rodata_blobs, "NaN");
-    let s_inf_nl = push_str_blob(rodata_blobs, "inf\n");
-    let s_inf = push_str_blob(rodata_blobs, "inf");
-    let s_ninf_nl = push_str_blob(rodata_blobs, "-inf\n");
-    let s_ninf = push_str_blob(rodata_blobs, "-inf");
-    let c_scale_1e12 = push_f64_blob(rodata_blobs, 1_000_000_000_000.0);
-    let c_half = push_f64_blob(rodata_blobs, 0.5);
-    let c_max_exact = push_f64_blob(rodata_blobs, 9_007_199_254_740_992.0); // 2^53
-
+/// Append the same position-independent decimal conversion produced by the
+/// Blyx bootstrap compiler. It accepts raw binary64 bits in RAX, writes fixed
+/// shortest-roundtrip UTF-8 into RDI and returns the number of bytes in RAX.
+fn emit_print_f64(asm: &mut X64Asm, write_all: usize) -> usize {
+    let format = asm.pos();
+    asm.bytes(include_bytes!("../bootstrap/runtime/format-f64-x86_64.bin"));
     let start = asm.pos();
-    asm.push_reg(RBP);
-    asm.mov_rr(RBP, RSP);
+    const BUF: i32 = 352; // at most 327 bytes plus a newline
     asm.push_reg(RBX);
-    asm.alu_ri(5, RSP, 80); // 64-byte output buffer at [rbp - 80 .. rbp - 16]
-    asm.mov_rr(RBX, RDI); // rbx = newline_flag
-
-    // Check NaN: ucomisd xmm0, xmm0; jp print_nan (PF=1 is CC 0xA)
-    asm.ucomisd_rr(0, 0);
-    let is_nan = asm.jcc_placeholder(0xA);
-
-    // Extract sign bit in r10, clear sign bit to get |val| in rax & xmm0
+    asm.mov_rr(RBX, RDI); // preserve the newline flag across conversion
+    asm.alu_ri(5, RSP, BUF);
+    asm.mov_rr(RDI, RSP);
     asm.movq_gpr_xmm(RAX, 0);
-    asm.mov_rr(R10, RAX); // sign bit is bit 63 of r10
-    // Clear bit 63: shl rax, 1; shr rax, 1
-    asm.shift_ri(4, RAX, 1);
-    asm.shift_ri(5, RAX, 1); // logical shr 1
-    asm.movq_xmm_gpr(0, RAX);
-
-    // Check +inf / -inf (exponent = 0x7FF, mantissa = 0 => 0x7FF0_0000_0000_0000)
-    asm.mov_ri(RCX, 0x7FF0_0000_0000_0000u64 as i64);
-    asm.alu_rr(0x39, RAX, RCX);
-    let is_inf = asm.jcc_placeholder(CC_E);
-
-    // Check if |val| < 2^53 (can be formatted cleanly with integer + fractional digits)
-    let p_max = asm.movsd_rip_placeholder(1);
-    fixups.rodata_fixups.push((p_max, c_max_exact));
-    asm.ucomisd_rr(0, 1);
-    // If |val| >= 2^53, clamp/print as integer via u64? Even simpler: check exact int first;
-    // for |val| < 2^53, r8 = int_part = floor(|val|), frac = |val| - int_part.
-    let too_big = asm.jcc_placeholder(CC_AE);
-
-    // r8 = trunc(|val|)
-    asm.cvttsd2si(R8, 0);
-    asm.cvtsi2sd(1, R8);
-    // xmm2 = frac = |val| - r8
-    asm.movsd_rr(2, 0);
-    asm.sse_sd_rr(0x5C, 2, 1);
-    // r9 = round(frac * 1e12)
-    let p_sc = asm.movsd_rip_placeholder(3);
-    fixups.rodata_fixups.push((p_sc, c_scale_1e12));
-    asm.sse_sd_rr(0x59, 2, 3);
-    let p_h = asm.movsd_rip_placeholder(3);
-    fixups.rodata_fixups.push((p_h, c_half));
-    asm.sse_sd_rr(0x58, 2, 3);
-    asm.cvttsd2si(R9, 2);
-    // Handle rounding carry: if r9 >= 1_000_000_000_000 { r9 -= 1e12; r8 += 1; }
-    asm.mov_ri(RCX, 1_000_000_000_000);
-    asm.alu_rr(0x39, R9, RCX);
-    let no_carry = asm.jcc_placeholder(CC_L);
-    asm.alu_rr(0x29, R9, RCX);
-    asm.inc_r(R8);
-    let format_num = asm.pos();
-    asm.patch_rel32(no_carry, format_num);
-
-    // Format backwards from buf_end = rbp - 16 using cursor r11
-    asm.lea_rbp(R11, -16);
-    // Optional newline
+    asm.call_to(format);
+    asm.mov_rr(RSI, RSP);
+    asm.mov_rr(RDX, RAX);
     asm.test_rr(RBX, RBX);
-    let no_nl = asm.jcc_placeholder(CC_E);
-    asm.dec_r(R11);
-    asm.bytes(&[0x41, 0xC6, 0x03, 0x0A]); // mov byte [r11], '\n'
-    let after_nl = asm.pos();
-    asm.patch_rel32(no_nl, after_nl);
-
-    // Fractional digits if r9 != 0
-    asm.test_rr(R9, R9);
-    let no_frac = asm.jcc_placeholder(CC_E);
-    // Strip trailing decimal zeros from r9 while tracking remaining digit count (12 down to 0)
-    asm.mov_ri(RSI, 12); // digit count
-    asm.mov_ri(RCX, 10);
-    let strip_loop = asm.pos();
-    asm.mov_rr(RAX, R9);
-    asm.bytes(&[0x31, 0xD2, 0x48, 0xF7, 0xF1]); // div 10: rax=q, rdx=r
-    asm.test_rr(RDX, RDX);
-    let emit_frac_digits = asm.jcc_placeholder(CC_NE);
-    asm.mov_rr(R9, RAX);
-    asm.dec_r(RSI);
-    asm.jmp_to(strip_loop);
-
-    let frac_digits_pos = asm.pos();
-    asm.patch_rel32(emit_frac_digits, frac_digits_pos);
-    // Emit `rsi` digits from `r9` backwards
-    let fdigit_loop = asm.pos();
-    asm.mov_rr(RAX, R9);
-    asm.bytes(&[0x31, 0xD2, 0x48, 0xF7, 0xF1]);
-    asm.mov_rr(R9, RAX);
-    asm.bytes(&[0x80, 0xC2, 0x30]); // add dl, '0'
-    asm.dec_r(R11);
-    asm.bytes(&[0x41, 0x88, 0x13]); // mov [r11], dl
-    asm.dec_r(RSI);
-    asm.jcc_to(CC_NE, fdigit_loop);
-    // Emit '.'
-    asm.dec_r(R11);
-    asm.bytes(&[0x41, 0xC6, 0x03, b'.']);
-
-    let int_part_pos = asm.pos();
-    asm.patch_rel32(no_frac, int_part_pos);
-    // Emit integer part `r8` backwards
-    asm.mov_ri(RCX, 10);
-    let idigit_loop = asm.pos();
-    asm.mov_rr(RAX, R8);
-    asm.bytes(&[0x31, 0xD2, 0x48, 0xF7, 0xF1]);
-    asm.mov_rr(R8, RAX);
-    asm.bytes(&[0x80, 0xC2, 0x30]);
-    asm.dec_r(R11);
-    asm.bytes(&[0x41, 0x88, 0x13]);
-    asm.test_rr(R8, R8);
-    asm.jcc_to(CC_NE, idigit_loop);
-
-    // Emit '-' if r10 < 0
-    asm.test_rr(R10, R10);
-    let no_sign = asm.jcc_placeholder(CC_NS);
-    asm.dec_r(R11);
-    asm.bytes(&[0x41, 0xC6, 0x03, b'-']);
-    let do_write = asm.pos();
-    asm.patch_rel32(no_sign, do_write);
-
-    // write_all(rsi = r11, rdx = (rbp - 16) - r11)
-    asm.mov_rr(RSI, R11);
-    asm.lea_rbp(RDX, -16);
-    asm.alu_rr(0x29, RDX, R11);
+    let raw = asm.jcc_placeholder(CC_E);
+    asm.bytes(&[0xC6, 0x04, 0x16, 0x0A]); // mov byte [rsi + rdx], 10
+    asm.alu_ri(0, RDX, 1);
+    asm.patch_rel32(raw, asm.pos());
     asm.call_to(write_all);
-    let epilogue = asm.jmp_placeholder();
-
-    // Handle |val| >= 2^53 (fallback: print integer via cvttsd2si if < 2^63, else inf-like)
-    let too_big_pos = asm.pos();
-    asm.patch_rel32(too_big, too_big_pos);
-    asm.cvttsd2si(R8, 0);
-    asm.mov_ri(R9, 0);
-    asm.jmp_to(format_num);
-
-    // Handle NaN
-    let nan_pos = asm.pos();
-    asm.patch_rel32(is_nan, nan_pos);
-    asm.test_rr(RBX, RBX);
-    let nan_raw = asm.jcc_placeholder(CC_E);
-    let p = asm.lea_rip_placeholder(RDI);
-    fixups.rodata_fixups.push((p, s_nan_nl));
-    let j_emit1 = asm.jmp_placeholder();
-    let nan_raw_pos = asm.pos();
-    asm.patch_rel32(nan_raw, nan_raw_pos);
-    let p = asm.lea_rip_placeholder(RDI);
-    fixups.rodata_fixups.push((p, s_nan));
-    let j_emit2 = asm.jmp_placeholder();
-
-    // Handle +/-inf
-    let inf_pos = asm.pos();
-    asm.patch_rel32(is_inf, inf_pos);
-    asm.test_rr(R10, R10);
-    let pos_inf = asm.jcc_placeholder(CC_NS);
-    asm.test_rr(RBX, RBX);
-    let ninf_raw = asm.jcc_placeholder(CC_E);
-    let p = asm.lea_rip_placeholder(RDI);
-    fixups.rodata_fixups.push((p, s_ninf_nl));
-    let j_emit3 = asm.jmp_placeholder();
-    let ninf_raw_pos = asm.pos();
-    asm.patch_rel32(ninf_raw, ninf_raw_pos);
-    let p = asm.lea_rip_placeholder(RDI);
-    fixups.rodata_fixups.push((p, s_ninf));
-    let j_emit4 = asm.jmp_placeholder();
-    let pos_inf_pos = asm.pos();
-    asm.patch_rel32(pos_inf, pos_inf_pos);
-    asm.test_rr(RBX, RBX);
-    let pinf_raw = asm.jcc_placeholder(CC_E);
-    let p = asm.lea_rip_placeholder(RDI);
-    fixups.rodata_fixups.push((p, s_inf_nl));
-    let j_emit5 = asm.jmp_placeholder();
-    let pinf_raw_pos = asm.pos();
-    asm.patch_rel32(pinf_raw, pinf_raw_pos);
-    let p = asm.lea_rip_placeholder(RDI);
-    fixups.rodata_fixups.push((p, s_inf));
-
-    let emit_special = asm.pos();
-    for j in [j_emit1, j_emit2, j_emit3, j_emit4, j_emit5] {
-        asm.patch_rel32(j, emit_special);
-    }
-    asm.bytes(&[0x48, 0x8B, 0x17, 0x48, 0x8D, 0x77, 0x08]); // rdx=[rdi], rsi=rdi+8
-    asm.call_to(write_all);
-
-    let epi_pos = asm.pos();
-    asm.patch_rel32(epilogue, epi_pos);
-    asm.alu_ri(0, RSP, 80);
+    asm.alu_ri(0, RSP, BUF);
     asm.pop_reg(RBX);
-    asm.pop_reg(RBP);
     asm.b(0xC3);
     start
 }

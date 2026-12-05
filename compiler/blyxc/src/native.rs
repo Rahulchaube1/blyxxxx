@@ -456,6 +456,7 @@ impl ModuleGraph {
 pub enum Backend {
     Auto,
     Direct,
+    Selfhost,
     Rustc,
 }
 
@@ -474,8 +475,7 @@ pub fn build_with_backend(
         return Err("output path would replace the source file".into());
     }
 
-    // Try ultra-fast zero-dependency direct x86-64 ELF64 compiler first on Linux x86-64
-    // when the program uses the direct native subset (no `use` imports/vectors/host-std).
+    // Automatic builds try the Linux ELF backend before the wider hosted path.
     #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
     if matches!(backend, Backend::Auto | Backend::Direct) {
         match crate::direct_codegen::try_build_elf(file, output) {
@@ -484,7 +484,6 @@ pub fn build_with_backend(
                 if backend == Backend::Direct {
                     return Err(reason);
                 }
-                // Transparent fallback to the full Rust/SIMD native backend for floats/vectors/modules
             }
         }
     }

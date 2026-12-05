@@ -18,3 +18,4 @@ Cargo.lock linguist-generated=false
 *.woff2 binary
 
 *.wasm binary
+compiler/blyxc/bootstrap/**/*.bin binary

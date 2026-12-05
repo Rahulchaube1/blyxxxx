@@ -4,11 +4,11 @@
 //! 1. Small non-recursive function inlining (hygienic block expansion up to depth 3).
 //! 2. Proven-sound Associative Accumulator Tail-Recursion-to-Loop (TRL) for `+`, `*`,
 //!    `&`, `|`, `^`, with 1-level pure self-call unrolling on tree-recursive calls.
-//! 3. Exact algebraic identity simplification (`x + 0`, `x - 0`, `x * 1`, `x | 0`, `x ^ 0`).
+//! Typed integer identities are handled during instruction selection.
 
 #![cfg(all(target_os = "linux", target_arch = "x86_64"))]
 
-use blyx_ast::{BinOp, Block, Expr, FnDef, Lit, Stmt, UnOp};
+use blyx_ast::{BinOp, Block, Expr, FnDef, Lit, Stmt};
 use std::collections::{HashMap, HashSet};
 
 /// An optimized function definition paired with the set of parameters whose
@@ -26,7 +26,6 @@ pub fn optimize_functions(fns: &[&FnDef]) -> Vec<OptFn> {
             let mut def = (*f).clone();
             let mut mut_params = HashSet::new();
             try_accumulator_trl(&mut def, &mut mut_params);
-            simplify_block(&mut def.body);
             OptFn { def, mut_params }
         })
         .collect();
@@ -34,9 +33,6 @@ pub fn optimize_functions(fns: &[&FnDef]) -> Vec<OptFn> {
     // Inline small non-recursive loop-free functions.
     inline_small_functions(&mut out);
 
-    for opt in &mut out {
-        simplify_block(&mut opt.def.body);
-    }
     out
 }
 
@@ -342,7 +338,8 @@ fn inline_in_expr(
             let mut rename = HashMap::new();
             let mut stmts = Vec::with_capacity(args.len() + target.body.stmts.len());
             for (p, arg) in target.params.iter().zip(args.iter()) {
-                let fresh = format!("__inl_{id}_{}", p.name);
+                // The lexer cannot create a source identifier containing '#'.
+                let fresh = format!("#inl_{id}_{}", p.name);
                 rename.insert(p.name.clone(), fresh.clone());
                 stmts.push(Stmt::Let {
                     name: fresh,
@@ -634,7 +631,9 @@ fn try_accumulator_trl(f: &mut FnDef, mut_params: &mut HashSet<String>) {
         if c < 0 {
             return;
         }
-        let min_rec = c + 1; // entering `else` guarantees `param >= c + 1`
+        let Some(min_rec) = c.checked_add(1) else {
+            return;
+        };
         let strictly_pos = op == BinOp::Mul;
         // Check `base_expr`: if `base_expr` is `param`, it's `>= 0` on all recursive calls when `next_arg >= 0`.
         let base_ok = match base_expr {
@@ -665,7 +664,7 @@ fn try_accumulator_trl(f: &mut FnDef, mut_params: &mut HashSet<String>) {
     let lhs_c = lhs.as_ref().clone();
     let next_arg_c = next_arg.clone();
 
-    let acc_name = "__trl_acc".to_string();
+    let acc_name = "#trl_acc".to_string();
     let mut loop_stmts: Vec<Stmt> = Vec::new();
 
     // If `lhs` is itself a self-call `f(lhs_arg)` (tree recursion, e.g. `fib(n - 1)` + `fib(n - 2)`),
@@ -674,7 +673,7 @@ fn try_accumulator_trl(f: &mut FnDef, mut_params: &mut HashSet<String>) {
     // `__acc <op>= a; __acc <op>= b;` with ZERO expression stack spills!
     if let Some(lhs_arg) = is_self_call_1(&lhs_c, &fn_name) {
         if base_guard_c.is_some() && ast_cost_expr(&lhs_c) <= 8 {
-            let u_name = "__trl_u".to_string();
+            let u_name = "#trl_u".to_string();
             let mut u_map = HashMap::new();
             u_map.insert(param.clone(), u_name.clone());
 
@@ -801,99 +800,4 @@ fn try_accumulator_trl(f: &mut FnDef, mut_params: &mut HashSet<String>) {
         span,
     };
     mut_params.insert(param);
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Pass 3: Exact algebraic identity simplification
-// ─────────────────────────────────────────────────────────────────────────────
-
-fn simplify_block(b: &mut Block) {
-    for stmt in &mut b.stmts {
-        match stmt {
-            Stmt::Let { value: Some(e), .. }
-            | Stmt::Expr(e)
-            | Stmt::Semi(e)
-            | Stmt::Return(Some(e), _)
-            | Stmt::Break(Some(e), _) => simplify_expr(e),
-            _ => {}
-        }
-    }
-}
-
-fn simplify_expr(expr: &mut Expr) {
-    match expr {
-        Expr::Block(b) | Expr::Loop { body: b, .. } => simplify_block(b),
-        Expr::If { cond, then_branch, else_branch, .. } => {
-            simplify_expr(cond);
-            simplify_block(then_branch);
-            if let Some(eb) = else_branch {
-                simplify_expr(eb);
-            }
-        }
-        Expr::While { cond, body, .. } => {
-            simplify_expr(cond);
-            simplify_block(body);
-        }
-        Expr::For { start, end, body, .. } => {
-            simplify_expr(start);
-            simplify_expr(end);
-            simplify_block(body);
-        }
-        Expr::Match { expr: subj, arms, .. } => {
-            simplify_expr(subj);
-            for a in arms {
-                if let Some(g) = &mut a.guard {
-                    simplify_expr(g);
-                }
-                simplify_expr(&mut a.body);
-            }
-        }
-        Expr::Assign { value, .. } | Expr::AssignOp { value, .. } => simplify_expr(value),
-        Expr::Call(_, args, _) | Expr::ArrayLit(args, _) | Expr::TupleLit(args, _) => {
-            for a in args {
-                simplify_expr(a);
-            }
-        }
-        Expr::Neg(x, _) | Expr::Unary(UnOp::Neg | UnOp::Not, x, _) => simplify_expr(x),
-        Expr::Binary(op, l, r, _) => {
-            simplify_expr(l);
-            simplify_expr(r);
-            let op = *op;
-            let rhs_int = match r.as_ref() {
-                Expr::Literal(Lit::Int(v), _) => i64::try_from(*v).ok(),
-                Expr::Neg(inner, _) => match inner.as_ref() {
-                    Expr::Literal(Lit::Int(1), _) => Some(-1),
-                    _ => None,
-                },
-                _ => None,
-            };
-            let lhs_int = match l.as_ref() {
-                Expr::Literal(Lit::Int(v), _) => i64::try_from(*v).ok(),
-                _ => None,
-            };
-            // Exact identities (preserving type & overflow semantics)
-            match (op, lhs_int, rhs_int) {
-                (
-                    BinOp::Add
-                    | BinOp::Sub
-                    | BinOp::BitOr
-                    | BinOp::BitXor
-                    | BinOp::Shl
-                    | BinOp::Shr,
-                    _,
-                    Some(0),
-                )
-                | (BinOp::Mul | BinOp::Div, _, Some(1))
-                | (BinOp::BitAnd, _, Some(-1)) => {
-                    *expr = l.as_ref().clone();
-                }
-                (BinOp::Add | BinOp::BitOr | BinOp::BitXor, Some(0), _)
-                | (BinOp::Mul, Some(1), _) => {
-                    *expr = r.as_ref().clone();
-                }
-                _ => {}
-            }
-        }
-        _ => {}
-    }
 }

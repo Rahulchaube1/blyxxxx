@@ -24,12 +24,14 @@ jobs:
           - os: ubuntu-latest
             name: Linux x86_64
             target: x86_64-unknown-linux-gnu
+            selfhost: linux-x86_64
           - os: macos-latest
             name: macOS ARM64
             target: aarch64-apple-darwin
           - os: windows-latest
             name: Windows x86_64
             target: x86_64-pc-windows-msvc
+            selfhost: windows-x86_64
             rustflags: '-C target-feature=+crt-static'
     runs-on: ${{ matrix.os }}
     steps:
@@ -68,10 +70,22 @@ jobs:
           $output = (& $cli run examples/ml/linear_fit.blyx) -join ','
           if ($LASTEXITCODE -ne 0 -or $output -ne '2,10') { throw "Unexpected linear-fit output: $output" }
 
+      - name: Exercise the SSE2 and AVX2 native paths
+        if: runner.os == 'Linux' && (github.event_name == 'push' || hashFiles('tools/test-direct-cpu-dispatch.py') != '')
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-user
+          python tools/test-direct-cpu-dispatch.py target/${{ matrix.target }}/release/blyxc
+
+      - name: Rebuild the bundled self-hosted compiler from its public seed
+        if: matrix.selfhost && (github.event_name == 'push' || hashFiles('tools/verify-bundled-selfhost.py') != '')
+        run: python tools/verify-bundled-selfhost.py
+
       - name: Package standalone CLI
         shell: bash
         env:
           PUSHED_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+          SELFHOST_TARGET: ${{ matrix.selfhost }}
         run: |
           mkdir -p dist
           version=$(tr -d '\r' < compiler/blyxc/Cargo.toml | sed -n 's/^version = "\([^"]*\)"$/\1/p')
@@ -82,10 +96,26 @@ jobs:
           fi
           release_dir="target/${{ matrix.target }}/release"
           filename="blyx-v${version}-${{ matrix.target }}"
+          suffix=""
+          [[ "$RUNNER_OS" != Windows ]] || suffix=".exe"
+          stage="$RUNNER_TEMP/blyx-cli-stage"
+          mkdir -p "$stage"
+          install -m 755 "$release_dir/blyxc$suffix" "$stage/blyxc$suffix"
+          files=("blyxc$suffix")
+          if [[ -n "$SELFHOST_TARGET" && -f tools/verify-bundled-selfhost.py ]]; then
+            install -m 755 "compiler/blyxc/bootstrap/prebuilt/$SELFHOST_TARGET.bin" "$stage/blyxc-selfhost$suffix"
+            mkdir -p "$stage/share/blyx"
+            cp compiler/blyxc/bootstrap/compiler.blyx "$stage/share/blyx/"
+            files+=("blyxc-selfhost$suffix" "share/blyx/compiler.blyx")
+            "$stage/blyxc$suffix" build --backend selfhost examples/direct/branch-count.blyx -o "$stage/test$suffix"
+            expected=$(printf '3\n3\n2')
+            actual=$("$stage/test$suffix" | tr -d '\r')
+            [[ "$actual" == "$expected" ]]
+          fi
           if [[ "${{ runner.os }}" == "Windows" ]]; then
-            (cd "$release_dir" && 7z a "$GITHUB_WORKSPACE/dist/$filename.zip" blyxc.exe)
+            (cd "$stage" && 7z a "$GITHUB_WORKSPACE/dist/$filename.zip" "${files[@]}")
           else
-            tar -czf "dist/$filename.tar.gz" -C "$release_dir" blyxc
+            tar -czf "dist/$filename.tar.gz" -C "$stage" "${files[@]}"
           fi
 
       - name: Upload artifact
