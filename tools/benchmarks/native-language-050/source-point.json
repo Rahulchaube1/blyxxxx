@@ -1,0 +1,42 @@
+{
+  "source_commit": "44b55d9690f1ebb3e371dccc79c5e40c5ed237af",
+  "compiler_source_sha256": "aa50a9bc8e276d0478a44d7d0779ab682964a8725f689dac13cc029d39c9cb34",
+  "empty_path": true,
+  "seed_release": "https://github.com/Blyx-lang-space/blyx-direct/releases/tag/v0.6.0",
+  "targets": {
+    "linux-x86_64": {
+      "seed_sha256": "ef2c4bc37747732f00ba29e56ee77bfad509df4d67542f74b58816ff42b91f13",
+      "generations": [
+        {
+          "bytes": 96722,
+          "sha256": "fa746192d8b803e7bde7c775dc3161cf6adaae10d20c9210ff71c503f80bc757"
+        },
+        {
+          "bytes": 96682,
+          "sha256": "8da7779786327126379b5295804236ba8da90c0061141b9a8ce6e7c7f39d49ca"
+        },
+        {
+          "bytes": 96682,
+          "sha256": "8da7779786327126379b5295804236ba8da90c0061141b9a8ce6e7c7f39d49ca"
+        }
+      ]
+    },
+    "windows-x86_64": {
+      "seed_sha256": "a480f41fc063986a229e0706a88d0c72b5fb4fb45d2750e449e0d98fdf2683bd",
+      "generations": [
+        {
+          "bytes": 94208,
+          "sha256": "9cea52f026dcbf670cfafbdbbdbe22dad561ca5450bc99bf5291de286fd8e718"
+        },
+        {
+          "bytes": 94720,
+          "sha256": "93bbaca9e8749d32c5f062af284a1e62465bb884330c8291a0533be3b9a61d99"
+        },
+        {
+          "bytes": 94720,
+          "sha256": "93bbaca9e8749d32c5f062af284a1e62465bb884330c8291a0533be3b9a61d99"
+        }
+      ]
+    }
+  }
+}

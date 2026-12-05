@@ -1,0 +1,65 @@
+{
+  "host": "windows-x86_64",
+  "kernel": "10",
+  "empty_path": true,
+  "source_sha256": "74ce80d2ea6ac546b197374def69dc5952cf99c3e6ef65db1309b7f30b6020bf",
+  "compiler_sha256": "581d15fbd076cc6d5e725b1dc79ab30d5c33dc9ae47ca9e0f10af98b39d807cf",
+  "compiler_bytes": 108032,
+  "image": {
+    "format": "PE32+ x86-64",
+    "dll_imports": {
+      "KERNEL32.dll": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError",
+        "GetCommandLineW",
+        "CreateFileW",
+        "SetStdHandle",
+        "QueryPerformanceCounter",
+        "QueryPerformanceFrequency",
+        "Sleep",
+        "VirtualAlloc"
+      ],
+      "SHELL32.dll": [
+        "CommandLineToArgvW"
+      ]
+    }
+  },
+  "version_banner": "blyxc direct 0.6.0",
+  "formatter_sha256": "b1e80b6e4fef39b2dfc38445dad2a7ac90fae441fef54dc677c676ab3e35ddfb",
+  "compensated_dot_sha256": "c3a9ab29d46e205a6ced6ed7a9f6440817501e1e516c1a27fc253ae8f620fd06",
+  "seed_sha256": "a480f41fc063986a229e0706a88d0c72b5fb4fb45d2750e449e0d98fdf2683bd",
+  "generations": [
+    {
+      "bytes": 107008,
+      "sha256": "485c4ada7c780e08a4138ea2f888bb534519435f8caa46c1117aab47132d5d49"
+    },
+    {
+      "bytes": 108032,
+      "sha256": "581d15fbd076cc6d5e725b1dc79ab30d5c33dc9ae47ca9e0f10af98b39d807cf"
+    },
+    {
+      "bytes": 108032,
+      "sha256": "581d15fbd076cc6d5e725b1dc79ab30d5c33dc9ae47ca9e0f10af98b39d807cf"
+    }
+  ],
+  "scalar_vector_clock": [
+    "6765",
+    "20",
+    "true",
+    "true"
+  ],
+  "decimal_round_trips": 538,
+  "cosine_results": [
+    "-1",
+    "-1",
+    "-1",
+    "0",
+    "0.000000000000000040824829046386305"
+  ],
+  "cosine_invalid_inputs": 6,
+  "wide_cosine_cases": 22,
+  "max_relative_cosine_error": 2.2194503335331606e-16
+}
