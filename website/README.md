@@ -21,6 +21,10 @@ Open `http://localhost:3000`. To start the documentation edition, stop the dev s
 
 The edition is selected at startup and build time. To switch back in PowerShell, run `Remove-Item Env:NEXT_PUBLIC_BLYX_EDITION` and restart the server. Both editions use the same routes and components, with edition-specific home pages, navigation, robots files, and sitemaps.
 
+## Playground usage
+
+The live count uses successful, voluntary playground runs. For the hosted site, apply [the activity schema](db/playground-usage.sql) to a private Neon Postgres database and set the server-side `BLYX_ACTIVITY_DATABASE_URL`. Deployments configured only with the existing private Vercel Blob store can continue to use it. The public feed at `/api/playground/activity` returns the observed browser count and measurement time. A failed measurement returns HTTP 503.
+
 ## Change content
 
 | What you want to change | Where it lives |

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { cliVersion } from "@/lib/site";
+import PlaygroundUsers, { type PlaygroundSample } from "./PlaygroundUsers";
 import { mergeDownloads, type DownloadChannel, type DownloadSnapshot } from "@/lib/download-observation";
 import styles from "../app/adoption/metrics.module.css";
 type Live = {
@@ -13,7 +14,7 @@ type Live = {
 function date(stamp: string) {
     return new Date(stamp).toISOString().replace("T", " ").slice(0, 19) + " UTC";
 }
-export function LiveActivity({compact = false, initial}: {compact?: boolean; initial: DownloadSnapshot}) {
+export function LiveActivity({compact = false, initial, initialPlayground}: {compact?: boolean; initial: DownloadSnapshot; initialPlayground: PlaygroundSample | null}) {
     const [data, setData] = useState<Live>();
     const [ecosystem, setEcosystem] = useState(initial);
     const [failed, setFailed] = useState(false);
@@ -45,7 +46,7 @@ export function LiveActivity({compact = false, initial}: {compact?: boolean; ini
     const reg = data?.registry, play = data?.playground;
     const metrics = [
         ["Language extension · Marketplace installs", reg?.marketplace], ["Language extension · Open VSX downloads", reg?.openVsx],
-        ["Compiler crate downloads", reg?.cargo], ["Active playground browsers · 15 min", play?.active],
+        ["Compiler crate downloads", reg?.cargo],
         ...compact ? [] : [["Playground browsers · 7 days", play?.browsers], ["Successful runs · 7 days", play?.runs]],
     ] as [string, number | null | undefined][];
     const channels: [string, DownloadChannel][] = [
@@ -67,6 +68,7 @@ export function LiveActivity({compact = false, initial}: {compact?: boolean; ini
                 {compact && <a href="/adoption#breakdown">See the channel breakdown →</a>}
             </div>
         </section>
+        <PlaygroundUsers compact={compact} initial={initialPlayground} />
         {!compact && <div id="breakdown"><dl className={styles.metrics}>{channels.map(([label, key]) => {
             const stamp = ecosystem.sourceObserved?.[key] ?? ecosystem.observed;
             return <div key={key}><dt>{label}<small className={styles.sourceTime}>Checked <time dateTime={stamp}>{date(stamp)}</time></small></dt><dd>{ecosystem.channels[key].toLocaleString("en-US")}</dd></div>;
@@ -75,7 +77,7 @@ export function LiveActivity({compact = false, initial}: {compact?: boolean; ini
             <p className="subtle">Repeat downloads, dependency installs and automated builds can each add to the total.</p></div>}
         <dl className={styles.metrics}>{metrics.map(([label, v]) =>
         <div key={label}><dt>{label}</dt><dd>{typeof v === "number" ? v.toLocaleString("en-US") : data || failed ? "Unavailable" : "…"}</dd></div>)}</dl>
-        <p className="subtle">{reg ? "Language registries checked " + date(reg.observed) + ". " : ""}{play ? "Playground sampled " + date(play.observed) + ". " : ""}Playground figures include opted-in browsers.</p>
+        <p className="subtle">{reg ? "Language registries checked " + date(reg.observed) + ". " : ""}{!compact && play ? "Playground sampled " + date(play.observed) + "." : ""}</p>
         {!compact && <section className="block"><h2>Blyx CLI {cliVersion} downloads by platform</h2>
             <dl className={styles.metrics}>{([["Windows x64","windows"],["Linux x64","linux"],["macOS Apple Silicon","mac"]] as const).map(([label,key]) =>
                 <div key={key}><dt>{label}</dt><dd>{data?.archives?.[key]?.toLocaleString("en-US") ?? (data || failed ? "Unavailable" : "…")}</dd></div>)}</dl>

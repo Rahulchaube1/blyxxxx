@@ -6,6 +6,7 @@
 .ecosystem { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem 2rem; padding:clamp(1.25rem,3vw,2.25rem); background:var(--card); border:1px solid var(--rule); border-radius:10px; margin-top:1rem; }
 .ecosystem h2, .ecosystem h3 { margin:0; font-size:1.15rem; }
 .ecosystem p { margin:.3rem 0; color:var(--muted); max-width:46ch; }
+.ecosystem .sampleTime { margin:.6rem 0; font-size:.875rem; font-variant-numeric:tabular-nums; }
 .total { display:block; margin:.2rem 0; font-size:clamp(2.75rem,6vw,4.5rem); line-height:1.1; font-variant-numeric:tabular-nums; }
 .table { overflow-x:auto; margin:1rem 0 2rem; }
 .table table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }

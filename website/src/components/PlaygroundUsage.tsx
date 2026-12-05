@@ -39,7 +39,7 @@ export async function reportPlaygroundRun(kind: "example" | "edited") {
             try { prior = JSON.parse(localStorage.getItem(stateKey) || "null"); } catch { /* First run with new storage. */ }
             const valid = prior && Number.isInteger(prior.bucket) && prior.bucket >= 0 && prior.bucket < 16384;
             const bucket = valid ? prior.bucket : crypto.getRandomValues(new Uint16Array(1))[0] % 16384;
-            const count = Math.min(255, (valid && prior.day === day && Number.isInteger(prior.count) ? prior.count : 0) + 1);
+            const count = Math.min(2147483647, (valid && prior.day === day && Number.isInteger(prior.count) ? prior.count : 0) + 1);
             const item = { bucket, count, day };
             localStorage.setItem(stateKey, JSON.stringify(item));
             let linked = new URLSearchParams(location.search).get("utm_source")?.toLowerCase() === "linkedin";
