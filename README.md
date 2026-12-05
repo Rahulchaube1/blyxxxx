@@ -1,11 +1,11 @@
 # Blyx repository traffic
 
-GitHub traffic for 5 public Blyx repositories. Last collection **2026-12-05 09:11:25 UTC**.
+GitHub traffic for 5 public Blyx repositories. Last collection **2026-12-05 15:39:23 UTC**.
 
 | Metric | Total | Coverage |
 | --- | ---: | --- |
-| Page views over 14 days | 64 | 5 updated, 0 cached, 0 unavailable |
-| Clones over 14 days | 4,217 | 5 updated, 0 cached, 0 unavailable |
+| Page views over 14 days | 90 | 5 updated, 0 cached, 0 unavailable |
+| Clones over 14 days | 4,679 | 5 updated, 0 cached, 0 unavailable |
 | Stars | 3 | 5 repositories |
 | Forks | 3 | 5 repositories |
 
@@ -15,8 +15,8 @@ Times below are UTC and indicate when GitHub last returned each metric. A cached
 
 | Repository | Views | Unique visitors | Clones | Unique cloners | Stars | Forks | Views observed (UTC) | Clones observed (UTC) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 3 | 2 | 299 | 128 | 0 | 0 | 2026-12-05 09:11:17 | 2026-12-05 09:11:18 |
-| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 5 | 1 | 104 | 55 | 0 | 0 | 2026-12-05 09:11:19 | 2026-12-05 09:11:20 |
-| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 51 | 33 | 3,297 | 1,034 | 3 | 3 | 2026-12-05 09:11:21 | 2026-12-05 09:11:21 |
-| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 2 | 2 | 260 | 140 | 0 | 0 | 2026-12-05 09:11:22 | 2026-12-05 09:11:23 |
-| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 3 | 2 | 257 | 121 | 0 | 0 | 2026-12-05 09:11:23 | 2026-12-05 09:11:24 |
+| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 3 | 2 | 334 | 139 | 0 | 0 | 2026-12-05 15:39:13 | 2026-12-05 15:39:14 |
+| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 5 | 1 | 135 | 68 | 0 | 0 | 2026-12-05 15:39:15 | 2026-12-05 15:39:16 |
+| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 76 | 58 | 3,568 | 1,085 | 3 | 3 | 2026-12-05 15:39:16 | 2026-12-05 15:39:17 |
+| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 3 | 3 | 311 | 170 | 0 | 0 | 2026-12-05 15:39:18 | 2026-12-05 15:39:19 |
+| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 3 | 2 | 331 | 151 | 0 | 0 | 2026-12-05 15:39:20 | 2026-12-05 15:39:20 |
