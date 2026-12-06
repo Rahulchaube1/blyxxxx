@@ -42,6 +42,15 @@ export default function Download() {
                 ))}
             </div>
             <div className="actions"><a href={assets + "SHA256SUMS"}>Verify your download</a><a href={cliArticle}>What changed in Blyx {cliVersion}</a><a href="/vscode">Blyx Language for VS Code</a><a href={nestRegistry + "/tools/blyxc.html"}>Blyx compiler on Nest</a><a href={nestRegistry + "/install.html"}>Install the Nest {nestVersion} package client</a></div>
+            <section className="prose block" id="installer"><h2>Install from your terminal</h2>
+                <p>The installer detects your platform, verifies the release download and installs into your user account. Follow the PATH instruction it prints, then run <code>blyx --version</code>.</p>
+                <h3>Linux and macOS</h3>
+                <pre><code>{"curl --proto '=https' -fsSL https://www.blyx-lang.space/install.sh | sh"}</code></pre>
+                <a href="/install.sh">Read the shell installer</a>
+                <h3>Windows x64 PowerShell</h3>
+                <pre><code>{"& ([scriptblock]::Create((Invoke-RestMethod 'https://www.blyx-lang.space/install.ps1')))"}</code></pre>
+                <a href="/install.ps1">Read the PowerShell installer</a>
+            </section>
             <p>A Windows runner installed CLI {releases.languageWinGetCheck.version} from the local WinGet manifest and compiled a program through its installed command. <a href={"https://github.com/Rahulchaube1/blyxxxx/actions/runs/" + releases.languageWinGetCheck.run}>Read the installation test</a>. Microsoft tracks catalog availability separately in <a href="https://github.com/microsoft/winget-pkgs/pull/497267">the WinGet submission</a>.</p>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>

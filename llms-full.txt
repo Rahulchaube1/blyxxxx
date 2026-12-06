@@ -18086,6 +18086,20 @@ Extract the 0.6.0 language archive on Windows x64 or Linux x64. The directory co
 
 Choose Windows x64, Linux x64 or ARM64, or macOS Intel or Apple Silicon. Compare the archive’s SHA-256 with the same filename in SHA256SUMS. Extract the entire archive and add its directory to PATH. All five archives contain blyx, blyxc, blyxup, a native embedding library, a C header and a Python ctypes binding.
 
+#### Install the current release from your terminal
+
+The installers detect your platform and verify the release download against its SHA-256. Choose the line for your shell, follow the PATH instruction it prints, then check the version with blyx --version. Both scripts can be inspected before running.
+
+```
+# Linux or macOS
+curl --proto '=https' -fsSL https://www.blyx-lang.space/install.sh | sh
+
+# Windows PowerShell
+& ([scriptblock]::Create((Invoke-RestMethod 'https://www.blyx-lang.space/install.ps1')))
+```
+
+[Read the shell installer](https://www.blyx-lang.space/install.sh) · [Read the PowerShell installer](https://www.blyx-lang.space/install.ps1)
+
 #### Install with Homebrew
 
 On Apple Silicon macOS or x86-64 Linux, the project tap installs the published compiler binary and checks the archive checksum.
