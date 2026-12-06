@@ -114,6 +114,17 @@ export default function Download() {
                     <pre>brew install rahulchaube1/blyx/blyx</pre>
                     <a href="https://github.com/Rahulchaube1/homebrew-blyx">Homebrew formula</a>
                 </section>
+                <section id="arch-linux">
+                    <h2>Install on Arch Linux</h2>
+                    <p>On x86-64 Arch Linux, install Blyx from the project’s GitHub package recipe. The AUR listing is pending. Run these commands as your regular user.</p>
+                    <pre>{`sudo pacman -Syu --needed base-devel git
+git clone --depth 1 https://github.com/Blyx-lang-space/blyx-distribution.git
+cd blyx-distribution/packaging/aur/blyx-bin
+less PKGBUILD
+makepkg -si
+blyxc --version`}</pre>
+                    <p>Press <kbd>q</kbd> after reviewing the recipe. The build checks the release checksum and runs a Blyx program that must print <code>42</code> before pacman installs the package. <a href="https://github.com/Blyx-lang-space/blyx-distribution/tree/main/packaging/aur/blyx-bin">View the Arch package recipe</a>.</p>
+                </section>
                 <section id="conda"><h2>Install the compiler with Conda</h2>
                     <p>The official Blyx channel ships a native compiler for Windows x64, Linux x64 and ARM64, and Intel and Apple Silicon macOS. Create an isolated environment and run its project command.</p>
                     <pre>{`conda create -n blyx-dev --override-channels -c ${condaChannel} blyxc=${releases.condaCli}\nconda run -n blyx-dev blyx --version`}</pre>
