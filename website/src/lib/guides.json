@@ -7977,7 +7977,7 @@
             },
             {
                 "heading": "Run a project with local imports",
-                "text": "Open a project folder in desktop VS Code, trust the workspace, and install the numerical blyxc CLI with its native build prerequisites. For a file that imports another project module, Blyx: Run File saves the active file and runs it from the workspace. The installed Moments demo prints 3, 12 and 2 on separate lines. To run the same project in a terminal, invoke native-run on its main.blyx file.",
+                "text": "Install the official CLI {{cli}}, open a project folder in desktop VS Code and trust the workspace. Blyx: Run File saves a file with imports and runs its project. Numerical imports run in the hosted VM. Programs that use host file I/O additionally require Rust and a system linker for the native build. To run the same program in a terminal, use blyx run in the project directory. The Moments sample prints 3, 12 and 2.",
                 "links": [
                     {
                         "text": "Install Moments",
@@ -8005,6 +8005,14 @@
                         "text": "Language and native editor downloads",
                         "href": "https://www.blyx-lang.space/vscode"
                     }
+                ]
+            },
+            {
+                "heading": "Navigate modules and debug a single file",
+                "text": "Blyx Language {{editor}} uses the installed CLI for Go to Definition and Rename Symbol across project modules. The extension looks for blyxc on its own PATH. Select an absolute path under the blyx.generalCliPath user setting to use a specific installation. In a trusted project, set a breakpoint on an executable line of a single-file program and choose Blyx: Debug File. Step to the next statement and inspect the local variables in the debugger. The adapter runs Blyx bytecode in one file. It supports breakpoints, stepping and local inspection in that file.",
+                "links": [
+                    { "text": "Download the official CLI", "href": "https://www.blyx-lang.space/download" },
+                    { "text": "Open the editor downloads", "href": "https://www.blyx-lang.space/vscode" }
                 ]
             },
             {

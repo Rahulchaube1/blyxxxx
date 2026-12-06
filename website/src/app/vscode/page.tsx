@@ -3,7 +3,7 @@ import { directAssets, directVersion, editorVersion, editorVsix, guideLink, webs
 import ResourcePage from "@/components/ResourcePage";
 export const metadata = pageMetadata(
     "Blyx for VS Code",
-    "Run the current Blyx buffer, see parser diagnostics while editing, and use syntax highlighting and snippets.",
+    "Run a Blyx buffer in the bundled interpreter, navigate project definitions, and debug a single file with the installed language CLI.",
     website + "/vscode",
 );
 const sections = [
@@ -24,6 +24,18 @@ const sections = [
         body: "Open a .blyx file and choose Blyx: Run File. A standalone program runs in the bundled interpreter. For a file that imports project modules, open its folder as a trusted desktop workspace and install the numerical CLI. The command saves the active file and runs the project with its local imports. Choose Blyx: Run in Bundled Interpreter to run the current buffer explicitly.",
         label: "Editor walkthrough",
         href: guideLink("editor"),
+    },
+    {
+        heading: "Navigate a project and debug a file",
+        body: "Install the official Blyx CLI 0.6.0 or later, reopen your trusted project folder and use Go to Definition or Rename Symbol across its modules. Set a line breakpoint, choose Blyx: Debug File and step through a single-file bytecode program to inspect its local variables. Native executables and imported modules are outside this debugger.",
+        label: "Follow the editor handbook",
+        href: guideLink("editor"),
+    },
+    {
+        heading: "Build or run a native executable",
+        body: "Save the current file and choose Blyx: Build Native Executable or Blyx: Build and Run Native Executable. The extension discovers the general CLI as blyxc on the extension host’s PATH. Set blyx.generalCliPath in your user settings to select an installed CLI explicitly. Host I/O builds through the Rust backend also require Rust and a system linker.",
+        label: "Download the language CLI",
+        href: "/download",
     },
     {
         heading: "Extension registries",
