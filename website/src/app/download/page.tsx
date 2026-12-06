@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import releases from "@/lib/releases.json";
-import { sourceCollectionArchive, sourceCollectionCount, sourceCollectionVersion } from "@/lib/source-channel";
+import { condaChannel, distributionRepository, sourceCollectionArchive, sourceCollectionCount, sourceCollectionVersion } from "@/lib/source-channel";
 import { assets, cliArticle, cliVersion, directAssets, directRelease, directVersion, guideLink, nestRegistry, nestVersion, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Download Blyx",
@@ -101,11 +101,16 @@ export default function Download() {
                 <section>
                     <h2>Install with Homebrew</h2>
                     <p>
-                        On Apple Silicon macOS or x86-64 Linux, Homebrew installs
+                        On Intel or Apple Silicon macOS and on x86-64 or ARM64 Linux, Homebrew installs
                         the release binary and checks its SHA-256 checksum.
                     </p>
                     <pre>brew install rahulchaube1/blyx/blyx</pre>
                     <a href="https://github.com/Rahulchaube1/homebrew-blyx">Homebrew formula</a>
+                </section>
+                <section id="conda"><h2>Install the compiler with Conda</h2>
+                    <p>The official Blyx channel ships a native compiler for Windows x64, Linux x64 and ARM64, and Intel and Apple Silicon macOS. Create an isolated environment and run its project command.</p>
+                    <pre>{`conda create -n blyx-dev --override-channels -c ${condaChannel} blyxc=${releases.condaCli}\nconda run -n blyx-dev blyx --version`}</pre>
+                    <div className="actions"><a href={condaChannel + "/channeldata.json"}>Channel package index</a><a href={distributionRepository}>Packaging source and verification</a></div>
                 </section>
                 <section>
                     <h2>Verify and run</h2>

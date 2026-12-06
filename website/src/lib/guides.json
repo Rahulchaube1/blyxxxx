@@ -7825,13 +7825,21 @@
             },
             {
                 "heading": "Install with Homebrew",
-                "text": "On Apple Silicon macOS or x86-64 Linux, the project tap installs the published compiler binary and checks the archive checksum.",
+                "text": "The project tap supports Intel and Apple Silicon macOS and x86-64 and ARM64 Linux. Homebrew selects the compiler archive for your platform and verifies its SHA-256 checksum.",
                 "command": "brew install rahulchaube1/blyx/blyx"
             },
             {
                 "heading": "Install on Windows with Scoop",
                 "text": "On Windows x64, add the project bucket once from PowerShell, then install the compiler and check its version. Scoop checks the release archive against the SHA-256 in the manifest. You can also install the native AI commands with scoop install blyx/linearfit blyx/residualwatch blyx/modelgate.",
                 "command": "scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx\nblyxc --version"
+            },
+            {
+                "heading": "Install the native compiler with Conda",
+                "text": "The official Blyx channel provides the native project CLI for all five released platforms. Create an environment with the exact compiler version, then run its command to see where you are working. Framework and library source packages can be selected separately.",
+                "command": "conda create -n blyx-dev --override-channels -c https://rahulchaube1.github.io/blyx-packages blyxc={{condaCli}}\nconda run -n blyx-dev blyx --version",
+                "links": [
+                    { "text": "Browse the official channel index", "href": "https://rahulchaube1.github.io/blyx-packages/channeldata.json" }
+                ]
             },
             {
                 "heading": "Install with Cargo",

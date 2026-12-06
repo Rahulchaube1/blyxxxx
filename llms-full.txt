@@ -18102,7 +18102,7 @@ curl --proto '=https' -fsSL https://www.blyx-lang.space/install.sh | sh
 
 #### Install with Homebrew
 
-On Apple Silicon macOS or x86-64 Linux, the project tap installs the published compiler binary and checks the archive checksum.
+The project tap supports Intel and Apple Silicon macOS and x86-64 and ARM64 Linux. Homebrew selects the compiler archive for your platform and verifies its SHA-256 checksum.
 
 ```
 brew install rahulchaube1/blyx/blyx
@@ -18117,6 +18117,17 @@ scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx
 scoop install blyx/blyx
 blyxc --version
 ```
+
+#### Install the native compiler with Conda
+
+The official Blyx channel provides the native project CLI for all five released platforms. Create an environment with the exact compiler version, then run its command to see where you are working. Framework and library source packages can be selected separately.
+
+```
+conda create -n blyx-dev --override-channels -c https://rahulchaube1.github.io/blyx-packages blyxc=0.6.0
+conda run -n blyx-dev blyx --version
+```
+
+[Browse the official channel index](https://rahulchaube1.github.io/blyx-packages/channeldata.json)
 
 #### Install with Cargo
 
