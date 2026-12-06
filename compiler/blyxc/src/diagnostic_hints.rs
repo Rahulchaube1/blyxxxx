@@ -1,3 +1,16 @@
+// Use one spelling table for dispatch and suggestions. Successful calls keep the
+// compiler's normal string match. Only failed lookups enumerate candidates.
+macro_rules! operation_names {
+    ($table_vis:vis const $table:ident; $lookup_vis:vis fn $lookup:ident -> $kind:ident;
+     $($name:literal => $operation:ident),+ $(,)?) => {
+        $table_vis const $table: &[(&str, $kind)] = &[$(($name, $kind::$operation)),+];
+        $lookup_vis fn $lookup(name: &str) -> Option<$kind> {
+            Some(match name { $($name => $kind::$operation,)+ _ => return None })
+        }
+    };
+}
+pub(crate) use operation_names;
+
 /// Prefer silence to an ambiguous guess. Adjacent transpositions count as one edit.
 pub(crate) fn nearest<'a>(
     name: &str,

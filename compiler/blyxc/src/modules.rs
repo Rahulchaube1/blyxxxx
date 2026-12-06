@@ -61,7 +61,7 @@ impl ModuleGraph {
             .collect();
         self.modules.push(Module { ast, path: path.clone(), dependencies: Vec::new() });
         for name in imports {
-            if name == "std::rt" {
+            if crate::std_primitives::is_vm_module(&name) {
                 continue;
             }
             if name.starts_with("std::") {
@@ -103,6 +103,11 @@ impl ModuleGraph {
     }
 
     pub fn compile(&self) -> Result<CompiledProgram, String> {
+        let imports: Vec<_> = self
+            .modules
+            .iter()
+            .map(|m| crate::std_primitives::Imports::from_file(&m.ast))
+            .collect();
         let mut definitions = Vec::<(&FnDef, usize)>::new();
         let mut scopes = vec![FunctionNames::new(); self.modules.len()];
         let mut exports = vec![FunctionNames::new(); self.modules.len()];
@@ -142,9 +147,9 @@ impl ModuleGraph {
             }
         }
         Ok(CompiledProgram::compile_functions(
-            definitions
-                .into_iter()
-                .map(|(f, id)| (f, &scopes[id], Some(self.modules[id].path.as_path()))),
+            definitions.into_iter().map(|(f, id)| {
+                (f, &scopes[id], imports[id], Some(self.modules[id].path.as_path()))
+            }),
             main,
             false,
         ))

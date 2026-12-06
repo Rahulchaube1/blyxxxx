@@ -1,0 +1,20 @@
+use std::csv;
+use std::json;
+use std::unicode;
+
+fn main() {
+    let observations = "station,value\r\n\"Chennai, India\",31\r\n\"Zürich\",18";
+    println!(csv_rows(observations));
+    println!(csv_columns(observations, 1));
+    println!(csv_cell(observations, 1, 0));
+    let station = csv_cell(observations, 2, 0);
+    println!(unicode_len(station));
+    println!(unicode_at(station, 1));
+    println!(unicode_slice(station, 2, 3));
+
+    let packet = "{\"records\":[{\"id\":9007199254740993,\"unit\":\"°C\"}]}";
+    println!(json_valid(packet));
+    println!(json_kind(json_pointer(packet, "/records")));
+    println!(json_pointer(packet, "/records/0/id"));
+    println!(json_string(json_pointer(packet, "/records/0/unit")));
+}

@@ -27,10 +27,9 @@ function usesModules(source) {
   const tokens = sourceTokens(source);
   for (const token of tokens) {
     if (token !== "use") continue;
-    // The bundled runtime implements the complete std::rt import in its worker.
-    for (const part of ["std", "::", "rt", ";"]) {
-      if (tokens.next().value !== part) return true;
-    }
+    if (tokens.next().value !== "std" || tokens.next().value !== "::") return true;
+    const module = tokens.next().value;
+    if (!["rt", "unicode", "csv", "json"].includes(module) || tokens.next().value !== ";") return true;
   }
   return false;
 }

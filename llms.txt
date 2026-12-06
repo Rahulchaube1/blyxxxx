@@ -1,6 +1,6 @@
 # The Blyx handbook
 
-Blyx language 0.6.0 · Blyx Language editor 1.7.0
+Blyx language 0.6.0 · Blyx Language editor 1.8.0
 
 Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).
 

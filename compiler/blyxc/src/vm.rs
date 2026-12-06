@@ -95,6 +95,7 @@ impl Value {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Builtin {
+    Data(crate::std_primitives::Primitive),
     HostCall,
     ParallelSum,
     ParallelDot,
@@ -115,16 +116,8 @@ pub enum Builtin {
     Println,
 }
 
-// The normal call path keeps a string match. Only diagnostics enumerate the names.
-macro_rules! named_builtins {
-    ($($name:literal => $builtin:ident),+ $(,)?) => {
-        const BUILTIN_NAMES: &[&str] = &[$($name),+];
-        fn named_builtin(name: &str) -> Option<Builtin> {
-            Some(match name { $($name => Builtin::$builtin,)+ _ => return None })
-        }
-    };
-}
-named_builtins! {
+crate::diagnostic_hints::operation_names! {
+    const BUILTIN_NAMES; fn named_builtin -> Builtin;
     "len" => Len, "at" => At, "sum" => Sum, "dot" => Dot,
     "parallel_sum" => ParallelSum, "parallel_dot" => ParallelDot, "host_call" => HostCall,
     "squared_distance" => SquaredDistance, "cosine_similarity" => CosineSimilarity,
@@ -261,6 +254,7 @@ struct LoopContext {
 
 struct FnCompiler<'a> {
     source_path: Option<&'a std::path::Path>,
+    data_imports: crate::std_primitives::Imports,
     fn_map: &'a HashMap<String, (u32, usize)>,
     strings: &'a mut Vec<Rc<String>>,
     errors: &'a mut Vec<String>,
@@ -275,12 +269,14 @@ struct FnCompiler<'a> {
 
 impl<'a> FnCompiler<'a> {
     fn new(
+        data_imports: crate::std_primitives::Imports,
         fn_map: &'a HashMap<String, (u32, usize)>,
         strings: &'a mut Vec<Rc<String>>,
         errors: &'a mut Vec<String>,
     ) -> Self {
         Self {
             source_path: None,
+            data_imports,
             fn_map,
             strings,
             errors,
@@ -323,7 +319,8 @@ impl<'a> FnCompiler<'a> {
                 .fn_map
                 .keys()
                 .map(String::as_str)
-                .chain(BUILTIN_NAMES.iter().copied())
+                .chain(BUILTIN_NAMES.iter().map(|(name, _)| *name))
+                .chain(self.data_imports.visible_names())
                 .chain(["print!", "println!"]);
             unknown_name(kind, name, visible)
         } else {
@@ -1028,6 +1025,17 @@ impl<'a> FnCompiler<'a> {
                     }
                     return;
                 }
+                if let Some(primitive) = crate::std_primitives::Primitive::named(name) {
+                    if !self.data_imports.contains(primitive) {
+                        self.emit_trap(format!("'{name}' requires use {};", primitive.module()));
+                        return;
+                    }
+                    for arg in args {
+                        self.compile_expr(arg);
+                    }
+                    self.emit(Op::Builtin(Builtin::Data(primitive), args.len() as u32));
+                    return;
+                }
                 if let Some(builtin) = named_builtin(name) {
                     for arg in args {
                         self.compile_expr(arg);
@@ -1107,19 +1115,31 @@ impl CompiledProgram {
         }
 
         let main = fn_map.get("main").map(|(i, _)| *i as usize);
-        Self::compile_functions(fn_defs.into_iter().map(|f| (f, &fn_map, None)), main, _debug)
+        let imports = crate::std_primitives::Imports::from_file(file);
+        Self::compile_functions(
+            fn_defs.into_iter().map(|f| (f, &fn_map, imports, None)),
+            main,
+            _debug,
+        )
     }
 
     pub(crate) fn compile_functions<'a>(
-        defs: impl ExactSizeIterator<Item = (&'a FnDef, &'a FunctionNames, Option<&'a std::path::Path>)>,
+        defs: impl ExactSizeIterator<
+            Item = (
+                &'a FnDef,
+                &'a FunctionNames,
+                crate::std_primitives::Imports,
+                Option<&'a std::path::Path>,
+            ),
+        >,
         main_idx: Option<usize>,
         _debug: bool,
     ) -> Self {
         let mut strings = Vec::new();
         let mut errors = Vec::new();
         let mut functions = Vec::with_capacity(defs.len());
-        for (f, scope, source_path) in defs {
-            let mut compiler = FnCompiler::new(scope, &mut strings, &mut errors);
+        for (f, scope, imports, source_path) in defs {
+            let mut compiler = FnCompiler::new(imports, scope, &mut strings, &mut errors);
             compiler.source_path = source_path;
             #[cfg(not(target_arch = "wasm32"))]
             if _debug {
@@ -1765,6 +1785,18 @@ impl<'a> Vm<'a> {
     fn call_builtin(&mut self, builtin: Builtin, arg_start: usize) -> Result<Value, String> {
         let args = &self.stack[arg_start..];
         match builtin {
+            Builtin::Data(primitive) => {
+                // Charge before scanning strings so a low VM budget bounds parsing work.
+                let bytes: usize = args
+                    .iter()
+                    .map(|v| match v {
+                        Value::Str(s) => s.len(),
+                        _ => 0,
+                    })
+                    .sum();
+                self.spend(bytes.div_ceil(64) as u64)?;
+                primitive.call(&self.stack[arg_start..])
+            }
             Builtin::HostCall => match args {
                 [Value::Str(name), arg] => {
                     let host = self

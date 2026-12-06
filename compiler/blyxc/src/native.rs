@@ -320,6 +320,9 @@ impl Lowerer<'_> {
 }
 
 fn host_module(name: &str) -> Option<&'static str> {
+    if let Some(primitive) = blyxc::std_primitives::Primitive::named(name) {
+        return Some(primitive.module());
+    }
     Some(match name {
         "boot_get" | "boot_set" | "boot_len" | "boot_char" | "boot_read" | "boot_write"
         | "boot_err" | "boot_exit" | "boot_windows" | "boot_argc" | "boot_flag" | "boot_input"
@@ -333,6 +336,7 @@ fn host_module(name: &str) -> Option<&'static str> {
         "path_join" | "is_file" | "read_text" => "std::fs",
         "buffer_fill" | "buffer_set" => "std::buffer",
         "clock_ns" | "sleep_us" | "deadline_wait" => "std::rt",
+        "http_get_text" => "std::http",
         _ => return None,
     })
 }
@@ -345,6 +349,8 @@ struct ModuleGraph {
     next_id: usize,
     uses_host: bool,
     uses_bootstrap: bool,
+    uses_data: bool,
+    uses_http: bool,
 }
 
 impl ModuleGraph {
@@ -379,6 +385,14 @@ impl ModuleGraph {
                         has_main = true;
                     }
                     functions.push(f);
+                }
+                Item::Use(u) if blyxc::std_primitives::is_data_module(&u.path) => {
+                    self.uses_data = true;
+                    imports.insert(u.path.as_str());
+                }
+                Item::Use(u) if u.path == "std::http" => {
+                    self.uses_http = true;
+                    imports.insert(u.path.as_str());
                 }
                 Item::Use(u)
                     if matches!(
@@ -499,6 +513,15 @@ pub fn build_with_backend(
     }
     let mut code = String::from(include_str!("native_prelude.txt"));
     code.push_str(include_str!("vector_math.rs"));
+    if graph.uses_data {
+        code.push_str("\nmod blyx_data {\n");
+        code.push_str(include_str!("std_data.rs"));
+        code.push_str("\n}\n");
+        code.push_str(include_str!("native_data.rs.inc"));
+    }
+    if graph.uses_http {
+        code.push_str(include_str!("native_http.rs.inc"));
+    }
     if graph.uses_host {
         code.push_str(include_str!("host_clock.rs"));
         code.push_str(include_str!("native_host.rs.inc"));

@@ -90,6 +90,14 @@ fn suggestions_respect_scope_ambiguity_and_lazy_execution() {
     assert_eq!(cli(root, &["run", "main.blyx"], 0), ("true\n".into(), "".into()));
     fs::write(&main, "strcut Point { x: i64 }").unwrap();
     assert!(cli(root, &["check", "main.blyx"], 1).1.contains("did you mean `struct`?"));
+    for (import, suggests) in [("use std::json;", true), ("", false)] {
+        fs::write(&main, format!("{import} fn main() {{ json_pionter(\"{{}}\", \"\"); }}"))
+            .unwrap();
+        assert_eq!(
+            cli(root, &["run", "main.blyx"], 4).1.contains("did you mean `json_pointer`?"),
+            suggests
+        );
+    }
 }
 
 #[test]
