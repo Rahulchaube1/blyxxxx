@@ -27,7 +27,7 @@ pub struct DebugFrame {
 impl FnCompiler<'_> {
     pub(super) fn record_statement(&mut self, stmt: &Stmt) {
         let Some(points) = &mut self.points else { return };
-        let Some(span) = crate::source_location::statement_span(stmt) else { return };
+        let Some(span) = crate::debug_location::statement_span(stmt) else { return };
         let mut seen = HashSet::new();
         let locals = self
             .scopes

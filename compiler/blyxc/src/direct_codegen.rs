@@ -990,7 +990,7 @@ impl DirectCompiler {
         let ty = self.compile_stmt_inner(stmt, st, keep, in_tail)?;
         if self.asm.pos() > pc {
             if let Some(debug) = &mut self.debug {
-                if let Some(span) = blyxc::source_location::statement_span(stmt) {
+                if let Some(span) = blyxc::debug_location::statement_span(stmt) {
                     // Inner statements are recorded first when their first instruction coincides.
                     debug.row(pc, span.line);
                 }
