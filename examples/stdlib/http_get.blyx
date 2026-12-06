@@ -1,0 +1,13 @@
+use std::cli;
+use std::http;
+use std::unicode;
+
+fn main() {
+    let args = cli_args();
+    if args_len(args) != 1 {
+        stderr_line("Supply one http:// or https:// URL");
+        process_exit(2);
+    }
+    let body = http_get_text(args_at(args, 0));
+    println!(unicode_len(body));
+}

@@ -96,7 +96,7 @@ fn parse(text: &str, path: &Path) -> Result<blyx_ast::BlyxFile, String> {
         return Err(format!("{}:{}:{}: {}", path.display(), e.span.line, e.span.column, e.message));
     }
     if let Some(name) = ast.items.iter().find_map(|i| match i {
-        Item::Use(u) if u.path != "std::rt" => Some(u.path.as_str()),
+        Item::Use(u) if !crate::std_primitives::is_vm_module(&u.path) => Some(u.path.as_str()),
         _ => None,
     }) {
         return Err(format!(

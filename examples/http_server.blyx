@@ -1,4 +1,4 @@
-// Blyx Example 2: Async HTTP Server
+// Design sketch for a future server API. For a runnable HTTP client, see stdlib/http_get.blyx.
 // Official Domain: https://blyx-lang.space
 
 use std::net::TcpListener;
