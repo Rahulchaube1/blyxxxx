@@ -1,6 +1,6 @@
 # Verify a Blyx compiler release
 
-The hosted language compiler and standalone Direct compiler have independent version numbers. Follow the tag for the product you downloaded. The hosted [v0.5.0 release](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.5.0) contains Linux x64, Windows x64 and macOS ARM64 archives. [Direct 0.6.0](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.6.0) has Linux x64 and Windows x64 archives.
+The hosted language compiler and standalone Direct compiler have independent version numbers. Follow the tag for the product you downloaded. The hosted [v0.6.0 release](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0) contains native archives and standalone toolchain managers for Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon. The signed provenance bundle covers those ten files and the checksum manifest. [Direct 0.6.0](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.6.0) has Linux x64 and Windows x64 archives.
 
 ## Archive checksums
 
