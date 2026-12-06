@@ -40,9 +40,9 @@ fn print_usage() {
     println!("              Accepts one or more source files for its native subset");
     println!("    rustc     Lower to Rust and invoke the host Rust compiler and linker");
     println!("    --target <triple>      Select the output target (default: host)");
-    println!("    --linker <path>        Use this linker with the rustc backend");
+    println!("    --linker <path>        Use this linker for rustc or a Windows selfhost PDB");
     println!(
-        "    --debuginfo            Emit Blyx source lines for direct x86-64 Linux executables"
+        "    --debuginfo            Emit native Blyx lines for direct Linux x64 or selfhost Windows x64"
     );
     println!("    --incremental          Reuse validated artifacts or rustc incremental objects");
     println!("  run <file.blyx> [--max-steps N]  Execute on the bytecode VM with bounded budget");
@@ -261,18 +261,29 @@ fn cmd_build(args: &[String]) {
     };
     let output = output.unwrap_or_else(|| path.with_extension(suffix));
     let result = (|| -> Result<(), String> {
-        let cache = incremental.then(|| build_cache::Cache::new(&output)).transpose()?;
         if backend == native::Backend::Selfhost {
-            if debuginfo {
-                return Err(
-                    "Blyx native source lines require the direct x86-64 Linux backend".into()
-                );
+            if debuginfo
+                && (target != env!("BLYX_HOST_TARGET")
+                    || !cfg!(all(target_arch = "x86_64", target_os = "windows")))
+            {
+                return Err("self-hosted native source lines require the Windows x64 host target; use --backend direct for Linux DWARF".into());
             }
-            if target != env!("BLYX_HOST_TARGET") || linker.is_some() {
+            if target != env!("BLYX_HOST_TARGET") || (linker.is_some() && !debuginfo) {
                 return Err("the self-hosted backend emits the host format and links internally; choose --backend direct --target x86_64-unknown-linux-gnu or --backend rustc for cross-compilation".into());
             }
+            if debuginfo {
+                if incremental {
+                    return Err(
+                        "self-hosted Windows PDB builds require a full rebuild; omit --incremental"
+                            .into(),
+                    );
+                }
+                return selfhost::build_pdb(&inputs, &output, linker);
+            }
+            let cache = incremental.then(|| build_cache::Cache::new(&output)).transpose()?;
             return selfhost::build_cached(&inputs, &output, cache.as_ref());
         }
+        let cache = incremental.then(|| build_cache::Cache::new(&output)).transpose()?;
         let input = path.to_str().expect("CLI paths are validated UTF-8");
         let source = read_source(input);
         let file = parse_text(input, &source);

@@ -12,6 +12,13 @@ fn digits_err(n: i64) {
     if n >= 10 { digits_err(n / 10); }
     boot_err(48 + n % 10);
 }
+// The optional PE symbols driver consumes exact byte offsets from code emission.
+// Cells 36 and 37 hold the map flag and current input index respectively.
+fn map_event(kind: String, byte: i64, first: i64, end: i64) {
+    message(kind); boot_err(32); digits_err(boot_get(37)); boot_err(32);
+    digits_err(byte - boot_get(128 + boot_get(37))); boot_err(32);
+    digits_err(first); boot_err(32); digits_err(end); boot_err(10);
+}
 fn diagnostic_at(s: String, offset: i64, expected: bool) {
     let mut unit = 0;
     while unit + 1 < boot_get(24) && boot_get(129 + unit) <= offset { unit += 1; }
@@ -1236,7 +1243,9 @@ fn block() -> i64 {
     expect("{"); let mark = boot_get(6); let live = boot_get(8); let mut ty = 0; let mut falls = true;
     while !take("}") {
         if token("") { reject("unclosed block"); }
+        let byte = boot_get(2); let first = pos();
         ty = statement();
+        if boot_get(36) != 0 && pos() > first { map_event("L",byte,first,pos()); }
         if ty == 4 { falls = false; }
     }
     restore_bindings(mark); boot_set(8,live);
@@ -1431,6 +1440,7 @@ fn unit_functions(bind: bool, first: i64) -> i64 {
             boot_set(record(i)+1,pos()); boot_set(9,boot_get(record(i)+2)); boot_set(10,-1);
             hex("55 4889e5 4881ec"); let frame = pos(); little(0,4);
             let result = block(); require_type(result,boot_get(9)); hex("c9c3"); patch(frame,boot_get(27)*8);
+            if boot_get(36) != 0 { map_event("F",name,boot_get(record(i)+1),pos()); }
         } else { skip_body(); }
         i = i+1;
     }
@@ -1440,6 +1450,7 @@ fn functions(bind: bool) {
     let mut unit = 0;
     let mut first = 0;
     while unit < boot_get(24) {
+        boot_set(37,unit);
         boot_set(1,boot_get(128+unit)); advance();
         first = unit_functions(bind,first);
         unit += 1;
@@ -2374,7 +2385,8 @@ fn main() {
     let check = args >= 1 && boot_flag(0,"check");
     if check && args > 1 { load_inputs(args-1,true); }
     else if args == 0 || check { load_inputs(1,false); }
-    else if args >= 4 && boot_flag(0,"build") && boot_flag(args-2,"-o") {
+    else if args >= 4 && (boot_flag(0,"build") || boot_flag(0,"build-map")) && boot_flag(args-2,"-o") {
+        if boot_flag(0,"build-map") { boot_set(36,1); }
         load_inputs(args-3,true);
     } else {
         message("usage: blyxc check [INPUT.blyx ...] or blyxc build INPUT.blyx [MORE.blyx ...] -o NEW_EXECUTABLE");
