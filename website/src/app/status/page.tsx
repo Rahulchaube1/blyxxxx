@@ -18,6 +18,11 @@ export default function Status() {
                 <tbody>{capabilities.map(([name, ...values]) => <tr key={name}><th scope="row">{name}</th>{values.map((v,i) => <td key={i}>{v}</td>)}</tr>)}</tbody></table></div>
             <div className="actions"><a href={release}>Download the main release</a><a href={directRelease}>Standalone Direct release</a><a href={guideLink("native-builds")}>Worked examples by backend</a><a href={repository + "/blob/blyx-main/docs/spec/0.5.md"}>Blyx 0.5 language specification</a></div>
         </section>
+        <section className="prose block" id="standard-data"><h2>CSV, JSON and Unicode in the playground</h2>
+            <p>The live browser interpreter can read a quoted CSV field, address a JSON value by path and index a string by Unicode scalar. The station example preserves the digits of the JSON identifier <code>9007199254740993</code> and counts six scalars in <code>Zürich</code>.</p>
+            <p>These modules first appeared in the source tree after CLI 0.6.0 and the published editor 1.8.0 were built. The example runs here or in a build from that source. Its input is local text. The native source build also has an HTTP text client that requires curl at runtime.</p>
+            <div className="actions"><a href="/play?example=station-records">Run the station example</a><a href={guideLink("language-reference")}>Read the language guide</a><a href={repository + "/blob/8e44e32fd7a5ac40a250b324892b9f399c3c9b91/docs/standard-data.md"}>Read the module reference</a></div>
+        </section>
         <section className="prose block"><h2>Experimental</h2><p>Flightdeck exports selected training operations for external backends. Its studies report the operations and devices actually exercised. General Blyx programs in the CLI and playground execute on the CPU.</p>
             <p>The native numerical compiler retains temporary vector allocations for the lifetime of the program. Measure memory on your workload before choosing it for long-running services.</p>
             <div className="actions"><a href="/articles/flightdeck">GPU workflow evidence</a><a href="/articles/native-vectors">CPU measurements and inputs</a></div>
