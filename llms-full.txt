@@ -1,6 +1,6 @@
 # The Blyx handbook
 
-Blyx language 0.6.0 · Blyx Language editor 1.7.0
+Blyx language 0.6.0 · Blyx Language editor 1.8.0
 
 Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).
 
@@ -18102,7 +18102,7 @@ curl --proto '=https' -fsSL https://www.blyx-lang.space/install.sh | sh
 
 #### Install with Homebrew
 
-On Apple Silicon macOS or x86-64 Linux, the project tap installs the published compiler binary and checks the archive checksum.
+The project tap supports Intel and Apple Silicon macOS and x86-64 and ARM64 Linux. Homebrew selects the compiler archive for your platform and verifies its SHA-256 checksum.
 
 ```
 brew install rahulchaube1/blyx/blyx
@@ -18117,6 +18117,28 @@ scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx
 scoop install blyx/blyx
 blyxc --version
 ```
+
+#### Install the native compiler with Conda
+
+The official Blyx channel provides the native project CLI for all five released platforms. Create an environment with the exact compiler version, then run its command to see where you are working. Framework and library source packages can be selected separately.
+
+```
+conda create -n blyx-dev --override-channels -c https://rahulchaube1.github.io/blyx-packages blyxc=0.6.0
+conda run -n blyx-dev blyx --version
+```
+
+[Browse the official channel index](https://rahulchaube1.github.io/blyx-packages/channeldata.json)
+
+#### Run a container without installing a host compiler
+
+The organization’s public container supports AMD64 and ARM64 Linux. Its entry point is blyxc. Check the version by tag, or use the immutable index digest to select the same release when you repeat a build.
+
+```
+docker run --rm ghcr.io/blyx-lang-space/blyx:0.6.0 --version
+docker run --rm ghcr.io/blyx-lang-space/blyx@sha256:346309144f75723f20882d9fa95562babbed78ce96c91ae637c8e38f530fa735 --version
+```
+
+[Download Docker load archives for offline use](https://github.com/Blyx-lang-space/blyx-distribution/releases/tag/container-v0.6.0)
 
 #### Install with Cargo
 
@@ -18269,7 +18291,7 @@ For a standalone .blyx program, the play button or Blyx: Run File evaluates the 
 
 #### Run a project with local imports
 
-Open a project folder in desktop VS Code, trust the workspace, and install the numerical blyxc CLI with its native build prerequisites. For a file that imports another project module, Blyx: Run File saves the active file and runs it from the workspace. The installed Moments demo prints 3, 12 and 2 on separate lines. To run the same project in a terminal, invoke native-run on its main.blyx file.
+Install the official CLI 0.6.0, open a project folder in desktop VS Code and trust the workspace. Blyx: Run File saves a file with imports and runs its project. Numerical imports run in the hosted VM. Programs that use host file I/O additionally require Rust and a system linker for the native build. To run the same program in a terminal, use blyx run in the project directory. The Moments sample prints 3, 12 and 2.
 
 [Install Moments](https://nest.blyx-lang.space/packages/moments.html) · [Editor downloads](https://www.blyx-lang.space/vscode)
 
@@ -18279,17 +18301,23 @@ Remove the closing brace of main and look in the Problems panel. A parser diagno
 
 #### Use a local extension file
 
-For an offline installation, download blyx-language-1.7.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file.
+For an offline installation, download blyx-language-1.8.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file.
 
 #### Check a saved file with Direct
 
-Install Blyx Language 1.7.0 and the Blyx Direct 0.6.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
+Install Blyx Language 1.8.0 and the Blyx Direct 0.6.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
 
 [Language and native editor downloads](https://www.blyx-lang.space/vscode)
 
+#### Navigate modules and debug a single file
+
+Blyx Language 1.8.0 uses the installed CLI for Go to Definition and Rename Symbol across project modules. The extension looks for blyxc on its own PATH. Select an absolute path under the blyx.generalCliPath user setting to use a specific installation. In a trusted project, set a breakpoint on an executable line of a single-file program and choose Blyx: Debug File. Step to the next statement and inspect the local variables in the debugger. The adapter runs Blyx bytecode in one file. It supports breakpoints, stepping and local inspection in that file.
+
+[Download the official CLI](https://www.blyx-lang.space/download) · [Open the editor downloads](https://www.blyx-lang.space/vscode)
+
 #### Run an installed framework example
 
-Install the numerical Blyx CLI, Blyx Language 1.7.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.
+Install the numerical Blyx CLI, Blyx Language 1.8.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.
 
 [Browse individually downloadable framework editors](https://www.blyx-lang.space/frameworks/editors)
 
