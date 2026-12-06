@@ -6,8 +6,6 @@
 //!    `&`, `|`, `^`, with 1-level pure self-call unrolling on tree-recursive calls.
 //! Typed integer identities are handled during instruction selection.
 
-#![cfg(all(target_os = "linux", target_arch = "x86_64"))]
-
 use blyx_ast::{BinOp, Block, Expr, FnDef, Lit, Stmt};
 use std::collections::{HashMap, HashSet};
 
