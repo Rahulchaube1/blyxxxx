@@ -17,13 +17,12 @@
 //! - Single-syscall bulk `write(1, ptr, len)` & `std::rt` (`clock_ns`, `sleep_us`, `deadline_wait`)
 //! - Full checked `i64` arithmetic overflow, div-by-zero, shift-range (0..=63), and bounds traps
 
-#![cfg(all(target_os = "linux", target_arch = "x86_64"))]
-
 use super::direct_opt::{self, OptFn};
 use super::direct_simd::{self, SimdFixups, SimdRuntimeSyms};
 use blyx_ast::{BinOp, Block, BlyxFile, BlyxType, Expr, FnDef, Item, Lit, Pattern, Stmt, UnOp};
 use std::collections::{HashMap, HashSet};
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
@@ -3174,7 +3173,8 @@ pub fn try_build_elf(file: &BlyxFile, output: &Path) -> Result<(), String> {
     let temp = tempfile::tempdir_in(parent).map_err(|e| e.to_string())?;
     let exe_tmp = temp.path().join("program");
     fs::write(&exe_tmp, &elf).map_err(|e| format!("cannot write direct executable: {e}"))?;
+    #[cfg(unix)]
     fs::set_permissions(&exe_tmp, fs::Permissions::from_mode(0o755))
         .map_err(|e| format!("cannot chmod executable: {e}"))?;
-    fs::rename(&exe_tmp, output).map_err(|e| format!("cannot install executable: {e}"))
+    crate::build_cache::install_executable(&exe_tmp, output)
 }

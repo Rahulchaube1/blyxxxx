@@ -13,7 +13,9 @@ pub fn usage() {
     println!(
         "  run [file] [-- args...]   Run a program (native for host I/O or program arguments)"
     );
-    println!("  build [file] [options]    Build a native executable; accepts --backend and -o");
+    println!(
+        "  build [file] [options]    Build an executable; accepts --backend, --target, --linker, --incremental and -o"
+    );
     println!(
         "  test [file]               Run tests/*.blyx and compare available .expected.txt files"
     );
@@ -304,7 +306,7 @@ pub fn dispatch(args: &[String]) -> Result<ExitCode, String> {
                     value = false;
                     return false;
                 }
-                if s == "-o" || s == "--backend" {
+                if matches!(s.as_str(), "-o" | "--backend" | "--target" | "--linker") {
                     value = true;
                     return false;
                 }
