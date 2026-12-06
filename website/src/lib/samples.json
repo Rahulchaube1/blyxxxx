@@ -1789,5 +1789,14 @@
         "file": "examples/direct/branch-count.blyx",
         "expected": "3\n3\n2\n",
         "code": "// Classify eight scheduled samples by their simulated delay in milliseconds.\nfn main() {\n    let mut on_time = 0;\n    let mut late = 0;\n    let mut very_late = 0;\n    for sample in 0..8 {\n        let delay = (sample * 7) % 11;\n        if delay >= 5 {\n            if delay >= 8 {\n                very_late += 1;\n            } else {\n                late += 1;\n            }\n        } else {\n            on_time += 1;\n        }\n    }\n    println!(on_time);\n    println!(late);\n    println!(very_late);\n}\n"
+    },
+    {
+        "id": "station-records",
+        "title": "Read a station report",
+        "category": "Text and data",
+        "description": "Read a quoted CSV city, index the Unicode scalars in Zürich and preserve the digits of a large JSON identifier. This example uses the live playground runtime.",
+        "file": "examples/stdlib/station-records.blyx",
+        "expected": "3\n2\nChennai, India\n6\nü\nric\ntrue\narray\n9007199254740993\n°C\n",
+        "code": "use std::csv;\nuse std::json;\nuse std::unicode;\n\nfn main() {\n    let observations = \"station,value\\r\\n\\\"Chennai, India\\\",31\\r\\n\\\"Zürich\\\",18\";\n    println!(csv_rows(observations));\n    println!(csv_columns(observations, 1));\n    println!(csv_cell(observations, 1, 0));\n    let station = csv_cell(observations, 2, 0);\n    println!(unicode_len(station));\n    println!(unicode_at(station, 1));\n    println!(unicode_slice(station, 2, 3));\n\n    let packet = \"{\\\"records\\\":[{\\\"id\\\":9007199254740993,\\\"unit\\\":\\\"°C\\\"}]}\";\n    println!(json_valid(packet));\n    println!(json_kind(json_pointer(packet, \"/records\")));\n    println!(json_pointer(packet, \"/records/0/id\"));\n    println!(json_string(json_pointer(packet, \"/records/0/unit\")));\n}\n"
     }
 ]
