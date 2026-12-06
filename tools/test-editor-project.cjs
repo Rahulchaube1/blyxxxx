@@ -51,6 +51,8 @@ async function main() {
     assert.equal(usesModules("use std /* nested /* clock */ */ :: rt; fn main() {}"), false);
     assert.equal(usesModules("use std::rt;\nuse vendor::sample;"), true);
     assert.equal(usesModules("use std::rt::other;"), true);
+    assert.equal(usesModules("use std::json; use std::csv; use std::unicode;"), false);
+    assert.equal(usesModules("use std::json; use std::http;"), true);
     assert.equal(usesModules("use std::runtime;"), true);
     const run = commands.get("blyx.run");
     await run();

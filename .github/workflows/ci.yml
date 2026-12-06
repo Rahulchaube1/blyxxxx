@@ -46,6 +46,9 @@ jobs:
           cargo build --locked -p blyxc --lib
           python library/bindings/test_bridge.py target/debug/libblyxc.so
 
+      - name: Check Unicode, CSV, JSON and HTTP behavior
+        run: python tools/test-standard-data.py target/debug/blyx
+
       - name: Run editor projects and installed framework examples with the general CLI
         run: |
           node editors/code/scripts/prepare.cjs
@@ -133,6 +136,7 @@ jobs:
           node tools/test-editor-runtime.mjs
           node tools/test-wasm-timers.mjs
           node tools/test-wasm-reductions.mjs
+          node tools/test-standard-data-wasm.mjs
       - name: Compare the hosted, WebAssembly and self-hosted language implementations
         run: |
           cargo build --locked -p blyxc --bin blyxc
