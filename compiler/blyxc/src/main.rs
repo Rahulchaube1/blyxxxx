@@ -3,11 +3,10 @@ use std::fs;
 use std::path::Path;
 use std::process::exit;
 
-#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod build_cache;
 mod direct_codegen;
-#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+mod direct_elf_debug;
 mod direct_opt;
-#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 mod direct_simd;
 mod native;
 mod project_cli;
@@ -34,12 +33,18 @@ fn print_usage() {
         "  build <file.blyx> [more.blyx ...] [-o executable] [--backend auto|direct|selfhost|rustc]"
     );
     println!("    auto      Use the hosted native backend available for this program and target");
-    println!("    direct    Emit a standalone ELF on Linux x86-64");
+    println!("    direct    Emit a standalone x86-64 Linux ELF; supports cross-compilation");
     println!(
         "    selfhost  Compile one or more files with the Blyx compiler on Windows or Linux x86-64"
     );
     println!("              Accepts one or more source files for its native subset");
     println!("    rustc     Lower to Rust and invoke the host Rust compiler and linker");
+    println!("    --target <triple>      Select the output target (default: host)");
+    println!("    --linker <path>        Use this linker with the rustc backend");
+    println!(
+        "    --debuginfo            Emit Blyx source lines for direct x86-64 Linux executables"
+    );
+    println!("    --incremental          Reuse validated artifacts or rustc incremental objects");
     println!("  run <file.blyx> [--max-steps N]  Execute on the bytecode VM with bounded budget");
     println!("  native-run <file.blyx> [-- args...]  Build and execute a native program");
     println!("  new <project>       Create a minimal Blyx project");
@@ -137,13 +142,15 @@ fn read_source(path: &str) -> String {
 }
 
 fn parse_source(path: &str) -> blyx_ast::BlyxFile {
-    let source = read_source(path);
-    let mut parser = BlyxParser::with_file(&source, path);
+    parse_text(path, &read_source(path))
+}
+fn parse_text(path: &str, source: &str) -> blyx_ast::BlyxFile {
+    let mut parser = BlyxParser::with_file(source, path);
     let file = parser.parse_file(path);
 
     if parser.has_errors() {
         for error in parser.errors() {
-            diagnostics::render(path, &source, error);
+            diagnostics::render(path, source, error);
         }
         exit(1);
     }
@@ -166,11 +173,42 @@ fn cmd_build(args: &[String]) {
     let mut inputs = Vec::new();
     let mut output: Option<std::path::PathBuf> = None;
     let mut backend = native::Backend::Auto;
+    let mut target = env!("BLYX_HOST_TARGET");
+    let mut linker = None;
+    let mut incremental = false;
+    let mut debuginfo = false;
     let mut idx = 0;
     while idx < args.len() {
         match args[idx].as_str() {
             "-o" if idx + 1 < args.len() => {
                 output = Some(Path::new(&args[idx + 1]).to_path_buf());
+                idx += 2;
+            }
+            "--debuginfo" | "-g" => {
+                debuginfo = true;
+                idx += 1;
+            }
+            "--incremental" => {
+                incremental = true;
+                idx += 1;
+            }
+            "--target" if idx + 1 < args.len() => {
+                let value = &args[idx + 1];
+                if value != "host"
+                    && (!value.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
+                        || !value.contains('-')
+                        || !value
+                            .bytes()
+                            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.')))
+                {
+                    print_error("expected a target triple, for example x86_64-unknown-linux-gnu");
+                    exit(2);
+                }
+                target = if value == "host" { env!("BLYX_HOST_TARGET") } else { value };
+                idx += 2;
+            }
+            "--linker" if idx + 1 < args.len() => {
+                linker = Some(args[idx + 1].as_str());
                 idx += 2;
             }
             "--backend" if idx + 1 < args.len() => {
@@ -214,13 +252,44 @@ fn cmd_build(args: &[String]) {
             exit(1);
         }
     }
-    let output = output.unwrap_or_else(|| path.with_extension(std::env::consts::EXE_EXTENSION));
-    let result = if backend == native::Backend::Selfhost {
-        selfhost::build(&inputs, &output)
+    let suffix = if target.contains("-windows-") {
+        "exe"
+    } else if target.starts_with("wasm") {
+        "wasm"
     } else {
-        let file = parse_source(path.to_str().expect("CLI paths are validated UTF-8"));
-        native::build_with_backend(&file, path, &output, backend)
+        ""
     };
+    let output = output.unwrap_or_else(|| path.with_extension(suffix));
+    let result = (|| -> Result<(), String> {
+        let cache = incremental.then(|| build_cache::Cache::new(&output)).transpose()?;
+        if backend == native::Backend::Selfhost {
+            if debuginfo {
+                return Err(
+                    "Blyx native source lines require the direct x86-64 Linux backend".into()
+                );
+            }
+            if target != env!("BLYX_HOST_TARGET") || linker.is_some() {
+                return Err("the self-hosted backend emits the host format and links internally; choose --backend direct --target x86_64-unknown-linux-gnu or --backend rustc for cross-compilation".into());
+            }
+            return selfhost::build_cached(&inputs, &output, cache.as_ref());
+        }
+        let input = path.to_str().expect("CLI paths are validated UTF-8");
+        let source = read_source(input);
+        let file = parse_text(input, &source);
+        native::build_for(
+            &file,
+            path,
+            &output,
+            native::BuildOptions {
+                backend,
+                target,
+                linker,
+                cache: cache.as_ref(),
+                debuginfo,
+                source: &source,
+            },
+        )
+    })();
     if let Err(e) = result {
         print_error(&e);
         exit(1);

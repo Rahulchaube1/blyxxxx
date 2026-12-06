@@ -17,13 +17,13 @@
 //! - Single-syscall bulk `write(1, ptr, len)` & `std::rt` (`clock_ns`, `sleep_us`, `deadline_wait`)
 //! - Full checked `i64` arithmetic overflow, div-by-zero, shift-range (0..=63), and bounds traps
 
-#![cfg(all(target_os = "linux", target_arch = "x86_64"))]
-
+use super::direct_elf_debug::SourceMap;
 use super::direct_opt::{self, OptFn};
 use super::direct_simd::{self, SimdFixups, SimdRuntimeSyms};
 use blyx_ast::{BinOp, Block, BlyxFile, BlyxType, Expr, FnDef, Item, Lit, Pattern, Stmt, UnOp};
 use std::collections::{HashMap, HashSet};
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
@@ -454,6 +454,7 @@ struct DirectCompiler {
     rodata_fixups: Vec<(usize, usize)>,  // (rip_disp_pos, blob_idx)
     simd_fixups: SimdFixups,
     sign_mask_blob: Option<usize>,
+    debug: Option<SourceMap>,
     uses_rt: bool,
     uses_float_vec: bool,
 }
@@ -566,6 +567,7 @@ impl DirectCompiler {
             rodata_fixups: Vec::new(),
             simd_fixups: SimdFixups::new(),
             sign_mask_blob: None,
+            debug: None,
             uses_rt,
             uses_float_vec,
         }
@@ -975,6 +977,29 @@ impl DirectCompiler {
     }
 
     fn compile_stmt(
+        &mut self,
+        stmt: &Stmt,
+        st: &mut FnState,
+        keep: bool,
+        in_tail: bool,
+    ) -> Result<ValType, String> {
+        if self.debug.is_none() {
+            return self.compile_stmt_inner(stmt, st, keep, in_tail);
+        }
+        let pc = self.asm.pos();
+        let ty = self.compile_stmt_inner(stmt, st, keep, in_tail)?;
+        if self.asm.pos() > pc {
+            if let Some(debug) = &mut self.debug {
+                if let Some(span) = blyxc::debug_location::statement_span(stmt) {
+                    // Inner statements are recorded first when their first instruction coincides.
+                    debug.row(pc, span.line);
+                }
+            }
+        }
+        Ok(ty)
+    }
+
+    fn compile_stmt_inner(
         &mut self,
         stmt: &Stmt,
         st: &mut FnState,
@@ -2618,7 +2643,7 @@ impl DirectCompiler {
     fn compile_all_functions(&mut self, fns: &[OptFn]) -> Result<(), String> {
         for opt in fns {
             let f = &opt.def;
-            let shrink = Self::match_shrink_wrap(f);
+            let shrink = if self.debug.is_none() { Self::match_shrink_wrap(f) } else { None };
             let shrink_has_tco =
                 shrink.is_some_and(|(_, _, else_e)| expr_has_tail_self_call(else_e, &f.name));
             let (max_regs, max_stack_slots, has_early_return, has_tail_return) =
@@ -2627,6 +2652,9 @@ impl DirectCompiler {
             self.asm.align_code(16);
             let fn_start = self.asm.pos();
             self.fns.get_mut(&f.name).unwrap().code_offset = fn_start;
+            if let Some(debug) = &mut self.debug {
+                debug.begin(&f.name, fn_start, f.span.line);
+            }
 
             let ret_type = ValType::from_ast(&f.return_type)?;
             let mut slow_entry_patch = None;
@@ -2732,6 +2760,9 @@ impl DirectCompiler {
                 self.asm.pop_reg(RBP);
             }
             self.asm.b(0xC3);
+            if let Some(debug) = &mut self.debug {
+                debug.end(self.asm.pos());
+            }
         }
         Ok(())
     }
@@ -2778,6 +2809,7 @@ impl DirectCompiler {
         }
 
         // Append aligned .rodata blobs right after machine code
+        let text_size = self.asm.pos();
         let mut blob_offsets = Vec::with_capacity(self.rodata_blobs.len());
         for (align, blob) in &self.rodata_blobs {
             let align = (*align).max(8);
@@ -2861,6 +2893,9 @@ impl DirectCompiler {
 
         elf.resize(CODE_OFFSET as usize, 0);
         elf.extend_from_slice(&self.asm.code);
+        if let Some(debug) = self.debug {
+            debug.append(&mut elf, BASE_VADDR + CODE_OFFSET, CODE_OFFSET, text_size)?;
+        }
         Ok(elf)
     }
 }
@@ -3115,7 +3150,7 @@ fn expr_uses_float_or_vec(e: &Expr) -> bool {
 /// Attempt to compile `file` directly into a standalone Linux x86-64 ELF64 binary.
 /// Returns `Err(reason)` if the program uses features outside the direct subset
 /// (e.g., external modules or host CLI/FS/buffer modules).
-pub fn try_build_elf(file: &BlyxFile, output: &Path) -> Result<(), String> {
+pub fn try_build_elf(file: &BlyxFile, output: &Path, source: Option<&Path>) -> Result<(), String> {
     let mut raw_fns: Vec<&FnDef> = Vec::new();
     let mut uses_rt = false;
     let mut has_main = false;
@@ -3148,10 +3183,15 @@ pub fn try_build_elf(file: &BlyxFile, output: &Path) -> Result<(), String> {
     }
 
     // Run general-purpose AST optimizer (small-fn inlining, TRL, algebraic simplification)
-    let opt_fns = direct_opt::optimize_functions(&raw_fns);
+    let opt_fns = if source.is_some() {
+        raw_fns.iter().map(|f| OptFn { def: (**f).clone(), mut_params: HashSet::new() }).collect()
+    } else {
+        direct_opt::optimize_functions(&raw_fns)
+    };
     let uses_float_vec = file_uses_float_or_vec(&opt_fns);
 
     let mut compiler = DirectCompiler::new(uses_rt, uses_float_vec);
+    compiler.debug = source.map(SourceMap::new);
     let mut seen = HashSet::new();
     for opt in &opt_fns {
         let f = &opt.def;
@@ -3174,7 +3214,8 @@ pub fn try_build_elf(file: &BlyxFile, output: &Path) -> Result<(), String> {
     let temp = tempfile::tempdir_in(parent).map_err(|e| e.to_string())?;
     let exe_tmp = temp.path().join("program");
     fs::write(&exe_tmp, &elf).map_err(|e| format!("cannot write direct executable: {e}"))?;
+    #[cfg(unix)]
     fs::set_permissions(&exe_tmp, fs::Permissions::from_mode(0o755))
         .map_err(|e| format!("cannot chmod executable: {e}"))?;
-    fs::rename(&exe_tmp, output).map_err(|e| format!("cannot install executable: {e}"))
+    crate::build_cache::install_executable(&exe_tmp, output)
 }

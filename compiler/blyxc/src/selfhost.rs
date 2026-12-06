@@ -58,10 +58,48 @@ pub fn build(inputs: &[&Path], output: &Path) -> Result<(), String> {
             message.trim()
         ));
     }
-    fs::rename(&built, output).map_err(|e| format!("could not install {}: {e}", output.display()))
+    crate::build_cache::install_executable(&built, output)
 }
 
 #[cfg(not(all(target_arch = "x86_64", any(target_os = "windows", target_os = "linux"))))]
 pub fn build(_: &[&Path], _: &Path) -> Result<(), String> {
     Err("the self-hosted backend is available on Windows x86-64 and Linux x86-64".into())
+}
+
+/// Cache explicitly listed inputs. Snapshot the exact bytes seen by the self-hosted compiler.
+pub fn build_cached(
+    inputs: &[&Path],
+    output: &Path,
+    cache: Option<&crate::build_cache::Cache>,
+) -> Result<(), String> {
+    let Some(cache) = cache else { return build(inputs, output) };
+    let destination = output.canonicalize().ok();
+    let mut sources = Vec::new();
+    for input in inputs {
+        let path = input.canonicalize().map_err(|e| e.to_string())?;
+        if Some(&path) == destination.as_ref() {
+            return Err("output path would replace a source file".into());
+        }
+        sources.push(std::fs::read(path).map_err(|e| e.to_string())?);
+    }
+    let parts: Vec<_> = sources.iter().map(Vec::as_slice).collect();
+    let key = cache.tool_key("selfhost-v1", env!("BLYX_HOST_TARGET"), &parts)?;
+    if cache.fresh(output, &key) {
+        eprintln!("incremental: reused verified self-hosted executable");
+        return Ok(());
+    }
+    let parent = output.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
+    let stage = tempfile::tempdir_in(parent).map_err(|e| e.to_string())?;
+    let mut paths = Vec::new();
+    for (i, (input, source)) in inputs.iter().zip(sources.iter()).enumerate() {
+        let dir = stage.path().join(i.to_string());
+        std::fs::create_dir(&dir).map_err(|e| e.to_string())?;
+        let path = dir.join(input.file_name().ok_or("expected an input filename")?);
+        std::fs::write(&path, source).map_err(|e| e.to_string())?;
+        paths.push(path);
+    }
+    let list: Vec<_> = paths.iter().map(|p| p.as_path()).collect();
+    let candidate = stage.path().join(format!("program{}", std::env::consts::EXE_SUFFIX));
+    build(&list, &candidate)?;
+    cache.install_pure(&candidate, output, &key)
 }

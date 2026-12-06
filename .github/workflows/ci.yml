@@ -40,6 +40,8 @@ jobs:
         run: |
           python tools/test-language-tools.py target/debug/blyx
           python tools/test-rosetta.py target/debug/blyxc
+          python tools/test-build-targets.py target/debug/blyx
+          python tools/test-elf-debug.py target/debug/blyx
 
       - name: Exercise the hosted C ABI through Python
         run: |
@@ -59,6 +61,9 @@ jobs:
           printf 'fn main() { println!(host_call("line_total", [1.0], [1.0, 2.0])); }' > "$RUNNER_TEMP/mismatch.blyx"
           if "$RUNNER_TEMP/blyx-sales" "$RUNNER_TEMP/mismatch.blyx" 2> "$RUNNER_TEMP/errors"; then exit 1; fi
           grep -Fq "returned status 2" "$RUNNER_TEMP/errors"
+
+      - name: Check Unicode, CSV, JSON and HTTP behavior
+        run: python tools/test-standard-data.py target/debug/blyx
 
       - name: Run editor projects and installed framework examples with the general CLI
         run: |
@@ -147,6 +152,7 @@ jobs:
           node tools/test-editor-runtime.mjs
           node tools/test-wasm-timers.mjs
           node tools/test-wasm-reductions.mjs
+          node tools/test-standard-data-wasm.mjs
       - name: Compare the hosted, WebAssembly and self-hosted language implementations
         run: |
           cargo build --locked -p blyxc --bin blyxc

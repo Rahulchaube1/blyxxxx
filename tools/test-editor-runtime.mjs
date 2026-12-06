@@ -5,8 +5,10 @@ import { Worker } from "node:worker_threads";
 import { evaluate } from "../website/public/runtime/engine.mjs";
 
 const runtime = await readFile(new URL("../website/public/runtime/blyx.wasm", import.meta.url));
-const editorRuntime = await readFile(new URL("../editors/code/runtime/blyx.wasm", import.meta.url));
+const editorRuntime = await readFile(new URL("../editors/code/interpreter/blyx.wasm", import.meta.url));
 assert.ok(editorRuntime.equals(runtime), "the shipped editor and playground must run the same VM");
+// Prepare the same runtime directory the VSIX build gives its worker.
+await import("../editors/code/scripts/prepare.cjs");
 const wasm = await WebAssembly.compile(runtime);
 const examples = JSON.parse(await readFile(new URL("../website/src/lib/samples.json", import.meta.url), "utf8"));
 for (const sample of examples) {
@@ -17,7 +19,7 @@ for (const sample of examples) {
 }
 const {default: guides} = await import("../website/src/lib/guide-data.mjs");
 const {default: releases} = await import("../website/src/lib/releases.json", {with: {type: "json"}});
-assert.doesNotMatch(JSON.stringify(guides), /\{\{(?:cli|direct|editor)\}\}/);
+assert.doesNotMatch(JSON.stringify(guides), /\{\{(?:cli|condaCli|containerCli|containerDigest|direct|editor|nest)\}\}/);
 assert.ok(guides.some(guide => JSON.stringify(guide).includes(`Blyx ${releases.cli}`)), "handbook mirrors the public language release");
 await readFile(new URL(`../website/src/app${releases.cliArticle}/page.tsx`, import.meta.url));
 const tour = JSON.parse(await readFile(new URL("../website/src/lib/tour.json", import.meta.url), "utf8"));

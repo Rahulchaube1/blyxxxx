@@ -9,8 +9,6 @@
 //!   `vec_norm`, `vec_add`, `vec_sub`, `vec_scale`, `at`
 //! - Single-syscall `print_f64` formatter matching Rust/Blyx `Display`
 
-#![cfg(all(target_os = "linux", target_arch = "x86_64"))]
-
 use super::direct_codegen::{
     CC_AE, CC_E, CC_L, CC_LE, CC_NE, R8, R9, R10, R11, RAX, RBX, RCX, RDI, RDX, RSI, RSP, X64Asm,
 };
