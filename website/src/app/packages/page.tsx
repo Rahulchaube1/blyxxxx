@@ -21,7 +21,7 @@ export default function Packages() {
                 <h1>Blyx package catalog</h1>
                 <p>Choose a framework for a complete workflow or a library for functions you can use in your own code.</p>
                 <div className="actions"><a className="button" href={nestRegistry + "/"}>Browse the Blyx Nest registry</a><a href={nestRegistry + "/publish.html"}>Publish a Blyx package</a></div>
-                <a href="#install">Install packages with Conda, Homebrew or Scoop</a>
+                <a href="#install">Add a package to a Blyx project</a>
             </header>
             <NestActivity />
             <nav className="grid directory-choices" aria-label="Package directories">
@@ -39,6 +39,9 @@ export default function Packages() {
             <PackageCatalog items={items} />
             <section id="install" className="prose block">
                 <h2>Install Blyx packages</h2>
+                <p>Install the <a href="/download">Blyx CLI</a> and the <a href={nestRegistry + "/"}>Nest client</a>, then create a project and add its first dependency.</p>
+                <pre>{"blyx new workshop\ncd workshop\nblyx add moments@0.1.0\nblyx run vendor/moments/example.blyx"}</pre>
+                <p>The example prints 3, 12 and 2. Commit <code>Blyx.lock</code> so a fresh checkout can restore the pinned release with <code>blyx install</code>.</p>
                 <p>Install a pinned release with Nest. For example, <code>nest demo fd_masked_attention@{flightdeckRelease("masked-attention").version}</code> creates a runnable Flightdeck project.</p>
                 <p>Recent Nest releases include <a href={nestRegistry + "/packages/utf8_stream.html"}>UTF-8 Stream</a> for incomplete text and <a href={nestRegistry + "/packages/netstring_stream.html"}>Netstring Stream</a> for binary messages. <a href={guideLink("nest-release-files")}>Work through the examples</a> or <a href={nestRegistry + "/sdk.html"}>read release files with the JavaScript SDK</a>.</p>
                 <p>Use the Blyx Conda channel for an individual framework or library. For example, install Moments and run its example from the same directory with the Blyx compiler, Rust and a host linker.</p>

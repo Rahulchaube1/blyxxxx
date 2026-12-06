@@ -16,7 +16,7 @@ export default function Benchmarks() {
             <header className="page-head">
                 <h1>Performance measurements</h1>
                 <p>
-                    Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
+                    Each study names the release tested. Compare full-process times for command-line use and inner-loop times for work inside a running application.
                 </p>
             </header>
             <section className="prose" id="iris-measurements">
@@ -67,13 +67,14 @@ export default function Benchmarks() {
                 <h2>Score a small neural network on {blyxtorch.rows.toLocaleString("en-US")} rows</h2>
                 <p>BlyxTorch and CPU PyTorch loaded the same 17 weights, read a numerical CSV and returned the mean binary cross-entropy for a two-input, four-hidden-unit classifier. The harness checked every result. All implementations used one CPU thread on the same Windows x64 machine.</p>
                 <div className="card table-box"><table>
-                    <caption>Milliseconds across {blyxtorch.measured_runs} measured runs after {blyxtorch.warmups} warm-ups</caption>
+                    <caption>{blyxtorch.framework} scoring study · median milliseconds across {blyxtorch.measured_runs} measured runs after {blyxtorch.warmups} warm-ups</caption>
                     <thead><tr><th scope="col">Implementation and timing boundary</th><th scope="col">Median</th><th scope="col">Range</th></tr></thead>
                     <tbody>{blyxtorch.timings.map((r) => (
                         <tr key={r.name}><th scope="row">{r.name}</th><td>{r.median_ms}</td><td>{Math.min(...r.samples_ms)}–{Math.max(...r.samples_ms)}</td></tr>
                     ))}</tbody>
                 </table></div>
                 <p>Fresh runs include process startup and, for Python, library imports. The warm PyTorch run uses an existing interpreter and a vectorized batch. All three include reading the checkpoint and CSV. Training, GPU execution and larger networks need separate measurements.</p>
+                <p>Every BlyxTorch observation in this study started a new process. A comparison of steady-state inference would need both models loaded, the same inputs already in memory and repeated forward passes timed inside each process.</p>
                 <p>{blyxtorch.framework} · CPU PyTorch {blyxtorch.torch} · CPython {blyxtorch.python} · NumPy {blyxtorch.numpy}</p>
                 <div className="actions">
                     <a href="/packages/blyxtorch">Get BlyxTorch</a>
