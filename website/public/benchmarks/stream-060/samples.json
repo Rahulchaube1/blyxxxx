@@ -1,0 +1,159 @@
+{
+  "os": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "logical_cpu": 0,
+  "blyxc": "blyxc 0.6.0",
+  "python": "3.14.4",
+  "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "source_sha256": {
+    "meter.blyx": "d984757079104f022a1a936f4453b9ec94c27ea94474551a92a638a2efd7db6e",
+    "meter.c": "23e8fbe5a41d242e3e3a89527090cd7f910efceb7a6dd057d5850a82709834c0",
+    "meter.py": "3eb5b9dea7ec9689ce2414fc8e672dd457acb5130b5c0d8ebbc21e8177152975"
+  },
+  "runs": [
+    {
+      "readings": 1000000,
+      "implementation": "Blyx",
+      "expected": [
+        36132,
+        71325400
+      ],
+      "wall_ms": [
+        4.780878,
+        5.935443,
+        4.780305,
+        5.115409,
+        6.239038,
+        6.225086,
+        5.400999
+      ],
+      "median_ms": 5.400999,
+      "peak_rss_kib": [
+        392,
+        392,
+        392
+      ],
+      "median_rss_kib": 392
+    },
+    {
+      "readings": 1000000,
+      "implementation": "C",
+      "expected": [
+        36132,
+        71325400
+      ],
+      "wall_ms": [
+        4.236259,
+        4.219254,
+        4.111448,
+        4.498064,
+        4.831287,
+        4.369507,
+        4.663693
+      ],
+      "median_ms": 4.369507,
+      "peak_rss_kib": [
+        1700,
+        1696,
+        1700
+      ],
+      "median_rss_kib": 1700
+    },
+    {
+      "readings": 1000000,
+      "implementation": "Python",
+      "expected": [
+        36132,
+        71325400
+      ],
+      "wall_ms": [
+        111.322841,
+        107.594798,
+        97.440873,
+        106.130631,
+        109.73415,
+        121.54817,
+        131.829135
+      ],
+      "median_ms": 109.73415,
+      "peak_rss_kib": [
+        9752,
+        9688,
+        9704
+      ],
+      "median_rss_kib": 9704
+    },
+    {
+      "readings": 10000000,
+      "implementation": "Blyx",
+      "expected": [
+        361328,
+        713261600
+      ],
+      "wall_ms": [
+        46.323675,
+        43.111292,
+        49.532353,
+        43.963321,
+        52.089155,
+        47.036805,
+        38.375015
+      ],
+      "median_ms": 46.323675,
+      "peak_rss_kib": [
+        392,
+        392,
+        392
+      ],
+      "median_rss_kib": 392
+    },
+    {
+      "readings": 10000000,
+      "implementation": "C",
+      "expected": [
+        361328,
+        713261600
+      ],
+      "wall_ms": [
+        32.192614,
+        32.273685,
+        33.16725,
+        31.364508,
+        35.432029,
+        35.354026,
+        30.960686
+      ],
+      "median_ms": 32.273685,
+      "peak_rss_kib": [
+        1700,
+        1696,
+        1700
+      ],
+      "median_rss_kib": 1700
+    },
+    {
+      "readings": 10000000,
+      "implementation": "Python",
+      "expected": [
+        361328,
+        713261600
+      ],
+      "wall_ms": [
+        925.162141,
+        857.902645,
+        864.961236,
+        1077.963294,
+        1132.590156,
+        1225.297441,
+        1090.628005
+      ],
+      "median_ms": 1077.963294,
+      "peak_rss_kib": [
+        9764,
+        9840,
+        9788
+      ],
+      "median_rss_kib": 9788
+    }
+  ]
+}
