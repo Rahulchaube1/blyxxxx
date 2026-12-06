@@ -2,6 +2,7 @@
 pub mod debug_adapter;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod debug_location;
+mod diagnostic_hints;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod diagnostics;
 #[cfg(not(target_arch = "wasm32"))]

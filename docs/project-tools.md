@@ -33,6 +33,19 @@ blyx lsp
 blyx dap
 ~~~
 
+Multiline syntax errors show the first and last affected lines and an exclusive end
+position. The terminal uses one-based source columns and aligns underlines to
+display cells. The language server reports the same source range in zero-based UTF-16
+positions. For item keywords, both suggest a spelling when there is a single close match.
+
+| Code | When it appears | Example |
+| --- | --- | --- |
+| `E0101` | A variable or function cannot be resolved. The interpreter looks for a unique nearby name in the active scope. | With `let samples = 4;`, using `sampels` suggests `samples`. A directly imported public function can also be suggested. |
+| `E0102` | A numeric or Boolean operation receives an incompatible kind of value. The direct ELF backend also uses this code when a declared type differs from the supplied type. | If `count` is an integer, `if count != 0 { … }` tests whether it is nonzero. |
+
+Use `blyx explain E0101` or `blyx explain E0102` for more detail. `blyx check`
+checks syntax. Runtime diagnostics appear when the interpreter reaches the expression.
+
 The LSP server uses Content-Length framing over standard input and output, full document synchronization, UTF-16 positions, parser diagnostics, function signatures, explicitly typed parameters, and local bindings. Definition lookup and public function rename follow direct imports. Public rename scans the project folders for unopened consumers. Duplicate names that might capture references are rejected.
 
 The DAP adapter supports launching saved, single-file programs on the bytecode VM, exact line breakpoints, entry stops, pause/continue, step-in, step-over, step-out, source stacks, local values and output. Every stop occurs at an instrumented bytecode statement. Breakpoints on non-executable lines are returned as unverified. Native DWARF/PDB symbols and debugging across imported files are outside this adapter's scope.

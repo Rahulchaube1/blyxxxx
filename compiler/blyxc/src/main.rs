@@ -16,7 +16,11 @@ use blyxc::DEFAULT_MAX_STEPS;
 use blyxc::diagnostics;
 
 fn print_error(message: &str) {
-    eprintln!("error: {message}");
+    if message.starts_with("error[") {
+        eprintln!("{message}");
+    } else {
+        eprintln!("error: {message}");
+    }
 }
 
 fn print_success(message: &str) {
