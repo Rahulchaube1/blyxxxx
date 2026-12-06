@@ -4,7 +4,11 @@ $ErrorActionPreference = 'Stop'
 $project = 'https://github.com/Rahulchaube1/blyxxxx'
 $tag = $env:BLYX_INSTALL_TAG
 if (-not $tag) {
-    $tag = (Invoke-RestMethod -Uri 'https://api.github.com/repos/Rahulchaube1/blyxxxx/releases/latest').tag_name
+    $releaseUrl = & curl.exe -q --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --retry 2 --output NUL --write-out '%{url_effective}' "$project/releases/latest"
+    if ($LASTEXITCODE -ne 0 -or -not $releaseUrl.StartsWith("$project/releases/tag/", [StringComparison]::Ordinal)) {
+        throw 'Could not resolve the latest public Blyx release. Set BLYX_INSTALL_TAG to a specific version to retry.'
+    }
+    $tag = ([uri]$releaseUrl).Segments[-1]
 }
 if ($tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw "Invalid hosted release tag: $tag" }
 if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64') { throw 'The Windows package requires x64.' }
