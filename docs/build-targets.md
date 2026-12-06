@@ -83,7 +83,8 @@ of an executable.
 Use a full build for this debug path. It supports the Windows x64 self-hosted
 subset. The PDB covers source positions and function names. Native variable
 locations and unwind information remain separate work. VS Code's bytecode DAP
-has its own stack and locals. The stable CLI 0.6.0 predates this Windows path.
+has its own stack and locals. This Windows symbol path is a source change after
+both the stable CLI 0.6.0 and the December 6, 2026 nightly.
 
 Run `python tools/test-windows-pdb.py target/debug/blyx.exe` on Windows for a
 two-file example checked by both DbgHelp and LLVM. [Microsoft CodeView reference](https://github.com/microsoft/microsoft-pdb/tree/master/include) · [LLVM PDB format](https://llvm.org/docs/PDB/index.html)
