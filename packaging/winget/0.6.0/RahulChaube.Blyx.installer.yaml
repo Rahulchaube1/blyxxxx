@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: RahulChaube.Blyx
+PackageVersion: 0.6.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: blyxc.exe
+  PortableCommandAlias: blyxc
+- RelativeFilePath: blyx.exe
+  PortableCommandAlias: blyx
+- RelativeFilePath: blyxup.exe
+  PortableCommandAlias: blyxup
+Commands:
+- blyxc
+- blyx
+- blyxup
+Installers:
+- Architecture: x64
+  InstallationMetadata:
+    Files:
+    - RelativeFilePath: blyxc.exe
+      FileSha256: C4DAE7710E748388E156D07DA45474319E03A371B70A471E8FB15A4CCE25C723
+      FileType: launch
+      InvocationParameter: --version
+  InstallerUrl: https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.6.0/blyx-v0.6.0-x86_64-pc-windows-msvc.zip
+  InstallerSha256: 7EFEAD41D2B59B7CF8527ACCE4DBA4F6C5BB368E6D0F1CEC1DCAECBD89B75C56
+ManifestType: installer
+ManifestVersion: 1.28.0

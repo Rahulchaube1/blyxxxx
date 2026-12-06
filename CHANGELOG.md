@@ -1,5 +1,14 @@
 # Blyx Changelog
 
+## Hosted CLI 0.6.0
+
+- Create, run, test and document projects with the new `blyx` command. Resolve local numerical modules and installed Nest dependencies.
+- Navigate source with the language server and debug single-file bytecode programs with a source-level debugger.
+- Embed the VM through C ABI v1 and Python ctypes. Register numerical callbacks or use explicit vector reductions.
+- Install signed archives on Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon. Manage pinned toolchains and Nest with blyxup.
+
+[Release files and signed provenance](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0) · [Supported project commands](docs/project-tools.md)
+
 ## Blyx Direct 0.4.0
 
 - Use an exhaustive `match` expression for integers, booleans and UTF-8 strings. Direct evaluates the input once and checks every arm's result type.
