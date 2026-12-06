@@ -112,6 +112,10 @@ jobs:
       - name: Run mutation and loops example
         run: cargo run --locked -p blyxc -- run examples/basic/loops.blyx
 
+      - name: Resolve two original Blyx files from a native Windows PDB
+        if: runner.os == 'Windows'
+        run: python tools/test-windows-pdb.py target/debug/blyx.exe
+
       - name: Reproduce the bundled x64 compiler from its own source
         if: matrix.selfhost
         shell: bash

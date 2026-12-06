@@ -51,5 +51,40 @@ The debug sections add disk space and are outside the loaded execution segment.
 Use `--incremental` with or without `--debuginfo`. Changing the debug setting or
 the debug source path rebuilds the executable.
 
-Native variable locations, unwind information and Windows PDBs are pending.
-The VS Code bytecode debugger has its own stack and locals support.
+## Inspect native Blyx source locations on Windows
+
+In a source build containing Windows symbol support, open an x64 Visual Studio
+Developer Command Prompt. Use Python 3.9 or later and the Microsoft linker. The
+Python packager uses the standard library. To select a particular interpreter,
+set `BLYX_PDB_PYTHON` to its executable. A full path passed to `--linker` can
+select `link.exe`, `lld-link.exe` or the Rust toolchain's `rust-lld.exe`.
+
+```powershell
+blyx build main.blyx math.blyx --backend selfhost --debuginfo -o app.exe
+.\app.exe
+```
+
+The compiler prints the path of the sibling `blyx-<sha256>.pdb` referenced by the
+executable. Keep the two files together and preserve the PDB basename when moving
+the program. The PDB contains original absolute source paths, checksums, function
+ranges and executable statement lines. Set a source breakpoint in Visual Studio
+or WinDbg, or pass a machine address to `llvm-symbolizer --obj=app.exe`. Windows
+DbgHelp can look up both the address of a source line and the source line of an
+address. If the source moved, use your debugger's source-file mapping.
+
+The self-hosted compiler records file-relative parser byte offsets while it emits
+machine instructions. A COFF object with those exact instruction bytes supplies
+its CodeView records to the PDB linker. The packager verifies the linked code's
+section number, address and bytes before adding its symbol identifier to the
+original PE. Installing the immutable PDB first keeps a previous executable
+debuggable when another build fails. Older PDBs can still belong to saved copies
+of an executable.
+
+Use a full build for this debug path. It supports the Windows x64 self-hosted
+subset. The PDB covers source positions and function names. Native variable
+locations and unwind information remain separate work. VS Code's bytecode DAP
+has its own stack and locals. This Windows symbol path is a source change after
+both the stable CLI 0.6.0 and the December 6, 2026 nightly.
+
+Run `python tools/test-windows-pdb.py target/debug/blyx.exe` on Windows for a
+two-file example checked by both DbgHelp and LLVM. [Microsoft CodeView reference](https://github.com/microsoft/microsoft-pdb/tree/master/include) · [LLVM PDB format](https://llvm.org/docs/PDB/index.html)
