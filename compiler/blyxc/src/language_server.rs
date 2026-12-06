@@ -225,8 +225,14 @@ impl Document {
     }
 
     fn report(&self) -> Vec<Json> {
-        self.errors.iter().map(|e|json!({"range":{"start":self.position(e.span.start),"end":self.position(e.span.end)},
-            "severity":1,"code":diagnostics::code(e),"source":"blyx","message":e.message})).collect()
+        self.errors.iter().map(|e| {
+            let message = match diagnostics::hint(&self.text, e) {
+                Some(hint) => format!("{}\nhelp: {hint}", e.message),
+                None => e.message.clone(),
+            };
+            json!({"range":{"start":self.position(e.span.start),"end":self.position(e.span.end)},
+                "severity":1,"code":diagnostics::code(e),"source":"blyx","message":message})
+        }).collect()
     }
 }
 

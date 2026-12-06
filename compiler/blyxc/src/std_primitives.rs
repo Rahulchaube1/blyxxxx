@@ -46,6 +46,9 @@ impl Imports {
             _ => false,
         }
     }
+    pub(crate) fn visible_names(&self) -> impl Iterator<Item = &str> {
+        Primitive::NAMES.iter().filter_map(move |(name, p)| self.contains(*p).then_some(*name))
+    }
 }
 
 pub fn is_data_module(name: &str) -> bool {
@@ -57,20 +60,12 @@ pub(crate) fn is_vm_module(name: &str) -> bool {
 }
 
 impl Primitive {
-    pub fn named(name: &str) -> Option<Self> {
-        Some(match name {
-            "unicode_len" => Self::UnicodeLen,
-            "unicode_at" => Self::UnicodeAt,
-            "unicode_slice" => Self::UnicodeSlice,
-            "csv_rows" => Self::CsvRows,
-            "csv_columns" => Self::CsvColumns,
-            "csv_cell" => Self::CsvCell,
-            "json_valid" => Self::JsonValid,
-            "json_kind" => Self::JsonKind,
-            "json_string" => Self::JsonString,
-            "json_pointer" => Self::JsonPointer,
-            _ => return None,
-        })
+    crate::diagnostic_hints::operation_names! {
+        const NAMES; pub fn named -> Primitive;
+        "unicode_len" => UnicodeLen, "unicode_at" => UnicodeAt, "unicode_slice" => UnicodeSlice,
+        "csv_rows" => CsvRows, "csv_columns" => CsvColumns, "csv_cell" => CsvCell,
+        "json_valid" => JsonValid, "json_kind" => JsonKind, "json_string" => JsonString,
+        "json_pointer" => JsonPointer,
     }
     pub fn module(self) -> &'static str {
         match self {

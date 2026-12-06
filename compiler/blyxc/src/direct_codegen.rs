@@ -77,6 +77,18 @@ enum ValType {
 }
 
 impl ValType {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Unit => "()",
+            Self::I64 => "i64",
+            Self::F64 => "f64",
+            Self::Bool => "bool",
+            Self::Str => "str",
+            Self::VecF64 => "vector",
+            Self::Never => "!",
+        }
+    }
+
     fn from_ast(ty: &Option<BlyxType>) -> Result<Self, String> {
         match ty {
             None | Some(BlyxType::Unit) => Ok(ValType::Unit),
@@ -93,7 +105,7 @@ impl ValType {
         if self == expected || self == ValType::Never || expected == ValType::Never {
             Ok(())
         } else {
-            Err(format!("type mismatch: expected {expected:?}, got {self:?}"))
+            Err(blyxc::diagnostics::type_mismatch(expected.name(), self.name()))
         }
     }
 }
@@ -535,6 +547,16 @@ impl FnState {
             }
         }
         None
+    }
+
+    fn require_local(&self, name: &str) -> Result<&LocalVar, String> {
+        self.lookup(name).ok_or_else(|| {
+            blyxc::diagnostics::unknown_name(
+                "variable",
+                name,
+                self.scopes.iter().flatten().map(|v| v.name.as_str()),
+            )
+        })
     }
 }
 
@@ -1160,8 +1182,7 @@ impl DirectCompiler {
             t1.require(params[1].1)?;
             match &args[0] {
                 Expr::Ident(n0, _) => {
-                    let v0 =
-                        st.lookup(n0).ok_or_else(|| format!("unknown variable '{n0}'"))?.clone();
+                    let v0 = st.require_local(n0)?.clone();
                     v0.ty.require(params[0].1)?;
                     match (params[0].0, v0.storage) {
                         (Storage::Reg(dst), Storage::Reg(src)) => self.asm.mov_rr(dst, src),
@@ -1637,8 +1658,7 @@ impl DirectCompiler {
             Expr::TupleLit(items, _) if items.is_empty() => Ok(ValType::Unit),
             Expr::ArrayLit(items, _) => self.compile_array_lit(items, st),
             Expr::Ident(name, _) => {
-                let var =
-                    st.lookup(name).ok_or_else(|| format!("unknown variable '{name}'"))?.clone();
+                let var = st.require_local(name)?.clone();
                 self.load_var(var.storage, var.ty);
                 Ok(var.ty)
             }
@@ -1786,8 +1806,7 @@ impl DirectCompiler {
                 let Expr::Ident(name, _) = target.as_ref() else {
                     return Err("assignment target must be a variable".into());
                 };
-                let var =
-                    st.lookup(name).ok_or_else(|| format!("unknown variable '{name}'"))?.clone();
+                let var = st.require_local(name)?.clone();
                 if !var.is_mut {
                     return Err(format!("cannot assign to immutable variable '{name}'"));
                 }
@@ -1800,8 +1819,7 @@ impl DirectCompiler {
                 let Expr::Ident(name, _) = target.as_ref() else {
                     return Err("assignment target must be a variable".into());
                 };
-                let var =
-                    st.lookup(name).ok_or_else(|| format!("unknown variable '{name}'"))?.clone();
+                let var = st.require_local(name)?.clone();
                 if !var.is_mut {
                     return Err(format!("cannot assign to immutable variable '{name}'"));
                 }
@@ -2547,7 +2565,11 @@ impl DirectCompiler {
 
         // User function call (System V AMD64 ABI: GPRs in rdi..r9, f64s in xmm0..xmm7)
         let Some(sig) = self.fns.get(name).cloned() else {
-            return Err(format!("unknown function '{name}' in direct backend"));
+            return Err(blyxc::diagnostics::unknown_name(
+                "function",
+                name,
+                self.fns.keys().map(String::as_str).chain(["print!", "println!"]),
+            ));
         };
         if args.len() != sig.params.len() {
             return Err(format!("argument count mismatch calling '{name}'"));
