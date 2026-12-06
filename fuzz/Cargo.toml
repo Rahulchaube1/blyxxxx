@@ -1,0 +1,23 @@
+[package]
+name = "blyx-frontend-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+blyx_lexer = { path = "../compiler/blyx_lexer" }
+blyx_parser = { path = "../compiler/blyx_parser" }
+
+[[bin]]
+name = "frontend"
+path = "fuzz_targets/frontend.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

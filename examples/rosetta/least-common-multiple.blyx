@@ -1,0 +1,14 @@
+fn gcd(a: i64, b: i64) -> i64 {
+    if b == 0 { return a; }
+    gcd(b, a % b)
+}
+fn lcm(a: i64, b: i64) -> i64 {
+    if a == 0 || b == 0 { return 0; }
+    let result = (a / gcd(a, b)) * b;
+    if result < 0 { -result } else { result }
+}
+fn main() {
+    println!(lcm(12, 18));
+    println!(lcm(-21, 6));
+    println!(lcm(0, 18));
+}

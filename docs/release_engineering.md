@@ -1,23 +1,49 @@
-# Blyx Release Engineering & Binary Distribution (Phase 6 - Step 10)
+# Verify a Blyx compiler release
 
-This document details the cross-platform release targets and binary checksum verification for Blyx Alpha v0.1.
+The hosted language compiler and standalone Direct compiler have independent version numbers. Follow the tag for the product you downloaded. The hosted [v0.5.0 release](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.5.0) contains Linux x64, Windows x64 and macOS ARM64 archives. [Direct 0.6.0](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.6.0) has Linux x64 and Windows x64 archives.
 
----
+## Archive checksums
 
-## 1. Release Binary Targets
+Download an archive and `SHA256SUMS` from the **same tag**. On Linux run the following from the directory containing the files. The command checks downloaded archive bytes against the corresponding published line. At least one listed file must be present.
 
-| Target Triple | Output Artifact | Description |
-| :--- | :--- | :--- |
-| **`x86_64-unknown-linux-gnu`** | `blyx-v0.1.0-x86_64-unknown-linux-gnu.tar.gz` | Linux x86_64 Toolchain Tarball |
-| **`x86_64-pc-windows-msvc`** | `blyx-v0.1.0-x86_64-pc-windows-msvc.zip` | Windows x86_64 Installer Package |
-| **`aarch64-apple-darwin`** | `blyx-v0.1.0-aarch64-apple-darwin.tar.gz` | macOS Apple Silicon Toolchain Tarball |
-
----
-
-## 2. Checksum Verification Table
-
-```text
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  blyx-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
-ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb  blyx-v0.1.0-x86_64-pc-windows-msvc.zip
-d41d8cd98f00b204e9800998ecf8427e  blyx-v0.1.0-aarch64-apple-darwin.tar.gz
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
 ```
+
+On macOS run `shasum -a 256 <archive>` and compare the full digest and name with `SHA256SUMS`. In PowerShell use `Get-FileHash -Algorithm SHA256 -LiteralPath <archive>`. A checksum detects a changed download. An attestation also identifies the repository and workflow that produced the file.
+
+## Signed build provenance
+
+For a tag that includes `provenance.sigstore.json`, verify the downloaded archive with GitHub CLI. `$archive` below is the local file path. Set `$tag` to the exact tag you expected to install. This constrains the source ref independently of the downloaded metadata.
+
+```sh
+gh attestation verify "$archive" --repo Rahulchaube1/blyxxxx \
+  --signer-workflow Rahulchaube1/blyxxxx/.github/workflows/release.yml \
+  --source-ref "refs/tags/$tag" --bundle provenance.sigstore.json
+```
+
+For standalone Direct use the same command with `direct-compiler.yml` as the signing workflow. Run it against `SHA256SUMS` or the Direct bootstrap records to verify those files individually. The workflows attest the actual archive bytes and checksum manifest together, after tests and immediately before publication. The bundle belongs to its particular release. Earlier tags without a bundle retain their original checksum-based verification. [GitHub CLI attestation options](https://cli.github.com/manual/gh_attestation_verify)
+
+## Bootstrap evidence
+
+The Direct compiler builds another copy of itself from `compiler/blyxc/bootstrap/compiler.blyx`. A previous compiler can emit different instruction sequences than the new compiler. The release build checks that consecutive generations produced by the new compiler agree byte for byte. For the numerical compiler bundled with the hosted language, the CI job starts from the bundled compiler and additionally requires the very first rebuild to equal the second.
+
+```sh
+mkdir -p target
+install -m 755 compiler/blyxc/bootstrap/prebuilt/linux-x86_64.bin target/seed
+python3 tools/test-self-host.py target/seed --require-stage1 --proof target/bootstrap.json
+```
+
+On Windows copy `windows-x86_64.bin` to `target/seed.exe` and use that path in the Python command. The runner empties the executable search path, compiles three times and runs the resulting programs. Its JSON records the source SHA-256, the byte length and digest for stage zero through stage three, and the individual equality checks. The hosted release additionally uses `tools/verify-bundled-selfhost.py` to rebuild the bundled executable from a checksum-pinned public Direct release. Fixed-point equality establishes repeatability from a specified seed. A diverse bootstrap from an independently implemented compiler is a separate property.
+
+## Release targets
+
+The hosted release workflow builds, tests and runs a numerical example on the matching runner for each configured target. Linux ARM64 and Intel macOS archives first become available when a tag containing those jobs successfully publishes them. A macOS or ARM64 hosted driver can interpret Blyx source. Self-hosted native generation is implemented for Windows and Linux x86-64. [Hosted release workflow](../.github/workflows/release.yml) · [Direct release workflow](../.github/workflows/direct-compiler.yml)
+
+| Hosted target | Archive |
+| --- | --- |
+| `x86_64-unknown-linux-gnu` | `.tar.gz` |
+| `aarch64-unknown-linux-gnu` | `.tar.gz` |
+| `x86_64-apple-darwin` | `.tar.gz` |
+| `aarch64-apple-darwin` | `.tar.gz` |
+| `x86_64-pc-windows-msvc` | `.zip` |

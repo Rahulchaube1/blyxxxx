@@ -87,6 +87,16 @@
         "command": "blyx.buildNative",
         "title": "Blyx: Build Native Executable",
         "enablement": "isWorkspaceTrusted && resourceLangId == blyx && resourceScheme == file"
+      },
+      {
+        "command": "blyx.runNative",
+        "title": "Blyx: Build and Run Native Executable",
+        "enablement": "isWorkspaceTrusted && resourceLangId == blyx && resourceScheme == file"
+      },
+      {
+        "command": "blyx.debug",
+        "title": "Blyx: Debug File",
+        "enablement": "isWorkspaceTrusted && resourceLangId == blyx && resourceScheme == file"
       }
     ],
     "menus": {
@@ -109,6 +119,10 @@
         {
           "command": "blyx.buildNative",
           "when": "resourceLangId == blyx"
+        },
+        {
+          "command": "blyx.runNative",
+          "when": "resourceLangId == blyx"
         }
       ]
     },
@@ -125,13 +139,60 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "Absolute path to the Blyx Direct compiler. By default, native commands use the installed Blyx Direct extension or prompt for a compiler."
+          "description": "Absolute path to an optional standalone Blyx Direct compiler. Native commands use the general CLI when configured, or discover a compiler on PATH."
         }
       }
-    }
+    },
+    "breakpoints": [
+      {
+        "language": "blyx"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "blyx",
+        "label": "Blyx VM",
+        "languages": [
+          "blyx"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Blyx source file.",
+                "default": "${file}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              },
+              "maxSteps": {
+                "type": "number",
+                "minimum": 1,
+                "default": 1000000
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "blyx",
+            "request": "launch",
+            "name": "Debug Blyx file",
+            "program": "${file}",
+            "stopOnEntry": true
+          }
+        ]
+      }
+    ]
   },
   "activationEvents": [
-    "onLanguage:blyx"
+    "onLanguage:blyx",
+    "onDebugResolve:blyx"
   ],
   "scripts": {
     "vscode:prepublish": "node scripts/prepare.cjs"

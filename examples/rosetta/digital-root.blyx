@@ -1,0 +1,22 @@
+fn report_root(input: i64) {
+    let mut n = input;
+    let mut steps = 0;
+    while n >= 10 {
+        let mut total = 0;
+        while n > 0 {
+            total += n % 10;
+            n /= 10;
+        }
+        n = total;
+        steps += 1;
+    }
+    print!(steps);
+    print!(" ");
+    println!(n);
+}
+fn main() {
+    report_root(627615);
+    report_root(39390);
+    report_root(588225);
+    report_root(393900588225);
+}

@@ -1,0 +1,14 @@
+fn mark(n: i64) -> i64 {
+    println!(n);
+    n
+}
+
+fn digits(a: i64, b: i64) -> i64 {
+    a * 10 + b
+}
+
+fn main() {
+    println!(digits(mark(1), mark(2)));
+    println!(false && mark(3) > 0);
+    println!(true || mark(4) > 0);
+}

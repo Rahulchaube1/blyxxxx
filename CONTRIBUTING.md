@@ -4,6 +4,8 @@ Thank you for contributing to Blyx. The project is early-stage, so careful desig
 
 ## Before you start
 
+Run the [first compiler test](HACKING.md) and follow the [implementation map](ARCHITECTURE.md) to the component you want to change.
+
 - Read the README and current documentation.
 - Check existing issues and discussions before opening a duplicate.
 - For substantial language, type-system, compiler, or runtime changes, start a design discussion or RFC first.

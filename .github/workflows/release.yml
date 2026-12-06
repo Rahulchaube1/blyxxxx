@@ -28,6 +28,12 @@ jobs:
           - os: macos-latest
             name: macOS ARM64
             target: aarch64-apple-darwin
+          - os: macos-15-intel
+            name: macOS x86_64
+            target: x86_64-apple-darwin
+          - os: ubuntu-24.04-arm
+            name: Linux ARM64
+            target: aarch64-unknown-linux-gnu
           - os: windows-latest
             name: Windows x86_64
             target: x86_64-pc-windows-msvc
@@ -53,6 +59,18 @@ jobs:
           cargo test --locked --release -p blyx_lexer -p blyx_parser -p blyxc --target ${{ matrix.target }}
           cargo build --locked --release -p blyxc --bin blyxc --target ${{ matrix.target }}
 
+      - name: Build the hosted C ABI
+        if: hashFiles('library/bindings/blyx.h') != ''
+        env:
+          RUSTFLAGS: ${{ matrix.rustflags }}
+        run: cargo build --locked --release -p blyxc --lib --target ${{ matrix.target }}
+
+      - name: Build the native toolchain manager
+        if: hashFiles('tools/blyxup/src/release.rs') != ''
+        env:
+          RUSTFLAGS: ${{ matrix.rustflags }}
+        run: cargo build --locked --release -p blyxup --target ${{ matrix.target }}
+
       - name: Verify the standalone Windows executable
         if: runner.os == 'Windows'
         shell: pwsh
@@ -71,7 +89,7 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $output -ne '2,10') { throw "Unexpected linear-fit output: $output" }
 
       - name: Exercise the SSE2 and AVX2 native paths
-        if: runner.os == 'Linux' && (github.event_name == 'push' || hashFiles('tools/test-direct-cpu-dispatch.py') != '')
+        if: matrix.selfhost == 'linux-x86_64' && (github.event_name == 'push' || hashFiles('tools/test-direct-cpu-dispatch.py') != '')
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends qemu-user
@@ -102,6 +120,35 @@ jobs:
           mkdir -p "$stage"
           install -m 755 "$release_dir/blyxc$suffix" "$stage/blyxc$suffix"
           files=("blyxc$suffix")
+          actual=$("$stage/blyxc$suffix" run examples/ml/linear_fit.blyx | tr -d '\r')
+          [[ "$actual" == $'2\n10' ]]
+          # Rebuilding a historical tag must preserve that version's CLI entry points.
+          if grep -q '^name = "blyx"$' compiler/blyxc/Cargo.toml; then
+            install -m 755 "$release_dir/blyxc$suffix" "$stage/blyx$suffix"
+            files+=("blyx$suffix")
+            [[ "$("$stage/blyx$suffix" --version | tr -d '\r')" == "blyx $version" ]]
+            [[ "$("$stage/blyx$suffix" run examples/ml/linear_fit.blyx | tr -d '\r')" == "$actual" ]]
+          fi
+          if [[ -f library/bindings/blyx.h ]]; then
+            case "$RUNNER_OS" in
+              Linux) library=libblyxc.so ;;
+              macOS) library=libblyxc.dylib ;;
+              Windows) library=blyxc.dll ;;
+              *) exit 1 ;;
+            esac
+            install -m 755 "$release_dir/$library" "$stage/$library"
+            install -m 644 library/bindings/blyx.py "$stage/blyx.py"
+            mkdir -p "$stage/include"
+            install -m 644 library/bindings/blyx.h "$stage/include/blyx.h"
+            python library/bindings/test_bridge.py "$stage/$library"
+            files+=("$library" blyx.py include/blyx.h)
+          fi
+          if [[ -f tools/blyxup/src/release.rs ]]; then
+            install -m 755 "$release_dir/blyxup$suffix" "$stage/blyxup$suffix"
+            install -m 755 "$stage/blyxup$suffix" "dist/blyxup-${{ matrix.target }}$suffix"
+            "$stage/blyxup$suffix" --version
+            files+=("blyxup$suffix")
+          fi
           if [[ -n "$SELFHOST_TARGET" && -f tools/verify-bundled-selfhost.py ]]; then
             install -m 755 "compiler/blyxc/bootstrap/prebuilt/$SELFHOST_TARGET.bin" "$stage/blyxc-selfhost$suffix"
             mkdir -p "$stage/share/blyx"
@@ -146,6 +193,8 @@ jobs:
     name: Publish GitHub release
     permissions:
       contents: write
+      attestations: write
+      id-token: write
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: [build, wasm]
     runs-on: ubuntu-latest
@@ -158,10 +207,29 @@ jobs:
 
       - name: Generate release checksums
         working-directory: dist
-        run: sha256sum *.tar.gz *.zip > SHA256SUMS
+        run: sha256sum *.tar.gz *.zip blyxup-* > SHA256SUMS
+
+      - name: Attest the tested archives and checksum manifest
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Include the signed verification bundle
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: cp -- "$BUNDLE" dist/provenance.sigstore.json
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           files: dist/**
+
+  container:
+    needs: publish
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/ghcr.yml
+    with:
+      source_tag: ${{ github.ref_name }}

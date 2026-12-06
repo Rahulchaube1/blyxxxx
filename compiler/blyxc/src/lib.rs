@@ -1,5 +1,17 @@
 #[cfg(not(target_arch = "wasm32"))]
+pub mod debug_adapter;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod diagnostics;
+#[cfg(not(target_arch = "wasm32"))]
+mod ffi;
+#[cfg(not(target_arch = "wasm32"))]
 mod host_clock;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod language_server;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod modules;
+#[cfg(not(target_arch = "wasm32"))]
+mod protocol;
 mod vector_math;
 pub mod vm;
 #[cfg(target_arch = "wasm32")]

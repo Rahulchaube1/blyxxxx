@@ -8,6 +8,11 @@
 use blyx_ast::{BinOp, Block, BlyxFile, Expr, FnDef, Item, Lit, Pattern, Stmt, UnOp};
 use std::collections::HashMap;
 use std::io::Write;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "vm_debug.rs"]
+mod debug;
+#[cfg(not(target_arch = "wasm32"))]
+pub use debug::{DebugFrame, DebugVariable};
 use std::rc::Rc;
 
 pub const DEFAULT_MAX_STEPS: u64 = 1_000_000;
@@ -73,6 +78,9 @@ impl Value {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Builtin {
+    HostCall,
+    ParallelSum,
+    ParallelDot,
     Len,
     At,
     Sum,
@@ -92,6 +100,8 @@ pub enum Builtin {
 
 #[derive(Debug, Clone, Copy)]
 enum Op {
+    #[cfg(not(target_arch = "wasm32"))]
+    SourcePoint,
     ConstInt(i64),
     ConstFloat(f64),
     ConstBool(bool),
@@ -185,10 +195,14 @@ enum Op {
 struct CompiledFn {
     #[allow(dead_code)]
     name: String,
+    #[cfg(not(target_arch = "wasm32"))]
+    points: Vec<debug::SourcePoint>,
     arity: u32,
     max_locals: u32,
     code: Vec<Op>,
 }
+
+pub(crate) type FunctionNames = HashMap<String, (u32, usize)>;
 
 pub struct CompiledProgram {
     functions: Vec<CompiledFn>,
@@ -220,6 +234,8 @@ struct FnCompiler<'a> {
     next_slot: u32,
     max_locals: u32,
     loops: Vec<LoopContext>,
+    #[cfg(not(target_arch = "wasm32"))]
+    points: Option<Vec<debug::SourcePoint>>,
 }
 
 impl<'a> FnCompiler<'a> {
@@ -237,6 +253,8 @@ impl<'a> FnCompiler<'a> {
             next_slot: 0,
             max_locals: 0,
             loops: Vec::new(),
+            #[cfg(not(target_arch = "wasm32"))]
+            points: None,
         }
     }
 
@@ -324,6 +342,8 @@ impl<'a> FnCompiler<'a> {
     }
 
     fn compile_stmt(&mut self, stmt: &Stmt, keep_value: bool) {
+        #[cfg(not(target_arch = "wasm32"))]
+        self.record_statement(stmt);
         match stmt {
             Stmt::Let { name, is_mut, value, .. } => {
                 match value {
@@ -954,6 +974,9 @@ impl<'a> FnCompiler<'a> {
                     "len" => Some(Builtin::Len),
                     "at" => Some(Builtin::At),
                     "sum" => Some(Builtin::Sum),
+                    "parallel_sum" => Some(Builtin::ParallelSum),
+                    "parallel_dot" => Some(Builtin::ParallelDot),
+                    "host_call" => Some(Builtin::HostCall),
                     "dot" => Some(Builtin::Dot),
                     "squared_distance" => Some(Builtin::SquaredDistance),
                     "cosine_similarity" => Some(Builtin::CosineSimilarity),
@@ -1024,6 +1047,15 @@ enum ConstVal {
 
 impl CompiledProgram {
     pub fn compile(file: &BlyxFile) -> Self {
+        Self::compile_inner(file, false)
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn compile_debug(file: &BlyxFile) -> Self {
+        Self::compile_inner(file, true)
+    }
+
+    fn compile_inner(file: &BlyxFile, _debug: bool) -> Self {
         let mut fn_defs: Vec<&FnDef> = Vec::new();
         let mut fn_map: HashMap<String, (u32, usize)> = HashMap::new();
         for item in &file.items {
@@ -1034,16 +1066,24 @@ impl CompiledProgram {
             }
         }
 
+        let main = fn_map.get("main").map(|(i, _)| *i as usize);
+        Self::compile_functions(fn_defs.into_iter().map(|f| (f, &fn_map)), main, _debug)
+    }
+
+    pub(crate) fn compile_functions<'a>(
+        defs: impl ExactSizeIterator<Item = (&'a FnDef, &'a FunctionNames)>,
+        main_idx: Option<usize>,
+        _debug: bool,
+    ) -> Self {
         let mut strings = Vec::new();
         let mut errors = Vec::new();
-        let mut functions = Vec::with_capacity(fn_defs.len());
-        let mut main_idx = None;
-
-        for (i, f) in fn_defs.iter().enumerate() {
-            if f.name == "main" {
-                main_idx = Some(i);
+        let mut functions = Vec::with_capacity(defs.len());
+        for (f, scope) in defs {
+            let mut compiler = FnCompiler::new(scope, &mut strings, &mut errors);
+            #[cfg(not(target_arch = "wasm32"))]
+            if _debug {
+                compiler.points = Some(Vec::new());
             }
-            let mut compiler = FnCompiler::new(&fn_map, &mut strings, &mut errors);
             for p in &f.params {
                 compiler.define_local(p.name.clone(), false);
             }
@@ -1051,6 +1091,8 @@ impl CompiledProgram {
             compiler.emit(Op::Return);
             functions.push(CompiledFn {
                 name: f.name.clone(),
+                #[cfg(not(target_arch = "wasm32"))]
+                points: compiler.points.unwrap_or_default(),
                 arity: f.params.len() as u32,
                 max_locals: compiler.max_locals,
                 code: compiler.code,
@@ -1074,9 +1116,79 @@ pub(crate) struct Continuation {
     frames: Vec<Frame>,
 }
 
+type HostFunction<'a> = dyn Fn(&str, f64) -> Result<f64, String> + 'a;
+
+// Each partial covers the same 4,096 elements, independent of machine or worker count.
+// Host CPUs can fill independent blocks concurrently. Reduction order stays fixed.
+fn parallel_reduce(left: &[f64], right: Option<&[f64]>) -> Result<f64, String> {
+    const BLOCK: usize = 4096;
+    let blocks = left.len().div_ceil(BLOCK);
+    let mut partials = vec![0.0; blocks];
+    let calculate = |start: usize, dest: &mut [f64]| {
+        for (offset, part) in dest.iter_mut().enumerate() {
+            let lo = (start + offset) * BLOCK;
+            let hi = (lo + BLOCK).min(left.len());
+            *part = if let Some(b) = right {
+                simd_dot(&left[lo..hi], &b[lo..hi])
+            } else {
+                simd_sum(&left[lo..hi])
+            };
+        }
+    };
+    #[cfg(not(target_arch = "wasm32"))]
+    let workers = if blocks >= 8 {
+        std::thread::available_parallelism().map_or(1, usize::from).min(8).min(blocks)
+    } else {
+        1
+    };
+    #[cfg(target_arch = "wasm32")]
+    let workers = 1;
+    if workers == 1 {
+        calculate(0, &mut partials);
+    } else {
+        std::thread::scope(|scope| -> Result<(), String> {
+            let width = blocks.div_ceil(workers);
+            let mut tasks = Vec::new();
+            for (group, dest) in partials.chunks_mut(width).enumerate() {
+                tasks.push(
+                    std::thread::Builder::new()
+                        .spawn_scoped(scope, move || calculate(group * width, dest))
+                        .map_err(|e| format!("could not start a numeric worker: {e}"))?,
+                );
+            }
+            for task in tasks {
+                task.join().map_err(|_| "numeric worker stopped".to_string())?;
+            }
+            Ok(())
+        })?;
+    }
+    Ok(partials.into_iter().sum())
+}
+
+#[cfg(test)]
+mod parallel_reduction_tests {
+    use super::parallel_reduce;
+
+    #[test]
+    fn covers_empty_short_and_multiple_thread_blocks() {
+        for n in [0, 1, 4095, 4096, 4097, 65537] {
+            let a: Vec<_> = (0..n).map(|i| (i % 11) as f64).collect();
+            let b: Vec<_> = (0..n).map(|i| (i % 7) as f64).collect();
+            assert_eq!(parallel_reduce(&a, None).unwrap(), a.iter().sum::<f64>());
+            assert_eq!(
+                parallel_reduce(&a, Some(&b)).unwrap(),
+                a.iter().zip(&b).map(|(x, y)| x * y).sum::<f64>()
+            );
+        }
+    }
+}
+
 pub struct Vm<'a> {
+    host_function: Option<&'a HostFunction<'a>>,
     program: &'a CompiledProgram,
     output: Box<dyn Write + 'a>,
+    #[cfg(not(target_arch = "wasm32"))]
+    observer: Option<Box<debug::Observer<'a>>>,
     steps_left: u64,
     stack: Vec<Value>,
     frames: Vec<Frame>,
@@ -1089,7 +1201,10 @@ impl<'a> Vm<'a> {
         Self {
             program,
             output: Box::new(output),
+            #[cfg(not(target_arch = "wasm32"))]
+            observer: None,
             steps_left: steps,
+            host_function: None,
             stack: Vec::with_capacity(256),
             frames: Vec::with_capacity(MAX_CALL_DEPTH),
             #[cfg(target_arch = "wasm32")]
@@ -1116,6 +1231,7 @@ impl<'a> Vm<'a> {
             program,
             output: Box::new(output),
             steps_left: paused.steps_left,
+            host_function: None,
             stack: paused.stack,
             frames: paused.frames,
             wake_at: None,
@@ -1134,6 +1250,11 @@ impl<'a> Vm<'a> {
                     .into(),
             ),
         }
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) fn register_host(&mut self, host: &'a HostFunction<'a>) {
+        self.host_function = Some(host);
     }
 
     pub fn run_main(&mut self) -> Result<Value, String> {
@@ -1175,6 +1296,13 @@ impl<'a> Vm<'a> {
             ip += 1;
 
             match op {
+                #[cfg(not(target_arch = "wasm32"))]
+                Op::SourcePoint => {
+                    if self.observer.is_some() {
+                        let frames = self.debug_frames(fn_idx, ip - 1);
+                        self.observer.as_mut().unwrap()(&frames)?;
+                    }
+                }
                 Op::ConstInt(n) => self.stack.push(Value::Int(n)),
                 Op::ConstFloat(f) => self.stack.push(Value::Float(f)),
                 Op::ConstBool(b) => self.stack.push(Value::Bool(b)),
@@ -1593,6 +1721,29 @@ impl<'a> Vm<'a> {
     fn call_builtin(&mut self, builtin: Builtin, arg_start: usize) -> Result<Value, String> {
         let args = &self.stack[arg_start..];
         match builtin {
+            Builtin::HostCall => match args {
+                [Value::Str(name), arg] => {
+                    let host = self
+                        .host_function
+                        .ok_or("host_call requires a registered embedding host")?;
+                    host(name, arg.number()?).map(Value::Float)
+                }
+                _ => Err("host_call expects a function name and one numeric argument".into()),
+            },
+            Builtin::ParallelSum | Builtin::ParallelDot => {
+                let (left, right): (&[f64], Option<&[f64]>) = match (builtin, args) {
+                    (Builtin::ParallelSum, [Value::Vector(a)]) => (a, None),
+                    (Builtin::ParallelDot, [Value::Vector(a), Value::Vector(b)]) if a.len() == b.len() => (a, Some(b)),
+                    _ => return Err("parallel_sum expects one vector; parallel_dot expects two equally sized vectors".into()),
+                };
+                let count = left.len() as u64;
+                if count > self.steps_left {
+                    return Err("execution step limit exceeded".into());
+                }
+                let total = parallel_reduce(left, right)?;
+                self.spend(count)?;
+                Ok(Value::Float(total))
+            }
             Builtin::Print => {
                 args[0].write_display(&mut *self.output)?;
                 Ok(Value::Unit)

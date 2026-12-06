@@ -1,0 +1,68 @@
+[
+  {
+    "name": "evaluation-order",
+    "file": "evaluation-order.blyx",
+    "stdout": "1\n2\n12\nfalse\ntrue\n"
+  },
+  {
+    "name": "scopes-and-ranges",
+    "file": "scopes-and-ranges.blyx",
+    "stdout": "99\n7\n3\n0\n"
+  },
+  {
+    "name": "ieee-and-vectors",
+    "file": "ieee-and-vectors.blyx",
+    "stdout": "false\ntrue\nfalse\ntrue\ntrue\n5\n25\n"
+  },
+  {
+    "name": "text-and-comments",
+    "source": "/* outer /* inner */ */ fn main() { let bird = \"鳥\"; println!(bird == \"鳥\"); print!(bird); println!(); }",
+    "stdout": "true\n鳥\n"
+  },
+  {
+    "name": "signed-division",
+    "source": "fn main() { println!(-17 / 5); println!(-17 % 5); println!(17 / -5); println!(17 % -5); }",
+    "stdout": "-3\n-2\n-3\n2\n"
+  },
+  {
+    "name": "integer-overflow",
+    "source": "fn main() { println!(11); println!(9223372036854775807 + 1); }",
+    "stdout": "11\n",
+    "failure": "trap"
+  },
+  {
+    "name": "division-by-zero",
+    "source": "fn main() { println!(1 / 0); }",
+    "failure": "trap"
+  },
+  {
+    "name": "vector-out-of-bounds",
+    "source": "fn main() { println!(at([2.0], 1)); }",
+    "failure": "trap"
+  },
+  {
+    "name": "unterminated-comment",
+    "source": "fn main() {} /* outer",
+    "failure": "syntax"
+  },
+  {
+    "name": "missing-expression",
+    "source": "fn main() { let x = ; }",
+    "failure": "syntax"
+  },
+  {
+    "name": "immutable-assignment",
+    "source": "fn main() { let x = 4; x = 5; }",
+    "failure": "type"
+  },
+  {
+    "name": "arithmetic-on-boolean",
+    "source": "fn main() { println!(true + 1); }",
+    "failure": "type"
+  },
+  {
+    "name": "unknown-function",
+    "source": "fn main() { absent(); }",
+    "failure": "type"
+  }
+]

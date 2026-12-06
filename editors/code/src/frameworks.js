@@ -72,7 +72,16 @@ async function runProject(compiler, cwd, source, signal) {
   if (!/^blyxc \d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version.stdout.trim())) {
     throw new Error("Project imports require the general blyxc CLI with native-run. Select it in Blyx › General CLI Path.");
   }
-  return execute(compiler, ["native-run", source], { ...options, cwd, timeout: 120000 });
+  let command = "native-run";
+  try {
+    const result = await execute(compiler, ["--capabilities"], { ...options, cwd, timeout: 10000 });
+    if (JSON.parse(result.stdout).projectRun === true) command = "project-run";
+  } catch (error) {
+    // Older releases report unknown options with exit 2. Errors from actual
+    // programs must never trigger a second execution with another backend.
+    if (error.code !== 2) throw error;
+  }
+  return execute(compiler, [command, source], { ...options, cwd, timeout: 120000 });
 }
 
 async function runExample(framework, kind, compiler, signal) {

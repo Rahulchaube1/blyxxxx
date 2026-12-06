@@ -395,9 +395,7 @@ impl ModuleGraph {
                     if u.path.is_empty() || u.path.starts_with("std::") {
                         return Err(format!("unknown native import '{}'", u.path));
                     }
-                    let mut dependency = path.parent().unwrap().to_owned();
-                    dependency.extend(u.path.split("::"));
-                    dependency.set_extension("blyx");
+                    let dependency = blyxc::modules::import_path(path, &u.path);
                     let dependency = dependency
                         .canonicalize()
                         .map_err(|e| format!("cannot import {}: {e}", dependency.display()))?;

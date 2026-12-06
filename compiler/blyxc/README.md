@@ -1,6 +1,6 @@
 # Blyx compiler
 
-This Cargo package contains the hosted Blyx driver. On Windows x64 and Linux x64 it also includes the Blyx-written native compiler. The release builds that compiler from its source with a published seed and verifies the resulting executable byte for byte. [Self-hosted compiler source](https://github.com/Rahulchaube1/blyxxxx/tree/v0.5.0/compiler/blyxc/bootstrap)
+This Cargo package contains the hosted Blyx driver. On Windows x64 and Linux x64 it also includes the Blyx-written native compiler. The release builds that compiler from its source with a published seed and verifies the resulting executable byte for byte. [Self-hosted compiler source](https://github.com/Rahulchaube1/blyxxxx/tree/v0.6.0/compiler/blyxc/bootstrap)
 
 `blyxc` checks, interprets, and compiles programs written in Blyx. Save this program as `main.blyx`.
 
@@ -14,7 +14,13 @@ Run `blyxc check main.blyx` to check the syntax, then `blyxc run main.blyx` to p
 
 Use `blyxc build main.blyx -o example` for a standalone executable. On x86-64 Linux the driver tries its direct ELF backend for supported integer, control-flow, timer, scalar float and vector programs. The wider hosted native subset lowers to Rust and requires a Rust compiler and host linker. On macOS, the driver uses this hosted path for native builds.
 
-## Choosing a native backend in 0.5.0
+## Project tools in 0.6.0
+
+Run a project with `blyx run` or a source file with `blyx run main.blyx`. The `blyx` executable also serves the language server and debugger protocol used by editors. A project can import its own modules and libraries installed by Nest. [Project commands and examples](https://github.com/Rahulchaube1/blyxxxx/blob/v0.6.0/docs/project-tools.md)
+
+The release archives include a C header, a native shared library and a Python binding for running a Blyx program inside a host application. A host can register a named numeric callback for a program to use through `host_call`. The VM also exposes `parallel_sum` and `parallel_dot` for numerical vectors. [Embedding examples](https://github.com/Rahulchaube1/blyxxxx/tree/v0.6.0/library/bindings)
+
+## Choosing a native backend
 
 | Command | Runs on | Output |
 | --- | --- | --- |
@@ -22,7 +28,7 @@ Use `blyxc build main.blyx -o example` for a standalone executable. On x86-64 Li
 | `blyxc build --backend selfhost main.blyx -o example` | Windows and Linux x86-64 | Standalone PE or ELF from the compiler written in Blyx |
 | `blyxc build --backend rustc main.blyx -o example` | Supported hosts with Rust and a linker | Standalone executable for the wider hosted native subset |
 
-The self-hosted backend accepts multiple source files, for example `blyxc build --backend selfhost main.blyx math.blyx -o example`. On Windows use an output name such as `example.exe`. The binary archives for Windows and Linux also include `blyxc-selfhost` and `share/blyx/compiler.blyx`. After a Cargo installation the driver can run its embedded copy. The component retains its `blyxc direct 0.6.0` banner. The version of this distribution is `blyxc 0.5.0`.
+The self-hosted backend accepts multiple source files, for example `blyxc build --backend selfhost main.blyx math.blyx -o example`. On Windows use an output name such as `example.exe`. The binary archives for Windows and Linux also include `blyxc-selfhost` and `share/blyx/compiler.blyx`. After a Cargo installation the driver can run its embedded copy. The component retains its `blyxc direct 0.6.0` banner. The version of this distribution is `blyxc 0.6.0`.
 
 The Linux numerical emitter selects its AVX2/FMA kernels when supported and uses SSE2 on other x86-64 CPUs. These kernels run on the CPU. Its native vector arena retains intermediate allocations for the lifetime of the process. Use the hosted Rust backend for numerical workloads that repeatedly create large, short-lived vectors. The VM and the hosted native backend continue to support their existing workflows.
 

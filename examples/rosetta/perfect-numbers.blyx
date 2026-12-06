@@ -1,0 +1,22 @@
+fn perfect(n: i64) -> bool {
+    if n < 2 { return false; }
+    let mut total = 1;
+    let mut divisor = 2;
+    while divisor <= n / divisor {
+        if n % divisor == 0 {
+            total += divisor;
+            let partner = n / divisor;
+            if partner != divisor { total += partner; }
+        }
+        divisor += 1;
+    }
+    total == n
+}
+fn main() {
+    println!(perfect(1));
+    println!(perfect(6));
+    println!(perfect(28));
+    println!(perfect(36));
+    println!(perfect(496));
+    println!(perfect(8128));
+}

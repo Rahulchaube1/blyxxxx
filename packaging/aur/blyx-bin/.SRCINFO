@@ -1,0 +1,20 @@
+pkgbase = blyx-bin
+	pkgdesc = Blyx numerical programming language CLI and self-hosted x86-64 compiler
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://www.blyx-lang.space
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	provides = blyx=0.5.0
+	conflicts = blyx
+	options = !strip
+	source = https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.5.0/blyx-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
+	source = https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/v0.5.0/LICENSE-MIT
+	source = https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/v0.5.0/LICENSE-APACHE
+	sha256sums = de79737556858ff410e084c03235d86d52827742a538bee50270ce43cf234360
+	sha256sums = e4ecc7436f649f9f91c488164f3fb82d54d3d44a7f282c765b234e8b67bc31d3
+	sha256sums = bc2cac19fb87d2f39962d234ac4a43f5f976e0973b7ab4d08d34c8fd0ad689b3
+
+pkgname = blyx-bin

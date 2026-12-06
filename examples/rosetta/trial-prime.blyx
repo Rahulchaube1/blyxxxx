@@ -1,0 +1,17 @@
+fn prime(n: i64) -> bool {
+    if n < 2 { return false; }
+    if n % 2 == 0 { return n == 2; }
+    let mut d = 3;
+    while d <= n / d {
+        if n % d == 0 { return false; }
+        d += 2;
+    }
+    true
+}
+fn main() {
+    println!(prime(-3));
+    println!(prime(1));
+    println!(prime(2));
+    println!(prime(49));
+    println!(prime(7919));
+}

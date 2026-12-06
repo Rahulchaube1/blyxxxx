@@ -5,4 +5,4 @@ edition = "2024"
 description = "Official Interactive Debugger for the Blyx Programming Language"
 
 [dependencies]
-clap = { version = "4.4", features = ["derive"] }
+blyxc = { path = "../../compiler/blyxc", version = "0.6" }

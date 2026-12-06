@@ -1,62 +1,19 @@
 const vscode = require("vscode");
 const path = require("node:path");
-const { buildNative, checkNative } = require("./direct");
+const { registerNativeCommands } = require("./native-project");
 const { registerFrameworkCommand } = require("./frameworks");
 const { usesModules, runProjectDocument } = require("./project");
+const { registerLanguageTools } = require("./language-tools");
 const { Worker } = require("node:worker_threads");
 
 function activate(context) {
   const diagnostics = vscode.languages.createDiagnosticCollection("blyx");
   const output = vscode.window.createOutputChannel("Blyx");
   const pending = new Map();
+  const language = registerLanguageTools(vscode, context, diagnostics, output);
   registerFrameworkCommand(vscode, context, output);
 
-  async function selectDirectCompiler() {
-    const configured = vscode.workspace.getConfiguration("blyx").inspect("directCompilerPath")?.globalValue;
-    if (configured) return configured;
-    const bundled = vscode.extensions.getExtension("RahulChaube.blyx-direct");
-    if (bundled) {
-      return path.join(bundled.extensionPath, "bin", process.platform === "win32" ? "blyxc.exe" : "blyxc");
-    }
-    const picked = await vscode.window.showOpenDialog({
-      canSelectMany: false, canSelectFiles: true, canSelectFolders: false, openLabel: "Select Blyx Direct compiler"
-    });
-    return picked?.[0]?.scheme === "file" ? picked[0].fsPath : undefined;
-  }
-
-  async function nativeCommand(build) {
-    const doc = vscode.window.activeTextEditor?.document;
-    if (!vscode.workspace.isTrusted || doc?.languageId !== "blyx" || doc.uri.scheme !== "file") {
-      return vscode.window.showInformationMessage("Open a saved Blyx file in a trusted local workspace to use Blyx Direct.");
-    }
-    if (process.arch !== "x64" || !["win32", "linux"].includes(process.platform)) {
-      return vscode.window.showInformationMessage("Blyx Direct currently targets Windows x64 and Linux x64.");
-    }
-    if (doc.isDirty && !await doc.save()) return;
-    try {
-      const compiler = await selectDirectCompiler();
-      if (!compiler) return;
-      if (build) {
-        const input = path.parse(doc.uri.fsPath);
-        const target = await vscode.window.showSaveDialog({
-          defaultUri: vscode.Uri.file(path.join(input.dir, input.name + (process.platform === "win32" ? ".exe" : ""))),
-          saveLabel: "Build to a new file"
-        });
-        if (!target || target.scheme !== "file") return;
-        await buildNative(compiler, doc.uri.fsPath, target.fsPath);
-        output.appendLine("Built " + target.fsPath);
-      } else {
-        await checkNative(compiler, doc.uri.fsPath);
-        output.appendLine("Blyx Direct checked " + doc.fileName);
-      }
-      output.show(true);
-    } catch (error) {
-      const detail = [error.stderr, error.stdout].map(value => value?.trim()).filter(Boolean).join("\n") || error.message;
-      output.appendLine(detail);
-      output.show(true);
-      vscode.window.showErrorMessage("Blyx Direct reported an error. See the Blyx output channel.");
-    }
-  }
+  registerNativeCommands(vscode, context, output);
 
   function cancel(key) {
     const job = pending.get(key);
@@ -68,7 +25,7 @@ function activate(context) {
   }
 
   function schedule(doc, run = false) {
-    if (doc.languageId !== "blyx") return;
+    if (doc.languageId !== "blyx" || !run && language.handles(doc)) return;
     const key = doc.uri.toString();
     cancel(key);
     const version = doc.version;
@@ -81,7 +38,7 @@ function activate(context) {
         if (pending.get(key) !== job) return;
         cancel(key);
         if (doc.isClosed || doc.version !== version) return;
-        diagnostics.set(doc.uri, result.diagnostics.map(d => {
+        if (!language.handles(doc)) diagnostics.set(doc.uri, result.diagnostics.map(d => {
           const line = Math.min(doc.lineCount - 1, Math.max(0, (d.line || 1) - 1));
           const text = doc.lineAt(line).text;
           const column = Array.from(text).slice(0, Math.max(0, (d.column || 1) - 1)).join("").length;
@@ -116,8 +73,6 @@ function activate(context) {
       const doc = vscode.window.activeTextEditor?.document;
       if (doc?.languageId === "blyx") schedule(doc, true);
     }),
-    vscode.commands.registerCommand("blyx.checkNative", () => nativeCommand(false)),
-    vscode.commands.registerCommand("blyx.buildNative", () => nativeCommand(true)),
     { dispose() { for (const key of pending.keys()) cancel(key); } }
   );
   for (const doc of vscode.workspace.textDocuments) schedule(doc);

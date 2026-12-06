@@ -1,5 +1,12 @@
 # Change Log
 
+## Unreleased
+
+- Build and run a saved native program directly from the Command Palette. Repeat builds preserve the last successful executable.
+- Connect to the local Blyx language server for hover, definition, rename and source diagnostics.
+- Launch the bytecode debugger with F5, inspect variables and step through function calls.
+
+
 All notable changes to the **Blyx Language** extension are documented here.
 
 ## 1.7.0

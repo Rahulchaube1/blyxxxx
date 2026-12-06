@@ -36,6 +36,16 @@ jobs:
       - name: Test workspace
         run: cargo test --workspace
 
+      - name: Test project commands, language tools and Rosetta examples
+        run: |
+          python tools/test-language-tools.py target/debug/blyx
+          python tools/test-rosetta.py target/debug/blyxc
+
+      - name: Exercise the hosted C ABI through Python
+        run: |
+          cargo build --locked -p blyxc --lib
+          python library/bindings/test_bridge.py target/debug/libblyxc.so
+
       - name: Run editor projects and installed framework examples with the general CLI
         run: |
           node editors/code/scripts/prepare.cjs
@@ -50,10 +60,16 @@ jobs:
         include:
           - os: ubuntu-latest
             name: Linux
+            selfhost: true
+          - os: ubuntu-24.04-arm
+            name: Linux ARM64
           - os: macos-latest
             name: macOS
+          - os: macos-15-intel
+            name: macOS Intel
           - os: windows-latest
             name: Windows
+            selfhost: true
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -76,6 +92,20 @@ jobs:
 
       - name: Run mutation and loops example
         run: cargo run --locked -p blyxc -- run examples/basic/loops.blyx
+
+      - name: Reproduce the bundled x64 compiler from its own source
+        if: matrix.selfhost
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then platform=windows; suffix=.exe; else platform=linux; suffix=''; fi
+          install -m 755 "compiler/blyxc/bootstrap/prebuilt/$platform-x86_64.bin" "target/seed$suffix"
+          python tools/test-self-host.py "target/seed$suffix" --require-stage1 --proof target/bootstrap.json
+      - uses: actions/upload-artifact@v4
+        if: matrix.selfhost
+        with:
+          name: bootstrap-${{ runner.os }}-x86_64
+          path: target/bootstrap.json
+          if-no-files-found: error
 
   editor:
     name: Check packaged WebAssembly runtime
@@ -101,3 +131,22 @@ jobs:
           node editors/code/scripts/prepare.cjs
           node tools/test-editor-runtime.mjs
           node tools/test-wasm-timers.mjs
+      - name: Compare the hosted, WebAssembly and self-hosted language implementations
+        run: |
+          cargo build --locked -p blyxc --bin blyxc
+          node tools/test-language-conformance.mjs --cli target/debug/blyxc --selfhost
+
+  frontend-fuzz:
+    name: Check lexer and parser source spans with generated inputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: fuzz
+      - run: cargo install --locked cargo-fuzz --version 0.13.2
+      - run: |
+          mkdir -p fuzz/corpus/frontend
+          cp fuzz/seeds/*.blyx fuzz/corpus/frontend/
+          cargo +nightly fuzz run frontend -- -runs=2000 -seed=20261206 -max_len=512
