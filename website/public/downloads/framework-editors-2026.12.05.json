@@ -548,9 +548,9 @@
     "sha256": "b16e6a4c4c0412707a914933cf284207c0fd17cf10d3ff5dbf5b7b1225427337",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-checkpoint-elect",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -568,9 +568,9 @@
     "sha256": "b31c7623365ab99bceafa9b3d9c0de291dc441565bdd6202c60cbf29495a0642",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-comment-appeals",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -588,9 +588,9 @@
     "sha256": "e8482bca3909cf0cc81c46bcb506ffcbc8901de76a1698cf6eca20f7274b03b2",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-compaction-swap",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -648,9 +648,9 @@
     "sha256": "d722e41c9630c0023950dbab25d8a9bfe1877b4a58081275b49b87325c0696ca",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-coupon-pool",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -668,9 +668,9 @@
     "sha256": "e4c0bfcfa09a753791fb1e27e498b077fb5891a714d7f092a3605ac5ded0ff62",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-crs-handoff",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -708,9 +708,9 @@
     "sha256": "6bd43433dd4e1faef84212bb55981853862dfa4cd07a63b67a99c0b2cc1c775f",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-cycle-count",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -728,8 +728,8 @@
     "sha256": "4c01b204fbc345a6adaabafabcf5eacccec37b1ccbd1f045422d9651d28f8783",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dark-frame-stack",
       "verified": false
     },
     "openVsx": {
@@ -748,8 +748,8 @@
     "sha256": "11a1dce9955657af973a56a787caabadd63aff912e4653ff27f6b01ae869d61f",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-deadletter-replay",
       "verified": false
     },
     "openVsx": {
@@ -768,8 +768,8 @@
     "sha256": "820258b402f474f522293b98400959601444c8494bdf866d6b70e4ba049b9a97",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-device-pairing",
       "verified": false
     },
     "openVsx": {
@@ -808,8 +808,8 @@
     "sha256": "6719324c5683baf17113e48f60f18fca827003e7d9ee227fe0f0e65aeb4deee9",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dispatch-manifest",
       "verified": false
     },
     "openVsx": {
@@ -828,8 +828,8 @@
     "sha256": "db2ef940ce8e73b9ae03bb2ceadd3875b1064428c8c690c85105b9ea49684bdf",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-distill-cache",
       "verified": false
     },
     "openVsx": {
@@ -848,8 +848,8 @@
     "sha256": "9ca40b14387780595d44d11c46b697303c33da811edc46574dbfcbda32b8ba66",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dock-appointments",
       "verified": false
     },
     "openVsx": {

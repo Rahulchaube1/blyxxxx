@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-05T23:17:41.575360+00:00",
-  "packagesVerified": 93,
+  "verifiedAt": "2026-12-06T11:19:22.897344+00:00",
+  "packagesVerified": 99,
   "packagesExpected": 220,
   "packages": [
     {
@@ -319,6 +319,33 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-cycle-count/0.2.0/1796512605044/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-dark-frame-stack",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 97246,
+      "sha256": "8e3cd365905f7926e113683096e6ab2f2eddd027edf9dc1103c26da0e2ff664f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-dark-frame-stack-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dark-frame-stack/0.2.0/1796555907805/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-deadletter-replay",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 76073,
+      "sha256": "dc510ed0e6cfa96a86ec826d71a71f3c8a12555ba9c165b5a2e7d8c7ca658e92",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-deadletter-replay-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-deadletter-replay/0.2.0/1796555909779/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-device-pairing",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 100264,
+      "sha256": "6621bc3c9503a49a8d2cbead883bdf345617f2e522bcd234ba4e61b3e8bad5a3",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-device-pairing-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-device-pairing/0.2.0/1796555911744/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-dipper",
       "version": "0.2.0",
       "platform": "universal",
@@ -344,6 +371,33 @@
       "sha256": "80489280dcf50cd93c8ed4cb993f130be8374041527f2aac928852102d68b8f0",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.4.0/blyx-direct-0.4.0-win32-x64.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-direct/0.4.0/1796324859583/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-dispatch-manifest",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 90684,
+      "sha256": "133b035f9fbaba6919d130bbd2bbfedce019be8f80d321f3693c92e31f91bd56",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-dispatch-manifest-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dispatch-manifest/0.2.0/1796555913641/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-distill-cache",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 122208,
+      "sha256": "647facfc1ec5f7bc40bd56b6bb59c71440872c755d6624a4251cdb364e46ab80",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-distill-cache-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-distill-cache/0.2.0/1796555916122/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-dock-appointments",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 73976,
+      "sha256": "413de7741e89c26b5060ea9b3f2d9978a1aec8f8d1b4c706e659a68931a673af",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-dock-appointments-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dock-appointments/0.2.0/1796555918228/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-dunlin",

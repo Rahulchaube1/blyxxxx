@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-05T15:17:47.346226+00:00",
+  "verifiedAt": "2026-12-06T11:22:32.089786+00:00",
   "packagesExpected": 220,
-  "packagesVerified": 87,
+  "packagesVerified": 93,
   "packages": [
     {
       "name": "blyx-accessible-images",
@@ -238,6 +238,33 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-charge-session/0.3.0/1796469580812/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-checkpoint-elect",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 85570,
+      "sha256": "8d8e1117eabc1e35ea68159b4b3472bf2e32c3b134f68924d3d2165330754254",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-checkpoint-elect-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-checkpoint-elect/0.3.0/1796555992077/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-comment-appeals",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 177583,
+      "sha256": "c7a2d71c3747d2814c44fd9f8ac17b1a9b0ea8a3f73c8703fee79fc306936819",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-comment-appeals-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-comment-appeals/0.3.0/1796555993643/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-compaction-swap",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 79242,
+      "sha256": "8d5ac767c2fde653de2f667661b802f3878dab1d5436e53f3ac44130dcf85445",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-compaction-swap-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-compaction-swap/0.3.0/1796555994972/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-conformal",
       "version": "0.3.0",
       "platform": "universal",
@@ -256,6 +283,24 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-cormorant/0.3.0/1796469056955/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-coupon-pool",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 102254,
+      "sha256": "6e06593e97fde4f57675fcc092e290df125e07932c490a35b774baf01f2340d9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-coupon-pool-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-coupon-pool/0.3.0/1796555996448/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-crs-handoff",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 126722,
+      "sha256": "d38cc0bff9e5e4c3301e4ce07452e9272cd8158fde6d07bee3d3e724e51655ff",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-crs-handoff-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-crs-handoff/0.3.0/1796555997870/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-curlew",
       "version": "0.3.0",
       "platform": "universal",
@@ -263,6 +308,15 @@
       "sha256": "49bafcd59c6f4a9e4e0bb237cff9f162c5e44afca1ed0826a867b4780ba60c56",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-curlew-0.3.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-curlew/0.3.0/1796469059279/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-cycle-count",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 88830,
+      "sha256": "63aed3c28bcc9fc8b22404c9c624b56bc6a781445892aed8f1a7e9cbbe75d9b2",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-cycle-count-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-cycle-count/0.3.0/1796555999445/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-dipper",
