@@ -1,0 +1,157 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Rahul Chaube",
+    "email": "rahulchaube1@gmail.com",
+    "phone": "",
+    "description": "I am Rahul Chaube, an independent open-source systems and compiler developer based in Chennai, India, and the creator and lead maintainer of the Blyx programming language.\n\nOver the past year I have built and publicly shipped the entire Blyx toolchain from India under permissive MIT/Apache-2.0 licenses: a bytecode VM and WebAssembly browser playground, a self-hosted pure-Blyx native x86-64 ELF64/PE compiler (3-stage fixed-point and Diverse Double-Compiling verified), a project CLI, LSP server, bytecode debugger, C/Python embedding bindings, the Nest package registry (424 packages, 1,426 releases), cross-platform packages (Homebrew, Scoop, WinGet, crates.io, Conda, Open VSX, VS Marketplace), and the BlyxTorch machine learning framework.\n\nA FOSS United grant allows me to dedicate sustained, milestone-driven engineering time over 12 months to bring Blyx to a stable v1.0.0 release, expand ARM64 native compilation, grow an Indian contributor base through FOSS Clubs and IndiaFOSS workshops, and keep every compiler, runtime, and educational deliverable 100% Free and Open Source.",
+    "webpageUrl": {
+      "url": "https://www.blyx-lang.space/about",
+      "wellKnown": "https://www.blyx-lang.space/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "blyx",
+      "name": "Blyx Programming Language",
+      "description": "Blyx is an India-originated, open-source systems and numerical programming language designed for fast compilation, tiny zero-dependency native binaries, SIMD vector math, deterministic real-time scheduling, and lightweight native ML.\n\nWhy Blyx exists vs existing FOSS alternatives: C++/Rust deliver performance but require heavy toolchains (LLVM/linker) and slow compile times; Python dominates ML/numerics but requires multi-GB runtimes and multi-second cold starts. Blyx bridges this gap with (1) a portable bytecode VM + browser WASM playground for instant learning, (2) a hosted CLI across Linux x64/ARM64, Windows x64, and macOS with LSP, debugger, and C/Python bindings, and (3) a self-hosted pure-Blyx direct compiler that compiles itself in ~18 ms into a ~96 KB standalone ELF64/PE binary with zero Rust, C, LLVM, or libc dependency, built-in AVX2/FMA vector ops, and monotonic deadline primitives (std::rt).\n\nReal shipped traction (not a proposal): Blyx 0.6.0 is live with 92,851+ verified ecosystem installs across Open VSX, GitHub releases, crates.io, and VS Marketplace (tracked publicly at blyx-lang.space/adoption), 424 packages and 1,426 releases on Nest (nest.blyx-lang.space), 215+ verified frameworks including BlyxTorch, a free interactive handbook (doc.blyx-lang.space), and reproducible open benchmarks.\n\n5-year sustainability: Dual-licensed MIT OR Apache-2.0 with open governance (GOVERNANCE.md), low-cost static/CI infrastructure, GitHub Sponsors, corporate backing, and optional enterprise tooling/support while keeping the language and standard library forever FOSS.",
+      "webpageUrl": {
+        "url": "https://www.blyx-lang.space",
+        "wellKnown": "https://www.blyx-lang.space/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/Rahulchaube1/blyxxxx",
+        "wellKnown": "https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT",
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "programming-languages",
+        "compilers",
+        "systems-programming",
+        "machine-learning",
+        "simd",
+        "real-time",
+        "developer-tools",
+        "bytecode-vm",
+        "self-hosted",
+        "open-source"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "indian-bank",
+        "type": "bank",
+        "address": "",
+        "description": "Direct Indian bank transfer (NEFT/IMPS/RTGS) for FOSS United and institutional grant disbursements. Account and IFSC details will be shared directly upon grant approval."
+      },
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/Rahulchaube1",
+        "description": "GitHub Sponsors for recurring monthly or one-time individual and corporate sponsorships of the Blyx programming language."
+      },
+      {
+        "guid": "buy-me-a-coffee",
+        "type": "payment-provider",
+        "address": "https://buymeacoffee.com/rahulchaube",
+        "description": "One-time or monthly community contributions to support Blyx development, CI runners, and documentation hosting."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "foss-united-grant-2026",
+        "status": "active",
+        "name": "Blyx v1.0 12-Month Milestone Grant (FOSS United)",
+        "description": "12-month milestone grant (4 tranches of Rs 1.5L each, detailed below): M1 Pure-Blyx self-hosted compiler v1.0 & ARM64 backend; M2 Blyx 1.0 spec freeze, LSP & stdlib; M3 Nest signed registry, BlyxTorch ML & open benchmarks; M4 India FOSS in Education curriculum, campus workshops, quarterly FOSS United forum updates & v1.0.0 release. All work 100% MIT/Apache-2.0.",
+        "amount": 600000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "indian-bank"
+        ]
+      },
+      {
+        "guid": "milestone-1-compiler-arm64",
+        "status": "active",
+        "name": "Milestone 1 (Q1): Self-Hosted Compiler & ARM64 Backend",
+        "description": "Tranche 1 of 4 (part of Rs 6L grant). Deliverables: multi-file module loader in pure-Blyx compiler.blyx (use vendor::...), register allocation & tail-call optimization, native ARM64 Linux/macOS ELF/Mach-O backend alongside x86-64 ELF/PE, automated 3-stage DDC reproducibility CI, and Q1 FOSS United forum update.",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "indian-bank"
+        ]
+      },
+      {
+        "guid": "milestone-2-spec-lsp-stdlib",
+        "status": "active",
+        "name": "Milestone 2 (Q2): Spec Freeze, LSP & Standard Library",
+        "description": "Tranche 2 of 4 (part of Rs 6L grant). Deliverables: Blyx 1.0 language spec freeze & expanded conformance test suite, production blyx-analyzer LSP (hover, go-to-def, rename, diagnostics) and DWARF/PDB debugger integration, core stdlib expansion (JSON, networking, async I/O, std::rt), and Q2 FOSS United meetup talk/blog post.",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "indian-bank"
+        ]
+      },
+      {
+        "guid": "milestone-3-ecosystem-ml",
+        "status": "active",
+        "name": "Milestone 3 (Q3): Nest Registry v1.0, BlyxTorch & Benchmarks",
+        "description": "Tranche 3 of 4 (part of Rs 6L grant). Deliverables: cryptographically signed reproducible packages on nest.blyx-lang.space, BlyxTorch reverse-mode autograd & CPU/Vulkan parity with open reproducible benchmarks vs Rust/C++/Go/PyTorch, external adoption templates for GitHub Linguist inclusion, and Q3 dev-sprint/forum update.",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "indian-bank"
+        ]
+      },
+      {
+        "guid": "milestone-4-foss-education",
+        "status": "active",
+        "name": "Milestone 4 (Q4): FOSS in Education & Blyx 1.0.0 Release",
+        "description": "Tranche 4 of 4 (part of Rs 6L grant). Deliverables: CC-licensed compiler & systems-programming labs for Indian colleges and FOSS Clubs, hands-on workshops (IndiaFOSS / FOSS in Education), contributor onboarding guide & mentored good-first-issues, final security-reviewed Blyx 1.0.0 release, and public impact report.",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "indian-bank"
+        ]
+      },
+      {
+        "guid": "infra-ci-registry-yearly",
+        "status": "active",
+        "name": "Infrastructure, Multi-Arch CI & Registry Hosting",
+        "description": "Standalone infrastructure grant covering 12 months of multi-architecture CI/release runners (Linux x64/ARM64, Windows x64, macOS), Nest package registry storage/bandwidth, WebAssembly browser playground hosting, and domains (blyx-lang.space).",
+        "amount": 100000,
+        "currency": "INR",
+        "frequency": "yearly",
+        "channels": [
+          "indian-bank",
+          "github-sponsors"
+        ]
+      },
+      {
+        "guid": "community-supporter",
+        "status": "active",
+        "name": "Open Community Sponsorship",
+        "description": "Flexible goodwill contribution of any amount to support ongoing open-source maintenance, releases, and educational documentation for Blyx.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "github-sponsors",
+          "buy-me-a-coffee"
+        ]
+      }
+    ]
+  }
+}

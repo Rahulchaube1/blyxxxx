@@ -27,6 +27,8 @@ path = [
     "SECURITY.md",
     "SUPPORT.md",
     "CITATION.cff",
+    "funding.json",
+    ".well-known/**",
     "llms.txt",
     "llms-full.txt",
 ]
