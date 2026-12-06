@@ -4,7 +4,7 @@ import StructuredData from "@/components/StructuredData";
 import { notFound } from "next/navigation";
 import catalog from "@/lib/packages.json";
 import { directoryFor } from "@/lib/package-categories";
-import { editorVersion, editorVsix, guideLink, nestRegistry, playLink, website } from "@/lib/site";
+import { cliVersion, editorVersion, editorVsix, guideLink, nestRegistry, playLink, website } from "@/lib/site";
 import { frameworkReleases, frameworkSource, nestArchive } from "@/lib/framework-release";
 import { frameworkEditors } from "@/lib/framework-editors";
 
@@ -60,7 +60,9 @@ export default async function Package({ params }: Props) {
                 </nav>
                 <div className="package-heading package-title">
                     <img className="package-logo" src={p.logo} alt={p.logoAlt ?? ""} width="88" height="88" />
-                    <div><h1>{p.title}</h1><span>{p.kind} · {version}</span></div>
+                    <div><h1>{p.title}</h1><span>{p.kind} · {version}</span>
+                        {p.slug === "blyxtorch" && <p>Language CLI: <a href="/download">Blyx {cliVersion}</a>. Use the framework version {version} in the Nest install command.</p>}
+                    </div>
                 </div>
                 <p>{p.description}</p>
                 <div className="actions">

@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import { guides } from "@/lib/handbook";
-import { guideLink, website } from "@/lib/site";
+import { cliVersion, guideLink, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Blyx documentation and references",
     "Look up Blyx syntax, built-in functions and compiler commands, or open the handbook for installation and worked tutorials.",
@@ -17,7 +17,7 @@ export default function Documentation() {
         <main className="wrap">
             <header className="page-head">
                 <h1>Blyx documentation</h1>
-                <p>Use the references below when writing a program, or read the handbook for a course with exercises.</p>
+                <p>These references cover the stable Blyx {cliVersion} CLI. The handbook includes installation steps, worked examples and exercises.</p>
                 <div className="actions">
                     <a className="button" href={guideLink()}>Open the Blyx handbook</a>
                     <a href="/learn">Start with Blyx for beginners</a>
