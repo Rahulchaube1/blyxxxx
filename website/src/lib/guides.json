@@ -7765,7 +7765,7 @@
             },
             {
                 "heading": "Use the library in your own project",
-                "text": "Run nest add in your project, then import vendor::utf8_stream::utf8_stream in a Blyx file. Commit the nest.lock directory. On another checkout, nest install uses the pinned release. When you publish your own library, use the submission command with --dry-run first to check the archive before creating a registry entry.",
+                "text": "Run nest add in your project, then import vendor::utf8_stream::utf8_stream in a Blyx file. With Nest {{nest}}, commit Blyx.lock to pin package versions and SHA-256 digests. On another checkout, nest install restores those pins. Older nest.lock directories migrate during a successful add or install. To submit a release from a committed project, use nest publish --dry-run to check it locally, then nest publish to open its review pull request.",
                 "command": "nest add utf8_stream@0.1.0\nnest install",
                 "links": [
                     {

@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import releases from "@/lib/releases.json";
 import { sourceCollectionArchive, sourceCollectionCount, sourceCollectionVersion } from "@/lib/source-channel";
-import { assets, cliVersion, directAssets, directRelease, directVersion, guideLink, release, website } from "@/lib/site";
+import { assets, cliArticle, cliVersion, directAssets, directRelease, directVersion, guideLink, nestRegistry, nestVersion, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Download Blyx",
     "Install the Blyx compiler on Windows, macOS or Linux. Get the release checksums, package manager commands and installation guide.",
@@ -39,7 +39,7 @@ export default function Download() {
                     </article>
                 ))}
             </div>
-            <div className="actions"><a href={assets + "SHA256SUMS"}>Verify your download</a><a href="/articles/native-vectors">What changed in Blyx {cliVersion}</a><a href="/vscode">Blyx Language for VS Code</a><a href="https://nest.blyx-lang.space/tools/blyxc.html">Blyx compiler on Nest</a></div>
+            <div className="actions"><a href={assets + "SHA256SUMS"}>Verify your download</a><a href={cliArticle}>What changed in Blyx {cliVersion}</a><a href="/vscode">Blyx Language for VS Code</a><a href={nestRegistry + "/tools/blyxc.html"}>Blyx compiler on Nest</a><a href={nestRegistry + "/install.html"}>Install the Nest {nestVersion} package client</a></div>
             <p>A Windows runner installed CLI {releases.languageWinGetCheck.version} from the local WinGet manifest and compiled a program through its installed command. <a href={"https://github.com/Rahulchaube1/blyxxxx/actions/runs/" + releases.languageWinGetCheck.run}>Read the installation test</a>. Microsoft tracks catalog availability separately in <a href="https://github.com/microsoft/winget-pkgs/pull/497267">the WinGet submission</a>.</p>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>

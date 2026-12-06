@@ -4,5 +4,5 @@ import releases from "./releases.json" with { type: "json" };
 // The web handbook and its Markdown exports must resolve the same release names.
 export default JSON.parse(JSON.stringify(templates), (_, value) =>
     typeof value === "string"
-        ? value.replace(/\{\{(cli|direct|editor)\}\}/g, (_, key) => releases[key])
+        ? value.replace(/\{\{(cli|direct|editor|nest)\}\}/g, (_, key) => releases[key])
         : value);

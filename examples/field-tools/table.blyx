@@ -1,0 +1,75 @@
+use std::cli;
+use std::text;
+
+pub fn problem(line: i64, message: String) {
+    stderr_line(text_concat(text_concat("line ", int_text(line)), text_concat(": ", message)));
+    process_exit(2);
+}
+
+// Quoted fields may contain commas and doubled quotes. One record occupies one line.
+pub fn fields(record: String, line: i64) -> arglist {
+    let quotes = text_split(record, "\"");
+    if args_len(quotes) == 1 { return text_split(record, ","); }
+    let mut result = args_new();
+    let mut value = "";
+    let mut inside = false;
+    let mut closed = false;
+    let mut i = 0;
+    while i < args_len(quotes) {
+        let part = args_at(quotes, i);
+        let more = i + 1 < args_len(quotes);
+        if inside {
+            value = text_concat(value, part);
+            if !more { problem(line, "unterminated quoted field"); }
+            inside = false;
+            closed = true;
+        } else {
+            if closed && part == "" && more {
+                value = text_concat(value, "\"");
+                inside = true;
+                closed = false;
+            } else {
+                if closed && part != "" && !text_starts(part, ",") {
+                    problem(line, "unexpected text after closing quote");
+                }
+                let words = text_split(part, ",");
+                let mut j = 0;
+                while j < args_len(words) {
+                    if j > 0 {
+                        result = args_push(result, value);
+                        value = "";
+                        closed = false;
+                    }
+                    value = text_concat(value, args_at(words, j));
+                    j += 1;
+                }
+                if more {
+                    if value != "" || closed { problem(line, "quote inside an unquoted field"); }
+                    inside = true;
+                }
+            }
+        }
+        i += 1;
+    }
+    args_push(result, value)
+}
+
+pub fn column(header: arglist, name: String) -> i64 {
+    let mut found = -1;
+    let mut i = 0;
+    while i < args_len(header) {
+        if text_trim(args_at(header, i)) == name {
+            if found >= 0 { problem(1, text_concat("duplicate column: ", name)); }
+            found = i;
+        }
+        i += 1;
+    }
+    if found < 0 { problem(1, text_concat("missing column: ", name)); }
+    found
+}
+
+pub fn number(value: String, line: i64) -> f64 {
+    let cleaned = text_trim(value);
+    if !text_is_number(cleaned) { problem(line, "expected a finite number"); }
+    text_number(cleaned)
+}

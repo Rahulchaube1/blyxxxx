@@ -16,6 +16,7 @@ export const editorVsix = repository + "/releases/download/editor-v" + editorVer
 export const docs = "https://doc.blyx-lang.space";
 export const website = "https://www.blyx-lang.space";
 export const nestRegistry = "https://nest.blyx-lang.space";
+export const nestVersion = releases.nest;
 export const buyMeACoffee = "https://buymeacoffee.com/rahulchaube";
 export const githubSponsors = "https://github.com/sponsors/Rahulchaube1";
 export const bookEdition = process.env.NEXT_PUBLIC_BLYX_EDITION === "docs";

@@ -11,6 +11,13 @@ export default function Articles() {
             <p>Experiments from the people building Blyx, with the code and data behind each result.</p>
         </header>
         <article className={styles.feature}>
+            <div><p className={styles.byline}><time dateTime="2026-12-06">6 December 2026</time> · Numerical computing</p>
+                <h2><a href="/articles/iris-field-study">From a CSV file to a model scorecard</a></h2>
+                <p>Run two standalone Blyx tools on measured sepal lengths and held-out predictions. Compare the same numerical work in Blyx, Rust, Julia and NumPy.</p>
+                <a href="/articles/iris-field-study">Read the experiment →</a>
+            </div><img src="/articles/iris-field-study/timings.png" width="1450" height="536" alt="Timing distributions for four implementations on the Iris measurements."/>
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}><time dateTime="2026-12-05">5 December 2026</time> · Blyx 0.5.0</p>
                 <h2><a href="/articles/native-vectors">Compiling a vector program with Blyx</a></h2>
                 <p>Choose the nearest point, rebuild the x64 compiler and compare four vector operations across five languages. Explore the six original posters alongside the release measurements.</p>

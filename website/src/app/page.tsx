@@ -145,6 +145,7 @@ export default async function Home() {
                 </section>
                 <section className="prose block">
                     <h2>Engineering articles</h2>
+                    <p><a href="/articles/iris-field-study">Evaluate a local model and compare Blyx, Rust, Julia and NumPy on Iris measurements</a></p>
                     <p><a href="/articles/native-vectors">Compile a native vector program with Blyx 0.5.0 and explore the six release posters</a></p>
                     <p><a href="/articles/execution-paths">How Blyx 0.4.0 runs your code, with worked examples and measured results</a></p>
                     <p><a href="/articles/range-windows">Find the last training window and measure stack space with Blyx Direct 0.5.0</a></p>

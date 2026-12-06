@@ -1,0 +1,23 @@
+use std::rt;
+
+fn score(left: vector, right: vector) -> f64 {
+    dot(left, right) + squared_distance(left, right) + cosine_similarity(left, right) + sum(left)
+}
+
+fn main() {
+    let mut left = [LEFT_VALUES];
+    let mut right = [RIGHT_VALUES];
+    let first = score(left, right);
+    let started = clock_ns();
+    let mut checksum = 0.0;
+    for pass in 0..PASSES {
+        checksum += score(left, right);
+        let swap = left;
+        left = right;
+        right = swap;
+    }
+    let elapsed = clock_ns()-started;
+    println!(checksum);
+    println!(elapsed);
+    println!(first);
+}

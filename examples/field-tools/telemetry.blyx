@@ -1,0 +1,52 @@
+use std::cli;
+use std::fs;
+use std::text;
+use table;
+
+fn main() {
+    let args = cli_args();
+    if args_len(args) != 3 {
+        stderr_line("Usage: telemetry FILE.csv COLUMN THRESHOLD");
+        process_exit(2);
+    }
+    let threshold = number(args_at(args, 2), 0);
+    let lines = text_lines(read_text(args_at(args, 0)));
+    if args_len(lines) == 0 { problem(1, "missing CSV header"); }
+    let header = fields(args_at(lines, 0), 1);
+    let selected = column(header, args_at(args, 1));
+    let mut observed = 0;
+    let mut missing = 0;
+    let mut high = 0;
+    let mut low = 0.0;
+    let mut peak = 0.0;
+    let mut mean = 0.0;
+    let mut i = 1;
+    while i < args_len(lines) {
+        let line = args_at(lines, i);
+        if text_trim(line) != "" {
+            let row = fields(line, i+1);
+            if args_len(row) != args_len(header) { problem(i+1, "row width differs from header"); }
+            let raw = text_trim(args_at(row, selected));
+            if raw == "" {
+                missing += 1;
+            } else {
+                let x = number(raw, i+1);
+                if observed == 0 || x < low { low = x; }
+                if observed == 0 || x > peak { peak = x; }
+                if x >= threshold { high += 1; }
+                observed += 1;
+                let n = at([observed], 0);
+                if (x < 0.0 && mean > 0.0) || (x > 0.0 && mean < 0.0) {
+                    mean = mean * ((n-1.0)/n) + x/n;
+                } else {
+                    mean += (x-mean)/n;
+                }
+            }
+        }
+        i += 1;
+    }
+    if observed == 0 { problem(1, "no numeric observations in selected column"); }
+    println!("observed,missing,at_or_above,minimum,mean,maximum");
+    print!(observed); print!(","); print!(missing); print!(","); print!(high); print!(",");
+    print!(low); print!(","); print!(mean); print!(","); println!(peak);
+}

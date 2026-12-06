@@ -19,6 +19,11 @@ export default function Benchmarks() {
                     Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
                 </p>
             </header>
+            <section className="prose" id="iris-measurements">
+                <h2>Four reductions on UCI Iris measurements</h2>
+                <p>The same 150-row input runs in Blyx, Rust, Julia and NumPy. The experiment checks every result and separates build time, startup, numerical work and peak memory.</p>
+                <div className="actions"><a href="/articles/iris-field-study">Read the timing table and inspect the graph →</a><a href="https://github.com/Blyx-lang-space/blyx-benchmarks">Reproduce the benchmark</a></div>
+            </section>
             <section className="prose" id="native-vectors">
                 <h2>Four vector operations on 4,096 doubles</h2>
                 <p>The Blyx 0.5.0 release study measures seven fresh launches of each native executable, checks every result and records 64 deadline observations on Linux x86-64. The data includes compiler flags and a plain Python reference.</p>
