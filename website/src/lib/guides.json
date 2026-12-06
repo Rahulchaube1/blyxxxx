@@ -7834,6 +7834,15 @@
                 "command": "scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx\nblyxc --version"
             },
             {
+                "heading": "Try a dated nightly beside stable",
+                "text": "Choose the nightly to run the station-report example or to try source-level Linux x64 debugging. Every archive includes RELEASE.json with its source commit and compiler version. Install the tag to make it active, look for {{nightlyVersion}} in its version output, then select your already installed stable channel again. You can also extract an archive and run its compiler directly.",
+                "command": "blyxup install {{nightlyTag}}\nblyxup run {{nightlyTag}} --version\nblyxup default stable",
+                "links": [
+                    { "text": "Dated platform downloads and signed provenance", "href": "https://www.blyx-lang.space/download#nightly" },
+                    { "text": "Version and source commit for this build", "href": "https://github.com/Rahulchaube1/blyxxxx/releases/download/{{nightlyTag}}/RELEASE.json" }
+                ]
+            },
+            {
                 "heading": "Install the native compiler with Conda",
                 "text": "The official Blyx channel provides the native project CLI for all five released platforms. Create an environment with the exact compiler version, then run its command to see where you are working. Framework and library source packages can be selected separately.",
                 "command": "conda create -n blyx-dev --override-channels -c https://rahulchaube1.github.io/blyx-packages blyxc={{condaCli}}\nconda run -n blyx-dev blyx --version",
@@ -8279,14 +8288,15 @@
                 "command": "fn main() { println!(\"\\u{1f426}\" == \"🐦\"); }"
             },
             {
-                "heading": "Read Unicode, CSV and JSON in the playground",
-                "text": "Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. These modules are available in the live playground and builds of the language source after CLI 0.6.0. The signed 0.6.0 command-line downloads and the editor 1.8.0 VSIX predate them.",
+                "heading": "Read Unicode, CSV and JSON",
+                "text": "Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground or in CLI {{nightlyVersion}}. CLI 0.6.0 and editor 1.8.0 predate these modules.",
                 "command": "use std::unicode;\n\nfn main() {\n    let label = \"a🐦\";\n    println!(unicode_len(label));\n    println!(unicode_at(label, 1));\n}",
                 "links": [
                     {
                         "text": "Run the station CSV and JSON example",
                         "href": "https://www.blyx-lang.space/play?example=station-records"
                     },
+                    { "text": "Download this example’s dated compiler", "href": "https://www.blyx-lang.space/download#nightly" },
                     {
                         "text": "Module operations, errors and limits",
                         "href": "https://github.com/Rahulchaube1/blyxxxx/blob/8e44e32fd7a5ac40a250b324892b9f399c3c9b91/docs/standard-data.md"

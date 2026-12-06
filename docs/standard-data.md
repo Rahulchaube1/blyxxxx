@@ -1,6 +1,8 @@
 # Standard data modules
 
-A station report can arrive as CSV with quoted city names or as JSON with IDs too large for a floating-point number. The same Blyx program can read both and count Unicode scalars in their labels. [Run the station report in the playground](https://www.blyx-lang.space/play?example=station-records) or build the CLI from this revision and run `blyx run examples/stdlib/station-records.blyx`. The interpreter reads the example without external programs. The checked-in editor and playground runtimes include these modules. The published CLI 0.6.0 and editor 1.8.0 installers predate them. [Example source](../examples/stdlib/station-records.blyx)
+A station report can arrive as CSV with quoted city names or as JSON with IDs too large for a floating-point number. The same Blyx program can read both and count Unicode scalars in their labels. The interpreter reads the example without external programs. [Run the station report in the playground](https://www.blyx-lang.space/play?example=station-records)
+
+To run it on your computer, download the dated nightly and save the example as `station-records.blyx`. From the archive directory, run `./blyx run station-records.blyx` (PowerShell: `.\blyx.exe run station-records.blyx`). The stable CLI 0.6.0 and published editor 1.8.0 predate these modules. [Nightly downloads and checksums](https://www.blyx-lang.space/download#nightly) · [Example source](../examples/stdlib/station-records.blyx)
 
 Each source file imports the module whose functions it calls. Code importing a vendor module receives that module’s public Blyx functions. The vendor module retains its own standard-library imports.
 

@@ -18118,6 +18118,18 @@ scoop install blyx/blyx
 blyxc --version
 ```
 
+#### Try a dated nightly beside stable
+
+Choose the nightly to run the station-report example or to try source-level Linux x64 debugging. Every archive includes RELEASE.json with its source commit and compiler version. Install the tag to make it active, look for 0.6.0-nightly.20261206 in its version output, then select your already installed stable channel again. You can also extract an archive and run its compiler directly.
+
+```
+blyxup install nightly-2026-12-06
+blyxup run nightly-2026-12-06 --version
+blyxup default stable
+```
+
+[Dated platform downloads and signed provenance](https://www.blyx-lang.space/download#nightly) · [Version and source commit for this build](https://github.com/Rahulchaube1/blyxxxx/releases/download/nightly-2026-12-06/RELEASE.json)
+
 #### Install the native compiler with Conda
 
 The official Blyx channel provides the native project CLI for all five released platforms. Create an environment with the exact compiler version, then run its command to see where you are working. Framework and library source packages can be selected separately.
@@ -18609,9 +18621,9 @@ Direct accepts UTF-8 text and Unicode scalar escapes in braces. The == and != op
 fn main() { println!("\u{1f426}" == "🐦"); }
 ```
 
-#### Read Unicode, CSV and JSON in the playground
+#### Read Unicode, CSV and JSON
 
-Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. These modules are available in the live playground and builds of the language source after CLI 0.6.0. The signed 0.6.0 command-line downloads and the editor 1.8.0 VSIX predate them.
+Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground or in CLI 0.6.0-nightly.20261206. CLI 0.6.0 and editor 1.8.0 predate these modules.
 
 ```
 use std::unicode;
@@ -18623,7 +18635,7 @@ fn main() {
 }
 ```
 
-[Run the station CSV and JSON example](https://www.blyx-lang.space/play?example=station-records) · [Module operations, errors and limits](https://github.com/Rahulchaube1/blyxxxx/blob/8e44e32fd7a5ac40a250b324892b9f399c3c9b91/docs/standard-data.md)
+[Run the station CSV and JSON example](https://www.blyx-lang.space/play?example=station-records) · [Download this example’s dated compiler](https://www.blyx-lang.space/download#nightly) · [Module operations, errors and limits](https://github.com/Rahulchaube1/blyxxxx/blob/8e44e32fd7a5ac40a250b324892b9f399c3c9b91/docs/standard-data.md)
 
 #### Read names, literals and comments
 
