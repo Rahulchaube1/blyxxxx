@@ -5,7 +5,7 @@ export const packageDirectories = [
         href: "/frameworks",
         description: "Run a complete workflow. Train a neural network with BlyxTorch or check audio samples for clipping with Warbler.",
         exampleSlug: "warbler",
-        placeholder: "Try training, clipping, or routing",
+        placeholder: "Training or routing",
     },
     {
         category: "library",
@@ -13,7 +13,7 @@ export const packageDirectories = [
         href: "/libraries",
         description: "Import functions into your Blyx program. Measure audio levels with FrameSignal or summarize observations with Moments.",
         exampleSlug: "framesignal",
-        placeholder: "Try audio, statistics, or calibration",
+        placeholder: "Audio or statistics",
     },
 ] as const;
 

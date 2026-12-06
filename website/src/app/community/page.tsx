@@ -66,7 +66,8 @@ export default async function Community({ searchParams }: Props) {
         <main className="wrap community">
             <header className="page-head">
                 {topic ? <><Link href={forumLink(board)}>← Back to {boards[board].label.toLowerCase()}</Link><h1>{parent?.title ?? boards[board].label}</h1></> :
-                    <><h1>Blyx community</h1><p>Ask about a Blyx program, suggest a language change, or tell other developers what you learned.</p></>}
+                    <><h1>Blyx community</h1><p>Ask about a Blyx program, suggest a language change, or tell other developers what you learned.</p>
+                    <div className="actions"><a className="button" href="https://discord.gg/ZPNWqNsvC">Join the Blyx Language Discord</a><a href={repository + "/issues"}>Report a bug or propose a change on GitHub</a></div></>}
             </header>
             <div className="forum-layout"><div className="forum-main">
                 {!topic && <nav className="forum-tabs" aria-label="Discussion boards">
@@ -85,8 +86,8 @@ export default async function Community({ searchParams }: Props) {
                 <section aria-label={topic ? "Replies" : "Discussions"}>
                     {topic && <h2 className="reply-heading">Replies</h2>}
                     {page.posts.length === 0 ? <div className="forum-empty">
-                        <h3>{cursor ? "End of this page" : topic ? "No replies yet" : "No discussions yet"}</h3>
-                        <p>{cursor ? "Return to the newest posts." : topic ? "Add your experience or a follow-up question." : "Start the first conversation on this board."}</p>
+                        <h3>{cursor ? "End of this page" : topic ? "No replies yet" : "Start a conversation"}</h3>
+                        <p>{cursor ? "Return to the newest posts." : topic ? "Add your experience or a follow-up question." : <>Open a topic above or <a href="https://discord.gg/ZPNWqNsvC">ask the community on Discord</a>.</>}</p>
                     </div> :
                         <ol className="forum-posts">{page.posts.map(post => <li key={post.id} id={"post-" + post.id}>
                             {!topic && <h3><Link href={forumLink(board, post.id)}>{post.title}</Link></h3>}

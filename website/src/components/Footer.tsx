@@ -6,6 +6,7 @@ export default function Footer() {
             [
                 ["Documentation", bookEdition ? guideLink() : "/docs"],
                 ["Blyx for beginners", mainLink("/learn")],
+                ["15-minute tour", mainLink("/tour")],
                 ["Examples", mainLink("/examples")],
                 ["Project demos", mainLink("/demos")],
                 ["Playground", mainLink("/play")],
@@ -33,6 +34,7 @@ export default function Footer() {
                 ["Release notes", mainLink("/blog")],
                 ["Download and usage statistics", mainLink("/adoption")],
                 ["Roadmap", mainLink("/roadmap")],
+                ["Language status", mainLink("/status")],
                 ["Security", mainLink("/security")],
             ],
         ],

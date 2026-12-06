@@ -228,6 +228,14 @@ button.primary {
 	border-color: #6e8987;
 	background: transparent;
 }
+.hero .release-link { color: #c1f4d6; text-underline-offset: .2em; }
+.hero .release-link:hover, .hero .release-link:focus-visible { color: #fff; }
+.flagships { margin-block: 1rem; }
+.flagships div { padding: .65rem 0; border-bottom: 1px solid var(--rule); }
+.flagships dt { font-weight: 700; }
+.flagships dd { margin: .25rem 0 0; }
+.tour-steps { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+.tour-steps [aria-current=step] { color: var(--ink); font-weight: 700; }
 .secondary {
 	color: var(--teal);
 	background: transparent;
@@ -409,6 +417,9 @@ button.primary {
 .package-heading small, .package-title span { color: var(--muted); }
 .package-heading h3 a { color: var(--ink); }
 .package-logo { flex: none; object-fit: contain; border-radius: 12px; border: 1px solid var(--rule); }
+.package-mark { position: relative; display: grid; place-items: center; width: 72px; height: 72px; flex: 0 0 72px; border-radius: 12px; background: #e6efe9; color: #39584d; font-weight: 700; }
+.package-mark img { position: absolute; inset: 0; }
+.package-mark:has(img[data-ready]) > span { visibility: hidden; }
 .package-title { margin-block: 18px; }
 .package-title h1 { margin: 0; font-size: clamp(30px, 5vw, 60px); overflow-wrap: anywhere; }
 .package-card { display: flex; flex-direction: column; }

@@ -24,10 +24,10 @@ export default function PackageLogoGallery({ category }: { category: PackageCate
                 </div>
             </header>
             <ul className="library-logo-grid" aria-label={frameworks ? "Framework logos" : "Library logos"}>
-                {items.map((p) => (
+                {items.map((p, index) => (
                     <li className="library-logo-card" key={p.slug}>
                         <a href={"/packages/" + p.slug}>
-                            <img src={p.logo} alt={p.logoAlt} width="144" height="144" loading="lazy" decoding="async" />
+                            <img src={p.logo} alt={p.logoAlt} width="144" height="144" loading={index < 6 ? "eager" : "lazy"} decoding="async" />
                             <span>{p.title}</span>
                         </a>
                         {frameworks && <a className="library-logo-download" href={"/packages/" + p.slug + "#editor"} aria-label={"Install the " + p.title + " editor extension"}>Editor extension</a>}

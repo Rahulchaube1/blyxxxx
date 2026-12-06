@@ -1,4 +1,4 @@
-import guides from "@/lib/guides.json";
+import { guides } from "@/lib/handbook";
 import samples from "@/lib/samples.json";
 import { handbookText } from "@/lib/handbook-text.mjs";
 

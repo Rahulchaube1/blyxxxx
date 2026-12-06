@@ -15,7 +15,19 @@ for (const sample of examples) {
   const result = await evaluate(wasm, sample.code, true);
   assert.deepEqual(result, { status: 0, output: sample.expected, diagnostics: [] }, sample.id);
 }
-const guides = JSON.parse(await readFile(new URL("../website/src/lib/guides.json", import.meta.url), "utf8"));
+const {default: guides} = await import("../website/src/lib/guide-data.mjs");
+const {default: releases} = await import("../website/src/lib/releases.json", {with: {type: "json"}});
+assert.doesNotMatch(JSON.stringify(guides), /\{\{(?:cli|direct|editor)\}\}/);
+assert.ok(guides.some(guide => JSON.stringify(guide).includes(`Blyx ${releases.cli}`)), "handbook mirrors the public language release");
+await readFile(new URL(`../website/src/app${releases.cliArticle}/page.tsx`, import.meta.url));
+const tour = JSON.parse(await readFile(new URL("../website/src/lib/tour.json", import.meta.url), "utf8"));
+assert.equal(tour.reduce((total, step) => total + step.minutes, 0), 15);
+for (const step of tour) {
+  assert.equal(step.code.split(step.find).length, 2, step.slug + " identifies a unique edit");
+  for (const [code, output] of [[step.code, step.expected], [step.code.replace(step.find, step.replace), step.target]]) {
+    assert.deepEqual(await evaluate(wasm, code, true), {status: 0, output, diagnostics: []}, step.slug);
+  }
+}
 const catalog = JSON.parse(await readFile(new URL("../website/src/lib/packages.json", import.meta.url), "utf8"));
 assert.equal(new Set(catalog.packages.map((p) => p.slug)).size, catalog.packages.length, "unique package slugs");
 const packageArtwork = new Set();
@@ -70,4 +82,4 @@ const timerSample = examples.find(sample => sample.id === "timed-samples");
 const timerWorker = new Worker(new URL("../editors/code/src/worker.mjs", import.meta.url), { workerData: { source: timerSample.code, run: true } });
 const timed = await new Promise((resolve, reject) => { timerWorker.once("message", resolve); timerWorker.once("error", reject); });
 assert.deepEqual(timed, { status: 0, output: timerSample.expected, diagnostics: [] });
-console.log(`Passed ${examples.length} example fixtures, ${guides.filter((g) => g.example).length} handbook solutions, WebAssembly checks, and editor worker execution.`);
+console.log(`Passed ${examples.length} example fixtures, ${guides.filter((g) => g.example).length} handbook solutions, ${tour.length} interactive tour exercises, WebAssembly checks, and editor worker execution.`);

@@ -8,7 +8,7 @@ export default function NestActivity() {
                 <a href={nestRegistry + "/stats.html"}>Registry statistics</a>
             </div>
             <iframe className="nest-activity-strip" src="/nest/activity.html"
-                title="Package projects, releases, files and active playground browsers" />
+                title="Registry entries, framework and library projects, tools, releases and files" />
         </section>
     );
 }

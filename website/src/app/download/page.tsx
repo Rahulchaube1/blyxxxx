@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
+import releases from "@/lib/releases.json";
 import { sourceCollectionArchive, sourceCollectionCount, sourceCollectionVersion } from "@/lib/source-channel";
 import { assets, cliVersion, directAssets, directRelease, directVersion, guideLink, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
@@ -39,7 +40,7 @@ export default function Download() {
                 ))}
             </div>
             <div className="actions"><a href={assets + "SHA256SUMS"}>Verify your download</a><a href="/articles/native-vectors">What changed in Blyx {cliVersion}</a><a href="/vscode">Blyx Language for VS Code</a><a href="https://nest.blyx-lang.space/tools/blyxc.html">Blyx compiler on Nest</a></div>
-            <p>The Windows language CLI 0.4.0 passed a clean WinGet installation test. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47412631422">See the installed command and its output</a> · <a href="https://github.com/microsoft/winget-pkgs/pull/497267">Track Microsoft’s catalog review</a>.</p>
+            <p>A Windows runner installed CLI {releases.languageWinGetCheck.version} from the local WinGet manifest and compiled a program through its installed command. <a href={"https://github.com/Rahulchaube1/blyxxxx/actions/runs/" + releases.languageWinGetCheck.run}>Read the installation test</a>. Microsoft tracks catalog availability separately in <a href="https://github.com/microsoft/winget-pkgs/pull/497267">the WinGet submission</a>.</p>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>
                 <p>Build native programs with a compiler written in Blyx. Direct {directVersion} buffers generated files in 4 KiB blocks and emits shorter instructions for common integer operations and branches. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
@@ -56,7 +57,7 @@ export default function Download() {
                 <p>On Linux x64, install from the Blyx Homebrew tap. On Windows x64, add the Blyx Scoop bucket and install the Direct package. Both managers expose the command <code>blyxc-direct</code> so the numerical CLI can be installed alongside it.</p>
                 <pre>{"# Linux x64\nbrew install rahulchaube1/blyx/blyx-direct\n\n# Windows x64 · PowerShell\nscoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx\nscoop install blyx/blyx-direct"}</pre>
                 <p>Check the installed version with <code>blyxc-direct --version</code>. <a href="https://nest.blyx-lang.space/tools/blyxc_direct.html">Blyx Direct on Nest →</a></p>
-                <p>The Windows package passed a clean WinGet installation test that ran the bundled examples. <a href="https://github.com/Rahulchaube1/blyxxxx/actions/runs/47410745119">Read the 0.6.0 installation result</a> or <a href="https://github.com/microsoft/winget-pkgs/pull/497255">check Microsoft’s catalog review</a>.</p>
+                <p>The Direct {releases.directWinGetCheck.version} Windows package passed a local WinGet installation test that ran its bundled examples. <a href={"https://github.com/Rahulchaube1/blyxxxx/actions/runs/" + releases.directWinGetCheck.run}>Read the installation result</a> or <a href="https://github.com/microsoft/winget-pkgs/pull/497255">check Microsoft’s catalog review</a>.</p>
             </section>
             <div className="prose block">
                 <section>

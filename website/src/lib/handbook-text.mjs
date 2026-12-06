@@ -1,3 +1,4 @@
+import releases from "./releases.json" with { type: "json" };
 const docs = "https://doc.blyx-lang.space";
 const site = "https://www.blyx-lang.space";
 
@@ -8,7 +9,7 @@ function block(body, language = "") {
 export function handbookText(guides, samples, full) {
     const parts = [
         "# The Blyx handbook",
-        "Blyx language 0.5.0 · Blyx Language editor 1.7.0",
+        "Blyx language " + releases.cli + " · Blyx Language editor " + releases.editor,
         "Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).",
         "[Learn Blyx](" +
             site +
