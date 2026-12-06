@@ -1,0 +1,16 @@
+[tools."http:blyx"]
+version = "0.5.0"
+bin_path = "."
+strip_components = 0
+
+[tools."http:blyx".platforms.linux-x64]
+url = "https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.5.0/blyx-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:de79737556858ff410e084c03235d86d52827742a538bee50270ce43cf234360"
+
+[tools."http:blyx".platforms.macos-arm64]
+url = "https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.5.0/blyx-v0.5.0-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:82699848236b455c3cf26059197d959af4d9c2827e10a0adaa936cb7c372d83d"
+
+[tools."http:blyx".platforms.windows-x64]
+url = "https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.5.0/blyx-v0.5.0-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:bd7237c0c2a2d8a5e647ac4ef0ae7e0bba0367ae383a54f63013d0333dcd5d3b"

@@ -1,11 +1,10 @@
-import NestActivity from "@/components/NestActivity";
 import { connection } from "next/server";
 import { handbookSiteName, languageSiteName, pageMetadata } from "@/lib/metadata";
 import StructuredData from "@/components/StructuredData";
-import { LiveActivity } from "@/components/LiveActivity";
-import { ecosystemDownloads } from "@/lib/ecosystem-downloads";
+import LanguageActivity from "@/components/LanguageActivity";
+import { languageReadings } from "@/lib/language-counters";
 import GuideIndex from "@/components/GuideIndex";
-import { bookEdition, buyMeACoffee, docs, githubSponsors, guideLink, playLink, website, workflowRelease } from "@/lib/site";
+import { bookEdition, buyMeACoffee, cliArticle, cliVersion, docs, githubSponsors, guideLink, playLink, website, workflowRelease } from "@/lib/site";
 import samples from "@/lib/samples.json";
 const home = (bookEdition ? docs : website) + "/";
 const name = bookEdition ? handbookSiteName : languageSiteName;
@@ -40,7 +39,7 @@ export default async function Home() {
     );
     if (bookEdition) return <>{identity}<GuideIndex /></>;
     await connection();
-    const downloads = await ecosystemDownloads();
+    const counts = await languageReadings();
     return (
         <main>
             {identity}
@@ -59,11 +58,11 @@ export default async function Home() {
                             </a>
                             <a
                                 className="button secondary"
-                                href="/learn"
+                                href="/tour"
                             >
-                                Learn Blyx
+                                Take the 15-minute tour
                             </a>
-                            <a href="/articles/native-vectors">What’s new in Blyx 0.5.0</a>
+                            <a className="release-link" href={cliArticle}>What’s new in Blyx {cliVersion}</a>
                         </div>
                     </div>
                     <picture className="hero-art">
@@ -79,8 +78,10 @@ export default async function Home() {
                 </div>
             </section>
             <div className="wrap">
-                <section className="block"><div className="section-head"><h2>Blyx activity</h2><a href="/adoption">All usage statistics →</a></div><LiveActivity compact initial={downloads} /></section>
-                <NestActivity />
+                <section className="prose block"><h2>Choose a compiler</h2>
+                    <p>Start with the Blyx language CLI. It runs programs in the bytecode interpreter. On Windows and Linux x64, its <code>--backend selfhost</code> option uses a compiler written in Blyx to build native executables. For package imports or native builds on Apple Silicon, use the Rust-backed code generator.</p>
+                    <div className="actions"><a href="/download">Install the CLI</a><a href="/status">Compare supported features by backend</a></div>
+                </section>
                 <nav className="site-directory" aria-labelledby="explore-blyx">
                     <h2 id="explore-blyx">Explore Blyx</h2>
                     <ul>
@@ -121,14 +122,21 @@ export default async function Home() {
                     </div>
                 </section>
                 <section className="prose block">
-                    <h2>Train a model and track its errors</h2>
-                    <p>Fit a regression from a CSV, add a prediction interval, and detect when a deployed model repeatedly underpredicts. The same Blyx packages run in native programs and in the browser examples.</p>
+                    <h2>Try five Blyx packages on real development tasks</h2>
+                    <dl className="flagships">{[
+                        ["blyxtorch", "BlyxTorch", "Train a binary classifier and reload its checkpoint.", "/articles/blyxtorch-portable-training"],
+                        ["linearfit", "LinearFit", "Fit a line from CSV and make a prediction.", guideLink("training-and-monitoring")],
+                        ["conformal", "Conformal", "Calibrate an interval on held-out errors, then measure coverage on new observations.", playLink("package-conformal")],
+                        ["residualwatch", "ResidualWatch", "Flag persistent increases in prediction error after deployment.", playLink("package-residualwatch")],
+                        ["backtest", "Backtest", "Evaluate a forecast using disjoint, time-ordered windows.", playLink("package-backtest")],
+                    ].map(([slug, name, task, demo]) => <div key={slug}><dt><a href={"/packages/" + slug}>{name}</a></dt><dd>{task} <a href={demo}>Worked example</a></dd></div>)}</dl>
                     <div className="actions">
                         <a className="button secondary" href="/packages">Explore the Blyx ecosystem →</a>
                         <a href="/packages/blyxtorch">Train a neural network with BlyxTorch</a>
                         <a href={guideLink("training-and-monitoring")}>Work through the tutorial</a>
                     </div>
                 </section>
+                <LanguageActivity initial={counts} />
                 <section className="prose block">
                     <h2>Build a native program</h2>
                     <p>Edit a Blyx file with the <a href="/vscode">Blyx extension for VS Code</a>.

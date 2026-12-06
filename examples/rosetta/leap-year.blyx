@@ -1,0 +1,9 @@
+fn leap(year: i64) -> bool {
+    year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)
+}
+fn main() {
+    println!(leap(1900));
+    println!(leap(2000));
+    println!(leap(2024));
+    println!(leap(2100));
+}

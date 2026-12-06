@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         : [
               "",
               "learn",
+              "tour",
+              "status",
               "docs",
               "play",
               "examples",

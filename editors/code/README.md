@@ -50,7 +50,7 @@ Use `squared_distance(a, b)` to compare positions or `cosine_similarity(a, b)` t
 
 ### Run a project with imports
 
-Open the folder containing your program and its modules. Save any edited dependencies. The play button saves the active file and runs `blyxc native-run` from the workspace folder when the program imports a module outside the bundled `std::rt` support. For example, open the starter from a Nest package and run its `main.blyx` to load the accompanying `vendor` modules. Install the general CLI and its native toolchain on the machine hosting your workspace. You can cancel the run from the progress notification. [CLI installation](https://www.blyx-lang.space/download)
+Open the folder containing the program and its modules, then save any edited dependencies. The play button saves the active file and uses the general Blyx CLI for project imports. A CLI built from this revision executes numerical modules on the bytecode VM and selects a native build for transitive host I/O imports. Older CLIs use their original native project runner. Run a Nest package’s main.blyx to load its vendored dependencies. The progress notification supports cancellation. [CLI installation](https://www.blyx-lang.space/download)
 
 For a scratch file, **Blyx: Run in Bundled Interpreter** executes the current buffer with the local WebAssembly interpreter. Single-file runs work before saving.
 
@@ -60,13 +60,17 @@ Install an individual framework editor such as **Blyx Wren**, then open a worksp
 
 The extension builds a temporary copy of the shipped project. Its output and comparison appear in the **Blyx** output channel. On a difference, the report shows the first differing line and column, the expected text and the text produced. Comparison accepts Windows and Unix line endings and preserves spaces and blank lines. Use **Blyx › General CLI Path** in User Settings to select `blyxc` if VS Code cannot find it. You can cancel a running example from the progress notification.
 
-### Build a standalone program with Blyx Direct
+### Build, run and rebuild a native executable
 
-On Windows x64 or Linux x64, install **Blyx Direct** alongside this extension. Open a saved Blyx file in a trusted local workspace and choose **Blyx: Check with Native Compiler**. A successful check prints the filename in the Blyx output channel. Native syntax errors include the line and column. To produce an executable, choose **Blyx: Build Native Executable** and enter a fresh output filename.
+Open a saved program in a trusted local workspace and choose **Blyx: Build Native Executable** or **Blyx: Build and Run Native Executable**. The Blyx output channel includes the executable’s full path in VS Code’s workspace storage. Repeat the command after editing. Each build starts in a fresh directory and replaces the previous successful output when it succeeds. Use **Blyx: Check with Native Compiler** to check the file.
 
-Both commands use the companion extension’s platform compiler automatically. To select a particular release, set **Blyx › Direct Compiler Path** in User Settings. If neither is available, the editor prompts for an executable. Direct 0.3.0 can decode a packed sensor word with bit masks and shifts. Run the sample through the native compiler. The editor’s bundled interpreter remains available for single-file examples. [Download Direct](https://www.blyx-lang.space/download#direct) · [Sensor program](https://github.com/Rahulchaube1/blyxxxx/blob/direct-v0.3.0/examples/direct/packed-reading.blyx)
+Set **Blyx › General CLI Path** to the installed general compiler. Otherwise the extension discovers blyxc on PATH. You can also select a standalone Direct compiler in **Blyx › Direct Compiler Path**, or use the installed platform-specific Blyx Direct extension.
 
-For manual installation, download the editor VSIX from the project’s editor page and choose **Extensions: Install from VSIX…** in desktop VS Code. The repository includes the worker, the WebAssembly runtime tests, and the license for this extension. [Editor downloads](https://www.blyx-lang.space/vscode) · [Runtime tests](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/tools/test-editor-runtime.mjs) · [MIT license](https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/editors/code/LICENSE)
+### Navigate and debug source
+
+With the matching local CLI, hover over a function, parameter or local binding to see its declaration. **Go to Definition** follows public functions imported from another module. **Rename Symbol** applies edits to related source files and respects local shadowing. An identifier already used in an affected document is rejected to avoid capturing existing references. The stdio server is also available to other editors as `blyx lsp`.
+
+Press **F5** or choose **Blyx: Debug File** on a saved single-file VM program. Set line breakpoints, inspect the Call Stack and Locals, or step into, over and out of function calls. The debugger runs the original bytecode VM. Conditions, logpoints, native binary debugging and imported-program debugging are outside this adapter’s current scope. Other DAP clients can launch `blyx dap`.
 
 ## Project and support
 

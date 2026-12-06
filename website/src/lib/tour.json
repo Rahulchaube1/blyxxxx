@@ -1,0 +1,23 @@
+[
+    {
+        "slug": "first-line", "title": "Make a change and run it", "minutes": 3,
+        "explanation": "Blyx starts in main. The first line saves an integer in a local binding. println! writes the value of the expression to the output pane.",
+        "task": "A tray holds 8 sensors. Update the program from 3 trays to 5 and check how many sensors you have.",
+        "code": "fn main() {\n    let trays = 3;\n    println!(trays * 8);\n}\n",
+        "expected": "24\n", "find": "trays = 3", "replace": "trays = 5", "target": "40\n"
+    },
+    {
+        "slug": "boundary", "title": "Fix the alarm threshold", "minutes": 5,
+        "explanation": "A function can return the value of its final expression. This one checks whether a temperature reaches the alarm threshold. The three readings exercise the cases just below, exactly at and just above the threshold.",
+        "task": "The alarm should fire at 80 degrees, including exactly 80. Run the program, then correct the comparison and check all three readings.",
+        "code": "fn alarm(degrees: i64) -> bool {\n    degrees > 80\n}\n\nfn main() {\n    println!(alarm(79));\n    println!(alarm(80));\n    println!(alarm(81));\n}\n",
+        "expected": "false\nfalse\ntrue\n", "find": "degrees > 80", "replace": "degrees >= 80", "target": "false\ntrue\ntrue\n"
+    },
+    {
+        "slug": "weighted-readings", "title": "Combine three sensor readings", "minutes": 7,
+        "explanation": "A weighted mean lets one reading count more than another. dot multiplies each reading by the corresponding weight and adds the products. Dividing that result by the sum of the weights gives the mean.",
+        "task": "Run the program, then change the last weight from 2.0 to 1.0. Predict how the mean changes when all three sensors count equally.",
+        "code": "fn main() {\n    let readings = [5.0, 7.0, 9.0];\n    let weights = [1.0, 1.0, 2.0];\n    println!(dot(readings, weights) / sum(weights));\n}\n",
+        "expected": "7.5\n", "find": "1.0, 1.0, 2.0", "replace": "1.0, 1.0, 1.0", "target": "7\n"
+    }
+]

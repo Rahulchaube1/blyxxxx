@@ -19,6 +19,7 @@ export default function PackageCatalog({ items, category }: { items: DirectoryEn
     const sections = category
         ? groups.map((name) => ({ name, packages: matches.filter((p) => p.group === name) }))
         : packageDirectories.map((d) => ({ name: d.title, packages: matches.filter((p) => p.category === d.category) }));
+    const firstLogos = new Set(sections.flatMap(section => section.packages).slice(0, 6).map(p => p.slug));
     return (
         <section aria-label={directory?.title ?? "Search the ecosystem"}>
             <div className="filters">
@@ -44,7 +45,13 @@ export default function PackageCatalog({ items, category }: { items: DirectoryEn
                             {packages.map((p) => (
                                 <article className={p.flightdeck ? "card flightdeck-workflow" : p.workbench ? "card workbench-package" : "card package-card"} key={p.slug}>
                                     <div className="package-heading">
-                                        <img className="package-logo" src={p.logo} width="72" height="72" alt="" loading="lazy" decoding="async" />
+                                        <span className="package-mark" aria-hidden="true">
+                                            <span>{p.title.slice(0, 2).toUpperCase()}</span>
+                                            <img className="package-logo" src={p.logo} width="72" height="72" alt="" loading={firstLogos.has(p.slug) ? "eager" : "lazy"}
+                                                ref={img => { if (img?.complete && img.naturalWidth) img.dataset.ready = "true"; }}
+                                                onLoad={event => { event.currentTarget.dataset.ready = "true"; }}
+                                                onError={event => { event.currentTarget.hidden = true; }} />
+                                        </span>
                                         <div><h3><a href={p.documentation}>{p.title}</a></h3>
                                             <small>{p.kind} · {p.version}</small></div>
                                     </div>

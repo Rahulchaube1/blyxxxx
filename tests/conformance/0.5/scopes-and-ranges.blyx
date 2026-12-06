@@ -1,0 +1,17 @@
+fn main() {
+    let total = 99;
+    println!(total);
+    {
+        let mut total = 0;
+        for n in 1..=4 {
+            if n == 3 { continue; }
+            total += n;
+        }
+        println!(total);
+    }
+    let mut visits = 0;
+    for i in 9223372036854775805..=9223372036854775807 { visits += 1; }
+    println!(visits);
+    for i in 4..1 { visits += 1; }
+    println!(visits - 3);
+}

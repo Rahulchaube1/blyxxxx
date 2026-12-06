@@ -1,0 +1,11 @@
+// 0! through 20! fit in a signed 64-bit integer.
+fn factorial(n: i64) -> i64 {
+    let mut result = 1;
+    for k in 2..=n { result *= k; }
+    result
+}
+fn main() {
+    println!(factorial(0));
+    println!(factorial(6));
+    println!(factorial(20));
+}

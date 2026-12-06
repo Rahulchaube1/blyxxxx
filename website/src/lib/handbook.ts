@@ -1,4 +1,4 @@
-import data from "./guides.json";
+import data from "./guide-data.mjs";
 
 export type GuideSection = {
     heading: string;

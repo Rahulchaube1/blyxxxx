@@ -47,14 +47,9 @@ const config = {
             redirect("/index.html", "/"),
             redirect("/ecosystem", book ? "https://www.blyx-lang.space/packages" : "/packages"),
             redirect("/funding", book ? "https://www.blyx-lang.space/#sponsor" : "/#sponsor"),
-            redirect(
-                "/playground",
-                book ? "https://www.blyx-lang.space/play" : "/play",
-            ),
-            redirect(
-                "/playground/index.html",
-                book ? "https://www.blyx-lang.space/play" : "/play",
-            ),
+            ...["/playground", "/playground/index.html"].map(source => ({
+                source, destination: book ? "https://www.blyx-lang.space/play" : "/play", statusCode: 301,
+            })),
             redirect("/print.html", docs + "/guide/print"),
         );
         if (book)
@@ -67,6 +62,8 @@ const config = {
                 redirect("/demos/:path*", "https://www.blyx-lang.space/demos/:path*"),
                 ...[
                     "learn",
+                    "tour",
+                    "status",
                     "download",
                     "examples",
                     "play",

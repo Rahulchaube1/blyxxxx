@@ -1,6 +1,6 @@
 import { docs, website } from "./site";
 
-export const languageSiteName = "Blyx";
+export const languageSiteName = "Blyx Programming Language";
 export const handbookSiteName = "Blyx Documentation";
 
 export function pageMetadata(

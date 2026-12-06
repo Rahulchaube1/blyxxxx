@@ -1,0 +1,32 @@
+pkgname=blyx-bin
+pkgver=0.5.0
+pkgrel=1
+pkgdesc='Blyx numerical programming language CLI and self-hosted x86-64 compiler'
+arch=('x86_64')
+url='https://www.blyx-lang.space'
+license=('MIT OR Apache-2.0')
+depends=('glibc' 'gcc-libs')
+provides=("blyx=$pkgver")
+conflicts=('blyx')
+# Preserve the byte-verified self-hosted executable.
+options=('!strip')
+source=("https://github.com/Rahulchaube1/blyxxxx/releases/download/v$pkgver/blyx-v$pkgver-x86_64-unknown-linux-gnu.tar.gz"
+        "https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/v$pkgver/LICENSE-MIT"
+        "https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/v$pkgver/LICENSE-APACHE")
+sha256sums=('de79737556858ff410e084c03235d86d52827742a538bee50270ce43cf234360'
+            'e4ecc7436f649f9f91c488164f3fb82d54d3d44a7f282c765b234e8b67bc31d3'
+            'bc2cac19fb87d2f39962d234ac4a43f5f976e0973b7ab4d08d34c8fd0ad689b3')
+
+check() {
+  [[ "$(./blyxc --version)" == "blyxc $pkgver" ]]
+  printf '%s\n' 'fn main() { println!(6 * 7); }' > check.blyx
+  [[ "$(./blyxc run check.blyx)" == '42' ]]
+}
+
+package() {
+  install -Dm755 blyxc "$pkgdir/usr/bin/blyxc"
+  install -Dm755 blyxc-selfhost "$pkgdir/usr/bin/blyxc-selfhost"
+  install -Dm644 share/blyx/compiler.blyx "$pkgdir/usr/share/blyx/compiler.blyx"
+  install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+  install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+}

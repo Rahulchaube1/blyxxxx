@@ -1,0 +1,15 @@
+fn gcd(a: i64, b: i64) -> i64 {
+    let mut x = a;
+    let mut y = b;
+    while y != 0 {
+        let remainder = x % y;
+        x = y;
+        y = remainder;
+    }
+    if x < 0 { -x } else { x }
+}
+fn main() {
+    println!(gcd(1071, 462));
+    println!(gcd(-54, 24));
+    println!(gcd(0, 0));
+}

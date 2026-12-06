@@ -22,6 +22,10 @@ Maintainers are responsible for:
 
 The current repository owner and lead project architect is Rahul Chaube. Additional maintainers may be added as the contributor community develops.
 
+When three to five independent contributors regularly review or land changes, the maintainers will propose a regular public RFC review date, invite consenting contributors to maintain specific components, and publish the criteria for those roles. Repository access follows responsibility and can start with issue triage or review. Changes to release authorization require separate approval and an auditable record.
+
+At that point, the maintainers will also bring a fiscal-host proposal to the community with fees, spending authority, reporting frequency and a named account holder. A host becomes official after it accepts the project and the account holder signs its terms. Existing sponsorship links support the current maintainer.
+
 ## Decision making
 
 Routine implementation decisions can be made by maintainers through code review. Significant changes to language semantics, public APIs, compiler architecture, or project policy should receive broader review.

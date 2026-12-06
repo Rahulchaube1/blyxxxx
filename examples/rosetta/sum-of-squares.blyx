@@ -1,0 +1,8 @@
+fn sum_squares(values: vector) -> f64 {
+    dot(values, values)
+}
+fn main() {
+    println!(sum_squares([]));
+    println!(sum_squares([1, 2, 3, 4, 5]));
+    println!(sum_squares([-1.5, 2]));
+}

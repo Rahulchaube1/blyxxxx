@@ -61,7 +61,7 @@ jobs:
             tar -xzf "$ARCHIVE" blyxc
           fi
           cd ../..
-          python tools/test-self-host.py "target/direct-seed/blyxc$suffix" --package-dir target/direct-package
+          python tools/test-self-host.py "target/direct-seed/blyxc$suffix" --package-dir target/direct-package --proof "target/bootstrap-${{ matrix.platform }}.json"
           python tools/test-direct-input.py "target/direct-package/blyxc$suffix"
           python tools/test-direct-integers.py "target/direct-package/blyxc$suffix"
           python tools/test-direct-match.py "target/direct-package/blyxc$suffix"
@@ -88,6 +88,7 @@ jobs:
           cp examples/basic/annotated_readings.blyx target/direct-package/examples/
           cp examples/direct/{packed-reading,status-policy,range-windows,branch-count}.blyx target/direct-package/examples/
           mkdir dist
+          cp "target/bootstrap-$PLATFORM.json" dist/
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             (cd target/direct-package && 7z a "../../dist/blyxc-direct-$PLATFORM.zip" blyxc.exe compiler.blyx README.md LICENSE-MIT LICENSE-APACHE examples)
           else
@@ -119,15 +120,26 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      attestations: write
+      id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
+      - name: Hash the tested compilers, editors and bootstrap records
+        working-directory: dist
+        run: sha256sum *.zip *.tar.gz *.vsix bootstrap-*.json > SHA256SUMS
+      - name: Attest the release files and checksum manifest
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*
       - name: Publish the tested Direct compilers
         env:
           GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
           cd dist
-          sha256sum *.zip *.tar.gz *.vsix > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Blyx Direct ${GITHUB_REF_NAME#direct-v}" --notes "Self-hosted native compiler for Windows x64 and Linux x64. The generator specializes common integer operands and branches directly on comparisons. Bootstrap file output uses a 4 KiB buffer. Inherited byte streams preserve write order and pending bytes survive checked traps. Both targets passed 550 numerical and branch results, 11 checked traps and five output scenarios against the previous compiler. Each archive includes the compiler, its complete Blyx source, runnable examples and the build guide. The matching VSIX packages contain the same compilers for desktop VS Code. The previous Blyx release built this version. Two successive self-builds produced identical executable bytes on each target. See [the native build guide](https://doc.blyx-lang.space/guide/native-builds) for language coverage and reproduction commands." *.zip *.tar.gz *.vsix SHA256SUMS
+          cp -- "$BUNDLE" provenance.sigstore.json
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Blyx Direct ${GITHUB_REF_NAME#direct-v}" --notes "Self-hosted native compiler and matching editor for Windows x64 and Linux x64. Bootstrap records include the source, seed and rebuilt binary digests. See [the native build guide](https://doc.blyx-lang.space/guide/native-builds) for language coverage and reproduction commands." *.zip *.tar.gz *.vsix bootstrap-*.json SHA256SUMS provenance.sigstore.json

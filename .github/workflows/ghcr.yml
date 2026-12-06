@@ -1,15 +1,61 @@
-name: Container Registry
-
+name: Blyx container
 on:
   workflow_dispatch:
+    inputs:
+      source_tag:
+        description: Published hosted compiler tag
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      source_tag:
+        required: true
+        type: string
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
-  status:
-    name: Container workflow placeholder
+  image:
     runs-on: ubuntu-latest
     steps:
-      - name: Explain
-        run: echo "Blyx container publishing will be enabled when an official container image is defined."
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select published Linux downloads
+        id: target
+        env:
+          SOURCE_TAG: ${{ inputs.source_tag }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          curl -qfsSL --proto '=https' --proto-redir '=https' --retry 2 \
+            "https://github.com/Rahulchaube1/blyxxxx/releases/download/$SOURCE_TAG/SHA256SUMS" > "$RUNNER_TEMP/blyx-sums"
+          platforms=()
+          for mapping in 'amd64:x86_64' 'arm64:aarch64'; do
+            file="blyx-$SOURCE_TAG-${mapping#*:}-unknown-linux-gnu.tar.gz"
+            if awk -v f="$file" '$2 == f { found++ } END { exit found != 1 }' "$RUNNER_TEMP/blyx-sums"; then
+              platforms+=("linux/${mapping%:*}")
+            fi
+          done
+          [[ ${#platforms[@]} -gt 0 ]]
+          (IFS=,; echo "platforms=${platforms[*]}") >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${OWNER,,}/blyx:${SOURCE_TAG#v}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build, exercise and publish the versioned image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: packaging/container
+          platforms: ${{ steps.target.outputs.platforms }}
+          build-args: BLYX_TAG=${{ inputs.source_tag }}
+          tags: ${{ steps.target.outputs.image }}
+          push: true
+          provenance: true

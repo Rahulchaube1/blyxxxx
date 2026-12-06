@@ -1,0 +1,12 @@
+fn multiples_below(n: i64, divisor: i64) -> i64 {
+    let k = (n - 1) / divisor;
+    divisor * (k * (k + 1) / 2)
+}
+fn total(n: i64) -> i64 {
+    if n <= 1 { return 0; }
+    multiples_below(n, 3) + multiples_below(n, 5) - multiples_below(n, 15)
+}
+fn main() {
+    println!(total(10));
+    println!(total(1000));
+}

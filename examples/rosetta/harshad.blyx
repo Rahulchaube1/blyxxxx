@@ -1,0 +1,22 @@
+fn digit_sum(n: i64) -> i64 {
+    let mut remaining = n;
+    let mut total = 0;
+    while remaining > 0 {
+        total += remaining % 10;
+        remaining /= 10;
+    }
+    total
+}
+fn next_harshad(after: i64) -> i64 {
+    let mut n = after + 1;
+    while n % digit_sum(n) != 0 { n += 1; }
+    n
+}
+fn main() {
+    let mut n = 0;
+    for i in 0..20 {
+        n = next_harshad(n);
+        println!(n);
+    }
+    println!(next_harshad(1000));
+}

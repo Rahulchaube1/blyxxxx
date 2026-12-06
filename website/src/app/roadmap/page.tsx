@@ -15,7 +15,7 @@ const sections = [
     },
     {
         heading: "Available in the hosted CLI " + cliVersion,
-        body: "Run signed ranges and bitwise operations in the bytecode VM. Choose compact Linux x86-64 ELF output for scalar programs or the rustc backend for numerical vectors, host modules and package imports.",
+        body: "Run the bytecode VM, compile scalar and vector programs with the bundled self-hosted compiler on Windows or Linux x64, or use the rustc backend for host modules and package imports.",
         label: "Read the release",
         href: release,
     },

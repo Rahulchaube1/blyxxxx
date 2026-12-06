@@ -1,0 +1,4 @@
+/* outer /* inner */ */ fn main() {
+    let bird = "鳥";
+    println!(bird);
+}

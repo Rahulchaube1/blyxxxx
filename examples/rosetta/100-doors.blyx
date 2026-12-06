@@ -1,0 +1,12 @@
+fn opened(door: i64) -> bool {
+    let mut open = false;
+    for pass in 1..=door {
+        if door % pass == 0 { open = !open; }
+    }
+    open
+}
+fn main() {
+    for door in 1..=100 {
+        if opened(door) { println!(door); }
+    }
+}

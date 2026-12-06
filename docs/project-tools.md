@@ -1,0 +1,42 @@
+# Working with a Blyx project
+
+The project command and editor services described here are available in the source checkout. The standalone compiler command retains its existing interface. Both names can be built with one command.
+
+~~~sh
+cargo build --release -p blyxc --bins
+~~~
+
+Put the build directory on PATH, or use the absolute path to its binaries. Nest handles package installation and submission. Install the official Nest client alongside the compiler or on PATH.
+
+~~~sh
+blyx new workshop
+cd workshop
+blyx check
+blyx run
+blyx build
+blyx test
+blyx fmt --check
+blyx doc
+blyx add moments@0.1.0
+blyx install
+~~~
+
+Projects start with a Blyx.toml, main.blyx and tests/smoke.blyx. Running a command in a subdirectory locates the nearest project manifest. Existing projects with src/main.blyx also work. A source path given on the command line selects an individual file. Build accepts the documented backend selectors and output option. The self-hosted backend emits executables for its supported language subset on Windows or Linux x86-64.
+
+The bytecode VM resolves local modules and numerical Nest packages. Each module can call its private functions and the public functions of explicit imports. A private name in one module can also be used in another. Cycles or colliding public imports produce diagnostics. Running the unmodified Moments 0.1.0 example prints 3, 12 and 2 with an empty PATH after package installation. A transitive host I/O import or explicit program arguments select the native runner and require its toolchain. A failed VM program returns its own error.
+
+Test executes each Blyx program under tests/ and checks the process status. A matching basename.expected.txt file enables a full stdout comparison with normalized line endings. The formatter uses lexer tokens to indent delimiters and preserves multiline literal contents. Doc writes public function signatures to target/doc/index.md. Explain looks up a diagnostic code.
+
+~~~sh
+blyx explain E0001
+blyx lsp
+blyx dap
+~~~
+
+The LSP server uses Content-Length framing over standard input and output, full document synchronization, UTF-16 positions, parser diagnostics, function signatures, explicitly typed parameters, and local bindings. Definition lookup and public function rename follow direct imports. Public rename scans the project folders for unopened consumers. Duplicate names that might capture references are rejected.
+
+The DAP adapter supports launching saved, single-file programs on the bytecode VM, exact line breakpoints, entry stops, pause/continue, step-in, step-over, step-out, source stacks, local values and output. Every stop occurs at an instrumented bytecode statement. Breakpoints on non-executable lines are returned as unverified. Native DWARF/PDB symbols and debugging across imported files are outside this adapter's scope.
+
+Run `python tools/test-language-tools.py target/debug/blyx` after a debug build to exercise the normal command line, LSP and DAP protocols. On Windows use target/debug/blyx.exe. The optional --nest and --registry paths test an actual pinned Moments release against a loopback Nest registry. The test reads the existing archive and runs its program with an empty PATH.
+
+The command `blyx publish` delegates to the official Nest client. Run `nest publish --help` for packaging and submission options supported by the installed version.

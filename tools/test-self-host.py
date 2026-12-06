@@ -1,6 +1,7 @@
 """Check a seed against two generations of Blyx machine code and run black-box cases."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -62,6 +63,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=Path, help="Stage-zero or self-hosted compiler executable")
     parser.add_argument("--package-dir", type=Path, help="Copy the fixed-point compiler here")
+    parser.add_argument("--proof", type=Path, help="Write source, seed and generation SHA-256 digests as JSON")
+    parser.add_argument("--require-stage1", action="store_true", help="Require the seed's first build to equal the second generation")
     opts = parser.parse_args()
     seed = opts.seed.resolve()
     env = {**os.environ, "PATH": ""}
@@ -73,10 +76,11 @@ def main():
         three = root / ("stage3" + suffix)
         exe = root / ("program" + suffix)
         src = SOURCE.read_bytes()
-        compile_with(seed, src, one, env)
+        first = compile_with(seed, src, one, env)
         second = compile_with(one, src, two, env)
         third = compile_with(two, src, three, env)
-        assert second == third, "self-compilation did not reach a fixed point"
+        if second != third or (opts.require_stage1 and first != second):
+            raise RuntimeError("self-compilation did not reach the required byte-identical generation")
         check_source_text(two, exe, env)
         version = subprocess.run([two, "--version"], capture_output=True, env=env, check=True)
         assert version.stdout.splitlines() == [b"blyxc direct 0.6.0"]
@@ -157,6 +161,19 @@ def main():
             r = run(two,code,env)
             assert r.returncode != 0 and not r.stdout and r.stderr, (code,r)
         print(f"PASS: identical stages 2/3 ({len(second)} bytes), execution, overflow and diagnostic checks with empty PATH")
+        if opts.proof:
+            generations = [seed.read_bytes(), first, second, third]
+            record = {
+                "source_sha256": hashlib.sha256(src).hexdigest(),
+                "empty_path": env["PATH"] == "",
+                "generations": [
+                    {"stage": n, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                    for n, data in enumerate(generations)
+                ],
+                "stage1_equals_stage2": first == second,
+                "stage2_equals_stage3": second == third,
+            }
+            opts.proof.write_bytes((json.dumps(record, indent=2) + "\n").encode("utf-8"))
         if opts.package_dir:
             opts.package_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(two, opts.package_dir / ("blyxc" + suffix))

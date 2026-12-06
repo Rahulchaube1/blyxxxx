@@ -1,0 +1,16 @@
+fn fib(n: i64) -> i64 {
+    if n == 0 { return 0; }
+    let mut previous = 0;
+    let mut current = 1;
+    for k in 1..n {
+        let next = previous + current;
+        previous = current;
+        current = next;
+    }
+    current
+}
+fn main() {
+    println!(fib(0));
+    println!(fib(10));
+    println!(fib(50));
+}

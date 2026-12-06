@@ -1,0 +1,9 @@
+// The caller supplies a nonempty vector.
+fn mean(values: vector) -> f64 {
+    sum(values) / len(values)
+}
+fn main() {
+    println!(mean([1, 2, 3, 4]));
+    println!(mean([-3, 0, 3]));
+    println!(mean([7.5]));
+}

@@ -24,9 +24,10 @@ async function main() {
     appendLine: x => messages.push(x + "\n"), show: () => ready.emit("output") };
   let workspaceFolder = { uri: { fsPath: folder, scheme: "file" } }, cancel = false;
   const api = {
-    languages: { createDiagnosticCollection: () => ({ set() {}, dispose() {} }) },
+    debug: {registerDebugAdapterDescriptorFactory:noOp,registerDebugConfigurationProvider:noOp},
+    languages: {registerHoverProvider:noOp,registerDefinitionProvider:noOp,registerRenameProvider:noOp, createDiagnosticCollection: () => ({ set() {}, dispose() {} }) },
     commands: { registerCommand: (id, cb) => { commands.set(id, cb); return noOp(); } },
-    workspace: { isTrusted: true, textDocuments: [], getWorkspaceFolder: () => workspaceFolder,
+    workspace: { onDidGrantWorkspaceTrust:noOp, isTrusted: true, textDocuments: [], getWorkspaceFolder: () => workspaceFolder,
       getConfiguration: () => ({ inspect: () => ({ globalValue: compiler }) }), asRelativePath: () => "main.blyx",
       onDidOpenTextDocument: noOp, onDidChangeTextDocument: noOp, onDidCloseTextDocument: noOp },
     window: { createOutputChannel: () => output, activeTextEditor: { document: doc },

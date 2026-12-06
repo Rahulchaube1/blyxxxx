@@ -10,9 +10,11 @@ mod direct_opt;
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 mod direct_simd;
 mod native;
+mod project_cli;
 mod selfhost;
 use blyx_parser::BlyxParser;
 use blyxc::DEFAULT_MAX_STEPS;
+use blyxc::diagnostics;
 
 fn print_error(message: &str) {
     eprintln!("error: {message}");
@@ -28,10 +30,14 @@ fn print_usage() {
     println!();
     println!("Subcommands:");
     println!("  check <file.blyx>   Parse and validate a Blyx source file");
-    println!("  build <file.blyx> [more.blyx ...] [-o executable] [--backend auto|direct|selfhost|rustc]");
+    println!(
+        "  build <file.blyx> [more.blyx ...] [-o executable] [--backend auto|direct|selfhost|rustc]"
+    );
     println!("    auto      Use the hosted native backend available for this program and target");
     println!("    direct    Emit a standalone ELF on Linux x86-64");
-    println!("    selfhost  Compile one or more files with the Blyx compiler on Windows or Linux x86-64");
+    println!(
+        "    selfhost  Compile one or more files with the Blyx compiler on Windows or Linux x86-64"
+    );
     println!("              Accepts one or more source files for its native subset");
     println!("    rustc     Lower to Rust and invoke the host Rust compiler and linker");
     println!("  run <file.blyx> [--max-steps N]  Execute on the bytecode VM with bounded budget");
@@ -42,6 +48,24 @@ fn print_usage() {
 }
 
 fn main() {
+    let program = env::args_os().next().unwrap_or_default();
+    let alias = Path::new(&program).file_stem().is_some_and(|p| p == "blyx");
+    if alias {
+        let args = env::args_os()
+            .skip(1)
+            .map(|a| {
+                a.into_string().unwrap_or_else(|_| {
+                    print_error("command arguments must be valid Unicode");
+                    exit(2)
+                })
+            })
+            .collect::<Vec<_>>();
+        if let Err(error) = project_cli::dispatch(&args) {
+            print_error(&error);
+            exit(1);
+        }
+        return;
+    }
     let mut raw = env::args_os().skip(1);
     if raw.next().as_deref() == Some(std::ffi::OsStr::new("native-run")) {
         cmd_native_run(raw);
@@ -61,6 +85,23 @@ fn main() {
 
     match args[1].as_str() {
         "--version" | "-V" => println!("blyxc {}", env!("CARGO_PKG_VERSION")),
+        "lsp" => blyxc::language_server::serve().unwrap_or_else(|e| {
+            print_error(&e.to_string());
+            exit(1)
+        }),
+        "dap" => blyxc::debug_adapter::serve().unwrap_or_else(|e| {
+            print_error(&e.to_string());
+            exit(1)
+        }),
+        "--capabilities" => {
+            println!("{}", serde_json::json!({"projectRun": true, "lsp":true, "dap":true}))
+        }
+        "project-run" => {
+            if let Err(error) = project_cli::run(&args[2..]) {
+                print_error(&error);
+                exit(1);
+            }
+        }
         "check" => cmd_check(&args[2..]),
         "build" => cmd_build(&args[2..]),
         "run" => cmd_run(&args[2..]),
@@ -102,10 +143,7 @@ fn parse_source(path: &str) -> blyx_ast::BlyxFile {
 
     if parser.has_errors() {
         for error in parser.errors() {
-            eprintln!("error[{}:{}]: {}", error.span.line, error.span.column, error.message);
-            if let Some(hint) = &error.hint {
-                eprintln!("  help: {hint}");
-            }
+            diagnostics::render(path, &source, error);
         }
         exit(1);
     }
@@ -228,7 +266,20 @@ fn cmd_run(args: &[String]) {
         exit(1);
     }
 
-    let max_steps = match &args[1..] {
+    let file = parse_source(&path);
+    let graph = blyxc::modules::ModuleGraph::load(Path::new(&path), file).unwrap_or_else(|e| {
+        print_error(&e);
+        exit(1)
+    });
+    run_graph(&graph, &args[1..]);
+}
+
+fn run_graph(graph: &blyxc::modules::ModuleGraph, options: &[String]) {
+    if graph.requires_native() {
+        print_error("a transitive host standard-library import needs blyx run or blyxc native-run");
+        exit(4);
+    }
+    let max_steps = match options {
         [] => DEFAULT_MAX_STEPS,
         [flag, value] if flag == "--max-steps" => match value.parse::<u64>() {
             Ok(value) if value > 0 => value,
@@ -242,8 +293,11 @@ fn cmd_run(args: &[String]) {
             exit(2);
         }
     };
-    let file = parse_source(&path);
-    match blyxc::execute(&file, max_steps, std::io::stdout().lock()) {
+    let program = graph.compile().unwrap_or_else(|e| {
+        print_error(&e);
+        exit(1)
+    });
+    match blyxc::Vm::new(&program, max_steps, std::io::stdout().lock()).run_main() {
         Ok(_) => {}
         Err(error) => {
             print_error(&format!("runtime error: {error}"));
