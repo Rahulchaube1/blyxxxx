@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 pub fn usage() {
-    println!("Blyx {}\nUsage: blyx <command> [options]", env!("CARGO_PKG_VERSION"));
+    println!("Blyx {}\nUsage: blyx <command> [options]", blyxc::COMPILER_VERSION);
     println!("  new <directory>           Create a project, an example and an executable test");
     println!("  check [file]              Check Blyx syntax");
     println!(
@@ -291,7 +291,7 @@ pub fn dispatch(args: &[String]) -> Result<ExitCode, String> {
     let tail = args.get(1..).unwrap_or_default();
     match (cmd, tail) {
         ("help" | "-h" | "--help", []) => usage(),
-        ("--version" | "-V", []) => println!("blyx {}", env!("CARGO_PKG_VERSION")),
+        ("--version" | "-V", []) => println!("blyx {}", blyxc::COMPILER_VERSION),
         ("new", [name]) => new_project(name)?,
         ("run", args) => run(args)?,
         ("check", [] | [_]) => {

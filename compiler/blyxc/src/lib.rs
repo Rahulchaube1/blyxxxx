@@ -2,6 +2,7 @@
 pub mod debug_adapter;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod debug_location;
+mod diagnostic_hints;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod diagnostics;
 #[cfg(not(target_arch = "wasm32"))]
@@ -25,6 +26,12 @@ mod wasm;
 pub use vm::{CompiledProgram, DEFAULT_MAX_STEPS, Value, Vm};
 
 use std::io::Write;
+
+/// Public version label of this compiler build. Official nightly binaries carry their date.
+pub const COMPILER_VERSION: &str = match option_env!("BLYX_CHANNEL_VERSION") {
+    Some(version) => version,
+    None => env!("CARGO_PKG_VERSION"),
+};
 
 pub fn execute(file: &blyx_ast::BlyxFile, steps: u64, output: impl Write) -> Result<(), String> {
     let program = CompiledProgram::compile(file);

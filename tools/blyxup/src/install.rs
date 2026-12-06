@@ -164,18 +164,25 @@ pub fn install(home: &Path, request: &str) -> Result<()> {
         fs::create_dir(&nest_dir)?;
         extract(&nest, &nest_dir)?;
         let checked = Command::new(stage.path().join(exe("blyxc"))).arg("--version").output()?;
-        if !checked.status.success()
-            || !String::from_utf8_lossy(&checked.stdout).starts_with("blyxc ")
-        {
+        let banner = std::str::from_utf8(&checked.stdout)?.trim();
+        let compiler_version = banner.strip_prefix("blyxc ").filter(|v| !v.is_empty());
+        let Some(compiler_version) = compiler_version.filter(|_| checked.status.success()) else {
             return fail("downloaded compiler failed its version check");
-        }
+        };
         if !nest_dir.join(exe("nest")).is_file()
             || !nest_dir.join("libexec/nest/publish.py").is_file()
         {
             return fail("Nest archive is missing its executable or publishing helper");
         }
-        let receipt = json!({"tag":tag,"compiler_file":compiler_file,"compiler_sha256":compiler_sha,
+        let mut receipt = json!({"tag":tag, "channel":release::channel(&tag),
+            "compiler_version":compiler_version, "compiler_file":compiler_file, "compiler_sha256":compiler_sha,
             "nest_version":nest_version,"nest_file":nest_file,"nest_sha256":nest_sha});
+        if let Some(date) = tag.strip_prefix("nightly-") {
+            let metadata: Value =
+                serde_json::from_slice(&fs::read(stage.path().join("RELEASE.json"))?)?;
+            receipt["source_commit"] =
+                release::nightly_source_commit(&metadata, date, compiler_version)?.into();
+        }
         fs::write(stage.path().join(".blyxup.json"), serde_json::to_vec_pretty(&receipt)?)?;
         if let Err(e) = fs::rename(stage.path(), &root) {
             // Another installer may atomically publish this same complete version.

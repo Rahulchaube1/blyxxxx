@@ -5,7 +5,8 @@
 //! and AVX2+FMA / 4-way unrolled SIMD numerical vector kernels.
 //! Works identically on native targets and `wasm32-unknown-unknown`.
 
-use blyx_ast::{BinOp, Block, BlyxFile, Expr, FnDef, Item, Lit, Pattern, Stmt, UnOp};
+use crate::diagnostic_hints::{type_mismatch, unknown_name};
+use blyx_ast::{BinOp, Block, BlyxFile, Expr, FnDef, Item, Lit, Pattern, Span, Stmt, UnOp};
 use std::collections::HashMap;
 use std::io::Write;
 #[cfg(not(target_arch = "wasm32"))]
@@ -29,12 +30,28 @@ pub enum Value {
 }
 
 impl Value {
+    fn type_name(&self) -> &'static str {
+        match self {
+            Self::Int(_) => "i64",
+            Self::Float(_) => "f64",
+            Self::Vector(_) => "vector",
+            Self::Bool(_) => "bool",
+            Self::Str(_) => "str",
+            Self::Unit => "()",
+        }
+    }
+
+    fn invalid_numeric_pair(left: &Self, right: &Self) -> String {
+        let invalid = if matches!(left, Self::Int(_) | Self::Float(_)) { right } else { left };
+        type_mismatch("a number", invalid.type_name())
+    }
+
     #[inline]
     fn number(&self) -> Result<f64, String> {
         match self {
             Self::Float(n) => Ok(*n),
             Self::Int(n) => Ok(*n as f64),
-            _ => Err("expected a number".into()),
+            _ => Err(type_mismatch("a number", self.type_name())),
         }
     }
 
@@ -43,7 +60,7 @@ impl Value {
         match self {
             Self::Float(n) => Ok(Self::Float(-n)),
             Self::Int(n) => Ok(Self::Int(n.checked_neg().ok_or("integer overflow")?)),
-            other => Err(format!("expected integer, got {other:?}")),
+            other => Err(type_mismatch("a number", other.type_name())),
         }
     }
 
@@ -51,7 +68,7 @@ impl Value {
     fn as_int(&self) -> Result<i64, String> {
         match self {
             Self::Int(v) => Ok(*v),
-            other => Err(format!("expected integer, got {other:?}")),
+            other => Err(type_mismatch("integer", other.type_name())),
         }
     }
 
@@ -59,7 +76,7 @@ impl Value {
     fn as_bool(&self) -> Result<bool, String> {
         match self {
             Self::Bool(v) => Ok(*v),
-            other => Err(format!("expected boolean, got {other:?}")),
+            other => Err(type_mismatch("boolean", other.type_name())),
         }
     }
 
@@ -97,6 +114,15 @@ pub enum Builtin {
     DeadlineWait,
     Print,
     Println,
+}
+
+crate::diagnostic_hints::operation_names! {
+    const BUILTIN_NAMES; fn named_builtin -> Builtin;
+    "len" => Len, "at" => At, "sum" => Sum, "dot" => Dot,
+    "parallel_sum" => ParallelSum, "parallel_dot" => ParallelDot, "host_call" => HostCall,
+    "squared_distance" => SquaredDistance, "cosine_similarity" => CosineSimilarity,
+    "vec_norm" => VecNorm, "vec_add" => VecAdd, "vec_sub" => VecSub, "vec_scale" => VecScale,
+    "clock_ns" => ClockNs, "sleep_us" => SleepUs, "deadline_wait" => DeadlineWait,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -227,6 +253,7 @@ struct LoopContext {
 }
 
 struct FnCompiler<'a> {
+    source_path: Option<&'a std::path::Path>,
     data_imports: crate::std_primitives::Imports,
     fn_map: &'a HashMap<String, (u32, usize)>,
     strings: &'a mut Vec<Rc<String>>,
@@ -248,6 +275,7 @@ impl<'a> FnCompiler<'a> {
         errors: &'a mut Vec<String>,
     ) -> Self {
         Self {
+            source_path: None,
             data_imports,
             fn_map,
             strings,
@@ -283,6 +311,27 @@ impl<'a> FnCompiler<'a> {
     fn emit_trap(&mut self, msg: impl Into<String>) {
         let idx = self.intern_err(msg);
         self.emit(Op::Trap(idx));
+    }
+
+    fn unresolved(&mut self, kind: &str, name: &str, span: Span) {
+        let message = if kind == "function" {
+            let visible = self
+                .fn_map
+                .keys()
+                .map(String::as_str)
+                .chain(BUILTIN_NAMES.iter().map(|(name, _)| *name))
+                .chain(self.data_imports.visible_names())
+                .chain(["print!", "println!"]);
+            unknown_name(kind, name, visible)
+        } else {
+            let visible = self.scopes.iter().flatten().map(|v| v.name.as_str());
+            unknown_name(kind, name, visible)
+        };
+        if let Some(path) = self.source_path {
+            self.emit_trap(format!("{}:{}:{}: {message}", path.display(), span.line, span.column));
+        } else {
+            self.emit_trap(message);
+        }
     }
 
     fn patch_jump(&mut self, idx: usize, target: u32) {
@@ -576,11 +625,11 @@ impl<'a> FnCompiler<'a> {
             Expr::TupleLit(items, _) if items.is_empty() => {
                 self.emit(Op::ConstUnit);
             }
-            Expr::Ident(name, _) => match self.resolve_local(name) {
+            Expr::Ident(name, span) => match self.resolve_local(name) {
                 Some((slot, _)) => {
                     self.emit(Op::LoadLocal(slot));
                 }
-                None => self.emit_trap(format!("unknown variable '{name}'")),
+                None => self.unresolved("variable", name, *span),
             },
             Expr::ArrayLit(items, _) => {
                 for item in items {
@@ -672,12 +721,12 @@ impl<'a> FnCompiler<'a> {
                 self.emit(op_code);
             }
             Expr::Assign { target, value, .. } => {
-                let Expr::Ident(name, _) = target.as_ref() else {
+                let Expr::Ident(name, span) = target.as_ref() else {
                     self.emit_trap("assignment target must be a variable");
                     return;
                 };
                 let Some((slot, is_mut)) = self.resolve_local(name) else {
-                    self.emit_trap(format!("unknown variable '{name}'"));
+                    self.unresolved("variable", name, *span);
                     return;
                 };
                 if !is_mut {
@@ -691,12 +740,12 @@ impl<'a> FnCompiler<'a> {
                 self.emit(Op::ConstUnit);
             }
             Expr::AssignOp { target, op, value, .. } => {
-                let Expr::Ident(name, _) = target.as_ref() else {
+                let Expr::Ident(name, span) = target.as_ref() else {
                     self.emit_trap("assignment target must be a variable");
                     return;
                 };
                 let Some((slot, is_mut)) = self.resolve_local(name) else {
-                    self.emit_trap(format!("unknown variable '{name}'"));
+                    self.unresolved("variable", name, *span);
                     return;
                 };
                 if !is_mut {
@@ -935,9 +984,11 @@ impl<'a> FnCompiler<'a> {
                 }
             }
             Expr::Call(callee, args, _) => {
-                let name = match callee.as_ref() {
-                    Expr::Ident(n, _) => n.as_str(),
-                    Expr::Path { segments, .. } if segments.len() == 1 => segments[0].as_str(),
+                let (name, span) = match callee.as_ref() {
+                    Expr::Ident(n, span) => (n.as_str(), *span),
+                    Expr::Path { segments, span } if segments.len() == 1 => {
+                        (segments[0].as_str(), *span)
+                    }
                     _ => {
                         self.emit_trap(
                             "only direct function calls are supported by the alpha interpreter",
@@ -985,32 +1036,14 @@ impl<'a> FnCompiler<'a> {
                     self.emit(Op::Builtin(Builtin::Data(primitive), args.len() as u32));
                     return;
                 }
-                if let Some(builtin) = match name {
-                    "len" => Some(Builtin::Len),
-                    "at" => Some(Builtin::At),
-                    "sum" => Some(Builtin::Sum),
-                    "parallel_sum" => Some(Builtin::ParallelSum),
-                    "parallel_dot" => Some(Builtin::ParallelDot),
-                    "host_call" => Some(Builtin::HostCall),
-                    "dot" => Some(Builtin::Dot),
-                    "squared_distance" => Some(Builtin::SquaredDistance),
-                    "cosine_similarity" => Some(Builtin::CosineSimilarity),
-                    "vec_norm" => Some(Builtin::VecNorm),
-                    "vec_add" => Some(Builtin::VecAdd),
-                    "vec_sub" => Some(Builtin::VecSub),
-                    "vec_scale" => Some(Builtin::VecScale),
-                    "clock_ns" => Some(Builtin::ClockNs),
-                    "sleep_us" => Some(Builtin::SleepUs),
-                    "deadline_wait" => Some(Builtin::DeadlineWait),
-                    _ => None,
-                } {
+                if let Some(builtin) = named_builtin(name) {
                     for arg in args {
                         self.compile_expr(arg);
                     }
                     self.emit(Op::Builtin(builtin, args.len() as u32));
                     return;
                 }
-                self.emit_trap(format!("unknown function '{name}'"));
+                self.unresolved("function", name, span);
             }
             Expr::MacroCall { name, args, .. } => {
                 if name != "println" && name != "print" {
@@ -1083,12 +1116,21 @@ impl CompiledProgram {
 
         let main = fn_map.get("main").map(|(i, _)| *i as usize);
         let imports = crate::std_primitives::Imports::from_file(file);
-        Self::compile_functions(fn_defs.into_iter().map(|f| (f, &fn_map, imports)), main, _debug)
+        Self::compile_functions(
+            fn_defs.into_iter().map(|f| (f, &fn_map, imports, None)),
+            main,
+            _debug,
+        )
     }
 
     pub(crate) fn compile_functions<'a>(
         defs: impl ExactSizeIterator<
-            Item = (&'a FnDef, &'a FunctionNames, crate::std_primitives::Imports),
+            Item = (
+                &'a FnDef,
+                &'a FunctionNames,
+                crate::std_primitives::Imports,
+                Option<&'a std::path::Path>,
+            ),
         >,
         main_idx: Option<usize>,
         _debug: bool,
@@ -1096,8 +1138,9 @@ impl CompiledProgram {
         let mut strings = Vec::new();
         let mut errors = Vec::new();
         let mut functions = Vec::with_capacity(defs.len());
-        for (f, scope, imports) in defs {
+        for (f, scope, imports, source_path) in defs {
             let mut compiler = FnCompiler::new(imports, scope, &mut strings, &mut errors);
+            compiler.source_path = source_path;
             #[cfg(not(target_arch = "wasm32"))]
             if _debug {
                 compiler.points = Some(Vec::new());
@@ -1341,7 +1384,10 @@ impl<'a> Vm<'a> {
                     let v = self.stack.pop().unwrap();
                     let target = &mut self.stack[base + slot as usize];
                     if std::mem::discriminant(target) != std::mem::discriminant(&v) {
-                        return Err("assignment cannot change its value type".into());
+                        return Err(format!(
+                            "assignment cannot change its value type\n{}",
+                            type_mismatch(target.type_name(), v.type_name())
+                        ));
                     }
                     *target = v;
                 }
@@ -1352,7 +1398,7 @@ impl<'a> Vm<'a> {
                     Value::Float(f) => {
                         *f += delta as f64;
                     }
-                    other => return Err(format!("expected integer, got {other:?}")),
+                    other => return Err(type_mismatch("a number", other.type_name())),
                 },
                 Op::LoadLocalSubImm(slot, imm) => {
                     let res = match &self.stack[base + slot as usize] {
@@ -1360,7 +1406,7 @@ impl<'a> Vm<'a> {
                             n.checked_sub(imm).ok_or("integer overflow or division by zero")?,
                         ),
                         Value::Float(f) => Value::Float(*f - imm as f64),
-                        other => return Err(format!("expected integer, got {other:?}")),
+                        other => return Err(type_mismatch("a number", other.type_name())),
                     };
                     self.stack.push(res);
                 }
@@ -1370,7 +1416,7 @@ impl<'a> Vm<'a> {
                             n.checked_add(imm).ok_or("integer overflow or division by zero")?,
                         ),
                         Value::Float(f) => Value::Float(*f + imm as f64),
-                        other => return Err(format!("expected integer, got {other:?}")),
+                        other => return Err(type_mismatch("a number", other.type_name())),
                     };
                     self.stack.push(res);
                 }
@@ -1378,7 +1424,7 @@ impl<'a> Vm<'a> {
                     let cond = match &self.stack[base + slot as usize] {
                         Value::Int(n) => *n < imm,
                         Value::Float(f) => *f < imm as f64,
-                        other => return Err(format!("expected integer, got {other:?}")),
+                        other => return Err(type_mismatch("a number", other.type_name())),
                     };
                     if !cond {
                         ip = target as usize;
@@ -1391,7 +1437,7 @@ impl<'a> Vm<'a> {
                             (Value::Float(x), Value::Float(y)) => *x < *y,
                             (Value::Int(x), Value::Float(y)) => (*x as f64) < *y,
                             (Value::Float(x), Value::Int(y)) => *x < (*y as f64),
-                            (other, _) => return Err(format!("expected integer, got {other:?}")),
+                            (left, right) => return Err(Value::invalid_numeric_pair(left, right)),
                         };
                     if !cond {
                         ip = target as usize;
@@ -1416,7 +1462,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => Value::Float(a + b),
                         (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 + b),
                         (Value::Float(a), Value::Int(b)) => Value::Float(a + b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(res);
                 }
@@ -1430,7 +1476,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => Value::Float(a - b),
                         (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 - b),
                         (Value::Float(a), Value::Int(b)) => Value::Float(a - b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(res);
                 }
@@ -1444,7 +1490,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => Value::Float(a * b),
                         (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 * b),
                         (Value::Float(a), Value::Int(b)) => Value::Float(a * b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(res);
                 }
@@ -1458,7 +1504,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => Value::Float(a / b),
                         (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 / b),
                         (Value::Float(a), Value::Int(b)) => Value::Float(a / b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(res);
                 }
@@ -1472,7 +1518,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => Value::Float(a % b),
                         (Value::Int(a), Value::Float(b)) => Value::Float(a as f64 % b),
                         (Value::Float(a), Value::Int(b)) => Value::Float(a % b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(res);
                 }
@@ -1535,7 +1581,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => a < b,
                         (Value::Int(a), Value::Float(b)) => (a as f64) < b,
                         (Value::Float(a), Value::Int(b)) => a < (b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(Value::Bool(res));
                 }
@@ -1547,7 +1593,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => a > b,
                         (Value::Int(a), Value::Float(b)) => (a as f64) > b,
                         (Value::Float(a), Value::Int(b)) => a > (b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(Value::Bool(res));
                 }
@@ -1559,7 +1605,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => a <= b,
                         (Value::Int(a), Value::Float(b)) => (a as f64) <= b,
                         (Value::Float(a), Value::Int(b)) => a <= (b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(Value::Bool(res));
                 }
@@ -1571,7 +1617,7 @@ impl<'a> Vm<'a> {
                         (Value::Float(a), Value::Float(b)) => a >= b,
                         (Value::Int(a), Value::Float(b)) => (a as f64) >= b,
                         (Value::Float(a), Value::Int(b)) => a >= (b as f64),
-                        (other, _) => return Err(format!("expected integer, got {other:?}")),
+                        (left, right) => return Err(Value::invalid_numeric_pair(&left, &right)),
                     };
                     self.stack.push(Value::Bool(res));
                 }
@@ -1797,7 +1843,9 @@ impl<'a> Vm<'a> {
                     .ok_or_else(|| {
                         format!("index {i} out of bounds for vector of length {}", v.len())
                     }),
-                _ => Err("invalid arguments to vector function 'at'".into()),
+                [Value::Vector(_), index] => Err(type_mismatch("integer", index.type_name())),
+                [value, _] => Err(type_mismatch("vector", value.type_name())),
+                _ => Err(format!("at expected 2 arguments, got {}", args.len())),
             },
             Builtin::Sum => match args {
                 [Value::Vector(v)] => {

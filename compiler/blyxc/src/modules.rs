@@ -83,12 +83,11 @@ impl ModuleGraph {
                 let mut parser = BlyxParser::new(&source);
                 let ast = parser.parse_file(&dep.to_string_lossy());
                 if let Some(error) = parser.errors().first() {
-                    return Err(format!(
-                        "{}:{}:{}: {}",
-                        dep.display(),
-                        error.span.line,
-                        error.span.column,
-                        error.message
+                    return Err(crate::diagnostics::format(
+                        &dep.to_string_lossy(),
+                        &source,
+                        error,
+                        false,
                     ));
                 }
                 self.visit(dep, ast, active)?
@@ -148,7 +147,9 @@ impl ModuleGraph {
             }
         }
         Ok(CompiledProgram::compile_functions(
-            definitions.into_iter().map(|(f, id)| (f, &scopes[id], imports[id])),
+            definitions.into_iter().map(|(f, id)| {
+                (f, &scopes[id], imports[id], Some(self.modules[id].path.as_path()))
+            }),
             main,
             false,
         ))

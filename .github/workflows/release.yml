@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+      - 'nightly-*'
   workflow_dispatch:
     inputs:
       source_tag:
@@ -47,6 +48,35 @@ jobs:
           ref: ${{ inputs.source_tag || github.ref }}
           persist-credentials: false
 
+      - name: Resolve the channel and compiler version
+        shell: python
+        env:
+          PUSHED_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+          REBUILD_REF: ${{ inputs.source_tag }}
+        run: |
+          import datetime, json, os, pathlib, re, subprocess
+          manifest = pathlib.Path("compiler/blyxc/Cargo.toml").read_text(encoding="utf-8")
+          version = re.search(r'^version = "([^"]+)"$', manifest, re.MULTILINE).group(1)
+          ref = (os.getenv("PUSHED_TAG") or os.getenv("REBUILD_REF") or "").removeprefix("refs/tags/")
+          if ref.startswith("nightly-"):
+              day = datetime.date.fromisoformat(ref.removeprefix("nightly-"))
+              if ref != "nightly-" + day.isoformat():
+                  raise SystemExit("expected nightly-YYYY-MM-DD")
+              tag, channel = ref, "nightly"
+              label = version + "-nightly." + day.strftime("%Y%m%d")
+              metadata = {"channel": channel, "tag": tag, "compilerVersion": label,
+                          "sourceCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()}
+              path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "blyx-release-identity.json"
+              path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+          else:
+              tag, channel, label = "v" + version, "stable", version
+              if os.getenv("PUSHED_TAG") and os.environ["PUSHED_TAG"] != tag:
+                  raise SystemExit("release tag and compiler manifest disagree")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              print(f"BLYX_RELEASE_TAG={tag}", file=output)
+              print(f"BLYX_RELEASE_CHANNEL={channel}", file=output)
+              print(f"BLYX_CHANNEL_VERSION={label}", file=output)
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -83,8 +113,7 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or !($deps -match '(?i)kernel32\.dll')) { throw 'Could not inspect PE dependencies' }
           $deps | Write-Output
           if ($deps -match '(?i)^\s*(vcruntime|msvcp\d|msvcr\d|api-ms-win-crt-|ucrtbase).*\.dll') { throw 'The Windows binary still imports a shared C/C++ runtime' }
-          $version = (Get-Content compiler/blyxc/Cargo.toml | Select-String '^version = "([^"]+)"$').Matches.Groups[1].Value
-          if ((& $cli --version) -ne "blyxc $version" -or $LASTEXITCODE -ne 0) { throw 'Unexpected CLI version' }
+          if ((& $cli --version) -ne "blyxc $env:BLYX_CHANNEL_VERSION" -or $LASTEXITCODE -ne 0) { throw 'Unexpected CLI version' }
           $output = (& $cli run examples/ml/linear_fit.blyx) -join ','
           if ($LASTEXITCODE -ne 0 -or $output -ne '2,10') { throw "Unexpected linear-fit output: $output" }
 
@@ -102,31 +131,31 @@ jobs:
       - name: Package standalone CLI
         shell: bash
         env:
-          PUSHED_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
           SELFHOST_TARGET: ${{ matrix.selfhost }}
         run: |
           mkdir -p dist
-          version=$(tr -d '\r' < compiler/blyxc/Cargo.toml | sed -n 's/^version = "\([^"]*\)"$/\1/p')
-          test -n "$version"
-          if [[ -n "$PUSHED_TAG" && "$PUSHED_TAG" != "v$version" ]]; then
-            echo "Release tag and compiler manifest disagree" >&2
-            exit 1
-          fi
           release_dir="target/${{ matrix.target }}/release"
-          filename="blyx-v${version}-${{ matrix.target }}"
+          filename="blyx-${BLYX_RELEASE_TAG}-${{ matrix.target }}"
           suffix=""
           [[ "$RUNNER_OS" != Windows ]] || suffix=".exe"
           stage="$RUNNER_TEMP/blyx-cli-stage"
           mkdir -p "$stage"
           install -m 755 "$release_dir/blyxc$suffix" "$stage/blyxc$suffix"
           files=("blyxc$suffix")
+          if [[ "$BLYX_RELEASE_CHANNEL" == nightly ]]; then
+            install -m 644 "$RUNNER_TEMP/blyx-release-identity.json" "$stage/RELEASE.json"
+            files+=(RELEASE.json)
+            if [[ "${{ matrix.target }}" == x86_64-unknown-linux-gnu ]]; then
+              cp "$stage/RELEASE.json" dist/RELEASE.json
+            fi
+          fi
           actual=$("$stage/blyxc$suffix" run examples/ml/linear_fit.blyx | tr -d '\r')
           [[ "$actual" == $'2\n10' ]]
           # Rebuilding a historical tag must preserve that version's CLI entry points.
           if grep -q '^name = "blyx"$' compiler/blyxc/Cargo.toml; then
             install -m 755 "$release_dir/blyxc$suffix" "$stage/blyx$suffix"
             files+=("blyx$suffix")
-            [[ "$("$stage/blyx$suffix" --version | tr -d '\r')" == "blyx $version" ]]
+            [[ "$("$stage/blyx$suffix" --version | tr -d '\r')" == "blyx $BLYX_CHANNEL_VERSION" ]]
             [[ "$("$stage/blyx$suffix" run examples/ml/linear_fit.blyx | tr -d '\r')" == "$actual" ]]
           fi
           if [[ -f library/bindings/blyx.h ]]; then
@@ -195,7 +224,7 @@ jobs:
       contents: write
       attestations: write
       id-token: write
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/nightly-'))
     needs: [build, wasm]
     runs-on: ubuntu-latest
     steps:
@@ -207,7 +236,9 @@ jobs:
 
       - name: Generate release checksums
         working-directory: dist
-        run: sha256sum *.tar.gz *.zip blyxup-* > SHA256SUMS
+        run: |
+          sha256sum *.tar.gz *.zip blyxup-* > SHA256SUMS
+          if [[ -f RELEASE.json ]]; then sha256sum RELEASE.json >> SHA256SUMS; fi
 
       - name: Attest the tested archives and checksum manifest
         id: attest
@@ -219,13 +250,27 @@ jobs:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: cp -- "$BUNDLE" dist/provenance.sigstore.json
 
-      - name: Create release
+      - name: Create dated nightly prerelease
+        if: startsWith(github.ref_name, 'nightly-')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Blyx ${{ github.ref_name }}
+          prerelease: true
+          make_latest: "false"
+          body: |
+            Dated compiler preview built from ${{ github.sha }}.
+            Install it with `blyxup install ${{ github.ref_name }}`. Use `blyxup default stable` to return to an installed stable toolchain.
+            The five platform archives, standalone managers, RELEASE.json and SHA256SUMS are covered by the attached signed build provenance.
+          files: dist/**
+      - name: Create stable release
+        if: startsWith(github.ref_name, 'v')
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           files: dist/**
 
   container:
+    if: startsWith(github.ref_name, 'v')
     needs: publish
     permissions:
       contents: read

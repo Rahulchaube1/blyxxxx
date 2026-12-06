@@ -225,8 +225,14 @@ impl Document {
     }
 
     fn report(&self) -> Vec<Json> {
-        self.errors.iter().map(|e|json!({"range":{"start":self.position(e.span.start),"end":self.position(e.span.end)},
-            "severity":1,"code":diagnostics::code(e),"source":"blyx","message":e.message})).collect()
+        self.errors.iter().map(|e| {
+            let message = match diagnostics::hint(&self.text, e) {
+                Some(hint) => format!("{}\nhelp: {hint}", e.message),
+                None => e.message.clone(),
+            };
+            json!({"range":{"start":self.position(e.span.start),"end":self.position(e.span.end)},
+                "severity":1,"code":diagnostics::code(e),"source":"blyx","message":message})
+        }).collect()
     }
 }
 
@@ -416,7 +422,7 @@ pub fn serve() -> io::Result<()> {
                 roots.sort();
                 roots.dedup();
                 Ok(
-                    json!({"capabilities":{"positionEncoding":"utf-16","textDocumentSync":{"openClose":true,"change":1},"hoverProvider":true,"definitionProvider":true,"renameProvider":{"prepareProvider":true}},"serverInfo":{"name":"Blyx","version":env!("CARGO_PKG_VERSION")}}),
+                    json!({"capabilities":{"positionEncoding":"utf-16","textDocumentSync":{"openClose":true,"change":1},"hoverProvider":true,"definitionProvider":true,"renameProvider":{"prepareProvider":true}},"serverInfo":{"name":"Blyx","version":crate::COMPILER_VERSION}}),
                 )
             }
             "shutdown" => {

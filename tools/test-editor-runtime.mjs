@@ -77,6 +77,14 @@ for (const [expr, status] of [["1e-2", 0], ["0b2", 1], ["1 / 0", 4], ["loop {}",
   assert.equal((await evaluate(wasm, "fn main() { println!(" + expr + "); }", true)).status, status);
 }
 assert.equal((await evaluate(wasm, "fn main() { loop {} }", false)).status, 0);
+for (const [source, code, detail] of [
+  ["use std::json; fn main() { json_pionter(\"{}\", \"\"); }", "E0101", "did you mean `json_pointer`?"],
+  ['fn main() { println!(1 + "text"); }', "E0102", "expected a number, got str"],
+]) {
+  const failure = await evaluate(wasm, source, true);
+  assert.equal(failure.status, 4);
+  assert.ok(failure.diagnostics.some(({ message }) => message.includes(code) && message.includes(detail)));
+}
 const worker = new Worker(new URL("../editors/code/src/worker.mjs", import.meta.url), { workerData: { source: examples[0].code, run: true } });
 const result = await new Promise((resolve, reject) => { worker.once("message", resolve); worker.once("error", reject); });
 assert.deepEqual(result, { status: 0, output: "2\n10\n", diagnostics: [] });
