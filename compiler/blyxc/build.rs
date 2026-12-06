@@ -1,4 +1,4 @@
 fn main() {
-    // Minimal build script — just tell cargo to rerun if build.rs changes
+    println!("cargo:rustc-env=BLYX_HOST_TARGET={}", std::env::var("TARGET").unwrap());
     println!("cargo:rerun-if-changed=build.rs");
 }

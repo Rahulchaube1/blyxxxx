@@ -131,6 +131,7 @@ dependencies = [
  "blyx_lexer",
  "blyx_parser",
  "serde_json",
+ "sha2",
  "strsim",
  "tempfile",
  "unicode-width",
