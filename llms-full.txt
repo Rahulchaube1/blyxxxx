@@ -1587,13 +1587,11 @@ Keep the JSON report from each run. Exit code 0 means the monitor finished witho
 
 #### Add a package to a native project
 
-With Blyx 0.6.0, Rust and a host linker installed, clone the tagged release next to your entry file. The training and monitoring packages include their pinned Blyx dependencies. Save the imported program as main.blyx and run blyxc native-run main.blyx. The package catalog has the exact import, function reference, runnable example and source for every package.
+Install Blyx 0.6.0 and Nest, then run these commands in a Blyx project. The first pins LinearFit in Blyx.lock. The second runs its installation check. To use the fitted model in your own main.blyx, import it with use vendor::linearfit::linearfit;. Programs using host files or command-line arguments also need Rust and a host linker for the native backend.
 
 ```
-git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-linearfit.git vendor/linearfit
-
-# First line of main.blyx
-use vendor::linearfit::linearfit;
+blyx add linearfit@0.3.0
+blyx run vendor/linearfit/verify_install.blyx
 ```
 
 #### Run all three stages in one project
