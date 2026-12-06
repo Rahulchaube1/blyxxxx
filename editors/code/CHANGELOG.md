@@ -1,13 +1,11 @@
 # Change Log
 
-## Unreleased
+## 1.8.0
 
 - Build and run a saved native program directly from the Command Palette. Repeat builds preserve the last successful executable.
 - Connect to the local Blyx language server for hover, definition, rename and source diagnostics.
 - Launch the bytecode debugger with F5, inspect variables and step through function calls.
-
-
-All notable changes to the **Blyx Language** extension are documented here.
+- These commands use the general Blyx 0.6.0 CLI. The bundled offline interpreter still runs single-file programs without installing the CLI.
 
 ## 1.7.0
 

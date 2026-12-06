@@ -1,8 +1,8 @@
 {
   "name": "blyx-language",
   "displayName": "Blyx Language",
-  "description": "Run single-file Blyx programs, execute project imports with the CLI and build executables with Blyx Direct.",
-  "version": "1.7.0",
+  "description": "Run Blyx programs, build native executables, navigate project symbols and debug code with the Blyx CLI.",
+  "version": "1.8.0",
   "publisher": "RahulChaube",
   "license": "MIT",
   "icon": "blyx.png",
