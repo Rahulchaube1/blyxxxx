@@ -1,5 +1,5 @@
 //! Host embedding ABI. The caller owns every input, callback and temporary output buffer.
-use crate::{CompiledProgram, Vm};
+use crate::{CompiledProgram, Value, Vm, vm::HostFunction};
 use blyx_parser::BlyxParser;
 use std::{
     ffi::c_void,
@@ -52,6 +52,135 @@ pub unsafe extern "C" fn blyx_run_v1(
     sink: Option<Sink>,
     unary: Option<Unary>,
 ) -> i32 {
+    let call = |name: &str, args: &[Value]| {
+        let x = match args {
+            [Value::Int(x)] => *x as f64,
+            [Value::Float(x)] => *x,
+            _ => return Err("host_call expects a function name and one numeric argument".into()),
+        };
+        let callback =
+            unary.ok_or_else(|| "host_call requires a registered embedding host".to_string())?;
+        let mut y = 0.0;
+        let code = unsafe { callback(context, name.as_ptr(), name.len(), x, &mut y) };
+        if code == 0 {
+            Ok(Value::Float(y))
+        } else {
+            Err(format!("host function '{name}' returned status {code}"))
+        }
+    };
+    unsafe { execute(source, size, steps, context, sink, &call) }
+}
+
+// Constants, field order and units are also published in library/bindings/blyx.h.
+const UNIT: u32 = 0;
+const BOOL: u32 = 1;
+const I64: u32 = 2;
+const F64: u32 = 3;
+const UTF8: u32 = 4;
+const F64_SLICE: u32 = 5;
+
+#[repr(C)]
+struct HostArgument {
+    kind: u32,
+    integer: i64,
+    number: f64,
+    data: *const c_void,
+    length: usize,
+}
+
+impl From<&Value> for HostArgument {
+    fn from(value: &Value) -> Self {
+        let mut arg =
+            Self { kind: UNIT, integer: 0, number: 0.0, data: std::ptr::null(), length: 0 };
+        match value {
+            Value::Unit => {}
+            Value::Bool(x) => {
+                arg.kind = BOOL;
+                arg.integer = i64::from(*x);
+            }
+            Value::Int(x) => {
+                arg.kind = I64;
+                arg.integer = *x;
+            }
+            Value::Float(x) => {
+                arg.kind = F64;
+                arg.number = *x;
+            }
+            Value::Str(s) => {
+                arg.kind = UTF8;
+                arg.data = s.as_ptr().cast();
+                arg.length = s.len();
+            }
+            Value::Vector(v) => {
+                arg.kind = F64_SLICE;
+                arg.data = v.as_ptr().cast();
+                arg.length = v.len();
+            }
+        }
+        arg
+    }
+}
+
+#[repr(C)]
+struct HostResult {
+    kind: u32,
+    integer: i64,
+    number: f64,
+}
+
+type Typed = unsafe extern "C" fn(
+    *mut c_void,
+    *const u8,
+    usize,
+    *const HostArgument,
+    usize,
+    *mut HostResult,
+) -> i32;
+
+/// Runs the same VM as v1 with borrowed, typed arguments and a scalar callback result.
+///
+/// # Safety
+/// The v1 pointer and callback requirements apply. The host may read borrowed strings
+/// and vector elements only for the duration of the call. It must return normally.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn blyx_run_v2(
+    source: *const u8,
+    size: usize,
+    steps: u64,
+    context: *mut c_void,
+    sink: Option<Sink>,
+    typed: Option<Typed>,
+) -> i32 {
+    let call = |name: &str, values: &[Value]| {
+        let callback =
+            typed.ok_or_else(|| "host_call requires a registered embedding host".to_string())?;
+        let args: Vec<HostArgument> = values.iter().map(HostArgument::from).collect();
+        let mut result = HostResult { kind: UNIT, integer: 0, number: 0.0 };
+        let status = unsafe {
+            callback(context, name.as_ptr(), name.len(), args.as_ptr(), args.len(), &mut result)
+        };
+        if status != 0 {
+            return Err(format!("host function '{name}' returned status {status}"));
+        }
+        match (result.kind, result.integer) {
+            (UNIT, _) => Ok(Value::Unit),
+            (BOOL, 0 | 1) => Ok(Value::Bool(result.integer != 0)),
+            (I64, x) => Ok(Value::Int(x)),
+            (F64, _) => Ok(Value::Float(result.number)),
+            _ => Err(format!("host function '{name}' returned an invalid scalar")),
+        }
+    };
+    unsafe { execute(source, size, steps, context, sink, &call) }
+}
+
+unsafe fn execute(
+    source: *const u8,
+    size: usize,
+    steps: u64,
+    context: *mut c_void,
+    sink: Option<Sink>,
+    call: &HostFunction<'_>,
+) -> i32 {
     let Some(sink) = sink else { return 2 };
     let mut console = Console { context, sink };
     if source.is_null() || size > 256 * 1024 || steps == 0 {
@@ -76,20 +205,9 @@ pub unsafe extern "C" fn blyx_run_v1(
         return 1;
     }
     let program = CompiledProgram::compile(&ast);
-    let call = |name: &str, x: f64| {
-        let callback =
-            unary.ok_or_else(|| "host_call requires a registered embedding host".to_string())?;
-        let mut y = 0.0;
-        let code = unsafe { callback(context, name.as_ptr(), name.len(), x, &mut y) };
-        if code == 0 {
-            Ok(y)
-        } else {
-            Err(format!("host function '{name}' returned status {code}"))
-        }
-    };
     let result = {
         let mut vm = Vm::new(&program, steps, &mut console);
-        vm.register_host(&call);
+        vm.register_host(call);
         vm.run_main()
     };
     match result {
