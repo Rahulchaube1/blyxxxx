@@ -9,8 +9,8 @@
     "phone": "",
     "description": "I am Rahul Chaube, an independent open-source systems and compiler developer based in Chennai, India, and the creator and lead maintainer of the Blyx programming language.\n\nOver the past year I have built and publicly shipped the entire Blyx toolchain from India under permissive MIT/Apache-2.0 licenses: a bytecode VM and WebAssembly browser playground, a self-hosted pure-Blyx native x86-64 ELF64/PE compiler (3-stage fixed-point and Diverse Double-Compiling verified), a project CLI, LSP server, bytecode debugger, C/Python embedding bindings, the Nest package registry (424 packages, 1,426 releases), cross-platform packages (Homebrew, Scoop, WinGet, crates.io, Conda, Open VSX, VS Marketplace), and the BlyxTorch machine learning framework.\n\nA FOSS United grant allows me to dedicate sustained, milestone-driven engineering time over 12 months to bring Blyx to a stable v1.0.0 release, expand ARM64 native compilation, grow an Indian contributor base through FOSS Clubs and IndiaFOSS workshops, and keep every compiler, runtime, and educational deliverable 100% Free and Open Source.",
     "webpageUrl": {
-      "url": "https://www.blyx-lang.space/about",
-      "wellKnown": "https://www.blyx-lang.space/.well-known/funding-manifest-urls"
+      "url": "https://github.com/Rahulchaube1",
+      "wellKnown": "https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/.well-known/funding-manifest-urls"
     }
   },
   "projects": [
@@ -20,7 +20,7 @@
       "description": "Blyx is an India-originated, open-source systems and numerical programming language designed for fast compilation, tiny zero-dependency native binaries, SIMD vector math, deterministic real-time scheduling, and lightweight native ML.\n\nWhy Blyx exists vs existing FOSS alternatives: C++/Rust deliver performance but require heavy toolchains (LLVM/linker) and slow compile times; Python dominates ML/numerics but requires multi-GB runtimes and multi-second cold starts. Blyx bridges this gap with (1) a portable bytecode VM + browser WASM playground for instant learning, (2) a hosted CLI across Linux x64/ARM64, Windows x64, and macOS with LSP, debugger, and C/Python bindings, and (3) a self-hosted pure-Blyx direct compiler that compiles itself in ~18 ms into a ~96 KB standalone ELF64/PE binary with zero Rust, C, LLVM, or libc dependency, built-in AVX2/FMA vector ops, and monotonic deadline primitives (std::rt).\n\nReal shipped traction (not a proposal): Blyx 0.6.0 is live with 92,851+ verified ecosystem installs across Open VSX, GitHub releases, crates.io, and VS Marketplace (tracked publicly at blyx-lang.space/adoption), 424 packages and 1,426 releases on Nest (nest.blyx-lang.space), 215+ verified frameworks including BlyxTorch, a free interactive handbook (doc.blyx-lang.space), and reproducible open benchmarks.\n\n5-year sustainability: Dual-licensed MIT OR Apache-2.0 with open governance (GOVERNANCE.md), low-cost static/CI infrastructure, GitHub Sponsors, corporate backing, and optional enterprise tooling/support while keeping the language and standard library forever FOSS.",
       "webpageUrl": {
         "url": "https://www.blyx-lang.space",
-        "wellKnown": "https://www.blyx-lang.space/.well-known/funding-manifest-urls"
+        "wellKnown": ""
       },
       "repositoryUrl": {
         "url": "https://github.com/Rahulchaube1/blyxxxx",
