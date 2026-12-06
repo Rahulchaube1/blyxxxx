@@ -47,6 +47,20 @@ jobs:
         run: |
           cargo build --locked -p blyxc --lib
           python library/bindings/test_bridge.py target/debug/libblyxc.so
+          python library/bindings/test_typed.py target/debug/libblyxc.so
+
+      - name: Query SQLite and call CBLAS from a Blyx program
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libsqlite3-dev libblas-dev
+          cc -std=c11 -Wall -Wextra -Werror library/bindings/examples/sales.c -Ltarget/debug -lblyxc -lsqlite3 -lblas -o "$RUNNER_TEMP/blyx-sales"
+          export LD_LIBRARY_PATH="$PWD/target/debug"
+          printf '11\n15\n' > "$RUNNER_TEMP/expected"
+          "$RUNNER_TEMP/blyx-sales" library/bindings/examples/sales.blyx > "$RUNNER_TEMP/result"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/result"
+          printf 'fn main() { println!(host_call("line_total", [1.0], [1.0, 2.0])); }' > "$RUNNER_TEMP/mismatch.blyx"
+          if "$RUNNER_TEMP/blyx-sales" "$RUNNER_TEMP/mismatch.blyx" 2> "$RUNNER_TEMP/errors"; then exit 1; fi
+          grep -Fq "returned status 2" "$RUNNER_TEMP/errors"
 
       - name: Check Unicode, CSV, JSON and HTTP behavior
         run: python tools/test-standard-data.py target/debug/blyx

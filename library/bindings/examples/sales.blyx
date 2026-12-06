@@ -1,0 +1,9 @@
+fn main() {
+    // This ID is one greater than 2^53. Preserve its low bit across the C boundary.
+    let units = host_call("units_since", "north", 9007199254740993);
+    println!(units);
+
+    let prices = [1.5, 4.0];
+    let quantities = [2.0, 3.0];
+    println!(host_call("line_total", prices, quantities));
+}

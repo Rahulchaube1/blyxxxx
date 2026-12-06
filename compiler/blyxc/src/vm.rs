@@ -1134,7 +1134,7 @@ pub(crate) struct Continuation {
     frames: Vec<Frame>,
 }
 
-type HostFunction<'a> = dyn Fn(&str, f64) -> Result<f64, String> + 'a;
+pub(crate) type HostFunction<'a> = dyn Fn(&str, &[Value]) -> Result<Value, String> + 'a;
 
 // Each partial covers the same 4,096 elements, independent of machine or worker count.
 // Host CPUs can fill independent blocks concurrently. Reduction order stays fixed.
@@ -1752,13 +1752,13 @@ impl<'a> Vm<'a> {
                 primitive.call(&self.stack[arg_start..])
             }
             Builtin::HostCall => match args {
-                [Value::Str(name), arg] => {
+                [Value::Str(name), inputs @ ..] => {
                     let host = self
                         .host_function
                         .ok_or("host_call requires a registered embedding host")?;
-                    host(name, arg.number()?).map(Value::Float)
+                    host(name, inputs)
                 }
-                _ => Err("host_call expects a function name and one numeric argument".into()),
+                _ => Err("host_call expects a function name as its first argument".into()),
             },
             Builtin::ParallelSum | Builtin::ParallelDot => {
                 let (left, right): (&[f64], Option<&[f64]>) = match (builtin, args) {
