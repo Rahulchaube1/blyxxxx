@@ -18129,6 +18129,17 @@ conda run -n blyx-dev blyx --version
 
 [Browse the official channel index](https://rahulchaube1.github.io/blyx-packages/channeldata.json)
 
+#### Run a container without installing a host compiler
+
+The organization’s public container supports AMD64 and ARM64 Linux. Its entry point is blyxc. Check the version by tag, or use the immutable index digest to select the same release when you repeat a build.
+
+```
+docker run --rm ghcr.io/blyx-lang-space/blyx:0.6.0 --version
+docker run --rm ghcr.io/blyx-lang-space/blyx@sha256:346309144f75723f20882d9fa95562babbed78ce96c91ae637c8e38f530fa735 --version
+```
+
+[Download Docker load archives for offline use](https://github.com/Blyx-lang-space/blyx-distribution/releases/tag/container-v0.6.0)
+
 #### Install with Cargo
 
 With Rust, Cargo and a host linker installed, build the compiler from crates.io. The version flag selects the same release as this course. Cargo normally places the result in the bin directory under your Cargo home.

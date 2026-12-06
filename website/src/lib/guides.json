@@ -7842,6 +7842,14 @@
                 ]
             },
             {
+                "heading": "Run a container without installing a host compiler",
+                "text": "The organization’s public container supports AMD64 and ARM64 Linux. Its entry point is blyxc. Check the version by tag, or use the immutable index digest to select the same release when you repeat a build.",
+                "command": "docker run --rm ghcr.io/blyx-lang-space/blyx:{{containerCli}} --version\ndocker run --rm ghcr.io/blyx-lang-space/blyx@{{containerDigest}} --version",
+                "links": [
+                    { "text": "Download Docker load archives for offline use", "href": "https://github.com/Blyx-lang-space/blyx-distribution/releases/tag/container-v{{containerCli}}" }
+                ]
+            },
+            {
                 "heading": "Install with Cargo",
                 "text": "With Rust, Cargo and a host linker installed, build the compiler from crates.io. The version flag selects the same release as this course. Cargo normally places the result in the bin directory under your Cargo home.",
                 "command": "cargo install --locked --version {{cli}} blyxc"

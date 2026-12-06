@@ -19,7 +19,7 @@ for (const sample of examples) {
 }
 const {default: guides} = await import("../website/src/lib/guide-data.mjs");
 const {default: releases} = await import("../website/src/lib/releases.json", {with: {type: "json"}});
-assert.doesNotMatch(JSON.stringify(guides), /\{\{(?:cli|condaCli|direct|editor|nest)\}\}/);
+assert.doesNotMatch(JSON.stringify(guides), /\{\{(?:cli|condaCli|containerCli|containerDigest|direct|editor|nest)\}\}/);
 assert.ok(guides.some(guide => JSON.stringify(guide).includes(`Blyx ${releases.cli}`)), "handbook mirrors the public language release");
 await readFile(new URL(`../website/src/app${releases.cliArticle}/page.tsx`, import.meta.url));
 const tour = JSON.parse(await readFile(new URL("../website/src/lib/tour.json", import.meta.url), "utf8"));
