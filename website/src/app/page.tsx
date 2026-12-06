@@ -79,7 +79,7 @@ export default async function Home() {
             </section>
             <div className="wrap">
                 <section className="prose block"><h2>Choose a compiler</h2>
-                    <p>Start with the Blyx language CLI. It runs programs in the bytecode interpreter. On Windows and Linux x64, its <code>--backend selfhost</code> option uses a compiler written in Blyx to build native executables. For package imports or native builds on Apple Silicon, use the Rust-backed code generator.</p>
+                    <p>Start with <code>blyx run</code> to run a program or a project with local numerical imports. On Windows and Linux x64, <code>blyx build --backend selfhost</code> uses a compiler written in Blyx to produce supported native executables. Programs that read files or use command-line arguments use the native Rust backend and a system linker.</p>
                     <div className="actions"><a href="/download">Install the CLI</a><a href="/status">Compare supported features by backend</a></div>
                 </section>
                 <nav className="site-directory" aria-labelledby="explore-blyx">
@@ -124,12 +124,15 @@ export default async function Home() {
                 <section className="prose block">
                     <h2>Try five Blyx packages on real development tasks</h2>
                     <dl className="flagships">{[
-                        ["blyxtorch", "BlyxTorch", "Train a binary classifier and reload its checkpoint.", "/articles/blyxtorch-portable-training"],
+                        ["blyxtorch", "BlyxTorch", "Take a gradient step in the playground, then train and reload a classifier in the full project.", "/articles/blyxtorch-portable-training"],
                         ["linearfit", "LinearFit", "Fit a line from CSV and make a prediction.", guideLink("training-and-monitoring")],
                         ["conformal", "Conformal", "Calibrate an interval on held-out errors, then measure coverage on new observations.", playLink("package-conformal")],
                         ["residualwatch", "ResidualWatch", "Flag persistent increases in prediction error after deployment.", playLink("package-residualwatch")],
                         ["backtest", "Backtest", "Evaluate a forecast using disjoint, time-ordered windows.", playLink("package-backtest")],
-                    ].map(([slug, name, task, demo]) => <div key={slug}><dt><a href={"/packages/" + slug}>{name}</a></dt><dd>{task} <a href={demo}>Worked example</a></dd></div>)}</dl>
+                    ].map(([slug, name, task, demo]) => {
+                        const run = playLink("package-" + slug);
+                        return <div key={slug}><dt><a href={"/packages/" + slug}>{name}</a></dt><dd>{task} <a href={run}>Run in the playground</a>{demo !== run && <> · <a href={demo}>Worked project</a></>}</dd></div>;
+                    })}</dl>
                     <div className="actions">
                         <a className="button secondary" href="/packages">Explore the Blyx ecosystem →</a>
                         <a href="/packages/blyxtorch">Train a neural network with BlyxTorch</a>

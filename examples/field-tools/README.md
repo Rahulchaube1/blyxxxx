@@ -7,7 +7,7 @@ Both programs accept a UTF-8 CSV file from your machine and write one CSV result
 ./model-score iris-predictions.csv actual probability 0.5
 ```
 
-On Windows use `.\telemetry.exe` and `.\model-score.exe`. Each precompiled executable runs without a Blyx or Rust installation. You can build the source with the released Blyx compiler, a Rust toolchain and a system linker.
+On Windows use `.\telemetry.exe` and `.\model-score.exe`. The precompiled programs were built and tested with the publicly released Blyx 0.6.0 driver and the native Rust backend. Each executable runs without a Blyx or Rust installation. Rebuilding the source requires the Blyx compiler, a Rust toolchain and a system linker.
 
 ```sh
 blyxc build telemetry.blyx --backend rustc -o telemetry

@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               "articles/execution-paths",
               "articles/native-vectors",
               "articles/iris-field-study",
+              "articles/blyx-060",
               "libraries",
               "libraries/logos",
               ...catalog.packages.map((p) => "packages/" + p.slug),

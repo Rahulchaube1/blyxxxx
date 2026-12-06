@@ -7812,7 +7812,7 @@
             },
             {
                 "heading": "Download a release archive",
-                "text": "Choose the Windows x86-64 ZIP, Linux x86-64 tarball, or Apple Silicon macOS tarball from the download page. Compare its SHA-256 digest with the entry for the same filename in SHA256SUMS. Extract the archive and add the directory containing blyxc to PATH. In PowerShell you can run .\\blyxc.exe directly from the extracted directory."
+                "text": "Choose Windows x64, Linux x64 or ARM64, or macOS Intel or Apple Silicon. Compare the archive’s SHA-256 with the same filename in SHA256SUMS. Extract the entire archive and add its directory to PATH. All five archives contain blyx, blyxc, blyxup, a native embedding library, a C header and a Python ctypes binding."
             },
             {
                 "heading": "Install with Homebrew",
@@ -7850,7 +7850,7 @@
         "sections": [
             {
                 "heading": "Start a native Direct project",
-                "text": "The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.4.0 download.",
+                "text": "The standalone Direct {{direct}} compiler accepts a main source and additional files with functions. Pass all source paths to check and to build. Put the chosen executable path after -o.",
                 "command": "./blyxc check main.blyx labels.blyx\n./blyxc build main.blyx labels.blyx -o readings",
                 "links": [
                     {
@@ -7861,26 +7861,27 @@
             },
             {
                 "heading": "Create a workspace",
-                "text": "Choose a parent directory where you want to keep your work. This command creates a fresh directory named hello. Blyx refuses to create the project if that directory already exists, which helps protect existing work.",
-                "command": "blyxc new hello"
+                "text": "Use the blyx project command from the language {{cli}} archive. It creates a new directory containing a runnable program and a test with a reference output. Choose a name that does not already exist.",
+                "command": "blyx new hello\ncd hello"
             },
             {
                 "heading": "Find the entry point",
-                "text": "The generated project contains Blyx.toml and src/main.blyx. The manifest records the project name, version and edition. The released CLI takes an explicit source file. Open hello/src/main.blyx in a text editor and find fn main()."
+                "text": "Open main.blyx in the new hello directory and find fn main(). Blyx.toml records the project name, version and dependencies. The starter test lives at tests/smoke.blyx with its expected output alongside it. The project command can also find src/main.blyx in older projects."
             },
             {
                 "heading": "Check, run and edit",
-                "text": "From the same parent directory, run these commands in order. check parses the source. run executes it. The starter prints Hello, Blyx! Replace its print call with a calculation, save the file and run it again.",
-                "command": "blyxc check hello/src/main.blyx\nblyxc run hello/src/main.blyx"
+                "text": "Run these commands inside the project. check parses the source; run executes the program. The starter prints Hello, Blyx! The smoke test checks that multiplying 6 by 7 prints 42. Change a value and compare the test output.",
+                "command": "blyx check\nblyx run\nblyx test"
             },
             {
                 "heading": "Keep paths consistent",
-                "text": "If you change directory into hello, write src/main.blyx in subsequent commands. A file-not-found message is often a working-directory issue. The formatter rewrites the named file with normalized line endings.",
-                "command": "blyxc fmt hello/src/main.blyx"
+                "text": "Check the layout of all project sources, generate Markdown for public functions, or pass a specific file. Generated documentation is written to target/doc/index.md.",
+                "command": "blyx fmt --check\nblyx doc"
             },
             {
                 "heading": "Add a package to a native project",
-                "text": "Clone a tagged Blyx library beside your entry file and import its public functions with use. The native runner and native build follow these local paths. The “Evaluate models with Blyx packages” chapter builds a working example. A Git submodule or a recorded commit keeps the dependency reproducible."
+                "text": "Install Nest {{nest}} and use blyx add to pin a package in Blyx.lock. Import its public functions using the local vendor path. Numerical package modules use the hosted VM with blyx run. Programs requesting host files or CLI arguments use the native Rust backend and system linker.",
+                "command": "blyx add moments@0.1.0\nblyx install"
             },
             {
                 "heading": "Verify a framework dependency",
@@ -7998,6 +7999,10 @@
                         "href": "https://www.blyx-lang.space/frameworks/editors"
                     }
                 ]
+            },
+            {
+                "heading": "Use the language server and bytecode debugger",
+                "text": "The project CLI starts the language server with blyx lsp and a Debug Adapter Protocol server with blyx dap. Connect a compatible client over standard input and output. The debugger accepts single-file bytecode statements and supports source breakpoints, stepping and local variables. Debugging native executables or imported projects requires a different tool."
             }
         ],
         "exercise": {
@@ -8203,8 +8208,8 @@
             },
             {
                 "heading": "Build a program with imports",
-                "text": "Native builds resolve local use paths and built-in host modules. The native runner builds the program and runs it in one step. Put program arguments after --. Use a normal build to keep an executable for repeated runs.",
-                "command": "blyxc native-run src/main.blyx"
+                "text": "For numerical modules, blyx run resolves local use paths and executes in the hosted VM. Programs importing host I/O or receiving command-line arguments use the native Rust backend and system linker. Use blyx build to keep a native executable for repeated runs.",
+                "command": "blyx run\nblyx build --backend rustc -o readings"
             },
             {
                 "heading": "Build a retry policy with match",
@@ -8408,6 +8413,11 @@
                         "href": "https://www.blyx-lang.space/articles/execution-paths#time"
                     }
                 ]
+            },
+            {
+                "heading": "Use ordered CPU reductions",
+                "text": "parallel_sum accepts one numerical vector. parallel_dot accepts equally sized vectors and reports an error for unequal lengths. The hosted VM partitions the input into fixed blocks and combines them in order. The browser follows the same block ordering serially. Choose sum and dot for a simple baseline and profile your own input before choosing either form.",
+                "command": "fn main() {\n    println!(parallel_sum([2.0, 3.0, 4.0]));\n    println!(parallel_dot([2.0, 3.0], [4.0, 5.0]));\n}\n// Output: 9, then 23"
             }
         ],
         "exercise": {
@@ -8600,7 +8610,7 @@
         "sections": [
             {
                 "heading": "Choose an execution mode",
-                "text": "Use the bytecode VM for a single source buffer. A native build creates an executable for the selected operating system and architecture. Choose the row that matches your source and your build machine.",
+                "text": "The browser VM runs a single source buffer. The project command can load local numerical modules into the hosted VM. Native compilation creates a program for the selected operating system and architecture. Match the execution path to the imports and dependencies in your source.",
                 "table": {
                     "columns": [
                         "Mode",
@@ -8615,7 +8625,7 @@
                         ],
                         [
                             "Hosted CLI bytecode VM",
-                            "A .blyx file and the blyxc executable",
+                            "A numerical program and its local package modules with blyx run",
                             "Default one million evaluation steps and at most 64 simultaneous calls."
                         ],
                         [
@@ -8638,11 +8648,11 @@
             },
             {
                 "heading": "Supported execution",
-                "text": "The teaching examples use functions, local bindings, scalar arithmetic, loops, recursion, numeric vectors and print macros. Native programs can import local .blyx modules and read command-line arguments or UTF-8 files through the host library. Use native-run or build for multi-file applications."
+                "text": "The project CLI covers functions, local bindings, loops, recursion, numeric vectors and numerical module imports. Its CPU VM supports parallel_sum and parallel_dot. The browser computes those reductions serially in the same block order. Native programs can read arguments or UTF-8 files through the host libraries."
             },
             {
                 "heading": "Features under development",
-                "text": "Nest publishes versioned Blyx source archives. Use nest demo to run a reviewed example or nest add to pin a dependency. The browser and hosted CLI VM execute one source buffer. The repository contains host-side actor, timer and tensor implementations. GPU kernels, a general language-level tensor API and asynchronous task syntax remain under development."
+                "text": "The C embedding ABI v1 runs one source module and gives a host selected numerical callbacks. The source debugger supports single-file bytecode programs. General GPU lowering, native source symbols and debugging across imports remain development topics."
             },
             {
                 "heading": "Interpret a benchmark",
@@ -8657,6 +8667,10 @@
                         "href": "https://www.blyx-lang.space/articles/execution-paths"
                     }
                 ]
+            },
+            {
+                "heading": "Embed the hosted VM",
+                "text": "The compiled library exposes C ABI version 1. The supplied blyx.py binding uses Python ctypes. Run one UTF-8 source module with an instruction budget, collect output and register selected unary numerical callbacks. Hosts own the callback functions and the data they pass in. The C header and Python binding ship with the language CLI archives."
             }
         ],
         "exercise": {

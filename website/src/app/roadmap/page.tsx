@@ -15,7 +15,7 @@ const sections = [
     },
     {
         heading: "Available in the hosted CLI " + cliVersion,
-        body: "Run the bytecode VM, compile scalar and vector programs with the bundled self-hosted compiler on Windows or Linux x64, or use the rustc backend for host modules and package imports.",
+        body: "Run numerical projects with local imports, use the source debugger on a single-file bytecode program or embed the VM through its C and Python interfaces. On Windows and Linux x64 the bundled self-hosted compiler builds supported vector programs.",
         label: "Read the release",
         href: release,
     },

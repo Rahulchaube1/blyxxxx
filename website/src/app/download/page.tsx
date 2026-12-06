@@ -10,7 +10,9 @@ export const metadata = pageMetadata(
 const targets = [
     ["Windows", "x86-64", "x86_64-pc-windows-msvc.zip"],
     ["macOS", "Apple Silicon", "aarch64-apple-darwin.tar.gz"],
+    ["macOS", "Intel x86-64", "x86_64-apple-darwin.tar.gz"],
     ["Linux", "x86-64", "x86_64-unknown-linux-gnu.tar.gz"],
+    ["Linux", "ARM64", "aarch64-unknown-linux-gnu.tar.gz"],
 ];
 export default function Download() {
     return (
@@ -24,17 +26,17 @@ export default function Download() {
                 </p>
             </header>
             <h2 id="language">Blyx {cliVersion} language downloads</h2>
-            <p>Run Blyx bytecode on all three platforms. The Windows and Linux x64 archives also include a compiler written in Blyx. Use <code>blyxc build program.blyx --backend selfhost</code> for supported numerical programs, vectors and timers. Apple silicon macOS supports native builds through the rustc backend.</p>
+            <p>All five archives include <code>blyx</code>, <code>blyxc</code>, the toolchain manager and the C/Python embedding library. Use <code>blyx new readings</code> to create a project. Windows and Linux x64 also include a compiler written in Blyx. Select <code>--backend selfhost</code> to build supported numerical programs without a separate compiler.</p>
             <div className="grid">
                 {targets.map(([os, arch, suffix]) => (
-                    <article className="card" key={os}>
+                    <article className="card" key={suffix}>
                         <h2>{os}</h2>
                         <p>{arch}</p>
                         <a
                             className="button"
                             href={assets + "blyx-v" + cliVersion + "-" + suffix}
                         >
-                            Download for {os}
+                            Download for {os} {arch}
                         </a>
                     </article>
                 ))}

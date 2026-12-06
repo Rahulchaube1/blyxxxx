@@ -11,6 +11,12 @@ export default function Articles() {
             <p>Experiments from the people building Blyx, with the code and data behind each result.</p>
         </header>
         <article className={styles.feature}>
+            <div><p className={styles.byline}><time dateTime="2026-12-06">6 December 2026</time> · Blyx 0.6.0</p>
+                <h2><a href="/articles/blyx-060">From a Blyx project to an embedded VM</a></h2>
+                <p>Create and test a project, run numerical imports and call a Python function from a Blyx program through the new embedding interface.</p><a href="/articles/blyx-060">Read the release walkthrough →</a>
+            </div><pre aria-label="Create and run a Blyx project"><code>{"blyx new readings\ncd readings\nblyx run\nblyx test"}</code></pre>
+        </article>
+        <article className={styles.feature}>
             <div><p className={styles.byline}><time dateTime="2026-12-06">6 December 2026</time> · Numerical computing</p>
                 <h2><a href="/articles/iris-field-study">From a CSV file to a model scorecard</a></h2>
                 <p>Run two standalone Blyx tools on measured sepal lengths and held-out predictions. Compare the same numerical work in Blyx, Rust, Julia and NumPy.</p>

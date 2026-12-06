@@ -1,6 +1,6 @@
 # The Blyx handbook
 
-Blyx language 0.5.0 · Blyx Language editor 1.7.0
+Blyx language 0.6.0 · Blyx Language editor 1.7.0
 
 Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).
 
@@ -1396,7 +1396,7 @@ Brier score averages the squared difference between each probability and its bin
 
 #### Import a versioned library
 
-Install Blyx 0.5.0, Rust 1.85 or later and a platform linker for a source build. In an empty project directory, run the clone command below. It puts the release beside the entry file. For a shared project, record the commit in version control, for example as a Git submodule.
+Install Blyx 0.6.0, Rust 1.85 or later and a platform linker for a source build. In an empty project directory, run the clone command below. It puts the release beside the entry file. For a shared project, record the commit in version control, for example as a Git submodule.
 
 ```
 git clone --depth 1 --branch v0.1.1 https://github.com/Rahulchaube1/blyx-classification.git vendor/classification
@@ -1587,7 +1587,7 @@ Keep the JSON report from each run. Exit code 0 means the monitor finished witho
 
 #### Add a package to a native project
 
-With Blyx 0.5.0, Rust and a host linker installed, clone the tagged release next to your entry file. The training and monitoring packages include their pinned Blyx dependencies. Save the imported program as main.blyx and run blyxc native-run main.blyx. The package catalog has the exact import, function reference, runnable example and source for every package.
+With Blyx 0.6.0, Rust and a host linker installed, clone the tagged release next to your entry file. The training and monitoring packages include their pinned Blyx dependencies. Save the imported program as main.blyx and run blyxc native-run main.blyx. The package catalog has the exact import, function reference, runnable example and source for every package.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-linearfit.git vendor/linearfit
@@ -1820,7 +1820,7 @@ The browser program uses a dual number with a value and a tangent. For a trainab
 
 #### Compile a different network
 
-Widths include input and output. This example uses eight and four hidden units for a three-class classifier. Compile the emitted Blyx source with Blyx 0.5.0, Rust 1.85 or later and a host linker. The resulting executable can train and predict on a different machine of the same target platform. For Windows PowerShell, send the emitted source through Out-File -Encoding ascii classifier.blyx and compile to classifier.exe.
+Widths include input and output. This example uses eight and four hidden units for a three-class classifier. Compile the emitted Blyx source with Blyx 0.6.0, Rust 1.85 or later and a host linker. The resulting executable can train and predict on a different machine of the same target platform. For Windows PowerShell, send the emitted source through Out-File -Encoding ascii classifier.blyx and compile to classifier.exe.
 
 ```
 ./blyxtorch emit 2,8,4,3 softmax relu > classifier.blyx
@@ -2128,7 +2128,7 @@ A method error and a missing route mean different things to an HTTP client. If t
 
 #### Run the project locally
 
-Pass PATCH and /books/42?preview=yes to the dispatcher. It selects /books/:id and extracts 42. Try the same method on /books/new, an explicitly read-only resource. The CGI example also serves a health check through an existing web server. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+Pass PATCH and /books/42?preview=yes to the dispatcher. It selects /books/:id and extracts 42. Try the same method on /books/new, an explicitly read-only resource. The CGI example also serves a health check through an existing web server. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-swiftlet.git
@@ -2262,7 +2262,7 @@ A keyword ranker and an embedding ranker return scores on different scales. Reci
 
 #### Run the project locally
 
-A literal-word search and a paraphrase search return different article IDs. The example prints the first three fused results. Article 21 wins because both rankers put it near the top. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+A literal-word search and a paraphrase search return different article IDs. The example prints the first three fused results. Article 21 wins because both rankers put it near the top. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-shrike.git
@@ -2418,7 +2418,7 @@ A colored chart alone can hide values from people navigating with assistive tech
 
 #### Run the project locally
 
-Group eight first-reply waits at 5, 10 and 20 minutes. The resulting HTML page opens offline and exposes intervals, counts and shares as a table. Every observation contributes to one row. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+Group eight first-reply waits at 5, 10 and 20 minutes. The resulting HTML page opens offline and exposes intervals, counts and shares as a table. Every observation contributes to one row. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bunting.git
@@ -2595,7 +2595,7 @@ A test that only prints an error can leave a build green. TAP defines a machine-
 
 #### Run the project locally
 
-The suite checks a decimal invoice total and a whole-box count, then records an offline printer as a skip. Change the expected box count to see the process exit with status 1. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+The suite checks a decimal invoice total and a whole-box count, then records an offline printer as a skip. Change the expected box count to see the process exit with status 1. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-wren.git
@@ -2744,7 +2744,7 @@ A grid can draw a tile in one place and dispatch a click to its neighbor if pain
 
 #### Run the project locally
 
-The example draws five file tiles in three columns. The final row has two items. Use the same geometry for touch or mouse hit testing when embedding the layout in a UI host. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+The example draws five file tiles in three columns. The final row has two items. Use the same geometry for touch or mouse hit testing when embedding the layout in a UI host. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-weaver.git
@@ -2897,7 +2897,7 @@ Splitting each line on commas changes both field contents and record counts when
 
 #### Run the project locally
 
-The importer preserves a literal quote in the first note and an embedded newline in the second. Give it a UTF-8 CSV file to check its width before reading the note column. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+The importer preserves a literal quote in the first note and an embedded newline in the second. Give it a UTF-8 CSV file to check its width before reading the note column. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-dipper.git
@@ -3049,7 +3049,7 @@ Rendering at a changing frame rate can change simulation speed. A long pause can
 
 #### Run the project locally
 
-Feed the same five frame times into a fixed-step ball simulation. One 100 ms stall exceeds the catch-up limit. The replay reports positions and the number of milliseconds discarded. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+Feed the same five frame times into a fixed-step ball simulation. One 100 ms stall exceeds the catch-up limit. The replay reports positions and the number of milliseconds discarded. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-kestrel.git
@@ -3194,7 +3194,7 @@ A replayed packet can make an idle sensor appear healthy if every arrival resets
 
 #### Run the project locally
 
-Replay sequence and local receipt-time pairs. The bundled trace contains a duplicate, a two-ID gap and one out-of-order delivery. You can feed your own two-column headerless trace into the same program. Install Blyx 0.5.0, Rust and a host linker, then run these commands.
+Replay sequence and local receipt-time pairs. The bundled trace contains a duplicate, a two-ID gap and one out-of-order delivery. You can feed your own two-column headerless trace into the same program. Install Blyx 0.6.0, Rust and a host linker, then run these commands.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-heron.git
@@ -3335,7 +3335,7 @@ A scheduled revision can reach its start time while a second approval is still m
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-oriole.git
@@ -3594,7 +3594,7 @@ Reservations can exhaust a shelf before a reorder calculation runs. Lot-size rou
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-avocet.git
@@ -3888,7 +3888,7 @@ Partial payments and overpayments must remain distinguishable when an invoice is
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-ibis.git
@@ -4183,7 +4183,7 @@ A batch script can erase an earlier error when the last child exits successfully
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pipit.git
@@ -4451,7 +4451,7 @@ After a terminal becomes wider, the old scroll offset can leave an otherwise val
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-nuthatch.git
@@ -4746,7 +4746,7 @@ A resumed batch can skip the final partial chunk when it treats a repeated ackno
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-turnstone.git
@@ -5006,7 +5006,7 @@ An out-of-frame detection can change IoU even when the visible pixels agree. Cli
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-osprey.git
@@ -5291,7 +5291,7 @@ Identical peak readings can represent a single transient or a sustained overload
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-warbler.git
@@ -5544,7 +5544,7 @@ A brief pause inside an utterance can split a segment. Accept a caller-selected 
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-linnet.git
@@ -5829,7 +5829,7 @@ Truncating a negative coordinate toward zero puts a survey point in the wrong ti
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-curlew.git
@@ -6116,7 +6116,7 @@ Two surveys can have the same species count and very different abundance pattern
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-egret.git
@@ -6377,7 +6377,7 @@ Duplicated edge rows and loops change degree in a multigraph. Surface those coun
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-tanager.git
@@ -6679,7 +6679,7 @@ A recovered account can finish near its starting value while hiding a long under
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-merganser.git
@@ -6973,7 +6973,7 @@ Netting buys against sells can hide turnover in an allocation comparison. Keep g
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pintail.git
@@ -7279,7 +7279,7 @@ A positive closing balance can conceal a mid-period reserve breach. Replay the s
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-siskin.git
@@ -7581,7 +7581,7 @@ Redelivery before a worker's lease expires can duplicate work. Make retry time d
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-sandpiper.git
@@ -7823,7 +7823,7 @@ Charging a delayed request immediately can remove capacity from unrelated work. 
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-petrel.git
@@ -8087,7 +8087,7 @@ Committing the largest acknowledged offset can skip a message that is still in f
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-fulmar.git
@@ -8400,7 +8400,7 @@ A flat query can cost more than a deep one when list fields fan out. Evaluate ex
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-waxwing.git
@@ -8741,7 +8741,7 @@ Resetting a timeout at each hop lets a retry outlive its caller. Subtract alread
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-martin.git
@@ -9040,7 +9040,7 @@ An inclusive last byte becomes a read length with a plus one. Handle suffixes, e
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-kinglet.git
@@ -9311,7 +9311,7 @@ Sorting an export by timestamp can conceal a clock rollback. Audit receipt order
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-barnowl.git
@@ -9610,7 +9610,7 @@ A still-valid token can represent an old or insufficiently verified session. App
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-harrier.git
@@ -9864,7 +9864,7 @@ A brief burst or stale long-window average can trigger a noisy alert on its own.
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-plover.git
@@ -10098,7 +10098,7 @@ A change in the mix of observed groups can move the pooled rate. Recalculate rat
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-jacana.git
@@ -10415,7 +10415,7 @@ A point estimate alone hides the difference between two observations and two tho
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-redstart.git
@@ -10633,7 +10633,7 @@ Shot frequencies can differ from circuit predictions. Keep amplitudes through th
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-quail.git
@@ -10908,7 +10908,7 @@ Balanced single-bit frequencies can mask different joint outcomes. Inspect parit
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-skimmer.git
@@ -11165,7 +11165,7 @@ An arithmetic average ignores the spacing between measurements. Integrate on the
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-magpie.git
@@ -11415,7 +11415,7 @@ A constant series collapses a chart axis; raw decimal steps make labels hard to 
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-flamingo.git
@@ -11723,7 +11723,7 @@ A version number can match even when a previous migration changed. Check the app
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bittern.git
@@ -12036,7 +12036,7 @@ Offset pagination on changing data can repeat records. Validate the ordered key 
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-grebe.git
@@ -12343,7 +12343,7 @@ A child reference can look valid while the parent key is duplicated. Check uniqu
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-dunlin.git
@@ -12627,7 +12627,7 @@ Starting freshness at zero on every cache hop can keep stale content alive. Carr
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-sanderling.git
@@ -12857,7 +12857,7 @@ Absolute one-way delay depends on clock alignment. Changes in transit can still 
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-cormorant.git
@@ -13152,7 +13152,7 @@ Rejecting unknown fields and enforcing required fields are independent policy ch
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bulbul.git
@@ -13476,7 +13476,7 @@ Treating zero as an absent setting silently restores older values. Carry a prese
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-fantail.git
@@ -13766,7 +13766,7 @@ A valid byte offset can point into the wrong serialized record if lengths have d
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-swallow.git
@@ -14084,7 +14084,7 @@ A report can fit in aggregate yet overflow when a paragraph must stay together. 
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-lapwing.git
@@ -14386,7 +14386,7 @@ Encoded file size gives a poor estimate of decoded thumbnail memory. Account for
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-hoopoe.git
@@ -14695,7 +14695,7 @@ Two cues touching at one endpoint are consecutive; two cues occupying the same f
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-spoonbill.git
@@ -14970,7 +14970,7 @@ A burst of low-severity messages can consume all available slots. Quantify how m
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-raven.git
@@ -15239,7 +15239,7 @@ Month lengths and century leap rules affect both date validation and weekday cal
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-robin.git
@@ -15473,7 +15473,7 @@ Summing all booking durations double-counts overlap. Measure occupied time separ
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-starling.git
@@ -15779,7 +15779,7 @@ One wall time can occur twice during a fall-back transition and disappear entire
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-blackbird.git
@@ -16035,7 +16035,7 @@ A line can have acceptable length but invalid indentation. Preserve both counts 
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-towhee.git
@@ -16346,7 +16346,7 @@ String sorting places 1.10 before 1.2. Check numeric ordering and the consumer's
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-bowerbird.git
@@ -16645,7 +16645,7 @@ Adding workers cannot shorten a serial dependency chain. Compare total work with
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-albatross.git
@@ -17034,7 +17034,7 @@ A duplicate row should not look like a newly added key. Compare distinct sets an
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.4.0 https://github.com/Blyx-lang-space/blyx-chaffinch.git
@@ -17353,7 +17353,7 @@ Merging requests saves seeks but can read unused gap bytes. Report each cost exp
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-pelican.git
@@ -17702,7 +17702,7 @@ Histogram counts identify the bucket containing a percentile, not its exact loca
 
 #### Run the framework with your own input
 
-Install Blyx 0.5.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
+Install Blyx 0.6.0 and a Rust toolchain with a host linker, then run the versioned project. Each positional argument is a number or a comma-separated numerical vector. The CLI accepts up to 16 entries per vector. The imported module accepts longer inputs.
 
 ```
 git clone --depth 1 --branch v0.3.0 https://github.com/Blyx-lang-space/blyx-nightingale.git
@@ -18078,13 +18078,13 @@ Use the browser for a single-file lesson or install the language CLI for local p
 
 #### Install the compiler written in Blyx
 
-Extract the 0.5.0 language archive on Windows x64 or Linux x64. The directory contains blyxc and blyxc-selfhost. The latter reads supported Blyx source, including numerical vectors and timers, and emits the executable directly. Start with the sample that chooses the closest of two points.
+Extract the 0.6.0 language archive on Windows x64 or Linux x64. The directory contains blyxc and blyxc-selfhost. The latter reads supported Blyx source, including numerical vectors and timers, and emits the executable directly. Start with the sample that chooses the closest of two points.
 
 [Main language downloads](https://www.blyx-lang.space/download#language) · [Build the nearest-point program](https://www.blyx-lang.space/articles/native-vectors#build)
 
 #### Download a release archive
 
-Choose the Windows x86-64 ZIP, Linux x86-64 tarball, or Apple Silicon macOS tarball from the download page. Compare its SHA-256 digest with the entry for the same filename in SHA256SUMS. Extract the archive and add the directory containing blyxc to PATH. In PowerShell you can run .\blyxc.exe directly from the extracted directory.
+Choose Windows x64, Linux x64 or ARM64, or macOS Intel or Apple Silicon. Compare the archive’s SHA-256 with the same filename in SHA256SUMS. Extract the entire archive and add its directory to PATH. All five archives contain blyx, blyxc, blyxup, a native embedding library, a C header and a Python ctypes binding.
 
 #### Install with Homebrew
 
@@ -18109,12 +18109,12 @@ blyxc --version
 With Rust, Cargo and a host linker installed, build the compiler from crates.io. The version flag selects the same release as this course. Cargo normally places the result in the bin directory under your Cargo home.
 
 ```
-cargo install --locked --version 0.5.0 blyxc
+cargo install --locked --version 0.6.0 blyxc
 ```
 
 #### Check your installation
 
-Open a fresh terminal after a PATH change. The version command should print blyxc 0.5.0. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.
+Open a fresh terminal after a PATH change. The version command should print blyxc 0.6.0. If the shell cannot find it, check the directory from which the executable runs directly and make sure that directory appears on PATH.
 
 ```
 blyxc --version
@@ -18138,7 +18138,7 @@ Move a program from the browser into a project, check the file and run it from a
 
 #### Start a native Direct project
 
-The self-hosted compiler accepts a main file and additional files with functions. Pass all source paths to check and to build. Put the path of a new executable after -o. This works with a text editor and the Direct 0.4.0 download.
+The standalone Direct 0.6.0 compiler accepts a main source and additional files with functions. Pass all source paths to check and to build. Put the chosen executable path after -o.
 
 ```
 ./blyxc check main.blyx labels.blyx
@@ -18149,36 +18149,44 @@ The self-hosted compiler accepts a main file and additional files with functions
 
 #### Create a workspace
 
-Choose a parent directory where you want to keep your work. This command creates a fresh directory named hello. Blyx refuses to create the project if that directory already exists, which helps protect existing work.
+Use the blyx project command from the language 0.6.0 archive. It creates a new directory containing a runnable program and a test with a reference output. Choose a name that does not already exist.
 
 ```
-blyxc new hello
+blyx new hello
+cd hello
 ```
 
 #### Find the entry point
 
-The generated project contains Blyx.toml and src/main.blyx. The manifest records the project name, version and edition. The released CLI takes an explicit source file. Open hello/src/main.blyx in a text editor and find fn main().
+Open main.blyx in the new hello directory and find fn main(). Blyx.toml records the project name, version and dependencies. The starter test lives at tests/smoke.blyx with its expected output alongside it. The project command can also find src/main.blyx in older projects.
 
 #### Check, run and edit
 
-From the same parent directory, run these commands in order. check parses the source. run executes it. The starter prints Hello, Blyx! Replace its print call with a calculation, save the file and run it again.
+Run these commands inside the project. check parses the source; run executes the program. The starter prints Hello, Blyx! The smoke test checks that multiplying 6 by 7 prints 42. Change a value and compare the test output.
 
 ```
-blyxc check hello/src/main.blyx
-blyxc run hello/src/main.blyx
+blyx check
+blyx run
+blyx test
 ```
 
 #### Keep paths consistent
 
-If you change directory into hello, write src/main.blyx in subsequent commands. A file-not-found message is often a working-directory issue. The formatter rewrites the named file with normalized line endings.
+Check the layout of all project sources, generate Markdown for public functions, or pass a specific file. Generated documentation is written to target/doc/index.md.
 
 ```
-blyxc fmt hello/src/main.blyx
+blyx fmt --check
+blyx doc
 ```
 
 #### Add a package to a native project
 
-Clone a tagged Blyx library beside your entry file and import its public functions with use. The native runner and native build follow these local paths. The “Evaluate models with Blyx packages” chapter builds a working example. A Git submodule or a recorded commit keeps the dependency reproducible.
+Install Nest 0.2.0 and use blyx add to pin a package in Blyx.lock. Import its public functions using the local vendor path. Numerical package modules use the hosted VM with blyx run. Programs requesting host files or CLI arguments use the native Rust backend and system linker.
+
+```
+blyx add moments@0.1.0
+blyx install
+```
 
 #### Verify a framework dependency
 
@@ -18270,6 +18278,10 @@ Install Blyx Language 1.7.0 and the Blyx Direct 0.6.0 extension for your platfor
 Install the numerical Blyx CLI, Blyx Language 1.7.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.
 
 [Browse individually downloadable framework editors](https://www.blyx-lang.space/frameworks/editors)
+
+#### Use the language server and bytecode debugger
+
+The project CLI starts the language server with blyx lsp and a Debug Adapter Protocol server with blyx dap. Connect a compatible client over standard input and output. The debugger accepts single-file bytecode statements and supports source breakpoints, stepping and local variables. Debugging native executables or imported projects requires a different tool.
 
 #### Practice
 
@@ -18369,7 +18381,7 @@ false
 
 Build a numerical executable with the compiler written in Blyx, select the backend for your target and check a self-hosted rebuild.
 
-#### Build the nearest-point example in Blyx 0.5.0
+#### Build the nearest-point example in Blyx 0.6.0
 
 Download the main x64 Windows or Linux archive. Save the linked example as centroid.blyx. The two distances are 5 and 25, so the final comparison prints true. The compiler can produce this executable without an installed Rust compiler, C compiler or external linker. On PowerShell use .\blyxc.exe, give the output a .exe suffix and run .\centroid.exe.
 
@@ -18469,7 +18481,7 @@ cmp blyxc generation2 && cmp generation2 generation3
 
 #### Choose a toolchain for numerical code
 
-The 0.5.0 x64 language archives include a self-hosted compiler that accepts native f64 and vector operations. The hosted CLI can also resolve package imports using its rustc backend. Choose the mode that accepts your project and target.
+The 0.6.0 x64 language archives include a self-hosted compiler that accepts native f64 and vector operations. The hosted CLI can also resolve package imports using its rustc backend. Choose the mode that accepts your project and target.
 
 #### Choose a backend in the hosted CLI
 
@@ -18506,10 +18518,11 @@ Give numeric operands matching types and add explicit return types to functions 
 
 #### Build a program with imports
 
-Native builds resolve local use paths and built-in host modules. The native runner builds the program and runs it in one step. Put program arguments after --. Use a normal build to keep an executable for repeated runs.
+For numerical modules, blyx run resolves local use paths and executes in the hosted VM. Programs importing host I/O or receiving command-line arguments use the native Rust backend and system linker. Use blyx build to keep a native executable for repeated runs.
 
 ```
-blyxc native-run src/main.blyx
+blyx run
+blyx build --backend rustc -o readings
 ```
 
 #### Build a retry policy with match
@@ -18540,7 +18553,7 @@ The four readings sum to 123.5, two exceed 30, and the empty call prints no read
 
 ### [Syntax, types and operators](https://doc.blyx-lang.space/guide/language-reference)
 
-Look up the executable forms, integer and vector operations, operator order and value types in the hosted Blyx 0.5.0 CLI.
+Look up the executable forms, integer and vector operations, operator order and value types in the hosted Blyx 0.6.0 CLI.
 
 #### Read the shape of a program
 
@@ -18661,6 +18674,18 @@ fn main() {
 ```
 
 [See all 64 measured waits](https://www.blyx-lang.space/articles/execution-paths#time)
+
+#### Use ordered CPU reductions
+
+parallel_sum accepts one numerical vector. parallel_dot accepts equally sized vectors and reports an error for unequal lengths. The hosted VM partitions the input into fixed blocks and combines them in order. The browser follows the same block ordering serially. Choose sum and dot for a simple baseline and profile your own input before choosing either form.
+
+```
+fn main() {
+    println!(parallel_sum([2.0, 3.0, 4.0]));
+    println!(parallel_dot([2.0, 3.0], [4.0, 5.0]));
+}
+// Output: 9, then 23
+```
 
 #### Worked program
 
@@ -18827,29 +18852,33 @@ Choose an execution mode and identify features that are still being developed.
 
 #### Choose an execution mode
 
-Use the bytecode VM for a single source buffer. A native build creates an executable for the selected operating system and architecture. Choose the row that matches your source and your build machine.
+The browser VM runs a single source buffer. The project command can load local numerical modules into the hosted VM. Native compilation creates a program for the selected operating system and architecture. Match the execution path to the imports and dependencies in your source.
 
 | Mode | Inputs and requirements | Limits to account for |
 | --- | --- | --- |
 | Browser or desktop extension | A complete source buffer with fn main() | 256 KiB source, 64 KiB output and an eight-second worker deadline. |
-| Hosted CLI bytecode VM | A .blyx file and the blyxc executable | Default one million evaluation steps and at most 64 simultaneous calls. |
+| Hosted CLI bytecode VM | A numerical program and its local package modules with blyx run | Default one million evaluation steps and at most 64 simultaneous calls. |
 | Hosted direct backend | Supported scalar or numerical program on Linux x86-64 | Emits an ELF executable. Choose --backend direct to require this path. |
 | Hosted rustc backend | Typed numerical program or project imports, rustc and a host linker | Produces a native executable for a compatible host. |
 | Bundled self-hosted backend | Supported Blyx code on Windows x64 or Linux x64 | Select --backend selfhost. The archive includes the compiler, its Blyx source and native vector support. |
 
 #### Supported execution
 
-The teaching examples use functions, local bindings, scalar arithmetic, loops, recursion, numeric vectors and print macros. Native programs can import local .blyx modules and read command-line arguments or UTF-8 files through the host library. Use native-run or build for multi-file applications.
+The project CLI covers functions, local bindings, loops, recursion, numeric vectors and numerical module imports. Its CPU VM supports parallel_sum and parallel_dot. The browser computes those reductions serially in the same block order. Native programs can read arguments or UTF-8 files through the host libraries.
 
 #### Features under development
 
-Nest publishes versioned Blyx source archives. Use nest demo to run a reviewed example or nest add to pin a dependency. The browser and hosted CLI VM execute one source buffer. The repository contains host-side actor, timer and tensor implementations. GPU kernels, a general language-level tensor API and asynchronous task syntax remain under development.
+The C embedding ABI v1 runs one source module and gives a host selected numerical callbacks. The source debugger supports single-file bytecode programs. General GPU lowering, native source symbols and debugging across imports remain development topics.
 
 #### Interpret a benchmark
 
 Measure the same workload, input size and output across the implementations you compare. Separate startup costs from computational work when they answer different questions. The project’s published Fibonacci benchmark includes startup and reports its machine, raw samples and methodology.
 
 [Compare the 0.5.0 vector and deadline samples](https://www.blyx-lang.space/articles/native-vectors#measurements) · [Inspect build times, executable bytes and all recorded samples](https://www.blyx-lang.space/articles/execution-paths)
+
+#### Embed the hosted VM
+
+The compiled library exposes C ABI version 1. The supplied blyx.py binding uses Python ctypes. Run one UTF-8 source module with an instruction budget, collect output and register selected unary numerical callbacks. Hosts own the callback functions and the data they pass in. The C header and Python binding ship with the language CLI archives.
 
 #### Practice
 
