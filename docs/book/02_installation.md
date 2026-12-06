@@ -41,4 +41,10 @@ blyxup which blyxc
 blyxup run direct --version
 ~~~
 
-The stable channel resolves published hosted versions. The direct channel resolves a self-hosted compiler. A nightly channel resolves only when a dated nightly archive for the requested platform is published.
+The stable channel resolves published hosted versions. The direct channel resolves a self-hosted compiler. To try CSV, JSON and Unicode on your own machine, install the December 6 nightly by date. The version command prints `blyx 0.6.0-nightly.20261206`. The last command selects the stable version you already installed. [Nightly archives, checksums and signed provenance](https://www.blyx-lang.space/download#nightly)
+
+~~~sh
+blyxup install nightly-2026-12-06
+blyxup run nightly-2026-12-06 --version
+blyxup default stable
+~~~

@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import releases from "@/lib/releases.json";
 import { condaChannel, distributionRepository, sourceCollectionArchive, sourceCollectionCount, sourceCollectionVersion } from "@/lib/source-channel";
-import { assets, cliArticle, cliVersion, directAssets, directRelease, directVersion, guideLink, nestRegistry, nestVersion, release, website } from "@/lib/site";
+import { assets, cliArticle, cliVersion, directAssets, directRelease, directVersion, guideLink, nestRegistry, nestVersion, nightlyAssets, nightlyRelease, release, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Download Blyx",
     "Install the Blyx compiler on Windows, macOS or Linux. Get the release checksums, package manager commands and installation guide.",
@@ -52,6 +52,13 @@ export default function Download() {
                 <a href="/install.ps1">Read the PowerShell installer</a>
             </section>
             <p>A Windows runner installed CLI {releases.languageWinGetCheck.version} from the local WinGet manifest and compiled a program through its installed command. <a href={"https://github.com/Rahulchaube1/blyxxxx/actions/runs/" + releases.languageWinGetCheck.run}>Read the installation test</a>. Microsoft tracks catalog availability separately in <a href="https://github.com/microsoft/winget-pkgs/pull/497267">the WinGet submission</a>.</p>
+            <section className="prose block" id="nightly">
+                <h2>Try a signed nightly</h2>
+                <p>Use the dated compiler to read quoted CSV, query JSON and index Unicode text on your own computer. The release includes archives for the same five platforms as stable. Run the extracted <code>blyx</code> executable with <code>--version</code> and check for <code>{releases.nightlyVersion}</code>.</p>
+                <p>If you use the toolchain manager, install the dated tag to repeat the same run. Installation selects the nightly. The last command switches back to your installed stable toolchain.</p>
+                <pre>{`blyxup install ${releases.nightlyTag}\nblyxup run ${releases.nightlyTag} --version\nblyxup default stable`}</pre>
+                <div className="actions"><a href={nightlyRelease}>Dated archives and platform toolchain managers</a><a href={nightlyAssets + "RELEASE.json"}>Compiler version and source commit</a><a href={nightlyAssets + "SHA256SUMS"}>Archive checksums</a><a href={nightlyAssets + "provenance.sigstore.json"}>Signed build provenance</a><a href="/play?example=station-records">Run the station example</a></div>
+            </section>
             <section className="prose block" id="direct">
                 <h2>Blyx Direct {directVersion}</h2>
                 <p>Build native programs with a compiler written in Blyx. Direct {directVersion} buffers generated files in 4 KiB blocks and emits shorter instructions for common integer operations and branches. Each archive includes the compiler, its source and runnable examples. Run <code>blyxc --version</code> to check your copy.</p>
