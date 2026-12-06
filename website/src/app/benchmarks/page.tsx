@@ -6,6 +6,11 @@ import blyxtorch from "../../../public/data/blyxtorch-benchmark.json";
 import workflows from "../../../public/data/workflow-benchmarks.json";
 import stream from "../../../public/benchmarks/stream-060/samples.json";
 import { repository, website } from "@/lib/site";
+const languageLogos: Record<string, string> = {
+    Blyx: "/favicon-192.png",
+    C: "/benchmarks/logos/c.svg",
+    Python: "/benchmarks/logos/python.svg",
+};
 export const metadata = pageMetadata(
     "Blyx performance benchmarks",
     "Compare measured compiler, runtime and package workloads. See the commands, inputs and hardware behind each Blyx benchmark.",
@@ -26,7 +31,19 @@ export default function Benchmarks() {
                 <div className="table-box"><table>
                     <caption>Fresh-process wall time and peak resident memory on Linux x86-64 under WSL2</caption>
                     <thead><tr><th scope="col">Readings</th><th scope="col">Implementation</th><th scope="col">Median elapsed</th><th scope="col">Median peak RSS</th></tr></thead>
-                    <tbody>{stream.runs.map(row => <tr key={row.readings + row.implementation}><td>{row.readings.toLocaleString("en-US")}</td><th scope="row">{row.implementation}</th><td>{row.median_ms.toFixed(2)} ms</td><td>{row.median_rss_kib.toLocaleString("en-US")} KiB</td></tr>)}</tbody>
+                    <tbody>{stream.runs.map(row => (
+                        <tr key={row.readings + row.implementation}>
+                            <td>{row.readings.toLocaleString("en-US")}</td>
+                            <th scope="row">
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                                    {languageLogos[row.implementation] && <img src={languageLogos[row.implementation]} alt="" width={24} height={24} style={{ objectFit: "contain" }} />}
+                                    {row.implementation}
+                                </span>
+                            </th>
+                            <td>{row.median_ms.toFixed(2)} ms</td>
+                            <td>{row.median_rss_kib.toLocaleString("en-US")} KiB</td>
+                        </tr>
+                    ))}</tbody>
                 </table></div>
                 <p>The C executable was fastest at both sizes. The self-hosted Blyx executable had the smallest measured resident footprint. Python used a scalar CPython loop. These results describe a single-threaded integer workload. Peak RSS includes the runtime and operating system accounting.</p>
                 <p>{stream.blyxc} with the selfhost backend, {stream.cc}, and CPython {stream.python} ran on one logical CPU of the {stream.cpu}. Each implementation had one warm-up, seven timed launches in shuffled order, and three separate GNU time memory runs. Compilation finished before timing. Every launch checked both integers against a closed-form result.</p>
