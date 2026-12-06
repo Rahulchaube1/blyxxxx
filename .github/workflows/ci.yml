@@ -121,6 +121,7 @@ jobs:
       - run: node --test tools/test-live-downloads.mjs
       - run: node --test tools/test-blyx-grammar-export.mjs
       - run: node tools/test-editor-runtime.mjs
+      - run: node tools/test-wasm-reductions.mjs
       - run: node tools/export-handbook.mjs --check
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -131,6 +132,7 @@ jobs:
           node editors/code/scripts/prepare.cjs
           node tools/test-editor-runtime.mjs
           node tools/test-wasm-timers.mjs
+          node tools/test-wasm-reductions.mjs
       - name: Compare the hosted, WebAssembly and self-hosted language implementations
         run: |
           cargo build --locked -p blyxc --bin blyxc
