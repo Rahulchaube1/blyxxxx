@@ -24,7 +24,7 @@ fn print_success(message: &str) {
 }
 
 fn print_usage() {
-    println!("Blyx Compiler (blyxc) — v{}", env!("CARGO_PKG_VERSION"));
+    println!("Blyx Compiler (blyxc) — v{}", blyxc::COMPILER_VERSION);
     println!("Usage: blyxc <subcommand> [args]");
     println!();
     println!("Subcommands:");
@@ -89,7 +89,7 @@ fn main() {
     }
 
     match args[1].as_str() {
-        "--version" | "-V" => println!("blyxc {}", env!("CARGO_PKG_VERSION")),
+        "--version" | "-V" => println!("blyxc {}", blyxc::COMPILER_VERSION),
         "lsp" => blyxc::language_server::serve().unwrap_or_else(|e| {
             print_error(&e.to_string());
             exit(1)

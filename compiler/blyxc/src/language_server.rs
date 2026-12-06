@@ -416,7 +416,7 @@ pub fn serve() -> io::Result<()> {
                 roots.sort();
                 roots.dedup();
                 Ok(
-                    json!({"capabilities":{"positionEncoding":"utf-16","textDocumentSync":{"openClose":true,"change":1},"hoverProvider":true,"definitionProvider":true,"renameProvider":{"prepareProvider":true}},"serverInfo":{"name":"Blyx","version":env!("CARGO_PKG_VERSION")}}),
+                    json!({"capabilities":{"positionEncoding":"utf-16","textDocumentSync":{"openClose":true,"change":1},"hoverProvider":true,"definitionProvider":true,"renameProvider":{"prepareProvider":true}},"serverInfo":{"name":"Blyx","version":crate::COMPILER_VERSION}}),
                 )
             }
             "shutdown" => {

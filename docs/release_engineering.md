@@ -2,6 +2,21 @@
 
 The hosted language compiler and standalone Direct compiler have independent version numbers. Follow the tag for the product you downloaded. The hosted [v0.6.0 release](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0) contains native archives and standalone toolchain managers for Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon. The signed provenance bundle covers those ten files and the checksum manifest. [Direct 0.6.0](https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.6.0) has Linux x64 and Windows x64 archives.
 
+## Install a dated nightly
+
+Use the toolchain manager to try the newest published preview and return to the stable compiler.
+
+~~~sh
+blyxup install stable
+blyxup install nightly
+blyxup default
+blyx --version
+blyxup default stable
+blyx --version
+~~~
+
+To reproduce a run, replace `nightly` with its exact `nightly-YYYY-MM-DD` tag. Set `BLYXUP_HOME` before starting to give an experiment its own install directory. A nightly archive includes `RELEASE.json` with its tag, compiler banner and source commit. The dated compiler uses the same five release runners and signing workflow as stable. GitHub lists it as a prerelease. `blyxup install stable` continues to resolve stable tags.
+
 ## Archive checksums
 
 Download an archive and `SHA256SUMS` from the **same tag**. On Linux run the following from the directory containing the files. The command checks downloaded archive bytes against the corresponding published line. At least one listed file must be present.
