@@ -1,6 +1,6 @@
 # Blyx Language Specification (Draft)
 
-The [Blyx 0.5 portable core](spec/0.5.md) specifies the syntax and observable behavior shared by the released hosted VM, WebAssembly runtime and the numerical self-hosted backend shipped in the x64 language archives. Its [conformance corpus](../tests/conformance/0.5) includes successful programs, rejected programs and runtime errors. The design notes below cover the broader project.
+The [Blyx 0.6 language and host specification](spec/0.6.md) describes the released execution profiles, parallel reductions and C embedding interface. It builds on the [portable core grammar and semantics](spec/0.5.md). The [conformance corpus](../tests/conformance/0.5) includes successful programs, rejected programs and runtime errors. The design notes below cover the broader project.
 
 > **Status: draft / alpha.** This document describes the current language-design direction. It is not a claim that every listed feature is implemented in the compiler.
 
