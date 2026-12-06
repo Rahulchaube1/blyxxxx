@@ -307,7 +307,11 @@ impl Lowerer<'_> {
                     }
                     format!("{name}({})", args.join(","))
                 } else {
-                    return Err(format!("unknown function '{name}'"));
+                    return Err(blyxc::diagnostics::unknown_name(
+                        "function",
+                        name,
+                        self.functions.keys().map(String::as_str).chain(["print!", "println!"]),
+                    ));
                 }
             }
             _ => return Err("expression is outside the native build subset".into()),
@@ -405,10 +409,7 @@ impl ModuleGraph {
                         let mut parser = blyx_parser::BlyxParser::with_file(&source, &display);
                         let parsed = parser.parse_file(&display);
                         if let Some(err) = parser.errors().first() {
-                            return Err(format!(
-                                "{display}:{}:{}: {}",
-                                err.span.line, err.span.column, err.message
-                            ));
+                            return Err(blyxc::diagnostics::format(&display, &source, err, false));
                         }
                         self.compile(&parsed, &dependency, false)?;
                     }

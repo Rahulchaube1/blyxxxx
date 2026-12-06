@@ -11,6 +11,7 @@ readme = "README.md"
 exclude = ["tests/repository_examples.rs"]
 
 [dependencies]
+strsim = "0.11"
 blyx_lexer = { version = "0.4.0", path = "../blyx_lexer" }
 blyx_parser = { version = "0.4.0", path = "../blyx_parser" }
 blyx_ast = { version = "0.4.0", path = "../blyx_ast" }
@@ -21,6 +22,7 @@ crate-type = ["rlib", "cdylib"]
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 tempfile = "3"
 serde_json = "1"
+unicode-width = "0.2"
 url = "2"
 
 [[bin]]

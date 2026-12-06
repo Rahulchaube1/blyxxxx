@@ -115,6 +115,20 @@ def language_server(cli, root):
         note("textDocument/didChange",{"textDocument":{**doc,"version":2},"contentChanges":[{"text":'fn main() { let = ; }'}]})
         report=c.receive(lambda m:m.get("method")=="textDocument/publishDiagnostics")["params"]
         assert report["version"]==2 and report["diagnostics"][0]["code"]=="E0001",report
+        # The protocol uses UTF-16 units even where the CLI reports scalar columns.
+        prefix = "/* 🐦 */ "
+        note("textDocument/didChange", {"textDocument": {**doc, "version": 3},
+             "contentChanges": [{"text": prefix + "strcut Point {}"}]})
+        error = c.receive(lambda m: m.get("method") == "textDocument/publishDiagnostics")["params"]["diagnostics"][0]
+        start = len(prefix.encode("utf-16-le")) // 2
+        assert error["range"] == {"start": {"line": 0, "character": start},
+                                  "end": {"line": 0, "character": start + 6}}, error
+        assert "did you mean `struct`?" in error["message"], error
+        note("textDocument/didChange", {"textDocument": {**doc, "version": 4},
+             "contentChanges": [{"text": "fn main() {}\r\n\t/*🐦\r\nend"}]})
+        error = c.receive(lambda m: m.get("method") == "textDocument/publishDiagnostics")["params"]["diagnostics"][0]
+        assert error["code"] == "E0002" and error["range"] == {
+            "start": {"line": 1, "character": 1}, "end": {"line": 2, "character": 3}}, error
         note("textDocument/didClose",{"textDocument":doc})
         assert c.receive(lambda m:m.get("method")=="textDocument/publishDiagnostics")["params"]["diagnostics"]==[]
         assert c.request("shutdown",None) is None
