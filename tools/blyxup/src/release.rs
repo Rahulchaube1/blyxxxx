@@ -146,6 +146,23 @@ pub fn compiler_asset(tag: &str, os: &str, arch: &str) -> Result<String> {
     Ok(format!("blyx-{tag}-{triple}{ext}"))
 }
 
+/// Bind the extracted publicly checksummed archive to its compiler banner and immutable tag.
+pub fn nightly_source_commit<'a>(metadata: &'a Value, date: &str, banner: &str) -> Result<&'a str> {
+    let tag = format!("nightly-{date}");
+    let suffix = format!("-nightly.{}", date.replace('-', ""));
+    let source = metadata["sourceCommit"].as_str().unwrap_or("");
+    if metadata["tag"] != tag
+        || metadata["channel"] != "nightly"
+        || metadata["compilerVersion"] != banner
+        || banner.strip_suffix(&suffix).and_then(version).is_none()
+        || source.len() != 40
+        || !source.bytes().all(|b| b.is_ascii_hexdigit())
+    {
+        return fail(format!("compiler identity does not match {tag}"));
+    }
+    Ok(source)
+}
+
 fn manifest_digest(contents: &str, filename: &str) -> Result<String> {
     let mut found = None;
     for line in contents.lines() {
@@ -189,6 +206,23 @@ pub fn archive(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn dated_nightly_receipt_matches_the_actual_binary() {
+        let the_sha = "0123456789abcdef0123456789abcdef01234567";
+        let data = serde_json::json!({"tag": "nightly-2026-12-06", "channel":"nightly",
+            "compilerVersion":"0.6.0-nightly.20261206", "sourceCommit": the_sha});
+        assert_eq!(
+            nightly_source_commit(&data, "2026-12-06", "0.6.0-nightly.20261206").unwrap(),
+            the_sha
+        );
+        assert!(nightly_source_commit(&data, "2026-12-05", "0.6.0-nightly.20261206").is_err());
+        assert!(nightly_source_commit(&data, "2026-12-06", "0.6.0").is_err());
+        assert!(nightly_source_commit(&serde_json::json!({}), "2026-12-06", "0.6.0").is_err());
+        assert_eq!(
+            compiler_asset("nightly-2026-12-06", "linux", "x86_64").unwrap(),
+            "blyx-nightly-2026-12-06-x86_64-unknown-linux-gnu.tar.gz"
+        );
+    }
     #[test]
     fn channels_and_targets_are_explicit() {
         assert_eq!(selector("direct@0.6.0").unwrap().1.as_deref(), Some("direct-v0.6.0"));
