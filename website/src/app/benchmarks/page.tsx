@@ -4,6 +4,7 @@ import modelgate from "../../../public/data/modelgate-benchmark.json";
 import linearfit from "../../../public/data/linearfit-benchmark.json";
 import blyxtorch from "../../../public/data/blyxtorch-benchmark.json";
 import workflows from "../../../public/data/workflow-benchmarks.json";
+import stream from "../../../public/benchmarks/stream-060/samples.json";
 import { repository, website } from "@/lib/site";
 export const metadata = pageMetadata(
     "Blyx performance benchmarks",
@@ -16,9 +17,22 @@ export default function Benchmarks() {
             <header className="page-head">
                 <h1>Performance measurements</h1>
                 <p>
-                    Timings, inputs and reproduction instructions for Blyx training, evaluation and numerical workloads.
+                    Each study names the release tested. Compare full-process times for command-line use and inner-loop times for work inside a running application.
                 </p>
             </header>
+            <section className="prose" id="meter-stream">
+                <h2>Process ten million meter readings</h2>
+                <p>A simulated meter advances by 37 on a 1,024-position dial. Each program generates the same readings, counts jumps larger than 500 and sums the absolute changes. It keeps only the previous reading and running totals. Input generation is timed. There is no sensor I/O or input array.</p>
+                <div className="table-box"><table>
+                    <caption>Fresh-process wall time and peak resident memory on Linux x86-64 under WSL2</caption>
+                    <thead><tr><th scope="col">Readings</th><th scope="col">Implementation</th><th scope="col">Median elapsed</th><th scope="col">Median peak RSS</th></tr></thead>
+                    <tbody>{stream.runs.map(row => <tr key={row.readings + row.implementation}><td>{row.readings.toLocaleString("en-US")}</td><th scope="row">{row.implementation}</th><td>{row.median_ms.toFixed(2)} ms</td><td>{row.median_rss_kib.toLocaleString("en-US")} KiB</td></tr>)}</tbody>
+                </table></div>
+                <p>The C executable was fastest at both sizes. The self-hosted Blyx executable had the smallest measured resident footprint. Python used a scalar CPython loop. These results describe a single-threaded integer workload. Peak RSS includes the runtime and operating system accounting.</p>
+                <p>{stream.blyxc} with the selfhost backend, {stream.cc}, and CPython {stream.python} ran on one logical CPU of the {stream.cpu}. Each implementation had one warm-up, seven timed launches in shuffled order, and three separate GNU time memory runs. Compilation finished before timing. Every launch checked both integers against a closed-form result.</p>
+                <p>Download the four source files together and run <code>python3 measure.py /absolute/path/to/blyxc</code> on x86-64 Linux with the stable compiler bundle, a C compiler and GNU time.</p>
+                <div className="actions"><a href="/benchmarks/stream-060/samples.json">Raw observations</a><a href="/benchmarks/stream-060/meter.blyx">Blyx source</a><a href="/benchmarks/stream-060/meter.c">C source</a><a href="/benchmarks/stream-060/meter.py">Python source</a><a href="/benchmarks/stream-060/measure.py">Measurement script</a></div>
+            </section>
             <section className="prose" id="iris-measurements">
                 <h2>Four reductions on UCI Iris measurements</h2>
                 <p>The same 150-row input runs in Blyx, Rust, Julia and NumPy. The experiment checks every result and separates build time, startup, numerical work and peak memory.</p>
@@ -67,13 +81,14 @@ export default function Benchmarks() {
                 <h2>Score a small neural network on {blyxtorch.rows.toLocaleString("en-US")} rows</h2>
                 <p>BlyxTorch and CPU PyTorch loaded the same 17 weights, read a numerical CSV and returned the mean binary cross-entropy for a two-input, four-hidden-unit classifier. The harness checked every result. All implementations used one CPU thread on the same Windows x64 machine.</p>
                 <div className="card table-box"><table>
-                    <caption>Milliseconds across {blyxtorch.measured_runs} measured runs after {blyxtorch.warmups} warm-ups</caption>
+                    <caption>{blyxtorch.framework} scoring study · median milliseconds across {blyxtorch.measured_runs} measured runs after {blyxtorch.warmups} warm-ups</caption>
                     <thead><tr><th scope="col">Implementation and timing boundary</th><th scope="col">Median</th><th scope="col">Range</th></tr></thead>
                     <tbody>{blyxtorch.timings.map((r) => (
                         <tr key={r.name}><th scope="row">{r.name}</th><td>{r.median_ms}</td><td>{Math.min(...r.samples_ms)}–{Math.max(...r.samples_ms)}</td></tr>
                     ))}</tbody>
                 </table></div>
                 <p>Fresh runs include process startup and, for Python, library imports. The warm PyTorch run uses an existing interpreter and a vectorized batch. All three include reading the checkpoint and CSV. Training, GPU execution and larger networks need separate measurements.</p>
+                <p>Every BlyxTorch observation in this study started a new process. A comparison of steady-state inference would need both models loaded, the same inputs already in memory and repeated forward passes timed inside each process.</p>
                 <p>{blyxtorch.framework} · CPU PyTorch {blyxtorch.torch} · CPython {blyxtorch.python} · NumPy {blyxtorch.numpy}</p>
                 <div className="actions">
                     <a href="/packages/blyxtorch">Get BlyxTorch</a>

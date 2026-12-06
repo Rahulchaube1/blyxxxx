@@ -1,0 +1,17 @@
+fn main() {
+    let mut previous = 0;
+    let mut jumps = 0;
+    let mut distance = 0;
+    let mut i = 0;
+    while i < 10000000 {
+        let current = (previous + 37) % 1024;
+        let mut delta = current - previous;
+        if delta < 0 { delta = -delta; }
+        if delta > 500 { jumps += 1; }
+        distance += delta;
+        previous = current;
+        i += 1;
+    }
+    println!(jumps);
+    println!(distance);
+}
