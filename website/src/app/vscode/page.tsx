@@ -90,7 +90,7 @@ export default function Page() {
     return (
         <ResourcePage
             title={metadata.title}
-            intro={metadata.description}
+            intro="Start with Blyx Language for editing, navigation and running programs. Blyx Direct adds a bundled native compiler on supported hosts. Flightdeck and BlyxTorch offer optional framework-specific examples and workflows."
             sections={sections}
         />
     );
