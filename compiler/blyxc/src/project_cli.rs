@@ -14,7 +14,7 @@ pub fn usage() {
         "  run [file] [-- args...]   Run a program (native for host I/O or program arguments)"
     );
     println!(
-        "  build [file] [options]    Build an executable; accepts --backend, --target, --linker, --incremental and -o"
+        "  build [file] [options]    Build an executable; accepts --backend, --target, --linker, --incremental, --debuginfo and -o"
     );
     println!(
         "  test [file]               Run tests/*.blyx and compare available .expected.txt files"

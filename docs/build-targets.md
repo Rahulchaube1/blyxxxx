@@ -31,3 +31,25 @@ python tools/test-build-targets.py target/debug/blyx
 ```
 
 On Windows, pass `--wsl` with the Ubuntu distribution installed to execute the cross-compiled ELF as part of the test. On Linux x86-64 the test executes it directly.
+
+## Inspect native Blyx source locations on Linux
+
+The direct x86-64 Linux backend can attach DWARF 4 line tables and function ranges
+to an executable. A program compiled on Windows or macOS can be inspected on Linux.
+
+```sh
+blyx build main.blyx --backend direct --target x86_64-unknown-linux-gnu --debuginfo -o demo
+readelf --debug-dump=decodedline --wide demo
+# Supply an address printed by readelf's Starting address column.
+addr2line -f -e demo ADDRESS
+```
+
+Debug builds preserve function boundaries. Rows identify statements that emit instructions.
+The tables record the build machine's absolute source directory and source filename.
+Move the source with the executable or configure path substitution in your debugger.
+The debug sections add disk space and are outside the loaded execution segment.
+Use `--incremental` with or without `--debuginfo`. Changing the debug setting or
+the debug source path rebuilds the executable.
+
+Native variable locations, unwind information and Windows PDBs are pending.
+The VS Code bytecode debugger has its own stack and locals support.

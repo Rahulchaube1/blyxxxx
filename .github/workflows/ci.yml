@@ -41,6 +41,7 @@ jobs:
           python tools/test-language-tools.py target/debug/blyx
           python tools/test-rosetta.py target/debug/blyxc
           python tools/test-build-targets.py target/debug/blyx
+          python tools/test-elf-debug.py target/debug/blyx
 
       - name: Exercise the hosted C ABI through Python
         run: |

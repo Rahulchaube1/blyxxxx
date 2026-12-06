@@ -12,6 +12,8 @@ pub mod language_server;
 pub mod modules;
 #[cfg(not(target_arch = "wasm32"))]
 mod protocol;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod source_location;
 mod vector_math;
 pub mod vm;
 #[cfg(target_arch = "wasm32")]

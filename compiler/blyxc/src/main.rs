@@ -5,6 +5,7 @@ use std::process::exit;
 
 mod build_cache;
 mod direct_codegen;
+mod direct_elf_debug;
 mod direct_opt;
 mod direct_simd;
 mod native;
@@ -40,6 +41,9 @@ fn print_usage() {
     println!("    rustc     Lower to Rust and invoke the host Rust compiler and linker");
     println!("    --target <triple>      Select the output target (default: host)");
     println!("    --linker <path>        Use this linker with the rustc backend");
+    println!(
+        "    --debuginfo            Emit Blyx source lines for direct x86-64 Linux executables"
+    );
     println!("    --incremental          Reuse validated artifacts or rustc incremental objects");
     println!("  run <file.blyx> [--max-steps N]  Execute on the bytecode VM with bounded budget");
     println!("  native-run <file.blyx> [-- args...]  Build and execute a native program");
@@ -172,12 +176,17 @@ fn cmd_build(args: &[String]) {
     let mut target = env!("BLYX_HOST_TARGET");
     let mut linker = None;
     let mut incremental = false;
+    let mut debuginfo = false;
     let mut idx = 0;
     while idx < args.len() {
         match args[idx].as_str() {
             "-o" if idx + 1 < args.len() => {
                 output = Some(Path::new(&args[idx + 1]).to_path_buf());
                 idx += 2;
+            }
+            "--debuginfo" | "-g" => {
+                debuginfo = true;
+                idx += 1;
             }
             "--incremental" => {
                 incremental = true;
@@ -254,6 +263,11 @@ fn cmd_build(args: &[String]) {
     let result = (|| -> Result<(), String> {
         let cache = incremental.then(|| build_cache::Cache::new(&output)).transpose()?;
         if backend == native::Backend::Selfhost {
+            if debuginfo {
+                return Err(
+                    "Blyx native source lines require the direct x86-64 Linux backend".into()
+                );
+            }
             if target != env!("BLYX_HOST_TARGET") || linker.is_some() {
                 return Err("the self-hosted backend emits the host format and links internally; choose --backend direct --target x86_64-unknown-linux-gnu or --backend rustc for cross-compilation".into());
             }
@@ -271,6 +285,7 @@ fn cmd_build(args: &[String]) {
                 target,
                 linker,
                 cache: cache.as_ref(),
+                debuginfo,
                 source: &source,
             },
         )

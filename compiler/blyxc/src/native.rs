@@ -469,6 +469,7 @@ pub fn build(file: &BlyxFile, input: &Path, output: &Path) -> Result<(), String>
             linker: None,
             cache: None,
             source: "",
+            debuginfo: false,
         },
     )
 }
@@ -479,6 +480,7 @@ pub struct BuildOptions<'a> {
     pub linker: Option<&'a str>,
     pub cache: Option<&'a crate::build_cache::Cache>,
     pub source: &'a str,
+    pub debuginfo: bool,
 }
 
 pub fn build_for(
@@ -493,6 +495,11 @@ pub fn build_for(
     }
     let direct_target =
         matches!(options.target, "x86_64-unknown-linux-gnu" | "x86_64-unknown-linux-musl");
+    if options.debuginfo
+        && (!direct_target || options.linker.is_some() || options.backend == Backend::Rustc)
+    {
+        return Err("Blyx native source lines require the direct x86-64 Linux backend".into());
+    }
     if options.backend == Backend::Direct && (!direct_target || options.linker.is_some()) {
         return Err("the direct backend emits and links x86-64 Linux ELF; use --target x86_64-unknown-linux-gnu or x86_64-unknown-linux-musl".into());
     }
@@ -501,8 +508,17 @@ pub fn build_for(
         && matches!(options.backend, Backend::Auto | Backend::Direct)
     {
         // A successful direct program can only use built-ins. Its complete source is the parsed root.
+        let debug_source = options.debuginfo.then_some(canonical_input.as_path());
         let direct = if let Some(cache) = options.cache {
-            let key = cache.tool_key("direct-v1", options.target, &[options.source.as_bytes()])?;
+            let key = if let Some(path) = debug_source {
+                cache.tool_key(
+                    "direct-debug-v1",
+                    options.target,
+                    &[options.source.as_bytes(), path.as_os_str().as_encoded_bytes()],
+                )?
+            } else {
+                cache.tool_key("direct-v1", options.target, &[options.source.as_bytes()])?
+            };
             if cache.fresh(output, &key) {
                 eprintln!("incremental: reused verified direct executable");
                 return Ok(());
@@ -511,16 +527,18 @@ pub fn build_for(
                 output.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
             let stage = tempfile::tempdir_in(parent).map_err(|e| e.to_string())?;
             let candidate = stage.path().join("program");
-            match crate::direct_codegen::try_build_elf(file, &candidate) {
+            match crate::direct_codegen::try_build_elf(file, &candidate, debug_source) {
                 Ok(()) => return cache.install_pure(&candidate, output, &key),
                 Err(reason) => Err(reason),
             }
         } else {
-            crate::direct_codegen::try_build_elf(file, output)
+            crate::direct_codegen::try_build_elf(file, output, debug_source)
         };
         match direct {
             Ok(()) => return Ok(()),
-            Err(reason) if options.backend == Backend::Direct => return Err(reason),
+            Err(reason) if options.backend == Backend::Direct || options.debuginfo => {
+                return Err(reason);
+            }
             Err(_) => {}
         }
     }
