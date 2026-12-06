@@ -8279,6 +8279,21 @@
                 "command": "fn main() { println!(\"\\u{1f426}\" == \"🐦\"); }"
             },
             {
+                "heading": "Read Unicode, CSV and JSON in the playground",
+                "text": "Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. These modules are available in the live playground and builds of the language source after CLI 0.6.0. The signed 0.6.0 command-line downloads and the editor 1.8.0 VSIX predate them.",
+                "command": "use std::unicode;\n\nfn main() {\n    let label = \"a🐦\";\n    println!(unicode_len(label));\n    println!(unicode_at(label, 1));\n}",
+                "links": [
+                    {
+                        "text": "Run the station CSV and JSON example",
+                        "href": "https://www.blyx-lang.space/play?example=station-records"
+                    },
+                    {
+                        "text": "Module operations, errors and limits",
+                        "href": "https://github.com/Rahulchaube1/blyxxxx/blob/8e44e32fd7a5ac40a250b324892b9f399c3c9b91/docs/standard-data.md"
+                    }
+                ]
+            },
+            {
                 "heading": "Read names, literals and comments",
                 "text": "Choose a name such as sensor_count. Start with a letter or underscore and use letters, digits or underscores after it. Names are case-sensitive. The lexer reads 10, 0b1010, 0o12 and 0xA as the same integer. Use underscores to group long numbers and e for a decimal exponent. A line comment begins with //. A block comment begins with /* and ends with */. Block comments may nest."
             },
