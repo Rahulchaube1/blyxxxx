@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-06T11:19:22.897344+00:00",
-  "packagesVerified": 99,
+  "verifiedAt": "2026-12-07T03:50:43.912760+00:00",
+  "packagesVerified": 105,
   "packagesExpected": 220,
   "packages": [
     {
@@ -400,6 +400,24 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dock-appointments/0.2.0/1796555918228/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-drag-capture",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 93580,
+      "sha256": "145059657828b45f2a6458e731638ed33dcfb89497af3a34630a1392522b9647",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-drag-capture-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-drag-capture/0.2.0/1796615343408/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-drain-workers",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 105894,
+      "sha256": "312f5094ef9ed6907ca54d6a6b860482bb267ab661157c90c41d7638616ba95c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-drain-workers-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-drain-workers/0.2.0/1796615345249/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-dunlin",
       "version": "0.2.0",
       "platform": "universal",
@@ -409,6 +427,33 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dunlin/0.2.0/1796326245945/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-early-plateau",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 90999,
+      "sha256": "edd467bd25314a8b182d39fabdcbec132970d44c255cd3e87d65471cdc6f175f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-early-plateau-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-early-plateau/0.2.0/1796615346941/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-edit-lease",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 75220,
+      "sha256": "dc4fac61453ca7def584b4dce5dee7c6e6810a362c7e06fdff08a9aaf19aaf1c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-edit-lease-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-edit-lease/0.2.0/1796615349708/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-edition-review",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 73428,
+      "sha256": "8a877867161e5ce0077b3b273dd0409c12c4121af7cb034f604760563699d067",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-edition-review-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-edition-review/0.2.0/1796615351340/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-egret",
       "version": "0.2.0",
       "platform": "universal",
@@ -416,6 +461,15 @@
       "sha256": "35739c87f6d3178412c5f1351c4957c9399ec234274a82a6d7f7a9410bbfcc4b",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-egret-0.2.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-egret/0.2.0/1796327630586/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-embargo-clock",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 86225,
+      "sha256": "fcf1c43f2077597e531fd6a14005812c888fc6a403103055a31d253a7ae7ffcb",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-embargo-clock-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-embargo-clock/0.2.0/1796615353006/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-fantail",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-06T11:22:14.039946+00:00",
+  "verifiedAt": "2026-12-07T03:55:51.116419+00:00",
   "packagesExpected": 217,
-  "packagesVerified": 90,
+  "packagesVerified": 98,
   "packages": [
     {
       "name": "blyx-accessible-images",
@@ -328,6 +328,33 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-cycle-count/0.3.1/1796556046962/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-dark-frame-stack",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 100714,
+      "sha256": "4c01b204fbc345a6adaabafabcf5eacccec37b1ccbd1f045422d9651d28f8783",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dark-frame-stack-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dark-frame-stack/0.3.1/1796615623991/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-deadletter-replay",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 79532,
+      "sha256": "11a1dce9955657af973a56a787caabadd63aff912e4653ff27f6b01ae869d61f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-deadletter-replay-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-deadletter-replay/0.3.1/1796615625312/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-device-pairing",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 103714,
+      "sha256": "820258b402f474f522293b98400959601444c8494bdf866d6b70e4ba049b9a97",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-device-pairing-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-device-pairing/0.3.1/1796615626701/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-dipper",
       "version": "0.3.1",
       "platform": "universal",
@@ -337,6 +364,42 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dipper/0.3.1/1796469243026/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-dispatch-manifest",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 94163,
+      "sha256": "6719324c5683baf17113e48f60f18fca827003e7d9ee227fe0f0e65aeb4deee9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dispatch-manifest-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dispatch-manifest/0.3.1/1796615627961/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-distill-cache",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 125626,
+      "sha256": "db2ef940ce8e73b9ae03bb2ceadd3875b1064428c8c690c85105b9ea49684bdf",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-distill-cache-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-distill-cache/0.3.1/1796615629128/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-dock-appointments",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 77432,
+      "sha256": "9ca40b14387780595d44d11c46b697303c33da811edc46574dbfcbda32b8ba66",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dock-appointments-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dock-appointments/0.3.1/1796615630490/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-drag-capture",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 96959,
+      "sha256": "35b9465fae13db179e4f872eb277048ea87eff5a46299081f6d28c9889b68f78",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-drag-capture-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-drag-capture/0.3.1/1796615666110/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-dunlin",
       "version": "0.3.1",
       "platform": "universal",
@@ -344,6 +407,15 @@
       "sha256": "14a3bcc4172e69cd9e485dc034bd3ff8f0a9ea8d47aa92c9d262da90dad06723",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-dunlin-0.3.1.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-dunlin/0.3.1/1796469244675/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-edit-lease",
+      "version": "0.3.1",
+      "platform": "universal",
+      "bytes": 78570,
+      "sha256": "297a7111df146aedde0d34bd6c764b33ddb735f19b5e28a555022bb4c3e8b238",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-edit-lease-0.3.1.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-edit-lease/0.3.1/1796615667468/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-egret",

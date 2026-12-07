@@ -728,9 +728,9 @@
     "sha256": "4c01b204fbc345a6adaabafabcf5eacccec37b1ccbd1f045422d9651d28f8783",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dark-frame-stack",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -748,9 +748,9 @@
     "sha256": "11a1dce9955657af973a56a787caabadd63aff912e4653ff27f6b01ae869d61f",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-deadletter-replay",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -768,9 +768,9 @@
     "sha256": "820258b402f474f522293b98400959601444c8494bdf866d6b70e4ba049b9a97",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-device-pairing",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -808,9 +808,9 @@
     "sha256": "6719324c5683baf17113e48f60f18fca827003e7d9ee227fe0f0e65aeb4deee9",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dispatch-manifest",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -828,9 +828,9 @@
     "sha256": "db2ef940ce8e73b9ae03bb2ceadd3875b1064428c8c690c85105b9ea49684bdf",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-distill-cache",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -848,9 +848,9 @@
     "sha256": "9ca40b14387780595d44d11c46b697303c33da811edc46574dbfcbda32b8ba66",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": "0.2.0",
+      "version": "0.3.1",
       "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-dock-appointments",
-      "verified": false
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -868,9 +868,9 @@
     "sha256": "35b9465fae13db179e4f872eb277048ea87eff5a46299081f6d28c9889b68f78",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.1",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-drag-capture",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -888,8 +888,8 @@
     "sha256": "a4db3b3539f8a6e9970757273fedc060b561952a1293aa1701a10b08b29ca55a",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-drain-workers",
       "verified": false
     },
     "openVsx": {
@@ -928,8 +928,8 @@
     "sha256": "056b97e3e7dbde4f067c03719356a424ce7215966031d51b351ee0273745a508",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-early-plateau",
       "verified": false
     },
     "openVsx": {
@@ -948,9 +948,9 @@
     "sha256": "297a7111df146aedde0d34bd6c764b33ddb735f19b5e28a555022bb4c3e8b238",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
-      "verified": false
+      "version": "0.3.1",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-edit-lease",
+      "verified": true
     },
     "openVsx": {
       "version": "0.3.1",
@@ -968,8 +968,8 @@
     "sha256": "adb8ff7927e40a90135dadf9a30f081e4c2dfdbb6508872a323553b044a41967",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-edition-review",
       "verified": false
     },
     "openVsx": {
@@ -1008,8 +1008,8 @@
     "sha256": "4f0bf3d68ea8242368a7a59134e4cd6cf4821deb9d4e350c1c9a56b10a6d5960",
     "previousVersion": "0.3.0",
     "marketplace": {
-      "version": null,
-      "url": null,
+      "version": "0.2.0",
+      "url": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-embargo-clock",
       "verified": false
     },
     "openVsx": {
