@@ -8289,7 +8289,7 @@
             },
             {
                 "heading": "Read Unicode, CSV and JSON",
-                "text": "Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground or in CLI {{nightlyVersion}}. CLI 0.6.0 and editor 1.8.0 predate these modules.",
+                "text": "Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground, in the offline interpreter in Blyx Language 1.9.0 or later, or in CLI {{nightlyVersion}}. Stable CLI 0.6.0 predates these modules.",
                 "command": "use std::unicode;\n\nfn main() {\n    let label = \"a🐦\";\n    println!(unicode_len(label));\n    println!(unicode_at(label, 1));\n}",
                 "links": [
                     {

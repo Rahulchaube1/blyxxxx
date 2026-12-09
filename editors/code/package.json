@@ -1,8 +1,8 @@
 {
   "name": "blyx-language",
   "displayName": "Blyx Language",
-  "description": "Run single-file Blyx programs, execute project imports with the CLI and build executables with Blyx Direct.",
-  "version": "1.7.0",
+  "description": "Run Blyx offline with CSV, JSON and Unicode support, navigate projects, and build or debug programs with the Blyx CLI.",
+  "version": "1.9.0",
   "publisher": "RahulChaube",
   "license": "MIT",
   "icon": "blyx.png",
@@ -129,6 +129,17 @@
     "configuration": {
       "title": "Blyx",
       "properties": {
+        "blyx.nativeBackend": {
+          "type": "string",
+          "enum": ["auto", "selfhost"],
+          "default": "auto",
+          "scope": "resource",
+          "enumDescriptions": [
+            "Let the installed compiler select its default backend.",
+            "Build supported numerical programs with the self-hosted compiler on Windows or Linux x64."
+          ],
+          "description": "Compiler backend for Build Native Executable and Build and Run Native Executable. A standalone Blyx Direct compiler always uses its own backend."
+        },
         "blyx.generalCliPath": {
           "type": "string",
           "default": "",

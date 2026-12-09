@@ -1,6 +1,6 @@
 # The Blyx handbook
 
-Blyx language 0.6.0 · Blyx Language editor 1.8.0
+Blyx language 0.6.0 · Blyx Language editor 1.9.0
 
 Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).
 
@@ -18311,23 +18311,23 @@ Remove the closing brace of main and look in the Problems panel. A parser diagno
 
 #### Use a local extension file
 
-For an offline installation, download blyx-language-1.8.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file.
+For an offline installation, download blyx-language-1.9.0.vsix from the editor release and choose Install from VSIX in the Extensions view. The extension uses a bundled WebAssembly interpreter. Save the source to disk before running a CLI command against that file.
 
 #### Check a saved file with Direct
 
-Install Blyx Language 1.8.0 and the Blyx Direct 0.6.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
+Install Blyx Language 1.9.0 and the Blyx Direct 0.6.0 extension for your platform. Open a trusted workspace, save a .blyx file, then choose “Blyx: Check with Native Compiler” in the Command Palette. The native compiler reports the file, line and column of a diagnostic. The check creates no build output. An explicitly configured compiler takes precedence over the bundled companion.
 
 [Language and native editor downloads](https://www.blyx-lang.space/vscode)
 
 #### Navigate modules and debug a single file
 
-Blyx Language 1.8.0 uses the installed CLI for Go to Definition and Rename Symbol across project modules. The extension looks for blyxc on its own PATH. Select an absolute path under the blyx.generalCliPath user setting to use a specific installation. In a trusted project, set a breakpoint on an executable line of a single-file program and choose Blyx: Debug File. Step to the next statement and inspect the local variables in the debugger. The adapter runs Blyx bytecode in one file. It supports breakpoints, stepping and local inspection in that file.
+Blyx Language 1.9.0 uses the installed CLI for Go to Definition and Rename Symbol across project modules. The extension looks for blyxc on its own PATH. Select an absolute path under the blyx.generalCliPath user setting to use a specific installation. In a trusted project, set a breakpoint on an executable line of a single-file program and choose Blyx: Debug File. Step to the next statement and inspect the local variables in the debugger. The adapter runs Blyx bytecode in one file. It supports breakpoints, stepping and local inspection in that file.
 
 [Download the official CLI](https://www.blyx-lang.space/download) · [Open the editor downloads](https://www.blyx-lang.space/vscode)
 
 #### Run an installed framework example
 
-Install the numerical Blyx CLI, Blyx Language 1.8.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.
+Install the numerical Blyx CLI, Blyx Language 1.9.0 and a framework editor. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example and pick a package. Editions that ship a window example add it to the choices alongside their existing examples. The command runs a temporary copy and compares its output line by line with the packaged reference.
 
 [Browse individually downloadable framework editors](https://www.blyx-lang.space/frameworks/editors)
 
@@ -18621,7 +18621,7 @@ fn main() { println!("\u{1f426}" == "🐦"); }
 
 #### Read Unicode, CSV and JSON
 
-Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground or in CLI 0.6.0-nightly.20261209. CLI 0.6.0 and editor 1.8.0 predate these modules.
+Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground, in the offline interpreter in Blyx Language 1.9.0 or later, or in CLI 0.6.0-nightly.20261209. Stable CLI 0.6.0 predates these modules.
 
 ```
 use std::unicode;

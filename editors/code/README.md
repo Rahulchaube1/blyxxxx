@@ -1,6 +1,6 @@
 # Blyx Language for VS Code
 
-Write and run Blyx programs in desktop VS Code. The extension highlights `.blyx` files, checks syntax as you type, and runs single-file programs with a bundled WebAssembly bytecode VM. The bundled runtime supports the `std::rt` clock and timers. A saved program that imports a project module runs through the general Blyx CLI.
+Write and run Blyx programs in desktop VS Code. The extension highlights `.blyx` files, checks syntax as you type, and runs single-file programs with a bundled WebAssembly bytecode VM. Work with CSV fields, JSON values, Unicode text and timers offline. A saved program that imports a project module runs through the general Blyx CLI.
 
 [Language guide](https://doc.blyx-lang.space/) · [Browser playground](https://www.blyx-lang.space/play) · [Extension source](https://github.com/Rahulchaube1/blyxxxx/tree/blyx-main/editors/code)
 
@@ -20,7 +20,11 @@ fn main() {
 
 Change the last weight from `2.0` to `1.0` and run again before saving. The result becomes `7`, the ordinary mean of the three readings. [Run the example online](https://www.blyx-lang.space/play?example=weighted-mean)
 
-## Run a timer offline
+## Work with data and timers offline
+
+Use `std::csv` for quoted fields, `std::json` to select a value by JSON Pointer, and `std::unicode` to count or index Unicode scalars. Choose **Blyx: Run File** to try the station-record example in an unsaved editor. [Open the example and copy its source](https://www.blyx-lang.space/play?example=station-records)
+
+### Wait for a deadline
 
 ```blyx
 use std::rt;
@@ -40,7 +44,7 @@ Choose **Blyx: Run File**. The worker yields for at least 2,000 microseconds and
 | --- | --- |
 | Open or edit a Blyx file | The parser checks the current text and reports syntax errors in the editor and Problems panel. |
 | Type a snippet prefix such as `fn` | Select the Blyx completion to insert a function template. |
-| Choose **Blyx: Run File** | Single-file programs, including those with `use std::rt;`, run in a local worker. Programs with additional imports run from a trusted workspace with the general CLI. Output and execution errors appear in the **Blyx** channel. |
+| Choose **Blyx: Run File** | Single-file programs using the bundled standard modules run in a local worker. Projects with local imports run from a trusted workspace with the general CLI. Output and execution errors appear in the **Blyx** channel. |
 
 For a quick diagnostic check, remove the closing brace from `readings.blyx`. Restore it to clear the parser error. If the run command is unavailable, check that the active editor’s language mode is **Blyx**. [Editor walkthrough](https://doc.blyx-lang.space/guide/editor) · [Diagnostics guide](https://doc.blyx-lang.space/guide/diagnostics)
 
@@ -61,6 +65,8 @@ Install an individual framework editor such as **Blyx Wren**, then open a worksp
 The extension builds a temporary copy of the shipped project. Its output and comparison appear in the **Blyx** output channel. On a difference, the report shows the first differing line and column, the expected text and the text produced. Comparison accepts Windows and Unix line endings and preserves spaces and blank lines. Use **Blyx › General CLI Path** in User Settings to select `blyxc` if VS Code cannot find it. You can cancel a running example from the progress notification.
 
 ### Build, run and rebuild a native executable
+
+For the self-hosted compiler on Windows or Linux x64, set **Blyx › Native Backend** to `selfhost`. The native build and run commands then request `--backend selfhost` from the general CLI. Choose `auto` for the compiler default. An installed standalone Direct compiler always uses its own backend. [Reproduce the million-row native benchmark](https://www.blyx-lang.space/benchmarks#stream-score)
 
 Open a saved program in a trusted local workspace and choose **Blyx: Build Native Executable** or **Blyx: Build and Run Native Executable**. The Blyx output channel includes the executable’s full path in VS Code’s workspace storage. Repeat the command after editing. Each build starts in a fresh directory and replaces the previous successful output when it succeeds. Use **Blyx: Check with Native Compiler** to check the file.
 
