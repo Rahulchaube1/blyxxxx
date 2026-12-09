@@ -53,3 +53,5 @@ The DAP adapter supports launching saved, single-file programs on the bytecode V
 Run `python tools/test-language-tools.py target/debug/blyx` after a debug build to exercise the normal command line, LSP and DAP protocols. On Windows use target/debug/blyx.exe. The optional --nest and --registry paths test an actual pinned Moments release against a loopback Nest registry. The test reads the existing archive and runs its program with an empty PATH.
 
 The command `blyx publish` delegates to the official Nest client. Run `nest publish --help` for packaging and submission options supported by the installed version.
+
+See [Choosing an execution profile](execution-profiles.md) for an explicit native build and a runnable cross-profile boundary test.

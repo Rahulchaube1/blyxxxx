@@ -64,5 +64,16 @@
     "name": "unknown-function",
     "source": "fn main() { absent(); }",
     "failure": "type"
+  },
+  {
+    "name": "short-circuit-skips-overflow",
+    "source": "fn overflow(n: i64) -> bool { n + 1 > 0 } fn main() { let max = 9223372036854775807; println!(false && overflow(max)); println!(true || overflow(max)); }",
+    "stdout": "false\ntrue\n"
+  },
+  {
+    "name": "short-circuit-takes-overflow",
+    "source": "fn overflow(n: i64) -> bool { n + 1 > 0 } fn main() { println!(7); println!(true && overflow(9223372036854775807)); }",
+    "stdout": "7\n",
+    "failure": "trap"
   }
 ]
