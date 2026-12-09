@@ -23,7 +23,7 @@ async function compilerFor(vscode) {
 
 // Publish an executable from a fresh staging directory. A failed compiler cannot
 // destroy the last good build, even if this compiler refuses to replace a file.
-async function nativeAction(action, { compiler, source, cwd, storage, signal, output }) {
+async function nativeAction(action, { compiler, source, cwd, storage, signal, output, backend = "auto" }) {
   if (![compiler, source, cwd, storage].every(p => typeof p === "string" && path.isAbsolute(p))) {
     throw new Error("The compiler, workspace, source and build directory must have absolute paths.");
   }
@@ -48,7 +48,9 @@ async function nativeAction(action, { compiler, source, cwd, storage, signal, ou
   const candidate = path.join(stage, process.platform === "win32" ? "program.exe" : "program");
   const outputPath = path.join(targetDir, name);
   try {
-    await execute(compiler, ["build", source, "-o", candidate], options);
+    const args = ["build", source, "-o", candidate];
+    if (backend === "selfhost" && !version.startsWith("blyxc direct ")) args.push("--backend", "selfhost");
+    await execute(compiler, args, options);
     if (action === "run") {
       // Each invocation runs its own successful build, even if another edit builds concurrently.
       const result = await execute(candidate, [], options);
@@ -82,6 +84,7 @@ function registerNativeCommands(vscode, context, output) {
     const controller = new AbortController();
     try {
       const compiler = await compilerFor(vscode);
+      const backend = vscode.workspace.getConfiguration("blyx", doc.uri).get("nativeBackend", "auto");
       const outputPath = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification,
         title: "Blyx native " + action, cancellable: true }, async (_, token) => {
         const listener = token.onCancellationRequested(() => controller.abort());
@@ -89,7 +92,7 @@ function registerNativeCommands(vscode, context, output) {
         output.clear();
         try {
           return await nativeAction(action, { compiler, source: doc.uri.fsPath, cwd: folder.uri.fsPath,
-            storage: (context.storageUri || context.globalStorageUri).fsPath, output, signal: controller.signal });
+            storage: (context.storageUri || context.globalStorageUri).fsPath, output, signal: controller.signal, backend });
         } finally { listener.dispose(); }
       });
       output.show(true);

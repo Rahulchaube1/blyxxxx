@@ -37,5 +37,18 @@ exports.run = async function run() {
   await editor.edit(builder=>builder.replace(new vscode.Range(2,13,2,17),"missing"));
   assert.equal(await vscode.commands.executeCommand("blyx.buildNative"),undefined);
   assert.deepEqual(await fs.readFile(bin),good,"failed compile must preserve the last good binary");
+  if (process.arch === "x64" && ["win32", "linux"].includes(process.platform)) {
+    const numericFile = vscode.Uri.joinPath(folder.uri, "score.blyx");
+    await fs.writeFile(numericFile.fsPath, "fn main() { println!(dot([2,3],[4,5])); }\n");
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(numericFile));
+    const settings = vscode.workspace.getConfiguration("blyx", numericFile);
+    await settings.update("nativeBackend", "selfhost", vscode.ConfigurationTarget.Workspace);
+    const binary = await vscode.commands.executeCommand("blyx.runNative");
+    assert.ok(binary, "the selected self-hosted backend produced an executable");
+    assert.equal(execFileSync(binary, { encoding: "utf8" }).trim(), "23");
+    const reference = path.join(folder.uri.fsPath, process.platform === "win32" ? "reference.exe" : "reference");
+    execFileSync(settings.get("generalCliPath"), ["build", numericFile.fsPath, "--backend", "selfhost", "-o", reference]);
+    assert.deepEqual(await fs.readFile(binary), await fs.readFile(reference), "the editor used the requested backend");
+  }
   await fs.writeFile(path.join(folder.uri.fsPath,"desktop-tools-passed"),"pass\n");
 };

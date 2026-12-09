@@ -18,9 +18,9 @@ export default function Status() {
                 <tbody>{capabilities.map(([name, ...values]) => <tr key={name}><th scope="row">{name}</th>{values.map((v,i) => <td key={i}>{v}</td>)}</tr>)}</tbody></table></div>
             <div className="actions"><a href={release}>Download the main release</a><a href={directRelease}>Standalone Direct release</a><a href={guideLink("native-builds")}>Worked examples by backend</a><a href={repository + "/blob/blyx-main/docs/spec/0.5.md"}>Blyx 0.5 language specification</a></div>
         </section>
-        <section className="prose block" id="standard-data"><h2>CSV, JSON and Unicode in the nightly and the playground</h2>
+        <section className="prose block" id="standard-data"><h2>CSV, JSON and Unicode in the editor, nightly and playground</h2>
             <p>The live browser interpreter can read a quoted CSV field, address a JSON value by path and index a string by Unicode scalar. The station example preserves the digits of the JSON identifier <code>9007199254740993</code> and counts six scalars in <code>Zürich</code>.</p>
-            <p>Run the same program on your computer with the current signed nightly. Stable CLI 0.6.0 and the published editor 1.8.0 predate these modules. The station example reads local text. The nightly also provides an HTTP text client that requires curl at runtime.</p>
+            <p>Run the same program offline with <a href="/vscode">Blyx Language 1.9.0</a> or with the current signed CLI nightly. Stable CLI 0.6.0 predates these modules. The station example reads local text. The nightly also provides an HTTP text client that requires curl at runtime.</p>
             <div className="actions"><a href="/play?example=station-records">Run the station example</a><a href="/download#nightly">Get the dated compiler</a><a href={guideLink("language-reference")}>Read the language guide</a><a href={repository + "/blob/8e44e32fd7a5ac40a250b324892b9f399c3c9b91/docs/standard-data.md"}>Read the module reference</a></div>
         </section>
         <section className="prose block"><h2>Experimental</h2><p>Flightdeck exports selected training operations for external backends. Its studies report the operations and devices actually exercised. General Blyx programs in the CLI and playground execute on the CPU.</p>

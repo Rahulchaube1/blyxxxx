@@ -1,13 +1,16 @@
 # Change Log
 
-## Unreleased
+## 1.9.0
+
+- Run `std::csv`, `std::json` and `std::unicode` in a single file with the bundled offline interpreter. The same station-record program runs in the editor and the web playground.
+- Select `selfhost` in **Blyx › Native Backend** to use the installed compiler’s self-hosted backend for native build and run commands on Windows or Linux x64. The default remains `auto`.
+
+## 1.8.0
 
 - Build and run a saved native program directly from the Command Palette. Repeat builds preserve the last successful executable.
 - Connect to the local Blyx language server for hover, definition, rename and source diagnostics.
 - Launch the bytecode debugger with F5, inspect variables and step through function calls.
-
-
-All notable changes to the **Blyx Language** extension are documented here.
+- These commands use the general Blyx 0.6.0 CLI. The bundled offline interpreter still runs single-file programs without installing the CLI.
 
 ## 1.7.0
 

@@ -14,6 +14,12 @@ const sections = [
         href: editorVsix,
     },
     {
+        heading: "Read CSV, JSON and Unicode offline",
+        body: "Copy the station-record example into a new .blyx file and choose Blyx: Run File. The bundled interpreter reads a quoted CSV field, selects an exact JSON identifier and counts Unicode scalars. The same source runs in the playground.",
+        label: "Open the station-record example",
+        href: "/play?example=station-records",
+    },
+    {
         heading: "Run the bytecode and timer examples",
         body: "Blyx Language " + editorVersion + " runs the portable VM in a worker. A timer can suspend execution and resume the same program with its local variables and remaining instruction budget. Try four short deadlines in the playground and compare the output in your editor.",
         label: "Open the timed samples example",
@@ -33,7 +39,7 @@ const sections = [
     },
     {
         heading: "Build or run a native executable",
-        body: "Save the current file and choose Blyx: Build Native Executable or Blyx: Build and Run Native Executable. The extension discovers the general CLI as blyxc on the extension host’s PATH. Set blyx.generalCliPath in your user settings to select an installed CLI explicitly. Host I/O builds through the Rust backend also require Rust and a system linker.",
+        body: "Save the file and choose Blyx: Build Native Executable or Blyx: Build and Run Native Executable. Set Blyx › Native Backend to selfhost to compile supported numerical programs on Windows or Linux x64, or leave auto selected for the compiler default. The extension finds blyxc on PATH. You can select an installed compiler through Blyx › General CLI Path.",
         label: "Download the language CLI",
         href: "/download",
     },
