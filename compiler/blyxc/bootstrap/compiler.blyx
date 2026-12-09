@@ -743,7 +743,7 @@ fn name_is(name: i64, s: String) -> bool {
     let end = source(name + n);
     return !letter(end) && !digit(end);
 }
-fn vec_literal() -> i64 {
+fn vec_literal(borrowed: bool) -> i64 {
     boot_set(33, 1);
     if take("]") {
         let over = branch("e9");
@@ -805,20 +805,52 @@ fn vec_literal() -> i64 {
         }
         resolve(over, pos()); resolve(branch("488d05"), data); return 6;
     }
-    literal(count); hex("4889c7"); invoke_builtin(24);
-    let live = boot_get(8); let slot = frame_slot();
-    hex("4889"); frame_offset(69, slot);
+    let live = boot_get(8);
+    // A reduction consumes its direct literal before returning. Reserve its header
+    // and values until the call finishes, including while evaluating later arguments.
+    let in_frame = borrowed && count <= 16 && live + 4 + count <= 64;
+    let mut slot = frame_slot();
+    if in_frame {
+        let mut reserved = 1;
+        while reserved < 4 + count { slot = frame_slot(); reserved += 1; }
+        hex("48c7"); frame_offset(69, slot); little(count, 4);
+    } else {
+        literal(count); hex("4889c7"); invoke_builtin(24);
+        hex("4889"); frame_offset(69, slot);
+    }
     let mut idx = 0;
     loop {
         let et = expr(1);
         if et == 1 { hex("f2480f2ac0 66480f7ec0"); } else { require_type(et, 5); }
-        hex("488b"); frame_offset(77, slot);
         let off = 32 + idx * 8;
-        if off <= 127 { hex("488941"); emit(off); } else { hex("488981"); little(off, 4); }
+        if in_frame {
+            hex("4889"); frame_offset(69, slot + off);
+        } else {
+            hex("488b"); frame_offset(77, slot);
+            if off <= 127 { hex("488941"); emit(off); } else { hex("488981"); little(off, 4); }
+        }
         idx += 1;
         if take("]") { break; } expect(","); if take("]") { break; }
     }
-    hex("488b"); frame_offset(69, slot); boot_set(8, live); return 6;
+    if in_frame { hex("488d"); frame_offset(69, slot); }
+    else { hex("488b"); frame_offset(69, slot); boot_set(8, live); }
+    return 6;
+}
+fn reduction_arg() {
+    let mut ty = 0;
+    if take("[") {
+        ty = vec_literal(true);
+        ty = binary_tail(ty, 1, precedence());
+    } else { ty = expr(1); }
+    require_type(ty, 6); emit(80);
+}
+fn reduction(kernel: i64, paired: bool) -> i64 {
+    let live = boot_get(8);
+    reduction_arg();
+    if paired { expect(","); reduction_arg(); }
+    expect(")"); invoke_builtin(kernel);
+    if paired { hex("4883c410"); } else { hex("4883c408"); }
+    boot_set(8, live); return 5;
 }
 fn ext_builtin(name: i64) -> i64 {
     if name_is(name, "clock_ns") {
@@ -841,24 +873,11 @@ fn ext_builtin(name: i64) -> i64 {
     if name_is(name, "vec_len") {
         require_type(expr(1), 6); expect(")"); hex("488b00"); return 1;
     }
-    if name_is(name, "sum") {
-        require_type(expr(1), 6); emit(80); expect(")"); invoke_builtin(26); hex("4883c408"); return 5;
-    }
-    if name_is(name, "dot") {
-        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
-        invoke_builtin(27); hex("4883c410"); return 5;
-    }
-    if name_is(name, "squared_distance") {
-        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
-        invoke_builtin(28); hex("4883c410"); return 5;
-    }
-    if name_is(name, "vec_norm") {
-        require_type(expr(1), 6); emit(80); expect(")"); invoke_builtin(29); hex("4883c408"); return 5;
-    }
-    if name_is(name, "cosine_similarity") {
-        require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
-        invoke_builtin(30); hex("4883c410"); return 5;
-    }
+    if name_is(name, "sum") { return reduction(26, false); }
+    if name_is(name, "dot") { return reduction(27, true); }
+    if name_is(name, "squared_distance") { return reduction(28, true); }
+    if name_is(name, "vec_norm") { return reduction(29, false); }
+    if name_is(name, "cosine_similarity") { return reduction(30, true); }
     if name_is(name, "vec_add") {
         require_type(expr(1), 6); emit(80); expect(","); require_type(expr(1), 6); emit(80); expect(")");
         invoke_builtin(31); hex("4883c410"); return 6;
@@ -881,7 +900,7 @@ fn ext_builtin(name: i64) -> i64 {
 }
 fn primary() -> i64 {
     if take("(") { if take(")") { return 0; } let t = expr(1); expect(")"); return t; }
-    if take("[") { return vec_literal(); }
+    if take("[") { return vec_literal(false); }
     if take("-") {
         if digit(source(boot_get(2))) {
             if is_float_token() { literal(float_value(true)); return 5; }

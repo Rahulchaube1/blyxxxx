@@ -1,0 +1,10 @@
+/// Score four channels per row against fixed weights and print the total.
+fn main() {
+    let weights = [1.0, 2.0, 3.0, 4.0];
+    let mut total = 0.0;
+    for row in 0..1000000 {
+        let level = row % 8;
+        total = total + dot([level, level + 1, level + 2, level + 3], weights);
+    }
+    println!(total);
+}

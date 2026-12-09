@@ -1,0 +1,97 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "source_sha256": "cfc092b3428ba46ee84b5e5d8e93453291f251ce86fe4c4a5120b8b811aa0224",
+  "rows": 1000000,
+  "expected_stdout": "55000000\n",
+  "builds": {
+    "before": {
+      "compiler_sha256": "91fb12a7587235193d6b70cf35bf840ac9e64d7e180d098e9ccf74c5913c7efe",
+      "program_sha256": "7e79a0bc26e3e9a2ec725c71f43490128b26c30e7ba1ce0645172b9ce9c183fc",
+      "samples": [
+        {
+          "peak_working_set_bytes": 70070272,
+          "elapsed_ms": 61.802
+        },
+        {
+          "peak_working_set_bytes": 70070272,
+          "elapsed_ms": 62.151
+        },
+        {
+          "peak_working_set_bytes": 70082560,
+          "elapsed_ms": 61.14
+        },
+        {
+          "peak_working_set_bytes": 70082560,
+          "elapsed_ms": 62.184
+        },
+        {
+          "peak_working_set_bytes": 70086656,
+          "elapsed_ms": 61.505
+        },
+        {
+          "peak_working_set_bytes": 70082560,
+          "elapsed_ms": 62.099
+        },
+        {
+          "peak_working_set_bytes": 70082560,
+          "elapsed_ms": 60.258
+        },
+        {
+          "peak_working_set_bytes": 70082560,
+          "elapsed_ms": 61.901
+        },
+        {
+          "peak_working_set_bytes": 70082560,
+          "elapsed_ms": 56.025
+        }
+      ],
+      "median_peak_working_set_bytes": 70082560,
+      "median_elapsed_ms": 61.802
+    },
+    "after": {
+      "compiler_sha256": "6a07bcf0e976cfbafbd2bc94b0efc22c0212a697743e51703a8659b70d3bbec1",
+      "program_sha256": "34e2788f9944704cbaac8ca18feebb81109c2cde1b96e7b6d24c3970dbf1d5cf",
+      "samples": [
+        {
+          "peak_working_set_bytes": 6070272,
+          "elapsed_ms": 39.302
+        },
+        {
+          "peak_working_set_bytes": 6066176,
+          "elapsed_ms": 38.006
+        },
+        {
+          "peak_working_set_bytes": 6049792,
+          "elapsed_ms": 39.297
+        },
+        {
+          "peak_working_set_bytes": 6053888,
+          "elapsed_ms": 42.161
+        },
+        {
+          "peak_working_set_bytes": 6066176,
+          "elapsed_ms": 39.782
+        },
+        {
+          "peak_working_set_bytes": 6066176,
+          "elapsed_ms": 37.848
+        },
+        {
+          "peak_working_set_bytes": 6053888,
+          "elapsed_ms": 39.094
+        },
+        {
+          "peak_working_set_bytes": 6053888,
+          "elapsed_ms": 37.723
+        },
+        {
+          "peak_working_set_bytes": 6053888,
+          "elapsed_ms": 36.433
+        }
+      ],
+      "median_peak_working_set_bytes": 6053888,
+      "median_elapsed_ms": 39.094
+    }
+  }
+}
