@@ -18118,15 +18118,15 @@ blyxc --version
 
 #### Try a dated nightly beside stable
 
-Choose the nightly to run the station-report example or to try source-level Linux x64 debugging. Every archive includes RELEASE.json with its source commit and compiler version. Install the tag to make it active, look for 0.6.0-nightly.20261206 in its version output, then select your already installed stable channel again. You can also extract an archive and run its compiler directly.
+Choose the nightly to run the station-report example or to try source-level Linux x64 debugging. Every archive includes RELEASE.json with its source commit and compiler version. Install the tag to make it active, look for 0.6.0-nightly.20261209 in its version output, then select your already installed stable channel again. You can also extract an archive and run its compiler directly.
 
 ```
-blyxup install nightly-2026-12-06
-blyxup run nightly-2026-12-06 --version
+blyxup install nightly-2026-12-09
+blyxup run nightly-2026-12-09 --version
 blyxup default stable
 ```
 
-[Dated platform downloads and signed provenance](https://www.blyx-lang.space/download#nightly) · [Version and source commit for this build](https://github.com/Rahulchaube1/blyxxxx/releases/download/nightly-2026-12-06/RELEASE.json)
+[Dated platform downloads and signed provenance](https://www.blyx-lang.space/download#nightly) · [Version and source commit for this build](https://github.com/Rahulchaube1/blyxxxx/releases/download/nightly-2026-12-09/RELEASE.json)
 
 #### Install the native compiler with Conda
 
@@ -18621,7 +18621,7 @@ fn main() { println!("\u{1f426}" == "🐦"); }
 
 #### Read Unicode, CSV and JSON
 
-Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground or in CLI 0.6.0-nightly.20261206. CLI 0.6.0 and editor 1.8.0 predate these modules.
+Import std::unicode to address a string by Unicode scalar, std::csv to read quoted fields, or std::json to select the original JSON text at a pointer. In the example below, the bird occupies four UTF-8 bytes and one scalar. The program prints 2 and then the bird. An out-of-range index raises an error. Run this in the live playground or in CLI 0.6.0-nightly.20261209. CLI 0.6.0 and editor 1.8.0 predate these modules.
 
 ```
 use std::unicode;
