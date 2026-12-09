@@ -133,17 +133,26 @@ runs:
           fi
         fi
 
-        if [[ ! -f "${bin_dir}/blyxc" && ! -f "${bin_dir}/blyxc.exe" ]]; then
+        if [[ -f "${bin_dir}/blyxc.exe" ]]; then
+          blyxc_bin="${bin_dir}/blyxc.exe"
+        elif [[ -f "${bin_dir}/blyxc" ]]; then
+          blyxc_bin="${bin_dir}/blyxc"
+        else
           echo "::error::Extracted archive did not contain blyxc"
           exit 1
         fi
 
+        export_dir="$bin_dir"
+        if [[ "$ext" == "zip" ]] && command -v cygpath >/dev/null 2>&1; then
+          export_dir="$(cygpath -w "$bin_dir")"
+        fi
+
         if [[ -n "${GITHUB_PATH:-}" ]]; then
-          echo "$bin_dir" >> "$GITHUB_PATH"
+          echo "$export_dir" >> "$GITHUB_PATH"
         fi
         if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
           echo "version=${BLYX_VERSION}" >> "$GITHUB_OUTPUT"
-          echo "install-dir=${bin_dir}" >> "$GITHUB_OUTPUT"
+          echo "install-dir=${export_dir}" >> "$GITHUB_OUTPUT"
         fi
 
-        "${bin_dir}/blyxc" --version
+        "$blyxc_bin" --version

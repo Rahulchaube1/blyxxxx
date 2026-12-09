@@ -29,7 +29,8 @@ def main() -> int:
         "SHA256SUMS",
         "GITHUB_PATH",
         "GITHUB_OUTPUT",
-        'blyxc" --version',
+        "cygpath",
+        '"$blyxc_bin" --version',
     ]:
         if needle not in text:
             print(f"FAIL: missing expected token {needle!r} in {ACTION}", file=sys.stderr)
