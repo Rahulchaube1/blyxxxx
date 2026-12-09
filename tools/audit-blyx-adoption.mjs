@@ -8,7 +8,12 @@ import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 export const DEFAULT_OWNER = 'Rahulchaube1';
+const PROJECT_ORGANIZATION = 'Blyx-lang-space';
 const API = 'https://api.github.com';
+
+function projectOwner(login, owner) {
+  return [owner, PROJECT_ORGANIZATION].some(account => account.toLowerCase() === login.toLowerCase());
+}
 
 export function classifyFile(item, repositoryMetadata, owner = DEFAULT_OWNER) {
   const path = item?.path || '';
@@ -16,9 +21,13 @@ export function classifyFile(item, repositoryMetadata, owner = DEFAULT_OWNER) {
   const fullName = repository.full_name || '';
   const repositoryOwner = repository.owner?.login || fullName.split('/')[0];
   if (!/\.blyx$/i.test(path)) return 'wrong-extension';
-  if (repositoryOwner.toLowerCase() === owner.toLowerCase()) return 'language-owner';
+  const visibility = [repository.visibility, repositoryMetadata?.visibility].filter(Boolean);
+  if (repository.private === true || repositoryMetadata?.private === true ||
+      visibility.some(value => value !== 'public')) return 'private';
+  if (repository.private !== false && repositoryMetadata?.private !== false &&
+      !visibility.includes('public')) return 'unverified';
+  if (projectOwner(repositoryOwner, owner)) return 'language-owner';
   if (repositoryMetadata?.fork === true || repository.fork === true) return 'fork';
-  if (repositoryMetadata?.private === true || repository.private === true) return 'private';
   if (repositoryMetadata?.fork !== false && repository.fork !== false) return 'unverified';
   return 'candidate-for-manual-review';
 }
@@ -38,7 +47,7 @@ export function summarizeSearch(data, metadata = {}, owner = DEFAULT_OWNER) {
     const fullName = item?.repository?.full_name || '';
     const classification = classifyFile(item, metadata[fullName], owner);
     counts[classification] += 1;
-    if (!fullName || classification === 'wrong-extension') continue;
+    if (!fullName || ['wrong-extension', 'private', 'unverified'].includes(classification)) continue;
     let candidate = byRepository.get(fullName);
     if (!candidate) {
       candidate = {
@@ -86,6 +95,7 @@ export function parseArgs(argv) {
 
 async function githubGet(path, token) {
   const response = await fetch(API + path, {
+    redirect: 'error',
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: 'Bearer ' + token,
@@ -109,7 +119,7 @@ async function searchCode(query, limit, token) {
 export async function audit({ owner, limit }, token) {
   const queries = {
     all: 'extension:blyx',
-    excludingLanguageOwner: 'extension:blyx -user:' + owner,
+    excludingLanguageOwner: 'extension:blyx -user:' + owner + ' -org:' + PROJECT_ORGANIZATION,
   };
   const snapshots = {};
   for (const [label, query] of Object.entries(queries)) {
@@ -120,11 +130,11 @@ export async function audit({ owner, limit }, token) {
     )];
     for (const fullName of uniqueRepositories) {
       const [repositoryOwner] = fullName.split('/');
-      if (repositoryOwner.toLowerCase() === owner.toLowerCase()) continue;
+      if (projectOwner(repositoryOwner, owner)) continue;
       try {
         const safeName = fullName.split('/').map(encodeURIComponent).join('/');
         const info = await githubGet('/repos/' + safeName, token);
-        metadata[fullName] = { fork: info.fork, private: info.private, archived: info.archived };
+        metadata[fullName] = { fork: info.fork, private: info.private, visibility: info.visibility, archived: info.archived };
       } catch (error) {
         metadata[fullName] = { verificationError: String(error) };
       }
@@ -132,8 +142,9 @@ export async function audit({ owner, limit }, token) {
     snapshots[label] = { query, ...summarizeSearch(data, metadata, owner) };
   }
   return {
-    generatedAt: new Date().toISOString(), ownerExcluded: owner, snapshots,
+    generatedAt: new Date().toISOString(), ownerExcluded: owner, organizationExcluded: PROJECT_ORGANIZATION, snapshots,
     limitations: [
+      'GitHub reports file matches visible to the search account. Only repositories verified as public are named.',
       'GitHub Code Search may return capped or incomplete results; only one page per query was sampled.',
       'Search totals are NOT verified counts of indexed files from the preceding year.',
       'Candidate repositories are NOT necessarily independent Blyx projects; inspect content and history.',

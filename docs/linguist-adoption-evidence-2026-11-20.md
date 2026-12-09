@@ -1,5 +1,7 @@
 # Blyx public adoption evidence — 2026-11-20
 
+The [December 9 follow-up](linguist-adoption-evidence-2026-12-09.md) also excludes the official GitHub organization.
+
 This is a **manual, date-scoped inspection of visible public GitHub code search results**, not a comprehensive census of indexed files, and not an assertion of GitHub Linguist eligibility.
 
 ## Search method
