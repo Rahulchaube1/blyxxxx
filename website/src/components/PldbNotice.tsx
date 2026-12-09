@@ -41,6 +41,7 @@ export default function PldbNotice({ initial }: { initial: PldbReading | null })
             <p>The Programming Language Database lists Blyx as an open-source language created by Rahul Chaube.</p>
             <div className="actions">
                 <a href={pldbEntry}>View the Blyx entry on PLDB →</a>
+                <a href="https://pldb.io/lists/creators.html#q=Rahul%20Chaube">PLDB creators list</a>
                 <a href="https://pldb.io/pages/the-rankings-algorithm.html">How PLDB ranks languages</a>
             </div>
         </div>

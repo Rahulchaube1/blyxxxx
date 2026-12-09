@@ -1,0 +1,149 @@
+name: "Setup Blyx"
+description: "Download, SHA-256 verify, and install the official Blyx compiler toolchain on GitHub Actions runners."
+author: "The Blyx Project Contributors"
+
+branding:
+  icon: "terminal"
+  color: "blue"
+
+inputs:
+  version:
+    description: "Published Blyx release tag to install (for example: v0.6.0 or nightly-2026-12-09)."
+    required: false
+    default: "v0.6.0"
+  repository:
+    description: "GitHub repository hosting the official Blyx release archives."
+    required: false
+    default: "Rahulchaube1/blyxxxx"
+
+outputs:
+  version:
+    description: "Installed Blyx release tag."
+    value: ${{ steps.install.outputs.version }}
+  install-dir:
+    description: "Absolute path to the installed Blyx toolchain directory."
+    value: ${{ steps.install.outputs.install-dir }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and verify Blyx toolchain
+      id: install
+      shell: bash
+      env:
+        BLYX_VERSION: ${{ inputs.version }}
+        BLYX_REPO: ${{ inputs.repository }}
+      run: |
+        set -euo pipefail
+
+        if [[ ! "$BLYX_VERSION" =~ ^[A-Za-z0-9._-]+$ ]]; then
+          echo "::error::Invalid Blyx version tag: $BLYX_VERSION"
+          exit 1
+        fi
+        if [[ ! "$BLYX_REPO" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]]; then
+          echo "::error::Invalid GitHub repository slug: $BLYX_REPO"
+          exit 1
+        fi
+
+        os="${RUNNER_OS:-$(uname -s)}"
+        arch="${RUNNER_ARCH:-$(uname -m)}"
+
+        case "$os:$arch" in
+          Linux:X64|Linux:x86_64)
+            target="x86_64-unknown-linux-gnu"
+            ext="tar.gz"
+            ;;
+          Linux:ARM64|Linux:aarch64)
+            target="aarch64-unknown-linux-gnu"
+            ext="tar.gz"
+            ;;
+          macOS:X64|Darwin:x86_64)
+            target="x86_64-apple-darwin"
+            ext="tar.gz"
+            ;;
+          macOS:ARM64|Darwin:arm64)
+            target="aarch64-apple-darwin"
+            ext="tar.gz"
+            ;;
+          Windows:X64|MINGW*:x86_64|MSYS*:x86_64)
+            target="x86_64-pc-windows-msvc"
+            ext="zip"
+            ;;
+          *)
+            echo "::error::Unsupported platform for Blyx release archives: $os ($arch)"
+            exit 1
+            ;;
+        esac
+
+        asset="blyx-${BLYX_VERSION}-${target}.${ext}"
+        base_url="https://github.com/${BLYX_REPO}/releases/download/${BLYX_VERSION}"
+        stage="${RUNNER_TEMP:-/tmp}/setup-blyx-${BLYX_VERSION}"
+        install_dir="${stage}/toolchain"
+
+        rm -rf "$stage"
+        mkdir -p "$install_dir"
+
+        echo "Downloading ${asset} and SHA256SUMS from ${BLYX_REPO}@${BLYX_VERSION}..."
+        curl --fail --show-error --silent --location --retry 3 --retry-delay 2 \
+          "${base_url}/${asset}" -o "${stage}/${asset}"
+        curl --fail --show-error --silent --location --retry 3 --retry-delay 2 \
+          "${base_url}/SHA256SUMS" -o "${stage}/SHA256SUMS"
+
+        expected="$(awk -v file="$asset" '
+          {
+            name = $2
+            sub(/^\*/, "", name)
+            sub(/^\.\//, "", name)
+            if (name == file) { print tolower($1); exit }
+          }
+        ' "${stage}/SHA256SUMS")"
+
+        if [[ -z "$expected" ]]; then
+          echo "::error::SHA256SUMS does not contain an entry for ${asset}"
+          exit 1
+        fi
+
+        if command -v sha256sum >/dev/null 2>&1; then
+          actual="$(sha256sum "${stage}/${asset}" | awk '{print tolower($1)}')"
+        elif command -v shasum >/dev/null 2>&1; then
+          actual="$(shasum -a 256 "${stage}/${asset}" | awk '{print tolower($1)}')"
+        else
+          echo "::error::Neither sha256sum nor shasum is available to verify ${asset}"
+          exit 1
+        fi
+
+        if [[ "$actual" != "$expected" ]]; then
+          echo "::error::SHA-256 mismatch for ${asset}: expected ${expected}, got ${actual}"
+          exit 1
+        fi
+        echo "Verified SHA-256 (${actual}) for ${asset}."
+
+        if [[ "$ext" == "tar.gz" ]]; then
+          tar -xzf "${stage}/${asset}" -C "$install_dir"
+        else
+          unzip -q "${stage}/${asset}" -d "$install_dir"
+        fi
+
+        # Flatten single top-level directory if the archive unpacks into one.
+        bin_dir="$install_dir"
+        if [[ ! -x "${install_dir}/blyxc" && ! -f "${install_dir}/blyxc.exe" ]]; then
+          found="$(find "$install_dir" -maxdepth 2 -type f \( -name 'blyxc' -o -name 'blyxc.exe' \) | head -n 1)"
+          if [[ -n "$found" ]]; then
+            bin_dir="$(dirname "$found")"
+          fi
+        fi
+
+        if [[ ! -f "${bin_dir}/blyxc" && ! -f "${bin_dir}/blyxc.exe" ]]; then
+          echo "::error::Extracted archive did not contain blyxc"
+          exit 1
+        fi
+
+        if [[ -n "${GITHUB_PATH:-}" ]]; then
+          echo "$bin_dir" >> "$GITHUB_PATH"
+        fi
+        if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+          echo "version=${BLYX_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "install-dir=${bin_dir}" >> "$GITHUB_OUTPUT"
+        fi
+
+        "${bin_dir}/blyxc" --version

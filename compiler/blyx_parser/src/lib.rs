@@ -675,9 +675,9 @@ impl BlyxParser {
                     Expr::Ident(n, _) => n,
                     _ => "macro".into(),
                 };
-                // Print macros use ordinary expression arguments, not lossy token counts.
-                if name == "print" || name == "println" {
-                    self.expect(&TokenKind::LParen, "Expected '(' after print macro");
+                // Built-in print and assertion macros use ordinary expression arguments, not lossy token counts.
+                if matches!(name.as_str(), "print" | "println" | "assert" | "assert_eq") {
+                    self.expect(&TokenKind::LParen, "Expected '(' after built-in macro");
                     let mut args = Vec::new();
                     while !self.check(&TokenKind::RParen) && !self.is_at_end() {
                         args.push(self.parse_expr(0));
@@ -685,7 +685,7 @@ impl BlyxParser {
                             break;
                         }
                     }
-                    self.expect(&TokenKind::RParen, "Expected ')' after print arguments");
+                    self.expect(&TokenKind::RParen, "Expected ')' after macro arguments");
                     expr = Expr::Call(Box::new(Expr::Ident(format!("{name}!"), span)), args, span);
                     continue;
                 }

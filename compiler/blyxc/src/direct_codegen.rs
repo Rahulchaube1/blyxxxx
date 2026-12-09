@@ -461,6 +461,7 @@ struct DirectCompiler {
     asm: X64Asm,
     rt: RuntimeSyms,
     fns: HashMap<String, FnSig>,
+    consts: blyxc::vm::ConstNames,
     call_fixups: Vec<(usize, String)>,
     rodata_blobs: Vec<(usize, Vec<u8>)>, // (align, data)
     rodata_fixups: Vec<(usize, usize)>,  // (rip_disp_pos, blob_idx)
@@ -568,7 +569,7 @@ enum Const {
 }
 
 impl DirectCompiler {
-    fn new(uses_rt: bool, uses_float_vec: bool) -> Self {
+    fn new(uses_rt: bool, uses_float_vec: bool, consts: blyxc::vm::ConstNames) -> Self {
         Self {
             asm: X64Asm::new(),
             rt: RuntimeSyms {
@@ -584,6 +585,7 @@ impl DirectCompiler {
                 simd: SimdRuntimeSyms::default(),
             },
             fns: HashMap::new(),
+            consts,
             call_fixups: Vec::new(),
             rodata_blobs: Vec::new(),
             rodata_fixups: Vec::new(),
@@ -1658,9 +1660,41 @@ impl DirectCompiler {
             Expr::TupleLit(items, _) if items.is_empty() => Ok(ValType::Unit),
             Expr::ArrayLit(items, _) => self.compile_array_lit(items, st),
             Expr::Ident(name, _) => {
-                let var = st.require_local(name)?.clone();
-                self.load_var(var.storage, var.ty);
-                Ok(var.ty)
+                if let Some(var) = st.lookup(name).cloned() {
+                    self.load_var(var.storage, var.ty);
+                    Ok(var.ty)
+                } else if let Some(cv) = self.consts.get(name).cloned() {
+                    match cv {
+                        blyxc::vm::ConstValue::Int(n) => {
+                            self.asm.mov_ri(RAX, n);
+                            Ok(ValType::I64)
+                        }
+                        blyxc::vm::ConstValue::Float(x) => {
+                            self.emit_load_f64_const(0, x);
+                            Ok(ValType::F64)
+                        }
+                        blyxc::vm::ConstValue::Bool(b) => {
+                            self.asm.mov_ri(RAX, i64::from(b));
+                            Ok(ValType::Bool)
+                        }
+                        blyxc::vm::ConstValue::Str(s) => {
+                            let id = self.intern_string_obj(&s);
+                            let p = self.asm.lea_rip_placeholder(RAX);
+                            self.rodata_fixups.push((p, id));
+                            Ok(ValType::Str)
+                        }
+                    }
+                } else {
+                    Err(blyxc::diagnostics::unknown_name(
+                        "variable",
+                        name,
+                        st.scopes
+                            .iter()
+                            .flatten()
+                            .map(|v| v.name.as_str())
+                            .chain(self.consts.keys().map(String::as_str)),
+                    ))
+                }
             }
             Expr::Neg(inner, _) => {
                 if matches!(inner.as_ref(), Expr::Literal(Lit::Int(v), _) if *v == (1u64 << 63)) {
@@ -2460,6 +2494,38 @@ impl DirectCompiler {
             }
             return Ok(ValType::Unit);
         }
+        if name == "assert!" {
+            if args.is_empty() || args.len() > 2 {
+                return Err("assert! expects one boolean condition and an optional message".into());
+            }
+            let cond_ty = self.compile_expr(&args[0], st, false)?;
+            cond_ty.require(ValType::Bool)?;
+            if let Some(msg) = args.get(1) {
+                self.asm.push_reg(RAX);
+                let msg_ty = self.compile_expr(msg, st, false)?;
+                msg_ty.require(ValType::Str)?;
+                self.asm.pop_reg(RAX);
+            }
+            self.asm.test_rr(RAX, RAX);
+            self.asm.jcc_to(CC_E, self.rt.trap);
+            return Ok(ValType::Unit);
+        }
+        if name == "assert_eq!" {
+            if args.len() != 2 {
+                return Err("assert_eq! expects two expressions".into());
+            }
+            let eq = Expr::Binary(
+                BinOp::Eq,
+                Box::new(args[0].clone()),
+                Box::new(args[1].clone()),
+                blyx_ast::Span::default(),
+            );
+            let eq_ty = self.compile_expr(&eq, st, false)?;
+            eq_ty.require(ValType::Bool)?;
+            self.asm.test_rr(RAX, RAX);
+            self.asm.jcc_to(CC_E, self.rt.trap);
+            return Ok(ValType::Unit);
+        }
 
         // `std::rt` bare-metal real-time builtins
         if self.uses_rt && !self.fns.contains_key(name) {
@@ -2796,7 +2862,7 @@ impl DirectCompiler {
         shrink_has_tco: bool,
     ) -> Result<(usize, usize, bool, bool), String> {
         let f = &opt.def;
-        let mut probe = DirectCompiler::new(self.uses_rt, self.uses_float_vec);
+        let mut probe = DirectCompiler::new(self.uses_rt, self.uses_float_vec, self.consts.clone());
         probe.fns = self.fns.clone();
         let ret_type = ValType::from_ast(&f.return_type)?;
         let mut st = FnState::new(f.name.clone(), ret_type, 0, self.uses_rt);
@@ -3177,6 +3243,7 @@ pub fn try_build_elf(file: &BlyxFile, output: &Path, source: Option<&Path>) -> R
     let mut uses_rt = false;
     let mut has_main = false;
 
+    let consts = blyxc::vm::collect_consts(file)?;
     for item in &file.items {
         match item {
             Item::Fn(f) | Item::Function(f) if !f.is_async && f.generics.is_empty() => {
@@ -3194,6 +3261,7 @@ pub fn try_build_elf(file: &BlyxFile, output: &Path, source: Option<&Path>) -> R
                 }
                 raw_fns.push(f);
             }
+            Item::Const(_) => {}
             Item::Use(u) if u.path == "std::rt" => {
                 uses_rt = true;
             }
@@ -3210,9 +3278,10 @@ pub fn try_build_elf(file: &BlyxFile, output: &Path, source: Option<&Path>) -> R
     } else {
         direct_opt::optimize_functions(&raw_fns)
     };
-    let uses_float_vec = file_uses_float_or_vec(&opt_fns);
+    let uses_float_vec = file_uses_float_or_vec(&opt_fns)
+        || consts.values().any(|v| matches!(v, blyxc::vm::ConstValue::Float(_)));
 
-    let mut compiler = DirectCompiler::new(uses_rt, uses_float_vec);
+    let mut compiler = DirectCompiler::new(uses_rt, uses_float_vec, consts);
     compiler.debug = source.map(SourceMap::new);
     let mut seen = HashSet::new();
     for opt in &opt_fns {

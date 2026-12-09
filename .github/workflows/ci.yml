@@ -36,12 +36,14 @@ jobs:
       - name: Test workspace
         run: cargo test --workspace
 
-      - name: Test project commands, language tools and Rosetta examples
+      - name: Test project commands, language tools, PLDB features and Rosetta examples
         run: |
           python tools/test-language-tools.py target/debug/blyx
           python tools/test-rosetta.py target/debug/blyxc
           python tools/test-build-targets.py target/debug/blyx
           python tools/test-elf-debug.py target/debug/blyx
+          python tools/test-setup-blyx.py
+          python tools/verify-pldb-features.py target/debug/blyxc
 
       - name: Exercise the hosted C ABI through Python
         run: |

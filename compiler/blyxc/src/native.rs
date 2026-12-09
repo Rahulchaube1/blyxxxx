@@ -49,7 +49,9 @@ fn operator(op: BinOp) -> Lowered {
 
 struct Lowerer<'a> {
     functions: HashMap<String, String>,
+    consts: blyxc::vm::ConstNames,
     imports: HashSet<&'a str>,
+    scopes: Vec<HashSet<String>>,
 }
 
 // A call can read a caller's variables, but cannot rebind them. Blocks can.
@@ -63,45 +65,79 @@ fn reads_only(e: &Expr) -> bool {
     }
 }
 
+fn lower_const(value: &blyxc::vm::ConstValue) -> String {
+    match value {
+        blyxc::vm::ConstValue::Int(n) => format!("{n}i64"),
+        blyxc::vm::ConstValue::Float(f) => format!("f64::from_bits({})", f.to_bits()),
+        blyxc::vm::ConstValue::Bool(b) => b.to_string(),
+        blyxc::vm::ConstValue::Str(s) => format!("String::from({s:?})"),
+    }
+}
+
 impl Lowerer<'_> {
-    fn block(&self, block: &Block) -> Lowered {
-        let mut code = String::from("{\n");
-        for (index, stmt) in block.stmts.iter().enumerate() {
-            let s = match stmt {
-                Stmt::Let { name, is_mut, value: Some(value), ty: annotation, .. } => {
-                    let mutable = if *is_mut { "mut " } else { "" };
-                    let annotation = annotation
-                        .as_ref()
-                        .map(ty)
-                        .transpose()?
-                        .map(|t| format!(": {t}"))
-                        .unwrap_or_default();
-                    format!("let {mutable}v_{name}{annotation} = {};", self.expr(value)?)
-                }
-                Stmt::Expr(e) if index + 1 == block.stmts.len() => self.expr(e)?,
-                Stmt::Semi(e) | Stmt::Expr(e) => format!("{};", self.expr(e)?),
-                Stmt::Return(e, _) | Stmt::Break(e, _) => {
-                    let keyword = if matches!(stmt, Stmt::Return(..)) { "return" } else { "break" };
-                    let value = e.as_ref().map(|x| self.expr(x)).transpose()?.unwrap_or_default();
-                    format!("{keyword} {value};")
-                }
-                Stmt::Continue(_) => "continue;".into(),
-                _ => {
-                    return Err(
-                        "native build requires initialized bindings and top-level functions".into(),
-                    );
-                }
-            };
-            code.push_str(&s);
-            code.push('\n');
+    fn is_local(&self, name: &str) -> bool {
+        self.scopes.iter().rev().any(|scope| scope.contains(name))
+    }
+
+    fn define_local(&mut self, name: &str) {
+        if let Some(scope) = self.scopes.last_mut() {
+            scope.insert(name.to_owned());
         }
-        code.push('}');
-        Ok(code)
+    }
+
+    fn block(&mut self, block: &Block) -> Lowered {
+        self.scopes.push(HashSet::new());
+        let mut code = String::from("{\n");
+        let res: Lowered = (|| {
+            for (index, stmt) in block.stmts.iter().enumerate() {
+                let s = match stmt {
+                    Stmt::Let { name, is_mut, value: Some(value), ty: annotation, .. } => {
+                        let mutable = if *is_mut { "mut " } else { "" };
+                        let annotation = annotation
+                            .as_ref()
+                            .map(ty)
+                            .transpose()?
+                            .map(|t| format!(": {t}"))
+                            .unwrap_or_default();
+                        let rhs = self.expr(value)?;
+                        self.define_local(name);
+                        format!("let {mutable}v_{name}{annotation} = {rhs};")
+                    }
+                    Stmt::Expr(e) if index + 1 == block.stmts.len() => self.expr(e)?,
+                    Stmt::Semi(e) | Stmt::Expr(e) => format!("{};", self.expr(e)?),
+                    Stmt::Return(e, _) | Stmt::Break(e, _) => {
+                        let keyword =
+                            if matches!(stmt, Stmt::Return(..)) { "return" } else { "break" };
+                        let value =
+                            e.as_ref().map(|x| self.expr(x)).transpose()?.unwrap_or_default();
+                        format!("{keyword} {value};")
+                    }
+                    Stmt::Continue(_) => "continue;".into(),
+                    _ => {
+                        return Err(
+                            "native build requires initialized bindings and top-level functions"
+                                .into(),
+                        );
+                    }
+                };
+                code.push_str(&s);
+                code.push('\n');
+            }
+            code.push('}');
+            Ok(code)
+        })();
+        self.scopes.pop();
+        res
     }
 
     /// Borrow a local identifier directly for read-only vector builtins to avoid `Rc::clone`.
-    fn vec_arg(&self, e: &Expr) -> Lowered {
-        if let Expr::Ident(name, _) = e { Ok(format!("&v_{name}")) } else { self.expr(e) }
+    fn vec_arg(&mut self, e: &Expr) -> Lowered {
+        if let Expr::Ident(name, _) = e {
+            if self.is_local(name) || !self.consts.contains_key(name) {
+                return Ok(format!("&v_{name}"));
+            }
+        }
+        self.expr(e)
     }
 
     fn pattern(&self, p: &Pattern, string_match: bool) -> Lowered {
@@ -129,7 +165,7 @@ impl Lowerer<'_> {
         })
     }
 
-    fn expr(&self, e: &Expr) -> Lowered {
+    fn expr(&mut self, e: &Expr) -> Lowered {
         Ok(match e {
             Expr::Literal(l, _) => match l {
                 Lit::Int(n) => format!(
@@ -142,7 +178,14 @@ impl Lowerer<'_> {
                 Lit::Char(c) => format!("String::from({:?})", c.to_string()),
             },
             Expr::TupleLit(items, _) if items.is_empty() => "()".into(),
-            Expr::Ident(name, _) => format!("v_{name}.clone()"),
+            Expr::Ident(name, _) => {
+                if !self.is_local(name) {
+                    if let Some(cv) = self.consts.get(name) {
+                        return Ok(lower_const(cv));
+                    }
+                }
+                format!("v_{name}.clone()")
+            }
             Expr::ArrayLit(items, _) => {
                 let vals = items
                     .iter()
@@ -168,6 +211,9 @@ impl Lowerer<'_> {
                 let Expr::Ident(n, _) = target.as_ref() else {
                     return Err("assignment requires a variable".into());
                 };
+                if !self.is_local(n) && self.consts.contains_key(n) {
+                    return Err(format!("cannot assign to constant '{n}'"));
+                }
                 // Keep the current allocation for v = buffer_set(v,i,value).
                 // Evaluate i and value before taking the mutable borrow of v.
                 if let (Expr::Assign { .. }, Expr::Call(callee, args, _)) = (e, value.as_ref()) {
@@ -207,24 +253,31 @@ impl Lowerer<'_> {
             }
             Expr::Block(b) => self.block(b)?,
             Expr::If { cond, then_branch, else_branch, .. } => {
+                let cond_code = self.expr(cond)?;
+                let then_code = self.block(then_branch)?;
                 let fallback = else_branch
                     .as_ref()
                     .map(|e| self.expr(e))
                     .transpose()?
                     .map(|e| format!(" else {{ {e} }}"))
                     .unwrap_or_default();
-                format!("if {} {}{fallback}", self.expr(cond)?, self.block(then_branch)?)
+                format!("if {cond_code} {then_code}{fallback}")
             }
             Expr::While { cond, body, .. } => {
-                format!("while {} {{ {}; }}", self.expr(cond)?, self.block(body)?)
+                let cond_code = self.expr(cond)?;
+                let body_code = self.block(body)?;
+                format!("while {cond_code} {{ {body_code}; }}")
             }
             Expr::For { binding, start, end, inclusive, body, .. } => {
                 let range_op = if *inclusive { "..=" } else { ".." };
+                let start_code = self.expr(start)?;
+                let end_code = self.expr(end)?;
+                self.scopes.push(HashSet::from([binding.clone()]));
+                let body_code = self.block(body);
+                self.scopes.pop();
                 format!(
-                    "for v_{binding} in ({}){range_op}({}) {{ {}; }}",
-                    self.expr(start)?,
-                    self.expr(end)?,
-                    self.block(body)?
+                    "for v_{binding} in ({start_code}){range_op}({end_code}) {{ {}; }}",
+                    body_code?
                 )
             }
             Expr::Loop { body, label: None, .. } => format!("loop {{ {}; }}", self.block(body)?),
@@ -240,14 +293,22 @@ impl Lowerer<'_> {
                 let mut rendered_arms = Vec::with_capacity(arms.len());
                 for arm in arms {
                     let pat = self.pattern(&arm.pat, string_match)?;
-                    let guard = arm
-                        .guard
-                        .as_ref()
-                        .map(|g| Ok::<_, String>(format!(" if {}", self.expr(g)?)))
-                        .transpose()?
-                        .unwrap_or_default();
-                    let body = self.expr(&arm.body)?;
-                    rendered_arms.push(format!("{pat}{guard} => {{ {body} }}"));
+                    self.scopes.push(HashSet::new());
+                    if let Pattern::Ident(bound, _) = &arm.pat {
+                        self.define_local(bound);
+                    }
+                    let arm_res = (|| -> Lowered {
+                        let guard = arm
+                            .guard
+                            .as_ref()
+                            .map(|g| Ok::<_, String>(format!(" if {}", self.expr(g)?)))
+                            .transpose()?
+                            .unwrap_or_default();
+                        let body = self.expr(&arm.body)?;
+                        Ok(format!("{pat}{guard} => {{ {body} }}"))
+                    })();
+                    self.scopes.pop();
+                    rendered_arms.push(arm_res?);
                 }
                 format!("match {subj} {{ {} }}", rendered_arms.join(", "))
             }
@@ -266,7 +327,25 @@ impl Lowerer<'_> {
                         if name == "println!" { "println!();" } else { "" }
                     ));
                 }
-                if let Some(symbol) = self.functions.get(name.as_str()) {
+                if name == "assert!" {
+                    let args = args.iter().map(|e| self.expr(e)).collect::<Result<Vec<_>, _>>()?;
+                    return match args.as_slice() {
+                        [cond] => Ok(format!("assert_cond(boolean({cond}), None)")),
+                        [cond, msg] => Ok(format!("assert_cond(boolean({cond}), Some({msg}))")),
+                        _ => {
+                            Err("assert! expects one boolean condition and an optional message"
+                                .into())
+                        }
+                    };
+                }
+                if name == "assert_eq!" {
+                    let args = args.iter().map(|e| self.expr(e)).collect::<Result<Vec<_>, _>>()?;
+                    return match args.as_slice() {
+                        [left, right] => Ok(format!("assert_eq_val({left}, {right})")),
+                        _ => Err("assert_eq! expects two expressions".into()),
+                    };
+                }
+                if let Some(symbol) = self.functions.get(name.as_str()).cloned() {
                     let args = args.iter().map(|e| self.expr(e)).collect::<Result<Vec<_>, _>>()?;
                     return Ok(format!("{symbol}({})", args.join(",")));
                 }
@@ -310,7 +389,12 @@ impl Lowerer<'_> {
                     return Err(blyxc::diagnostics::unknown_name(
                         "function",
                         name,
-                        self.functions.keys().map(String::as_str).chain(["print!", "println!"]),
+                        self.functions.keys().map(String::as_str).chain([
+                            "print!",
+                            "println!",
+                            "assert!",
+                            "assert_eq!",
+                        ]),
                     ));
                 }
             }
@@ -333,7 +417,8 @@ fn host_module(name: &str) -> Option<&'static str> {
         "text_starts" | "text_ends" | "text_concat" | "text_before" | "text_after"
         | "text_lines" | "text_split" | "text_trim" | "text_is_number" | "text_number"
         | "int_text" => "std::text",
-        "path_join" | "is_file" | "read_text" => "std::fs",
+        "path_join" | "is_file" | "is_dir" | "read_text" | "write_text" | "append_text"
+        | "create_dir" | "remove_file" => "std::fs",
         "buffer_fill" | "buffer_set" => "std::buffer",
         "clock_ns" | "sleep_us" | "deadline_wait" => "std::rt",
         "http_get_text" => "std::http",
@@ -366,6 +451,7 @@ impl ModuleGraph {
         }
         let id = self.next_id;
         self.next_id += 1;
+        let consts = blyxc::vm::collect_consts(file)?;
         let mut symbols = HashMap::new();
         let mut public = HashMap::new();
         let mut imports = HashSet::new();
@@ -386,6 +472,7 @@ impl ModuleGraph {
                     }
                     functions.push(f);
                 }
+                Item::Const(_) => {}
                 Item::Use(u) if blyxc::std_primitives::is_data_module(&u.path) => {
                     self.uses_data = true;
                     imports.insert(u.path.as_str());
@@ -435,7 +522,7 @@ impl ModuleGraph {
                 }
                 _ => {
                     return Err(
-                        "native build supports imports and synchronous, non-generic functions"
+                        "native build supports imports, constants and synchronous, non-generic functions"
                             .into(),
                     );
                 }
@@ -444,7 +531,7 @@ impl ModuleGraph {
         if root && !has_main {
             return Err("native build requires fn main()".into());
         }
-        let lowerer = Lowerer { functions: symbols, imports };
+        let mut lowerer = Lowerer { functions: symbols, consts, imports, scopes: Vec::new() };
         for f in functions {
             let params = f
                 .params
@@ -452,11 +539,14 @@ impl ModuleGraph {
                 .map(|p| Ok(format!("v_{}: {}", p.name, ty(&p.ty)?)))
                 .collect::<Result<Vec<_>, String>>()?;
             let result = f.return_type.as_ref().map(ty).transpose()?.unwrap_or_else(|| "()".into());
+            lowerer.scopes.push(f.params.iter().map(|p| p.name.clone()).collect());
+            let body = lowerer.block(&f.body);
+            lowerer.scopes.pop();
             self.code.push_str(&format!(
                 "\nfn {}({}) -> {result} {}\n",
                 lowerer.functions[&f.name],
                 params.join(","),
-                lowerer.block(&f.body)?
+                body?
             ));
         }
         self.visiting.remove(path);

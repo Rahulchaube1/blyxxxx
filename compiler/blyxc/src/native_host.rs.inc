@@ -95,8 +95,31 @@ fn int_text(value: i64) -> String { value.to_string() }
 fn read_text(path: String) -> String {
     std::fs::read_to_string(&path).unwrap_or_else(|e| fail(&format!("cannot read {path}: {e}")))
 }
+fn write_text(path: String, content: String) {
+    std::fs::write(&path, &content).unwrap_or_else(|e| fail(&format!("cannot write {path}: {e}")));
+}
+fn append_text(path: String, content: String) {
+    use std::io::Write;
+    let mut file = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&path)
+        .unwrap_or_else(|e| fail(&format!("cannot append {path}: {e}")));
+    file.write_all(content.as_bytes())
+        .unwrap_or_else(|e| fail(&format!("cannot append {path}: {e}")));
+}
+fn create_dir(path: String) {
+    std::fs::create_dir_all(&path)
+        .unwrap_or_else(|e| fail(&format!("cannot create directory {path}: {e}")));
+}
 fn is_file(path: String) -> bool {
     std::path::Path::new(&path).is_file()
+}
+fn is_dir(path: String) -> bool {
+    std::path::Path::new(&path).is_dir()
+}
+fn remove_file(path: String) {
+    std::fs::remove_file(&path).unwrap_or_else(|e| fail(&format!("cannot remove {path}: {e}")));
 }
 fn path_text(path: PathBuf) -> String {
     path.into_os_string().into_string().unwrap_or_else(|_| fail("path is not valid Unicode"))

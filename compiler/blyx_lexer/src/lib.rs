@@ -298,6 +298,9 @@ impl<'a> BlyxLexer<'a> {
 
     pub fn next_token(&mut self) -> Token {
         loop {
+            if self.pos == 0 && self.input.starts_with("#!") && !self.input.starts_with("#![") {
+                self.advance_while(|ch| ch != '\n');
+            }
             self.skip_whitespace();
             let (start, line, col) = (self.pos, self.line, self.column);
             let Some(c) = self.peek() else {
@@ -818,5 +821,18 @@ mod tests {
     fn test_unicode_idents() {
         let mut lexer = BlyxLexer::new("こんにちは");
         assert_eq!(lexer.next_token().kind, TokenKind::Ident("こんにちは".to_string()));
+    }
+
+    #[test]
+    fn test_shebang_skips_first_line_and_preserves_inner_attribute() {
+        let mut script = BlyxLexer::new("#!/usr/bin/env blyx\nfn main() {}");
+        let first = script.next_token();
+        assert_eq!(first.kind, TokenKind::Fn);
+        assert_eq!((first.span.line, first.span.column), (2, 1));
+
+        let mut attr = BlyxLexer::new("#![feature(blyx_experimental)]\nfn main() {}");
+        assert_eq!(attr.next_token().kind, TokenKind::Hash);
+        assert_eq!(attr.next_token().kind, TokenKind::Bang);
+        assert_eq!(attr.next_token().kind, TokenKind::LBrack);
     }
 }

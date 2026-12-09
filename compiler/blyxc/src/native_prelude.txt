@@ -212,6 +212,19 @@ fn at(v: impl VecSlice, i: i64) -> f64 {
 }
 
 fn fail(msg: &str) -> ! { eprintln!("runtime error: {msg}"); std::process::exit(4) }
+fn assert_cond(cond: bool, msg: Option<String>) {
+    if !cond {
+        match msg {
+            Some(text) => fail(&format!("assertion failed: {text}")),
+            None => fail("assertion failed"),
+        }
+    }
+}
+fn assert_eq_val<T: PartialEq + std::fmt::Debug>(left: T, right: T) {
+    if left != right {
+        fail(&format!("assertion failed: left != right ({left:?} != {right:?})"));
+    }
+}
 trait Printable { fn emit(&self); }
 macro_rules! printable {
     ($($t:ty),*) => { $(impl Printable for $t { fn emit(&self) { print!("{}", self) } })* }

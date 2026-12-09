@@ -108,6 +108,13 @@ impl ModuleGraph {
             .iter()
             .map(|m| crate::std_primitives::Imports::from_file(&m.ast))
             .collect();
+        let mut consts = Vec::with_capacity(self.modules.len());
+        for m in &self.modules {
+            consts.push(
+                crate::vm::collect_consts(&m.ast)
+                    .map_err(|e| format!("{}: {e}", m.path.display()))?,
+            );
+        }
         let mut definitions = Vec::<(&FnDef, usize)>::new();
         let mut scopes = vec![FunctionNames::new(); self.modules.len()];
         let mut exports = vec![FunctionNames::new(); self.modules.len()];
@@ -148,7 +155,7 @@ impl ModuleGraph {
         }
         Ok(CompiledProgram::compile_functions(
             definitions.into_iter().map(|(f, id)| {
-                (f, &scopes[id], imports[id], Some(self.modules[id].path.as_path()))
+                (f, &scopes[id], &consts[id], imports[id], Some(self.modules[id].path.as_path()))
             }),
             main,
             false,

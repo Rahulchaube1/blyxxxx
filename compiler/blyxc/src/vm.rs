@@ -6,7 +6,9 @@
 //! Works identically on native targets and `wasm32-unknown-unknown`.
 
 use crate::diagnostic_hints::{type_mismatch, unknown_name};
-use blyx_ast::{BinOp, Block, BlyxFile, Expr, FnDef, Item, Lit, Pattern, Span, Stmt, UnOp};
+use blyx_ast::{
+    BinOp, Block, BlyxFile, BlyxType, Expr, FnDef, Item, Lit, Pattern, Span, Stmt, UnOp,
+};
 use std::collections::HashMap;
 use std::io::Write;
 #[cfg(not(target_arch = "wasm32"))]
@@ -114,6 +116,8 @@ pub enum Builtin {
     DeadlineWait,
     Print,
     Println,
+    Assert,
+    AssertEq,
 }
 
 crate::diagnostic_hints::operation_names! {
@@ -231,6 +235,159 @@ struct CompiledFn {
 
 pub(crate) type FunctionNames = HashMap<String, (u32, usize)>;
 
+#[derive(Debug, Clone, PartialEq)]
+pub enum ConstValue {
+    Int(i64),
+    Float(f64),
+    Bool(bool),
+    Str(String),
+}
+
+pub type ConstNames = HashMap<String, ConstValue>;
+
+fn eval_const_item(expr: &Expr, env: &ConstNames) -> Result<ConstValue, String> {
+    match expr {
+        Expr::Literal(Lit::Int(v), _) => i64::try_from(*v)
+            .map(ConstValue::Int)
+            .map_err(|_| "integer literal exceeds i64 range".into()),
+        Expr::Literal(Lit::Float(f), _) => Ok(ConstValue::Float(*f)),
+        Expr::Literal(Lit::Bool(b), _) => Ok(ConstValue::Bool(*b)),
+        Expr::Literal(Lit::String(s), _) => Ok(ConstValue::Str(s.clone())),
+        Expr::Literal(Lit::Char(c), _) => Ok(ConstValue::Str(c.to_string())),
+        Expr::Ident(name, _) => env
+            .get(name)
+            .cloned()
+            .ok_or_else(|| format!("unknown constant '{name}' in const expression")),
+        Expr::Neg(inner, _) | Expr::Unary(UnOp::Neg, inner, _) => match inner.as_ref() {
+            Expr::Literal(Lit::Int(v), _) if *v == (1u64 << 63) => Ok(ConstValue::Int(i64::MIN)),
+            _ => match eval_const_item(inner, env)? {
+                ConstValue::Int(n) => {
+                    n.checked_neg().map(ConstValue::Int).ok_or_else(|| "integer overflow".into())
+                }
+                ConstValue::Float(f) => Ok(ConstValue::Float(-f)),
+                _ => Err("cannot negate non-numeric constant".into()),
+            },
+        },
+        Expr::Unary(UnOp::Not, inner, _) => match eval_const_item(inner, env)? {
+            ConstValue::Bool(b) => Ok(ConstValue::Bool(!b)),
+            _ => Err("logical not in const requires boolean".into()),
+        },
+        Expr::Binary(op, l, r, _) => {
+            let lv = eval_const_item(l, env)?;
+            let rv = eval_const_item(r, env)?;
+            match (lv, rv) {
+                (ConstValue::Int(a), ConstValue::Int(b)) => match op {
+                    BinOp::Add => a
+                        .checked_add(b)
+                        .map(ConstValue::Int)
+                        .ok_or_else(|| "integer overflow".into()),
+                    BinOp::Sub => a
+                        .checked_sub(b)
+                        .map(ConstValue::Int)
+                        .ok_or_else(|| "integer overflow".into()),
+                    BinOp::Mul => a
+                        .checked_mul(b)
+                        .map(ConstValue::Int)
+                        .ok_or_else(|| "integer overflow".into()),
+                    BinOp::Div => {
+                        if b == 0 {
+                            Err("division by zero".into())
+                        } else {
+                            a.checked_div(b)
+                                .map(ConstValue::Int)
+                                .ok_or_else(|| "integer overflow".into())
+                        }
+                    }
+                    BinOp::Rem => {
+                        if b == 0 {
+                            Err("remainder by zero".into())
+                        } else {
+                            a.checked_rem(b)
+                                .map(ConstValue::Int)
+                                .ok_or_else(|| "integer overflow".into())
+                        }
+                    }
+                    BinOp::BitAnd => Ok(ConstValue::Int(a & b)),
+                    BinOp::BitOr => Ok(ConstValue::Int(a | b)),
+                    BinOp::BitXor => Ok(ConstValue::Int(a ^ b)),
+                    BinOp::Shl => {
+                        if (0..64).contains(&b) {
+                            Ok(ConstValue::Int(a << b))
+                        } else {
+                            Err("shift count out of range (must be 0..=63)".into())
+                        }
+                    }
+                    BinOp::Shr => {
+                        if (0..64).contains(&b) {
+                            Ok(ConstValue::Int(a >> b))
+                        } else {
+                            Err("shift count out of range (must be 0..=63)".into())
+                        }
+                    }
+                    BinOp::Eq => Ok(ConstValue::Bool(a == b)),
+                    BinOp::Ne => Ok(ConstValue::Bool(a != b)),
+                    BinOp::Lt => Ok(ConstValue::Bool(a < b)),
+                    BinOp::Le => Ok(ConstValue::Bool(a <= b)),
+                    BinOp::Gt => Ok(ConstValue::Bool(a > b)),
+                    BinOp::Ge => Ok(ConstValue::Bool(a >= b)),
+                    _ => Err("unsupported integer operator in const expression".into()),
+                },
+                (ConstValue::Float(a), ConstValue::Float(b)) => match op {
+                    BinOp::Add => Ok(ConstValue::Float(a + b)),
+                    BinOp::Sub => Ok(ConstValue::Float(a - b)),
+                    BinOp::Mul => Ok(ConstValue::Float(a * b)),
+                    BinOp::Div => Ok(ConstValue::Float(a / b)),
+                    BinOp::Rem => Ok(ConstValue::Float(a % b)),
+                    BinOp::Eq => Ok(ConstValue::Bool(a == b)),
+                    BinOp::Ne => Ok(ConstValue::Bool(a != b)),
+                    BinOp::Lt => Ok(ConstValue::Bool(a < b)),
+                    BinOp::Le => Ok(ConstValue::Bool(a <= b)),
+                    BinOp::Gt => Ok(ConstValue::Bool(a > b)),
+                    BinOp::Ge => Ok(ConstValue::Bool(a >= b)),
+                    _ => Err("unsupported float operator in const expression".into()),
+                },
+                (ConstValue::Bool(a), ConstValue::Bool(b)) => match op {
+                    BinOp::And => Ok(ConstValue::Bool(a && b)),
+                    BinOp::Or => Ok(ConstValue::Bool(a || b)),
+                    BinOp::Eq => Ok(ConstValue::Bool(a == b)),
+                    BinOp::Ne => Ok(ConstValue::Bool(a != b)),
+                    _ => Err("unsupported boolean operator in const expression".into()),
+                },
+                (ConstValue::Str(a), ConstValue::Str(b)) => match op {
+                    BinOp::Eq => Ok(ConstValue::Bool(a == b)),
+                    BinOp::Ne => Ok(ConstValue::Bool(a != b)),
+                    _ => Err("unsupported string operator in const expression".into()),
+                },
+                _ => Err("type mismatch in const expression".into()),
+            }
+        }
+        _ => Err("unsupported expression in const declaration".into()),
+    }
+}
+
+pub fn collect_consts(file: &BlyxFile) -> Result<ConstNames, String> {
+    let mut consts = ConstNames::new();
+    for item in &file.items {
+        if let Item::Const(c) = item {
+            let value = eval_const_item(&c.value, &consts)?;
+            let matches_type = match (&c.ty, &value) {
+                (BlyxType::I64, ConstValue::Int(_)) => true,
+                (BlyxType::F64, ConstValue::Float(_)) => true,
+                (BlyxType::Bool, ConstValue::Bool(_)) => true,
+                (BlyxType::Str | BlyxType::String, ConstValue::Str(_)) => true,
+                _ => false,
+            };
+            if !matches_type {
+                return Err(format!("constant '{}' value does not match declared type", c.name));
+            }
+            if consts.insert(c.name.clone(), value).is_some() {
+                return Err(format!("duplicate constant '{}'", c.name));
+            }
+        }
+    }
+    Ok(consts)
+}
+
 pub struct CompiledProgram {
     functions: Vec<CompiledFn>,
     main_idx: Option<usize>,
@@ -256,6 +413,7 @@ struct FnCompiler<'a> {
     source_path: Option<&'a std::path::Path>,
     data_imports: crate::std_primitives::Imports,
     fn_map: &'a HashMap<String, (u32, usize)>,
+    consts: &'a ConstNames,
     strings: &'a mut Vec<Rc<String>>,
     errors: &'a mut Vec<String>,
     code: Vec<Op>,
@@ -271,6 +429,7 @@ impl<'a> FnCompiler<'a> {
     fn new(
         data_imports: crate::std_primitives::Imports,
         fn_map: &'a HashMap<String, (u32, usize)>,
+        consts: &'a ConstNames,
         strings: &'a mut Vec<Rc<String>>,
         errors: &'a mut Vec<String>,
     ) -> Self {
@@ -278,6 +437,7 @@ impl<'a> FnCompiler<'a> {
             source_path: None,
             data_imports,
             fn_map,
+            consts,
             strings,
             errors,
             code: Vec::with_capacity(64),
@@ -321,10 +481,15 @@ impl<'a> FnCompiler<'a> {
                 .map(String::as_str)
                 .chain(BUILTIN_NAMES.iter().map(|(name, _)| *name))
                 .chain(self.data_imports.visible_names())
-                .chain(["print!", "println!"]);
+                .chain(["print!", "println!", "assert!", "assert_eq!"]);
             unknown_name(kind, name, visible)
         } else {
-            let visible = self.scopes.iter().flatten().map(|v| v.name.as_str());
+            let visible = self
+                .scopes
+                .iter()
+                .flatten()
+                .map(|v| v.name.as_str())
+                .chain(self.consts.keys().map(String::as_str));
             unknown_name(kind, name, visible)
         };
         if let Some(path) = self.source_path {
@@ -629,7 +794,22 @@ impl<'a> FnCompiler<'a> {
                 Some((slot, _)) => {
                     self.emit(Op::LoadLocal(slot));
                 }
-                None => self.unresolved("variable", name, *span),
+                None => match self.consts.get(name) {
+                    Some(ConstValue::Int(n)) => {
+                        self.emit(Op::ConstInt(*n));
+                    }
+                    Some(ConstValue::Float(f)) => {
+                        self.emit(Op::ConstFloat(*f));
+                    }
+                    Some(ConstValue::Bool(b)) => {
+                        self.emit(Op::ConstBool(*b));
+                    }
+                    Some(ConstValue::Str(s)) => {
+                        let id = self.intern_str(s);
+                        self.emit(Op::ConstStr(id));
+                    }
+                    None => self.unresolved("variable", name, *span),
+                },
             },
             Expr::ArrayLit(items, _) => {
                 for item in items {
@@ -726,7 +906,11 @@ impl<'a> FnCompiler<'a> {
                     return;
                 };
                 let Some((slot, is_mut)) = self.resolve_local(name) else {
-                    self.unresolved("variable", name, *span);
+                    if self.consts.contains_key(name) {
+                        self.emit_trap(format!("cannot assign to constant '{name}'"));
+                    } else {
+                        self.unresolved("variable", name, *span);
+                    }
                     return;
                 };
                 if !is_mut {
@@ -745,7 +929,11 @@ impl<'a> FnCompiler<'a> {
                     return;
                 };
                 let Some((slot, is_mut)) = self.resolve_local(name) else {
-                    self.unresolved("variable", name, *span);
+                    if self.consts.contains_key(name) {
+                        self.emit_trap(format!("cannot assign to constant '{name}'"));
+                    } else {
+                        self.unresolved("variable", name, *span);
+                    }
                     return;
                 };
                 if !is_mut {
@@ -1011,6 +1199,30 @@ impl<'a> FnCompiler<'a> {
                     self.emit(Op::Builtin(b, 1));
                     return;
                 }
+                if name == "assert!" {
+                    if args.is_empty() || args.len() > 2 {
+                        self.emit_trap(
+                            "assert! expects one boolean condition and an optional message",
+                        );
+                        return;
+                    }
+                    for arg in args {
+                        self.compile_expr(arg);
+                    }
+                    self.emit(Op::Builtin(Builtin::Assert, args.len() as u32));
+                    return;
+                }
+                if name == "assert_eq!" {
+                    if args.len() != 2 {
+                        self.emit_trap("assert_eq! expects two expressions");
+                        return;
+                    }
+                    for arg in args {
+                        self.compile_expr(arg);
+                    }
+                    self.emit(Op::Builtin(Builtin::AssertEq, 2));
+                    return;
+                }
                 if let Some(&(fn_idx, expected_arity)) = self.fn_map.get(name) {
                     for arg in args {
                         self.compile_expr(arg);
@@ -1116,11 +1328,32 @@ impl CompiledProgram {
 
         let main = fn_map.get("main").map(|(i, _)| *i as usize);
         let imports = crate::std_primitives::Imports::from_file(file);
-        Self::compile_functions(
-            fn_defs.into_iter().map(|f| (f, &fn_map, imports, None)),
-            main,
-            _debug,
-        )
+        match collect_consts(file) {
+            Ok(consts) => Self::compile_functions(
+                fn_defs.into_iter().map(|f| (f, &fn_map, &consts, imports, None)),
+                main,
+                _debug,
+            ),
+            Err(const_err) => {
+                let mut program = Self {
+                    functions: Vec::new(),
+                    main_idx: main,
+                    strings: Vec::new(),
+                    errors: vec![const_err],
+                };
+                for f in fn_defs {
+                    program.functions.push(CompiledFn {
+                        name: f.name.clone(),
+                        #[cfg(not(target_arch = "wasm32"))]
+                        points: Vec::new(),
+                        arity: f.params.len() as u32,
+                        max_locals: f.params.len() as u32,
+                        code: vec![Op::Trap(0)],
+                    });
+                }
+                program
+            }
+        }
     }
 
     pub(crate) fn compile_functions<'a>(
@@ -1128,6 +1361,7 @@ impl CompiledProgram {
             Item = (
                 &'a FnDef,
                 &'a FunctionNames,
+                &'a ConstNames,
                 crate::std_primitives::Imports,
                 Option<&'a std::path::Path>,
             ),
@@ -1138,8 +1372,8 @@ impl CompiledProgram {
         let mut strings = Vec::new();
         let mut errors = Vec::new();
         let mut functions = Vec::with_capacity(defs.len());
-        for (f, scope, imports, source_path) in defs {
-            let mut compiler = FnCompiler::new(imports, scope, &mut strings, &mut errors);
+        for (f, scope, consts, imports, source_path) in defs {
+            let mut compiler = FnCompiler::new(imports, scope, consts, &mut strings, &mut errors);
             compiler.source_path = source_path;
             #[cfg(not(target_arch = "wasm32"))]
             if _debug {
@@ -1829,6 +2063,37 @@ impl<'a> Vm<'a> {
                 self.output.write_all(b"\n").map_err(|e| format!("printing failed: {e}"))?;
                 Ok(Value::Unit)
             }
+            Builtin::Assert => match args {
+                [Value::Bool(true)] | [Value::Bool(true), Value::Str(_)] => Ok(Value::Unit),
+                [Value::Bool(false)] => Err("assertion failed".into()),
+                [Value::Bool(false), Value::Str(msg)] => Err(format!("assertion failed: {msg}")),
+                [Value::Bool(_), other] => Err(type_mismatch("str", other.type_name())),
+                [cond, ..] => Err(type_mismatch("boolean", cond.type_name())),
+                [] => Err("assert! expects one boolean condition and an optional message".into()),
+            },
+            Builtin::AssertEq => match args {
+                [l, r] => {
+                    let eq = match (l, r) {
+                        (Value::Int(a), Value::Float(b)) => (*a as f64) == *b,
+                        (Value::Float(a), Value::Int(b)) => *a == (*b as f64),
+                        _ => l == r,
+                    };
+                    if eq {
+                        Ok(Value::Unit)
+                    } else {
+                        let mut left_buf = Vec::new();
+                        let mut right_buf = Vec::new();
+                        let _ = l.write_display(&mut left_buf);
+                        let _ = r.write_display(&mut right_buf);
+                        Err(format!(
+                            "assertion failed: left != right ({} != {})",
+                            String::from_utf8_lossy(&left_buf),
+                            String::from_utf8_lossy(&right_buf),
+                        ))
+                    }
+                }
+                _ => Err("assert_eq! expects two expressions".into()),
+            },
             Builtin::Len => match args {
                 [Value::Vector(v)] => Ok(Value::Int(v.len() as i64)),
                 [Value::Str(s)] => Ok(Value::Int(s.len() as i64)),
