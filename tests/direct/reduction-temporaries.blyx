@@ -1,0 +1,39 @@
+fn pair(x: i64) -> vector {
+    return [x, x + 1];
+}
+
+fn nested(n: i64) -> f64 {
+    if n == 0 { return 1.0; }
+    return dot([n, n + 1], [nested(n - 1), 1.0]);
+}
+
+fn mark(x: i64) -> i64 {
+    print!(x);
+    return x;
+}
+
+fn score_or_skip(n: i64) -> f64 {
+    return sum([if n == 0 { return 17.0; } else { n }, n]);
+}
+
+fn main() {
+    let x = 3;
+    let saved = pair(x);
+    let another = pair(9);
+    println!(dot([mark(1), mark(2)], [mark(3), mark(4)]));
+    println!(dot([x, sum([x, -1])], [x + 1, sum([x, 2])]));
+    println!(nested(3));
+    println!(squared_distance([x, 4], [6, x]));
+    println!(vec_norm([x, 4]));
+    println!(cosine_similarity([x, 0], [-x, 0]));
+    println!(sum([]));
+    println!(sum([x,]));
+    println!(sum([x, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]));
+    println!(sum([x, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]));
+    println!(dot(saved, another));
+    println!(dot([x, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                 [x, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]));
+    println!(sum([x, 0.5]));
+    println!(score_or_skip(0));
+    println!(score_or_skip(x));
+}

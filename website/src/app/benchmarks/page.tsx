@@ -25,6 +25,20 @@ export default function Benchmarks() {
                     Each study names the release tested. Compare full-process times for command-line use and inner-loop times for work inside a running application.
                 </p>
             </header>
+            <section className="prose block" id="stream-score">
+                <h2>Scoring a million four-channel readings</h2>
+                <p>Each row supplies four changing values to a dot product. Both native Blyx programs printed the same total of 55,000,000. Reusing temporary vector storage in the function frame reduced peak memory on this Windows x64 workload.</p>
+                <div className="table-box"><table>
+                    <caption>Median of nine fresh processes per build on an Intel Core i5-12450H</caption>
+                    <thead><tr><th scope="col">Self-hosted compiler build</th><th scope="col">Peak working set</th><th scope="col">Elapsed time</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Before the change · 6f74262</th><td>66.84 MiB</td><td>61.80 ms</td></tr>
+                        <tr><th scope="row">With temporary vector reuse</th><td>5.77 MiB</td><td>39.09 ms</td></tr>
+                    </tbody>
+                </table></div>
+                <p>The compiler can reuse storage for short vector literals consumed directly by a numerical reduction. The example includes input generation and process startup. Compilation takes place before timing.</p>
+                <div className="actions"><a href={repository + "/blob/blyx-main/examples/numerics/stream_score.blyx"}>Read the Blyx program</a><a href={repository + "/tree/blyx-main/tools/benchmarks/stream-score"}>Reproduce the benchmark and inspect all samples</a></div>
+            </section>
             <section className="prose" id="meter-stream">
                 <h2>Process ten million meter readings</h2>
                 <p>A simulated meter advances by 37 on a 1,024-position dial. Each program generates the same readings, counts jumps larger than 500 and sums the absolute changes. It keeps only the previous reading and running totals. Input generation is timed. There is no sensor I/O or input array.</p>

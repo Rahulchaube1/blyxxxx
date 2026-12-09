@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import shutil
+import sys
 import tempfile
 
 SOURCE = Path(__file__).resolve().parents[1] / "compiler/blyxc/bootstrap/compiler.blyx"
@@ -138,11 +139,28 @@ def main():
         for name, expected in [
             ("scoped-types", b"inner\nouter\nearly\ntail\n5\n"),
             ("function-buckets", b"63\n"),
+            ("reduction-temporaries", b"123411\n22\n31\n10\n5\n-1\n0\n3\n18\n19\n67\n39\n3.5\n17\n6\n"),
             ("instruction-widths", b"70\n0\n2147483648\n4294967295\n4294967296\n-9223372036854775808\n"),
         ]:
             compile_with(two, (fixtures / (name + ".blyx")).read_bytes(), exe, env)
             r = run(exe, b"", env)
             assert (r.returncode, r.stdout) == (0, expected), (name, r)
+        compile_with(two, b"fn main(){let n=2; println!(dot([n], [n, n]));}", exe, env)
+        assert run(exe, b"", env).returncode == 4
+        stream = SOURCE.parents[3] / "examples/numerics/stream_score.blyx"
+        compile_with(two, stream.read_bytes(), exe, env)
+        if sys.platform == "linux":
+            import resource
+
+            def limit_address_space():
+                limit = 32 * 1024 * 1024
+                resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+
+            r = subprocess.run([exe], capture_output=True, env=env, timeout=30,
+                               preexec_fn=limit_address_space)
+        else:
+            r = run(exe, b"", env)
+        assert (r.returncode, r.stdout, r.stderr) == (0, b"55000000\n", b""), r
         for code, diagnostic in [
             (b"fn main(){ {let local=3;} println!(local); }", b"unknown binding"),
             (b"fn main(){ {1}+2 println!(3); }", b"expected semicolon"),
