@@ -2,6 +2,8 @@ import { connection } from "next/server";
 import { handbookSiteName, languageSiteName, pageMetadata } from "@/lib/metadata";
 import StructuredData from "@/components/StructuredData";
 import LanguageActivity from "@/components/LanguageActivity";
+import PldbNotice from "@/components/PldbNotice";
+import { readPldbRanking } from "@/lib/pldb-ranking";
 import { languageReadings } from "@/lib/language-counters";
 import GuideIndex from "@/components/GuideIndex";
 import { bookEdition, buyMeACoffee, cliArticle, cliVersion, docs, githubSponsors, guideLink, playLink, website, workflowRelease } from "@/lib/site";
@@ -39,7 +41,7 @@ export default async function Home() {
     );
     if (bookEdition) return <>{identity}<GuideIndex /></>;
     await connection();
-    const counts = await languageReadings();
+    const [counts, ranking] = await Promise.all([languageReadings(), readPldbRanking()]);
     return (
         <main>
             {identity}
@@ -78,6 +80,7 @@ export default async function Home() {
                 </div>
             </section>
             <div className="wrap">
+                <PldbNotice initial={ranking} />
                 <section className="prose block"><h2>Choose a compiler</h2>
                     <p>Start with <code>blyx run</code> to run a program or a project with local numerical imports. On Windows and Linux x64, <code>blyx build --backend selfhost</code> uses a compiler written in Blyx to produce supported native executables. Programs that read files or use command-line arguments use the native Rust backend and a system linker.</p>
                     <div className="actions"><a href="/download">Install the CLI</a><a href="/status">Compare supported features by backend</a></div>
