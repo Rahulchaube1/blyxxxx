@@ -8,14 +8,29 @@ const item = (owner, repo, path, fork) => ({
   repository: {
     full_name: owner + '/' + repo,
     owner: { login: owner },
+    private: false,
     ...(fork === undefined ? {} : { fork }),
   },
 });
 
 test('excludes language owner files, forks, and wrong extension', () => {
   assert.equal(classifyFile(item('Rahulchaube1', 'blyxxxx', 'src/model.blyx')), 'language-owner');
+  assert.equal(classifyFile(item('bLyX-LANG-sPaCe', 'framework', 'src/model.blyx', false)), 'language-owner');
   assert.equal(classifyFile(item('other', 'fork', 'main.blyx', true)), 'fork');
   assert.equal(classifyFile(item('other', 'repo', 'data.txt', false)), 'wrong-extension');
+});
+
+test('omits private, internal and unverified repository names and paths', () => {
+  const privateFile = item('Rahulchaube1', 'private-project', 'sensitive.blyx', false);
+  privateFile.repository.private = true;
+  const internalFile = item('org', 'internal-project', 'sensitive.blyx', false);
+  internalFile.repository.visibility = 'internal';
+  const unknownFile = item('other', 'uncertain-project', 'sensitive.blyx', false);
+  delete unknownFile.repository.private;
+  const result = summarizeSearch({ items: [privateFile, internalFile, unknownFile] });
+  assert.deepEqual(result.sampledRepositories, []);
+  assert.equal(result.sampleClassification.private, 2);
+  assert.equal(result.sampleClassification.unverified, 1);
 });
 
 test('only verified non-forks become manual-review candidates', () => {
