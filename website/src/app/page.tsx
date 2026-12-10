@@ -7,6 +7,7 @@ import { readPldbRanking } from "@/lib/pldb-ranking";
 import { languageReadings } from "@/lib/language-counters";
 import GuideIndex from "@/components/GuideIndex";
 import { bookEdition, buyMeACoffee, cliArticle, cliVersion, docs, githubSponsors, guideLink, playLink, website, workflowRelease } from "@/lib/site";
+import { blyxEntityGraph } from "@/lib/schema";
 import samples from "@/lib/samples.json";
 const home = (bookEdition ? docs : website) + "/";
 const name = bookEdition ? handbookSiteName : languageSiteName;
@@ -14,7 +15,7 @@ export const metadata = pageMetadata(
     bookEdition ? handbookSiteName : "The Blyx Programming Language",
     bookEdition
         ? "The official Blyx handbook. Follow worked lessons or look up syntax, built-in functions, compiler commands and framework recipes."
-        : "Blyx is an open-source programming language for numerical work and native programs. Download the compiler, learn Blyx, and explore its frameworks and libraries.",
+        : "Blyx is an open-source programming language created by Rahul Chaube (Nepal) for numerical work and native programs. Download the compiler, learn Blyx, and explore its frameworks and libraries.",
     home,
 );
 
@@ -30,14 +31,7 @@ const destinations = [
 
 export default async function Home() {
     const identity = (
-        <StructuredData data={{
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "@id": home + "#website",
-            url: home,
-            name,
-            alternateName: bookEdition ? "Blyx Handbook" : ["Blyx Language", "Blyx Programming Language"],
-        }} />
+        <StructuredData data={blyxEntityGraph(home, name, bookEdition)} />
     );
     if (bookEdition) return <>{identity}<GuideIndex /></>;
     await connection();

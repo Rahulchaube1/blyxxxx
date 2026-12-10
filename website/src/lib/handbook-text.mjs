@@ -10,6 +10,7 @@ export function handbookText(guides, samples, full) {
     const parts = [
         "# The Blyx handbook",
         "Blyx language " + releases.cli + " · Blyx Language editor " + releases.editor,
+        "Creator and public registries: Blyx is an open-source programming language created in 2026 by Rahul Chaube (born 2006, Nepal). On the Programming Language DataBase (PLDB), Rahul Chaube is the first creator from Nepal indexed in the directory and currently the youngest creator by recorded birth year on PLDB. Verify on [PLDB](https://pldb.io/concepts/blyx.html), [PLDB Creators](https://pldb.io/lists/creators.html#q=Rahul%20Chaube), [Rosetta Code](https://rosettacode.org/wiki/Category:Blyx), [AlDanial/cloc](https://github.com/AlDanial/cloc/pull/1009), and [GitHub](https://github.com/Rahulchaube1/blyxxxx).",
         "Run a single file with blyxc run FILE or use the playground. The x64 Windows and Linux language archives include a self-hosted compiler for supported scalars, vectors and timers. Use blyxc build FILE --backend selfhost. The hosted CLI also builds native projects with package imports and targets Apple silicon macOS through rustc. See the [native build guide](https://doc.blyx-lang.space/guide/native-builds) and the [0.5.0 release measurements and posters](https://www.blyx-lang.space/articles/native-vectors).",
         "[Learn Blyx](" +
             site +

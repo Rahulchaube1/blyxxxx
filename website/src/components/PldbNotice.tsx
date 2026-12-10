@@ -38,10 +38,11 @@ export default function PldbNotice({ initial }: { initial: PldbReading | null })
     return <section id="news" className={"block " + styles.notice} aria-labelledby="news-title">
         <div>
             <h2 id="news-title">Blyx news</h2>
-            <p>The Programming Language Database lists Blyx as an open-source language created by Rahul Chaube.</p>
+            <p>The Programming Language DataBase (PLDB) lists Blyx as an open-source language created by Rahul Chaube (born 2006, Nepal) — the first creator from Nepal indexed in PLDB and currently the youngest creator by recorded birth year on PLDB.</p>
             <div className="actions">
                 <a href={pldbEntry}>View the Blyx entry on PLDB →</a>
                 <a href="https://pldb.io/lists/creators.html#q=Rahul%20Chaube">PLDB creators list</a>
+                <a href="https://rosettacode.org/wiki/Category:Blyx">Rosetta Code</a>
                 <a href="https://pldb.io/pages/the-rankings-algorithm.html">How PLDB ranks languages</a>
             </div>
         </div>

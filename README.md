@@ -2,9 +2,9 @@
 
 # Blyx programming language
 
-Blyx is an open-source programming language. Run a `.blyx` file on the bytecode VM, work with numerical vectors, or build a native executable. The language CLI ships for Windows x64, Linux x64 and ARM64, and Intel and Apple Silicon macOS. The playground runs the same portable VM in a browser.
+Blyx is an open-source programming language created in 2026 by [Rahul Chaube](https://www.rahulchaube1.com/) (born 2006, Nepal). Run a `.blyx` file on the bytecode VM, work with numerical vectors, or build a native executable. The language CLI ships for Windows x64, Linux x64 and ARM64, and Intel and Apple Silicon macOS. The playground runs the same portable VM in a browser.
 
-[Try the playground](https://www.blyx-lang.space/play) · [Read the language guide](https://doc.blyx-lang.space/) · [Download Blyx](https://www.blyx-lang.space/download) · [Project website](https://www.blyx-lang.space/)
+[Try the playground](https://www.blyx-lang.space/play) · [Read the language guide](https://doc.blyx-lang.space/) · [Download Blyx](https://www.blyx-lang.space/download) · [Project website](https://www.blyx-lang.space/) · [PLDB entry](https://pldb.io/concepts/blyx.html) · [PLDB creators](https://pldb.io/lists/creators.html#q=Rahul%20Chaube) · [Rosetta Code](https://rosettacode.org/wiki/Category:Blyx) · [cloc support](https://github.com/AlDanial/cloc/pull/1009)
 
 <!-- blyx-repository-traffic -->
 [![Blyx repository traffic for the last 14 days](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxxxx.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxxxx)
