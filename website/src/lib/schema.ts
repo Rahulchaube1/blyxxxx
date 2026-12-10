@@ -12,6 +12,7 @@ export const creatorSameAs = [
 ];
 
 export const languageSameAs = [
+    "https://www.wikidata.org/wiki/Q142447781",
     "https://pldb.io/concepts/blyx.html",
     "https://rosettacode.org/wiki/Category:Blyx",
     repository,
