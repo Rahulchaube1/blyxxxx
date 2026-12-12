@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { cliVersion, guideLink, playLink, website } from "@/lib/site";
 import GuideIndex from "@/components/GuideIndex";
+import IntroVideo from "@/components/IntroVideo";
 export const metadata = pageMetadata(
     "Blyx for beginners",
     "Write your first Blyx program in the browser. Learn how to print a value, use variables and loops, and test a small project.",
@@ -9,6 +10,7 @@ export const metadata = pageMetadata(
 export default function Learn() {
     return (
         <GuideIndex course>
+            <IntroVideo />
             <section className="prose first-lesson">
                 <h2>Choose the nearest point</h2>
                 <p>Compare the observation (2, 3) with two candidate points. <a href={playLink("nearest-centroid")}>Try the calculation in your browser</a>, then <a href="/articles/native-vectors#build">build the same program with Blyx {cliVersion}</a> on Windows or Linux x64.</p>

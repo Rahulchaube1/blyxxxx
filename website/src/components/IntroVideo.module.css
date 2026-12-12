@@ -1,0 +1,83 @@
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.player {
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+}
+
+.player :is(button, a, iframe) {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--dark);
+}
+
+.player img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.play {
+    position: absolute;
+    top: 79%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0.65em 1.25em;
+    border-radius: 100px;
+    white-space: nowrap;
+    color: var(--dark);
+    background: var(--accent);
+    font-size: clamp(13px, 3cqw, 17px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.player :is(button, a):is(:hover, :focus-visible) .play {
+    background: white;
+}
+
+.copy {
+    display: grid;
+    gap: 14px;
+}
+
+.copy h2 {
+    text-wrap: balance;
+}
+
+.copy p {
+    color: var(--muted);
+}
+
+.copy .meta {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--teal);
+}
+
+.copy > div {
+    margin-top: 6px;
+    column-gap: 20px;
+    font-size: 15px;
+}
+
+@media (max-width: 800px) {
+    .intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
