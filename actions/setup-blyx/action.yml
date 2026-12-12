@@ -104,9 +104,9 @@ runs:
         fi
 
         if command -v sha256sum >/dev/null 2>&1; then
-          actual="$(sha256sum "${stage}/${asset}" | awk '{print tolower($1)}')"
+          actual="$(sha256sum "${stage}/${asset}" | awk '{ sub(/^\\/, "", $1); print tolower($1) }')"
         elif command -v shasum >/dev/null 2>&1; then
-          actual="$(shasum -a 256 "${stage}/${asset}" | awk '{print tolower($1)}')"
+          actual="$(shasum -a 256 "${stage}/${asset}" | awk '{ sub(/^\\/, "", $1); print tolower($1) }')"
         else
           echo "::error::Neither sha256sum nor shasum is available to verify ${asset}"
           exit 1
