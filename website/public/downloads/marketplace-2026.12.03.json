@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-07T03:50:43.912760+00:00",
-  "packagesVerified": 105,
+  "verifiedAt": "2026-12-12T11:17:30.821158+00:00",
+  "packagesVerified": 111,
   "packagesExpected": 220,
   "packages": [
     {
@@ -472,6 +472,24 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-embargo-clock/0.2.0/1796615353006/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-embedding-reindex",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 114921,
+      "sha256": "fb59aedfa4fecd7302a1e02e7294801f238aaabd3195372cea839fdc7512309c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-embedding-reindex-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-embedding-reindex/0.2.0/1797074162661/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-exchange-stock",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 81819,
+      "sha256": "9b7410c23ad6a5381a94b0e980478983b5685ac1d274fc424c78b24e92a0da51",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-exchange-stock-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-exchange-stock/0.2.0/1797074165419/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-fantail",
       "version": "0.2.0",
       "platform": "universal",
@@ -481,6 +499,24 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fantail/0.2.0/1796327632213/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-fd-adadelta-step",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 112344,
+      "sha256": "23fa4da5903b0fda6422d5a8d9b6cf75e2907f9464227e155324dcb757e0823f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-adadelta-step-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-adadelta-step/0.2.0/1797074167717/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-adagrad-step",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 101556,
+      "sha256": "2198d52466f149944a6273f371453aab8e98936e4e56862278d290c8b88be775",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-adagrad-step-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-adagrad-step/0.2.0/1797074170131/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-fd-adamw-step",
       "version": "0.2.0",
       "platform": "universal",
@@ -488,6 +524,24 @@
       "sha256": "90b44196e0802a2c8b01c3588c8d2a879619cc8fdd4c220efea7ee47595c524c",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-adamw-step-0.2.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-adamw-step/0.2.0/1796327622171/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-adaptive-clip",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 109789,
+      "sha256": "f3d05bd354dc4f02851e5d548b7bb25873008527338ce785bc9132be95b1d4c1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-adaptive-clip-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-adaptive-clip/0.2.0/1797074172374/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-affine-quantize",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 78195,
+      "sha256": "4b5a0a4981c58f6f82b8a843cdb3933cccbcacf5adf91ecaba604955f94046f8",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-affine-quantize-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-affine-quantize/0.2.0/1797074174298/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-flamingo",
