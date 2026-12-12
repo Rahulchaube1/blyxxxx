@@ -120,8 +120,14 @@ runs:
 
         if [[ "$ext" == "tar.gz" ]]; then
           tar -xzf "${stage}/${asset}" -C "$install_dir"
-        else
+        elif command -v unzip >/dev/null 2>&1; then
           unzip -q "${stage}/${asset}" -d "$install_dir"
+        elif command -v powershell.exe >/dev/null 2>&1; then
+          win_zip="$(cygpath -w "${stage}/${asset}" 2>/dev/null || echo "${stage}/${asset}")"
+          win_dest="$(cygpath -w "$install_dir" 2>/dev/null || echo "$install_dir")"
+          powershell.exe -NoLogo -NoProfile -Command "Expand-Archive -LiteralPath '${win_zip}' -DestinationPath '${win_dest}' -Force"
+        else
+          tar -xf "${stage}/${asset}" -C "$install_dir"
         fi
 
         # Flatten single top-level directory if the archive unpacks into one.
