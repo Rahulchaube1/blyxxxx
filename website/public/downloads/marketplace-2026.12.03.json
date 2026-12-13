@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-12T11:17:30.821158+00:00",
-  "packagesVerified": 111,
+  "verifiedAt": "2026-12-13T11:55:37.577294+00:00",
+  "packagesVerified": 117,
   "packagesExpected": 220,
   "packages": [
     {
@@ -542,6 +542,60 @@
       "sha256": "4b5a0a4981c58f6f82b8a843cdb3933cccbcacf5adf91ecaba604955f94046f8",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-affine-quantize-0.2.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-affine-quantize/0.2.0/1797074174298/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-amsgrad-step",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 62617,
+      "sha256": "f5a97e9b5b143a2b984f6ec8fce5c7c71ae351c56ce09c0b64a164a6a90536f5",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-amsgrad-step-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-amsgrad-step/0.2.0/1797135700047/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-brier-fit",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 90018,
+      "sha256": "dfd90a1c87d5b0d67fac633c24fe608d5906c03d4f301d23bcef099466f7317c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-brier-fit-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-brier-fit/0.2.0/1797135701842/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-cauchy-fit",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 93681,
+      "sha256": "f799f84a353d64bd434cc0cf54955449ebcb5d978069996433b998f4f902b612",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-cauchy-fit-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-cauchy-fit/0.2.0/1797135704419/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-centralize-grad",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 105106,
+      "sha256": "d0952d3b869a36686a2e0e00be779bc2030b5c09d122a7feb8f9123d5bb26b23",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-centralize-grad-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-centralize-grad/0.2.0/1797135716626/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-clip-row-grad",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 91857,
+      "sha256": "7cd21ba2cd2fccd6f61ef8d90a127636950d087493f4fafa75d5c35d257b9f8e",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-clip-row-grad-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-clip-row-grad/0.2.0/1797135720972/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-cosine-fit",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 104919,
+      "sha256": "fe3e650073bae4e692d551fa295c27e474bbffacb3d46ec3930abe0e78828322",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-cosine-fit-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-cosine-fit/0.2.0/1797135722904/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-flamingo",
