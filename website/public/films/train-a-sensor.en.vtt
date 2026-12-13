@@ -1,0 +1,107 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:03.929
+Your sensor reads 20.
+The reference reads 20.5.
+
+2
+00:00:03.929 --> 00:00:05.664
+How would you correct it?
+
+3
+00:00:06.134 --> 00:00:09.671
+Adding half a degree works here.
+But look at the other end of the scale.
+
+4
+00:00:10.141 --> 00:00:13.644
+When the sensor reads 22,
+the reference reads 23.
+
+5
+00:00:14.444 --> 00:00:19.282
+Let's train a small model in BlyxTorch,
+using five simulated pairs of readings.
+
+6
+00:00:19.752 --> 00:00:23.141
+Our model draws a line.
+Two numbers decide where it goes.
+
+7
+00:00:23.611 --> 00:00:24.834
+Gain sets the slope.
+
+8
+00:00:24.834 --> 00:00:28.020
+Offset sets the prediction
+when the raw reading is 20.
+
+9
+00:00:28.820 --> 00:00:31.802
+We start with a gain of one,
+and an offset of 19.
+
+10
+00:00:32.602 --> 00:00:35.857
+The gap between each prediction
+and its reference is an error.
+
+11
+00:00:36.327 --> 00:00:38.440
+Square those errors
+and take their average.
+
+12
+00:00:38.440 --> 00:00:40.984
+We start at 2.375.
+
+13
+00:00:41.784 --> 00:00:44.706
+BlyxTorch uses automatic differentiation
+to tell us
+
+14
+00:00:44.706 --> 00:00:47.758
+how the loss changes
+with each parameter.
+
+15
+00:00:48.228 --> 00:00:51.780
+We use those gradients to adjust
+both numbers, then repeat.
+
+16
+00:00:52.250 --> 00:00:53.581
+After just three updates,
+
+17
+00:00:53.581 --> 00:00:57.040
+the mean squared error is below 0.04.
+
+18
+00:00:57.840 --> 00:01:00.716
+After 55, the gain is 1.25,
+
+19
+00:01:00.716 --> 00:01:03.082
+and the offset is 20.5.
+
+20
+00:01:03.882 --> 00:01:08.025
+Let's try a reading between the points
+we trained on. 18.5.
+
+21
+00:01:08.825 --> 00:01:11.293
+The model predicts 18.625.
+
+22
+00:01:12.093 --> 00:01:14.675
+Open the example,
+change a reference value,
+
+23
+00:01:14.675 --> 00:01:16.650
+and watch both predictions change.

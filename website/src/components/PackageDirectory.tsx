@@ -16,6 +16,7 @@ export default function PackageDirectory({ category }: { category: PackageCatego
                     {category === "framework"
                         ? <a href={workflowRelease}>Download the 51 native workflow commands</a>
                         : <a href="/packages/framesignal#import">See how to import a library</a>}
+                    {category === "framework" && <a href="/demos#train-a-sensor">Watch a BlyxTorch training example</a>}
                     {category === "framework" && <a href="/frameworks/flightdeck">50 Flightdeck GPU training workflows</a>}
                     {category === "framework" && <a href="/frameworks/editors">Framework editor downloads and store versions</a>}
                     {category === "framework" && <a href="/articles/range-windows#frameworks">Run the new replay, column and tensor-budget examples</a>}

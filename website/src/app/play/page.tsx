@@ -1,3 +1,4 @@
+import { ExampleFilm } from "@/components/ShortFilms";
 import { pageMetadata } from "@/lib/metadata";
 import { website } from "@/lib/site";
 import Runner from "@/components/Runner";
@@ -28,6 +29,7 @@ export default async function Playground({
             <div className="block">
                 <h2>{active.title}</h2>
                 <p className="subtle">{active.description}</p>
+                <ExampleFilm key={active.id} example={active.id} />
             </div>
             <p><a href={"/examples/source/" + active.id} download>Download this Blyx example</a></p>
             <Runner playground={active.id} exampleOutput={active.expected} key={active.id} code={active.code} filename={active.file} />

@@ -1,3 +1,4 @@
+import { FeaturedFilm } from "@/components/ShortFilms";
 import { pageMetadata } from "@/lib/metadata";
 import { guideLink, website } from "@/lib/site";
 
@@ -6,6 +7,7 @@ export const metadata = pageMetadata("Blyx project demos", "Try interactive Blyx
 export default function Demos() {
     return <main className="wrap">
         <header className="page-head"><h1>Blyx project demos</h1><p>Try a project, inspect its measurements and run the source yourself.</p></header>
+        <FeaturedFilm id="train-a-sensor" />
         <section className="block" id="field-tools"><h2>CSV tools for your own data</h2>
             <p>Both native programs read a UTF-8 CSV and print their results as CSV. Each download includes both tools, their Blyx source, sample data and a README. Extract the archive and run the commands from its directory. Windows users can run <code>.\telemetry.exe</code> and <code>.\model-score.exe</code>.</p>
             <div className="grid">

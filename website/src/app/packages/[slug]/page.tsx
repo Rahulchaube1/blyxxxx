@@ -1,3 +1,4 @@
+import { FeaturedFilm } from "@/components/ShortFilms";
 import { condaSource, sourceCollection } from "@/lib/source-channel";
 import { pageMetadata } from "@/lib/metadata";
 import StructuredData from "@/components/StructuredData";
@@ -77,6 +78,7 @@ export default async function Package({ params }: Props) {
                     <a href={p.logo} download={p.slug + ".png"}>Download logo (PNG)</a>
                 </div>
             </header>
+            {slug === "blyxtorch" && <FeaturedFilm id="train-a-sensor" />}
             <article className="prose">
                 {framework?.windowExample && <section id="window">
                     <h2>Run the named-column example</h2>

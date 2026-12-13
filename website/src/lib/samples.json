@@ -45,6 +45,15 @@
         "code": "// Blyx Example 1: Hello World\n// Official Domain: https://blyx-lang.space\n\nfn main() {\n    println!(\"Hello, World from Blyx!\");\n}\n"
     },
     {
+        "id": "count-seats",
+        "title": "Count seats in rows",
+        "category": "Control flow",
+        "description": "Each row has one more seat than the last. Change 1..=4 to 1..=5 and predict the total before you run it.",
+        "file": "examples/basic/rows.blyx",
+        "code": "fn main() {\n    let mut seats = 0;\n    for row in 1..=4 {\n        seats += row;\n    }\n    println!(seats);\n}\n",
+        "expected": "10\n"
+    },
+    {
         "id": "weighted-mean",
         "title": "Weighted mean",
         "category": "Numerics",

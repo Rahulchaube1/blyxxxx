@@ -1,3 +1,4 @@
+import ShortFilms from "@/components/ShortFilms";
 import { connection } from "next/server";
 import { handbookSiteName, languageSiteName, pageMetadata } from "@/lib/metadata";
 import StructuredData from "@/components/StructuredData";
@@ -75,7 +76,7 @@ export default async function Home() {
                 </div>
             </section>
             <div className="wrap">
-                <IntroVideo />
+                <ShortFilms />
                 <PldbNotice initial={ranking} />
                 <section className="prose block"><h2>Choose a compiler</h2>
                     <p>Start with <code>blyx run</code> to run a program or a project with local numerical imports. On Windows and Linux x64, <code>blyx build --backend selfhost</code> uses a compiler written in Blyx to produce supported native executables. Programs that read files or use command-line arguments use the native Rust backend and a system linker.</p>
@@ -120,6 +121,7 @@ export default async function Home() {
                         <a href={workflowRelease}>Download the 51 native workflow commands</a>
                     </div>
                 </section>
+                <div className="block"><IntroVideo /></div>
                 <section className="prose block">
                     <h2>Try five Blyx packages on real development tasks</h2>
                     <dl className="flagships">{[

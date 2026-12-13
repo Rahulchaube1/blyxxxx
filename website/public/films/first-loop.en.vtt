@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:04.694
+How many seats fit in four rows
+if each row gets one more seat?
+
+2
+00:00:05.551 --> 00:00:09.520
+Start with one seat in the front row.
+Then two, three, and four.
+
+3
+00:00:10.920 --> 00:00:14.811
+Let's get Blyx to count them.
+Open the playground and find main.
+
+4
+00:00:15.667 --> 00:00:18.042
+That's the function
+where this program starts.
+
+5
+00:00:18.899 --> 00:00:23.777
+Inside the braces, let creates a variable
+called seats. We start at zero.
+
+6
+00:00:24.634 --> 00:00:27.266
+The word mut means
+we can change that number.
+
+7
+00:00:28.666 --> 00:00:32.565
+Now add a for loop. Row takes
+each value from one through four.
+
+8
+00:00:33.421 --> 00:00:36.480
+See the equals sign?
+It includes the last row.
+
+9
+00:00:37.880 --> 00:00:40.741
+Plus equals adds the current row
+to the total.
+
+10
+00:00:41.598 --> 00:00:44.893
+Watch the count.
+One, then three, then six, then ten.
+
+11
+00:00:46.292 --> 00:00:49.014
+After the loop, print the answer.
+Ten seats.
+
+12
+00:00:50.414 --> 00:00:53.258
+Now change four to five.
+What do you expect?
+
+13
+00:00:54.658 --> 00:00:58.650
+Five more seats bring us to fifteen.
+Try six rows on your own.

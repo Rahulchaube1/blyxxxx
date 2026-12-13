@@ -1,3 +1,4 @@
+import { FeaturedFilm } from "@/components/ShortFilms";
 import { pageMetadata } from "@/lib/metadata";
 import { cliVersion, guideLink, playLink, website } from "@/lib/site";
 import GuideIndex from "@/components/GuideIndex";
@@ -10,7 +11,7 @@ export const metadata = pageMetadata(
 export default function Learn() {
     return (
         <GuideIndex course>
-            <IntroVideo />
+            <FeaturedFilm id="first-loop" />
             <section className="prose first-lesson">
                 <h2>Choose the nearest point</h2>
                 <p>Compare the observation (2, 3) with two candidate points. <a href={playLink("nearest-centroid")}>Try the calculation in your browser</a>, then <a href="/articles/native-vectors#build">build the same program with Blyx {cliVersion}</a> on Windows or Linux x64.</p>
@@ -35,6 +36,7 @@ export default function Learn() {
                 <p>A network read can end halfway through a character. Use the UTF-8 Stream demo to see what happens when the remaining bytes arrive, then try an incomplete message.</p>
                 <a href={guideLink("nest-release-files")}>Install the example and check its output</a>
             </section>
+            <div className="block"><IntroVideo /></div>
         </GuideIndex>
     );
 }

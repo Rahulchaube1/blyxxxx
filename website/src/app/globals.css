@@ -434,6 +434,9 @@ button.primary {
 .prose {
 	max-width: 850px;
 }
+.prose p code {
+	overflow-wrap: anywhere;
+}
 .prose section {
 	border-top: 1px solid var(--rule);
 	padding: 22px 0;

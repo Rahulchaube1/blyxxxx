@@ -1,0 +1,7 @@
+fn main() {
+    let mut seats = 0;
+    for row in 1..=4 {
+        seats += row;
+    }
+    println!(seats);
+}

@@ -1,0 +1,44 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:03.901
+Which station is closer?
+Let's find out with Blyx.
+
+2
+00:00:04.724 --> 00:00:08.452
+Here's our location, two blocks east
+and three blocks north.
+
+3
+00:00:08.937 --> 00:00:13.196
+Station A sits at (1, 1).
+Station B sits at (5, 7).
+
+4
+00:00:14.019 --> 00:00:16.868
+Blyx has a built-in function
+for squared distance.
+
+5
+00:00:17.353 --> 00:00:21.298
+For A, square the two gaps and add them.
+That's one plus four.
+
+6
+00:00:22.121 --> 00:00:26.433
+For B, nine plus sixteen gives 25.
+So A is closer.
+
+7
+00:00:27.256 --> 00:00:29.700
+You can run this code in your browser,
+
+8
+00:00:29.700 --> 00:00:33.190
+or build a native program
+with a compiler written in Blyx.
+
+9
+00:00:34.013 --> 00:00:36.650
+Move the point. Which station wins now?
