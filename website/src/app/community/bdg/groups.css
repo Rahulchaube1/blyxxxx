@@ -101,6 +101,8 @@ body:has(.bdg-dialog[open]) { overflow:hidden; }
 .bdg-dialog-head p { color:var(--muted); font-size:14px; }
 .bdg-dialog-head .bdg-icon { margin-left:auto; flex-shrink:0; }
 .bdg-dialog form, .bdg-success { display:grid; gap:14px; padding:20px 26px 25px; }
+.bdg-dialog form[hidden] { display:none; }
+.bdg .bdg-progress { position:fixed; right:16px; bottom:18px; z-index:30; box-shadow:0 5px 20px #062f3040; max-width:calc(100vw - 32px); white-space:normal; }
 .bdg-dialog form p { color:var(--muted); font-size:14px; }
 .bdg-dialog label:not([hidden]) { font-size:14px; font-weight:620; display:grid; gap:5px; }
 .bdg-dialog input:not([type=checkbox]),.bdg-dialog textarea,.bdg-dialog select { color:var(--ink); border:1px solid #a6bab4; width:100%; min-width:0; border-radius:7px; background:white; padding:9px; font-size:16px; line-height:1.4; font-weight:400; }

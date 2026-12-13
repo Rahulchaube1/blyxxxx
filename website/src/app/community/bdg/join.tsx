@@ -5,19 +5,21 @@ import { CheckCircle2, X } from "lucide-react";
 import { type Chapter, formats, levels, roles } from "./chapters";
 import { validate } from "./application";
 
-export function Join({ chapter, close }: { chapter: Chapter; close: () => void }) {
+type Props = { chapter: Chapter; close: () => void; minimized: boolean; setMinimized: (hide: boolean) => void };
+
+export function Join({ chapter, close, minimized, setMinimized }: Props) {
     const ref = useRef<HTMLDialogElement>(null);
     const [error, setError] = useState("");
-    const [status, setStatus] = useState<"edit" | "sending" | "queued">("edit");
+    const [status, setStatus] = useState<"edit" | "sending" | "sent">("edit");
     const sending = status === "sending";
     useEffect(() => {
         const dialog = ref.current!;
-        dialog.showModal();
+        if (!minimized) dialog.showModal();
         return () => dialog.close();
-    }, []);
+    }, [minimized]);
     useEffect(() => {
-        if (status === "queued") ref.current?.querySelector<HTMLElement>("[data-success]")?.focus();
-    }, [status]);
+        if (!minimized) ref.current?.querySelector<HTMLElement>("[data-result], [role=alert]")?.focus();
+    }, [status, minimized, error]);
 
     async function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -34,8 +36,26 @@ export function Join({ chapter, close }: { chapter: Chapter; close: () => void }
                 body: JSON.stringify(body), signal: AbortSignal.timeout(22000),
             });
             const result = await res.json();
-            if (res.status === 202 && result.queued === true) return setStatus("queued");
-            setError(result.error || "Please try again in a moment.");
+            if (!res.ok || !result.form || !result.reference) {
+                setError(result.error || "Please try again in a moment.");
+                return setStatus("edit");
+            }
+            // Use FormSubmit's browser endpoint. Only send the fields the applicant agreed to share.
+            const mail = new URLSearchParams({
+                _subject: "Blyx Developer Groups | BDG " + chapter.name + " | Join request " + result.reference,
+                _template: "table", Group: "BDG " + chapter.name,
+                name: application.name, email: application.email, Interest: application.role,
+                Experience: application.level, Format: application.format, Note: application.note || "No additional note",
+                Consent: "Contact about this group",
+            });
+            const receipt = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(result.form), {
+                method: "POST", body: mail, headers: { Accept: "application/json" }, keepalive: true,
+                credentials: "omit", signal: AbortSignal.timeout(150000),
+            });
+            const ack = await receipt.json();
+            if (receipt.ok && String(ack?.success) === "true" && !/activat/i.test(ack?.message || ""))
+                return setStatus("sent");
+            setError("The mail service couldn’t accept this request. Please try again later.");
         } catch {
             setError("We couldn’t confirm receipt. Check your connection and try again.");
         }
@@ -44,19 +64,30 @@ export function Join({ chapter, close }: { chapter: Chapter; close: () => void }
 
     function dismiss() {
         ref.current?.close();
-        close();
+        if (sending) setMinimized(true);
+        else close();
     }
-    return <dialog className="bdg-dialog" ref={ref} aria-labelledby="join-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
+    return <>
+    {minimized && <button type="button" className="button bdg-progress" onClick={() => setMinimized(false)}>
+        <span role="status">BDG {chapter.name} · {sending ? "Sending…" : status === "sent" ? "Request received" : "Check your request"}</span>
+        <span aria-hidden>↗</span>
+    </button>}
+    <dialog className="bdg-dialog" ref={ref} aria-labelledby="join-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
         <div className="bdg-dialog-head">
             <img width="68" height="68" src={"/bdg/" + chapter.slug + ".webp"} alt="" />
             <div><h2 id="join-title">Join BDG {chapter.name}</h2><p>{chapter.location}</p></div>
             <button type="button" onClick={dismiss} className="bdg-icon" aria-label="Close form"><X size={20}/></button>
         </div>
-        {status === "queued" ? <div className="bdg-success" tabIndex={-1} data-success="">
+        {sending && <div className="bdg-success" tabIndex={-1} data-result="">
+            <h3>Sending your request…</h3>
+            <p>Email delivery can take a minute or two. Keep this page open. You can browse other groups while you wait.</p>
+            <button type="button" className="button" onClick={dismiss}>Keep browsing</button>
+        </div>}
+        {status === "sent" ? <div className="bdg-success" tabIndex={-1} data-result="">
             <CheckCircle2 aria-hidden size={36}/><h3>Request received</h3>
-            <p>Your request is queued for the organizer. Look out for an email when BDG {chapter.name} has a session to join.</p>
+            <p>Your request has been sent to the organizer. Look out for an email when BDG {chapter.name} has a session to join.</p>
             <button className="button" onClick={dismiss}>Done</button>
-        </div> : <form onSubmit={submit}>
+        </div> : <form onSubmit={submit} hidden={sending}>
             <p>Request an invitation to this group. Only the note is optional.</p>
             <label>Name or nickname<input name="name" required autoComplete="name" maxLength={64}/></label>
             <label>Email address<input name="email" type="email" required autoComplete="email" maxLength={254}/></label>
@@ -73,9 +104,10 @@ export function Join({ chapter, close }: { chapter: Chapter; close: () => void }
             <label hidden>Website<input name="homepage" autoComplete="off" tabIndex={-1}/></label>
             <label className="bdg-consent"><input type="checkbox" name="consent" required/>
                 <span>I agree to share these details privately with the BDG organizer and receive email about this group.</span></label>
-            <p className="bdg-privacy">Vercel queues delivery for up to three days. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer">FormSubmit</a> forwards your request by email. You can opt out by replying to the organizer.</p>
-            {error && <p role="alert">{error}</p>}
+            <p className="bdg-privacy"><a href="https://formsubmit.co/documentation" target="_blank" rel="noreferrer">FormSubmit</a> forwards this request by email and keeps a copy for 30 days. Reply to the organizer to opt out.</p>
+            {error && <p role="alert" tabIndex={-1}>{error}</p>}
             <button className="button" type="submit" disabled={sending}>{sending ? "Sending…" : "Request invitation"}</button>
         </form>}
-    </dialog>;
+    </dialog>
+    </>;
 }

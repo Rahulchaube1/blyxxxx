@@ -50,6 +50,11 @@ const normalize = (s: string) => s.trim().toLowerCase().replace(/[\s-]+/g, " ");
 export default function Directory({ initial }: { initial: string }) {
     const [slug, setSlug] = useState(initial);
     const [joining, setJoining] = useState<Chapter>();
+    const [minimized, setMinimized] = useState(false);
+    function join(group: Chapter) {
+        setJoining(open => open ?? group);
+        setMinimized(false);
+    }
     const [region, setRegion] = useState<Region>("All groups");
     const [query, setQuery] = useState("");
     const [activity, setActivity] = useState(false);
@@ -96,7 +101,7 @@ export default function Directory({ initial }: { initial: string }) {
                         </div>
                     </div>
                     <div className="bdg-featured" aria-live="polite">
-                        <ChapterView group={current} featured join={() => setJoining(current)} />
+                        <ChapterView group={current} featured join={() => join(current)} />
                     </div>
                 </> : <><h2>No groups found</h2><button className="button" onClick={clear}>Clear filters</button></>}
             </aside>}
@@ -127,15 +132,15 @@ export default function Directory({ initial }: { initial: string }) {
             </div>
             <div className="bdg-grid">
                 {matches.map(g => <article key={g.slug} id={"bdg-" + g.slug}>
-                    <ChapterView group={g} join={() => setJoining(g)} />
+                    <ChapterView group={g} join={() => join(g)} />
                 </article>)}
             </div>
             {!matches.length && <div className="bdg-none"><h3>No matching groups</h3>
                 <p>You can join the online group from anywhere, or tell us where you’d like to host.</p>
                 <button className="button" onClick={clear}>Clear filters</button>
-                <button className="bdg-invite" onClick={() => setJoining(findChapter("online"))}>Join BDG Online →</button>
+                <button className="bdg-invite" onClick={() => join(findChapter("online")!)}>Join BDG Online →</button>
             </div>}
         </section>
-        {joining && <Join chapter={joining} close={() => setJoining(undefined)}/>}
+        {joining && <Join chapter={joining} minimized={minimized} setMinimized={setMinimized} close={() => setJoining(undefined)}/>}
     </>;
 }
