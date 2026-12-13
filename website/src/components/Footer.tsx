@@ -30,6 +30,7 @@ export default function Footer() {
             [
                 ["About", mainLink("/about")],
                 ["Community", mainLink("/community")],
+                ["Blyx Developer Groups", mainLink("/community/bdg")],
                 ["Engineering articles", mainLink("/articles")],
                 ["Release notes", mainLink("/blog")],
                 ["Download and usage statistics", mainLink("/adoption")],

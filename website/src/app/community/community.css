@@ -1,4 +1,15 @@
 .community .page-head { padding-bottom: 28px; }
+.community .page-head:has(+ .bdg-feature) { padding-bottom: 0; }
+.bdg-feature { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; padding: 15px 30px 15px 20px; margin-bottom: 30px; background: #e7f5ed; color: var(--ink); border: 1px solid #c1dfd1; border-radius: 16px; text-decoration: none; }
+.bdg-feature:hover { border-color: var(--teal); }
+.bdg-feature h2 { font-size: clamp(22px, 3vw, 28px); }
+.bdg-feature p { color: var(--muted); margin-top: 5px; }
+.bdg-feature span { color: var(--teal); font-weight: 650; }
+@media (max-width: 700px) {
+    .bdg-feature { grid-template-columns: auto 1fr; gap: 8px 14px; padding: 18px 14px; font-size: 14px; }
+    .bdg-feature img { width: 72px; height: 72px; }
+    .bdg-feature span { grid-column: 2; }
+}
 .community .page-head h1 { overflow-wrap: anywhere; }
 .community .page-head > a { display: inline-block; margin-bottom: 14px; }
 .forum-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 225px); gap: clamp(24px, 5vw, 70px); padding-bottom: 48px; }

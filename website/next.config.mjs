@@ -71,6 +71,7 @@ const config = {
                     "benchmarks",
                     "blog",
                     "community",
+                    "community/bdg",
                     "security",
                     "packages",
                     "frameworks",

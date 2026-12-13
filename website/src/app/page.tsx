@@ -29,6 +29,7 @@ const destinations = [
     ["Frameworks", "/frameworks", "Choose a workflow for a project, from training a network to processing audio."],
     ["Libraries", "/libraries", "Find functions to import into your own code, with examples and API references."],
     ["Package catalog", "/packages", "Search all Blyx packages by name or task and find their source and releases."],
+    ["Blyx Developer Groups", "/community/bdg", "Find a local group or join online to learn Blyx with other developers."],
 ];
 
 export default async function Home() {

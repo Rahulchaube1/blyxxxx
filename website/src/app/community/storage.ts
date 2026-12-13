@@ -18,7 +18,7 @@ async function read<T>(path: string) {
     try {
         const result = await get(path, { access: "private", useCache: false });
         if (!result || result.statusCode !== 200) return null;
-        return { value: await new Response(result.stream).json() as T, etag: result.blob.etag };
+        return { value: await new Response(result.stream).json() as T, etag: result.blob.etag.replace(/^W\//, "") };
     } catch (error) {
         if (error instanceof BlobNotFoundError) return null;
         throw error;

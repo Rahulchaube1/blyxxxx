@@ -11,7 +11,7 @@ import "./community.css";
 export const dynamic = "force-dynamic";
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 const readTopic = cache(getPost);
-const communityDescription = "Ask questions about Blyx, propose changes, and share feedback with other language users.";
+const communityDescription = "Find a Blyx Developer Group, ask questions, propose changes and share feedback with other language users.";
 
 export async function generateMetadata({ searchParams }: Props) {
     const params = await searchParams;
@@ -34,6 +34,7 @@ function Resources() {
     return (
         <aside className="forum-resources" aria-label="Community resources">
             <h2>Project resources</h2>
+            <Link href="/community/bdg">Blyx Developer Groups</Link>
             <a href="https://discord.gg/ZPNWqNsvC">Join the Blyx Language Discord ↗</a>
             <a href="https://nest.blyx-lang.space/">Browse packages on Blyx Nest ↗</a>
             <a href={repository + "/issues"}>Report a compiler bug ↗</a>
@@ -69,6 +70,11 @@ export default async function Community({ searchParams }: Props) {
                     <><h1>Blyx community</h1><p>Ask about a Blyx program, suggest a language change, or tell other developers what you learned.</p>
                     <div className="actions"><a className="button" href="https://discord.gg/ZPNWqNsvC">Join the Blyx Language Discord</a><a href={repository + "/issues"}>Report a bug or propose a change on GitHub</a></div></>}
             </header>
+            {!topic && <Link className="bdg-feature" href="/community/bdg">
+                <img src="/bdg/bdg.webp" width="98" height="98" alt="" />
+                <div><h2>Blyx Developer Groups</h2><p>Find a group near you, join online or help host a workshop.</p></div>
+                <span>Explore groups →</span>
+            </Link>}
             <div className="forum-layout"><div className="forum-main">
                 {!topic && <nav className="forum-tabs" aria-label="Discussion boards">
                     {(Object.keys(boards) as Board[]).map(key => <Link href={forumLink(key)} key={key} aria-current={board === key ? "page" : undefined}>{boards[key].label}</Link>)}

@@ -50,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               "compiler",
               "roadmap",
               "community",
+              "community/bdg",
           ].map((s) => website + "/" + s);
     return urls.map((url) => ({ url }));
 }

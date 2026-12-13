@@ -55,6 +55,12 @@ From `website/`, run `npm run build` to type-check and create a production build
 
 Rahul Chaube leads the Blyx project. For site corrections, include the page URL, the affected text or program, and the expected behavior. [Project repository](https://github.com/Rahulchaube1/blyxxxx) · [Issue tracker](https://github.com/Rahulchaube1/blyxxxx/issues) · [Rahul on GitHub](https://github.com/Rahulchaube1) · [Rahul on LinkedIn](https://www.linkedin.com/in/rahulchaube1)
 
+## Blyx Developer Groups
+
+The chapter list in `src/app/community/bdg/chapters.ts` drives the directory, map, share links and application validation. Add a matching `public/bdg/<slug>.webp` sticker for each new chapter. Keep published slugs stable so existing invitations continue to work. A chapter pin represents a proposed meeting area. The usage layer reads opt-in data from `/api/adoption` and suppresses countries below five browser-days in the reporting week.
+
+The join endpoint accepts same-origin submissions on the production website only. Set `BDG_FORM_ID` to the activated FormSubmit route ID in the production environment. The private Blob store supplies the same rate limits as the community board, with a separate namespace. Vercel Queues delivers the application to the email handler through the `bdg-join` topic in `vercel.json`. A 202 response confirms queue acceptance. Check consumer errors and the organizer’s inbox after a release. Failed deliveries retry for up to three days, so investigate outstanding retries before expiry. Keep application content and the form ID out of logs.
+
 ## Connect with Rahul Chaube
 
 [Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)

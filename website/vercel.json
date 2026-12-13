@@ -1,4 +1,9 @@
 {
     "framework": "nextjs",
-    "buildCommand": "npm run build"
+    "buildCommand": "npm run build",
+    "functions": {
+        "src/app/api/bdg/deliver/route.ts": {
+            "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "bdg-join" }]
+        }
+    }
 }

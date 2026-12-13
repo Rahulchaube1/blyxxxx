@@ -12,6 +12,13 @@ declare module 'lucide-react' {
   export const Code2: any;
   export const Box: any;
   export const Globe2: any;
+  export const LineChart: typeof Globe2;
+  export const Link2: typeof Globe2;
+  export const Users: typeof Globe2;
+  export const MapPin: typeof Globe2;
+  export const LocateFixed: typeof Globe2;
+  export const Plus: typeof Globe2;
+  export const Minus: typeof Globe2;
   export const Lock: any;
   export const Github: any;
   export const Menu: any;
