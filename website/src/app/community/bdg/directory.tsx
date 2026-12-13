@@ -47,7 +47,7 @@ function ChapterView({ group, join, featured = false }: { group: Chapter; join: 
 
 const normalize = (s: string) => s.trim().toLowerCase().replace(/[\s-]+/g, " ");
 
-export default function Directory({ initial }: { initial: string }) {
+export default function Directory({ initial, live }: { initial: string; live: boolean }) {
     const [slug, setSlug] = useState(initial);
     const [joining, setJoining] = useState<Chapter>();
     const [minimized, setMinimized] = useState(false);
@@ -57,9 +57,21 @@ export default function Directory({ initial }: { initial: string }) {
     }
     const [region, setRegion] = useState<Region>("All groups");
     const [query, setQuery] = useState("");
-    const [activity, setActivity] = useState(false);
-    const { data, offline } = useActivity();
-    const sample = data?.playground;
+    const [activity, showActivity] = useState(live);
+    const [weekly, setWeekly] = useState(false);
+    const { summary, map, sample } = useActivity(activity);
+    const data = summary.value;
+    const offline = activity ? map.offline : summary.offline;
+    const countries = weekly ? map.value?.countries : map.value?.activeCountries;
+    function setActivity(enabled: boolean) {
+        if (activity === enabled) return;
+        showActivity(enabled);
+        setWeekly(false);
+        const url = new URL(location.href);
+        if (enabled) url.searchParams.set("view", "live");
+        else url.searchParams.delete("view");
+        window.history.replaceState(null, "", url);
+    }
     const matches = chapters.filter(g => {
         const location = ["BDG " + g.name, g.location, g.aliases, g.area, g.icon].join(" ");
         return normalize(location).includes(normalize(query)) && (region === "All groups" || g.area === region);
@@ -68,7 +80,8 @@ export default function Directory({ initial }: { initial: string }) {
     const index = matches.indexOf(current);
     const step = (n: number) => setSlug(matches[(index + n + matches.length) % matches.length].slug);
     function clear() { setQuery(""); setRegion("All groups"); setActivity(false); }
-    const status = offline ? "Refresh failed" : !data ? "Checking activity…" : !sample ? "Playground unavailable" : "Activity feed";
+    const status = offline ? "Refresh failed" : sample ? "Playground measured " + time(sample.observed) :
+        sample === null ? "Playground unavailable" : "Checking activity…";
     return <>
         <div className="bdg-stage">
             <section className="bdg-atlas" aria-label="Explore the world map">
@@ -77,20 +90,32 @@ export default function Directory({ initial }: { initial: string }) {
                         <button type="button" aria-pressed={!activity} onClick={() => setActivity(false)}><Globe2 size={16}/> Groups</button>
                         <button type="button" aria-pressed={activity} onClick={() => setActivity(true)}><LineChart size={16}/> Live usage</button>
                     </div>
-                    <span>{activity ? "PLAYGROUND" : matches.length + " GROUP" + (matches.length === 1 ? "" : "S")}</span>
+                    <span>{activity ? (weekly ? "Last 7 days" : "Last 15 minutes") : matches.length + " GROUP" + (matches.length === 1 ? "" : "S")}</span>
                 </div>
-                <World key={activity ? "activity" : region + query} activity={activity} groups={matches} current={current}
-                    usage={sample} select={g => setSlug(g.slug)} />
+                <World key={activity ? (weekly ? "weekly" : "live") : region + query} activity={activity} groups={matches} current={current}
+                    usage={map.value} weekly={weekly} offline={map.offline} select={g => setSlug(g.slug)} />
             </section>
             {activity ? <aside className="bdg-spot bdg-reading">
-                <span className="bdg-kicker">Worldwide · 7 days</span>
                 <h2>Playground activity</h2>
-                {sample?.countries.length ? <ul>{sample.countries.map(([code, count]) =>
-                    <li key={code}><span>{countryName(code)}</span><strong>{asNumber(count)}</strong></li>)}</ul> :
-                    <p>{!data && !offline ? "Checking for reports…" : !sample ? "Playground reports are temporarily unavailable." : "No country has reached the reporting threshold yet."}</p>}
-                <p>Each opted-in browser counts once per day it runs a program. Countries appear at five browser-days. Downloads are worldwide only.</p>
-                {sample && <small>Measured {time(sample.observed)}</small>}
-                <a href="/adoption#method">How activity is counted →</a>
+                <div className="bdg-period" role="group" aria-label="Usage period">
+                    <button type="button" aria-pressed={!weekly} onClick={() => setWeekly(false)}>Last 15 minutes</button>
+                    <button type="button" aria-pressed={weekly} onClick={() => setWeekly(true)}>Last 7 days</button>
+                </div>
+                {!!countries?.length && <>
+                    <span className="bdg-kicker">{weekly ? "Browser-days" : "Active browsers"} by country</span>
+                    <ul>{countries.map(([code, count]) =>
+                        <li key={code}><span>{countryName(code)}</span><strong>{asNumber(count)}</strong></li>)}</ul>
+                </>}
+                <p>{!sample ? (offline ? "Playground reports are temporarily unavailable." : "Checking for reports…") :
+                    weekly ? "A browser counts once per UTC day it runs Blyx. Countries appear at five browser-days." :
+                    "Each browser counts once after a successful, opted-in run. Countries appear at five active browsers."}</p>
+                {countries === null && <p>Live country data is unavailable. Try the seven-day view.</p>}
+                <small role="status">{offline ? (sample ? "Refresh failed · Last reading " + time(sample.observed) : "Retrying in 15 seconds") :
+                    sample && <>Updated {time(sample.observed)}<br/>Checks every 15 seconds</>}</small>
+                <div className="bdg-map-links">
+                    <a className="button" href="/play#playground-activity">Run Blyx and opt in →</a>
+                    <a href="/adoption#method">How activity is counted</a>
+                </div>
             </aside> : <aside className="bdg-spot" aria-label="Selected group">
                 {current ? <>
                     <div className="bdg-step">
@@ -112,8 +137,9 @@ export default function Directory({ initial }: { initial: string }) {
                 <div><dt><Users aria-hidden/> Active browsers · 15 min</dt><dd>{asNumber(sample?.active)}</dd></div>
                 <div><dt><LineChart aria-hidden/> Playground runs · 7 days</dt><dd>{asNumber(sample?.runs)}</dd></div>
             </dl>
-            <p><span data-ok={!!sample && !offline}>{status}</span>{data && <> · Downloads checked {time(data.ecosystem.observed)}</>}
-                {offline && data && " · Last available values"}<a href="/adoption">All statistics →</a></p>
+            <p><span data-ok={!!sample && !offline}>{status}</span>{offline && sample && " · Last available values"}
+                {summary.offline ? " · Download refresh failed" : data && <> · Downloads checked {time(data.ecosystem.observed)}</>}
+                <a href="/adoption">All statistics →</a></p>
         </section>
         <section id="groups" aria-labelledby="bdg-list">
             <div className="bdg-list-head">

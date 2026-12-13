@@ -1,7 +1,7 @@
 "use client";
 import { useHydrated } from "@/lib/useHydrated";
 import { programLink, sharedProgram } from "@/lib/shared-program";
-import { PlaygroundUsage, reportPlaygroundRun } from "./PlaygroundUsage";
+import { PlaygroundUsage, reportPlaygroundRun, type ReportStatus } from "./PlaygroundUsage";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import "../app/play/play.css";
 type Result = {
@@ -34,6 +34,8 @@ export default function Runner({
     const [linked, setLinked] = useState(false);
     const [shareStatus, setShareStatus] = useState("");
     const [copyLink, setCopyLink] = useState("");
+    const [report, setReport] = useState<ReportStatus>("idle");
+    const reportId = useRef(0);
     const worker = useRef<Worker | null>(null),
         deadline = useRef<ReturnType<typeof setTimeout> | undefined>(undefined),
         debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -86,6 +88,10 @@ export default function Runner({
     }
     const run = useCallback((manual = false) => {
         cancel();
+        if (playground && manual) {
+            reportId.current++;
+            setReport("idle");
+        }
         setState("Running");
         setOutput("");
         let job: Worker;
@@ -105,7 +111,12 @@ export default function Runner({
         }
         job.onmessage = ({ data }: MessageEvent<Result>) => {
             if (worker.current !== job) return;
-            if (playground && manual && !checkOnly && data.status === 0) void reportPlaygroundRun(source === code ? "example" : "edited");
+            if (playground && manual && !checkOnly && data.status === 0) {
+                const id = reportId.current;
+                void reportPlaygroundRun(source === code ? "example" : "edited", (status) => {
+                    if (id === reportId.current) setReport(status);
+                });
+            }
             const issues = data.diagnostics.map(
                 (d) =>
                     (d.line ? d.line + ":" + d.column + "  " : "") + d.message,
@@ -187,6 +198,7 @@ export default function Runner({
                 {shareStatus && <p>{shareStatus}</p>}
                 {copyLink && <input aria-label="Program link" readOnly value={copyLink} onFocus={e => e.target.select()} />}
             </div>}
+            {playground && <PlaygroundUsage status={report} reset={() => { reportId.current++; setReport("idle"); }} />}
             <div className="run-panes">
                 <div>
                     <label className="pane-title" htmlFor={id}>
@@ -220,7 +232,6 @@ export default function Runner({
                 <p>{output === exampleOutput ? "Your program produced the published output." : "Your output differs from the published example. Compare it with the reference below."}</p>
                 <pre aria-label="Published example output">{exampleOutput}</pre>
             </details>}
-            {playground && <PlaygroundUsage />}
             {practiceOutput !== undefined && state === "Finished" && (
                 <details className="lesson-disclosure">
                     <summary>Check my practice output</summary>

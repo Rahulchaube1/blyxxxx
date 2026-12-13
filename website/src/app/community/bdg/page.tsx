@@ -5,7 +5,7 @@ import { findChapter } from "./chapters";
 import Directory from "./directory";
 import "./groups.css";
 
-type Props = { searchParams: Promise<{ group?: string }> };
+type Props = { searchParams: Promise<{ group?: string; view?: string }> };
 export async function generateMetadata({ searchParams }: Props) {
     const chapter = findChapter((await searchParams).group);
     const canonical = website + "/community/bdg";
@@ -18,7 +18,8 @@ export async function generateMetadata({ searchParams }: Props) {
 }
 
 export default async function Groups({ searchParams }: Props) {
-    const selected = findChapter((await searchParams).group)?.slug ?? "online";
+    const { group, view } = await searchParams;
+    const selected = findChapter(group)?.slug ?? "online";
     return <main className="wrap bdg">
         <nav aria-label="Breadcrumb" className="bdg-crumb"><Link href="/community">Community</Link> <span aria-hidden="true">/</span> Developer groups</nav>
         <header className="bdg-heading">
@@ -28,7 +29,7 @@ export default async function Groups({ searchParams }: Props) {
             </div>
             <a className="button" href="#groups">Find a group ↓</a>
         </header>
-        <Directory initial={selected} />
+        <Directory initial={selected} live={view === "live"} />
         <section className="bdg-about" aria-labelledby="bdg-about">
             <div><h2 id="bdg-about">How to get involved</h2>
                 <p>BDG is a volunteer community for people learning, building and teaching with Blyx. Joining is free. Beginners are welcome.</p>

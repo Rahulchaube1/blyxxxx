@@ -54,3 +54,35 @@ export async function playgroundActivity() {
     const { active, observed } = await usageSummary(utcDay());
     return { active, observed };
 }
+
+// Only the visible map requests this snapshot. Bypass the homepage's idle cache:
+// the worldwide total and country markers must describe the same 15-minute window.
+export async function mapActivity() {
+    const sql = database();
+    if (!sql) {
+        // The fallback stores country totals by day, without per-slot locations.
+        const { active, observed, browsers, runs, countries } = await blob.summarize(utcDay());
+        return { active, observed, browsers, runs, countries, activeCountries: null };
+    }
+    const [row] = await sql`
+        WITH recent AS (
+            SELECT DISTINCT ON (bucket) country
+            FROM blyx_usage.daily_browser
+            WHERE utc_day BETWEEN (statement_timestamp() AT TIME ZONE 'UTC')::date - 1
+                              AND (statement_timestamp() AT TIME ZONE 'UTC')::date
+              AND last_seen > statement_timestamp() - interval '15 minutes'
+              AND last_seen <= statement_timestamp()
+            ORDER BY bucket, last_seen DESC, utc_day DESC
+        ), regions AS (
+            SELECT country, count(*) AS n FROM recent
+            WHERE country ~ '^[A-Z]{2}$'
+            GROUP BY country HAVING count(*) >= 5
+        )
+        SELECT blyx_usage.summary() AS sample,
+            (SELECT jsonb_agg(jsonb_build_array(country, n) ORDER BY n DESC, country)
+               FROM regions) AS regions
+    `;
+    const { active, observed, browsers, runs, countries } = row.sample as Usage;
+    return { active, observed: new Date(observed).toISOString(), browsers, runs, countries,
+        activeCountries: (row.regions ?? []) as [string, number][] };
+}

@@ -43,11 +43,11 @@ export const countryName = (code: string) => countryNames.of(code) ?? code;
 const geo: Record<string, number[]> = centers;
 
 type Props = {
-    groups: Chapter[]; current: Chapter; activity: boolean; usage?: Usage | null;
+    groups: Chapter[]; current: Chapter; activity: boolean; usage?: Usage; weekly: boolean; offline: boolean;
     select: (group: Chapter) => void;
 };
 
-export function World({ groups, current, activity, usage, select }: Props) {
+export function World({ groups, current, activity, usage, weekly, offline, select }: Props) {
     const map = useRef<HTMLDivElement>(null);
     const [size, setSize] = useState({ width: 680, height: 300 });
     const [view, setView] = useState(world);
@@ -69,7 +69,10 @@ export function World({ groups, current, activity, usage, select }: Props) {
     }
     const inView = (p: Point) => Math.max(Math.abs(p.x - view.x), Math.abs(p.y - view.y)) * view.zoom <= .5;
     const pins = cluster(groups, size.width, size.height, view.zoom).filter(inView);
-    const selectedCountry = usage?.countries.find(([code]) => code === activeCountry);
+    const reports = (weekly ? usage?.countries : usage?.activeCountries)?.filter(([code]) => geo[code]) ?? [];
+    const selectedCountry = reports.find(([code]) => code === activeCountry);
+    const unit = weekly ? "browser-days" : "active browsers";
+    const global = weekly ? usage?.browsers : usage?.active;
     return <>
         <div className="bdg-map" ref={map} tabIndex={0} role="group" aria-label={activity ? "World map of reported playground use" : "World map of Blyx Developer Groups"}
             aria-describedby="map-help" data-zoomed={view.zoom > 1}
@@ -91,13 +94,20 @@ export function World({ groups, current, activity, usage, select }: Props) {
                 e.currentTarget.setPointerCapture(e.pointerId);
             }} onPointerMove={pan} onLostPointerCapture={() => { drag.current = null; }}>
             <div className="bdg-land" aria-hidden style={{ ...screen({x:0,y:0}, view), width: view.zoom * 100 + "%", height: view.zoom * 100 + "%" }}/>
-            {activity ? usage?.countries.map(([code, count]) => {
-                if (!geo[code]) return null;
+            {activity && !reports.length && <div className="bdg-worldwide" role="status">
+                {usage ? <>
+                    <span>{offline ? "Last reading" : "Worldwide"} · {weekly ? "7 days" : "15 min"}</span>
+                    <strong>{asNumber(global)}</strong>
+                    <span>{weekly ? "Participating browsers" : "Active playground browsers"}</span>
+                </> : <span>{offline ? "Activity unavailable" : "Checking activity…"}</span>}
+            </div>}
+            {activity ? reports.map(([code, count]) => {
                 const p = project(geo[code]);
                 if (!inView(p)) return null;
-                const title = countryName(code) + " · " + asNumber(count) + " browser-days";
-                return <button key={code} type="button" className="bdg-dot" style={{ ...screen(p, view), width: 23 + Math.min(23, Math.sqrt(count)) }}
-                    title={title} aria-label={title} onClick={() => setActiveCountry(code)} />;
+                const title = countryName(code) + " · " + asNumber(count) + " " + unit;
+                return <button key={code} type="button" className="bdg-dot" style={screen(p, view)}
+                    title={title} aria-label={title} aria-pressed={code === activeCountry}
+                    onClick={() => setActiveCountry(activeCountry === code ? "" : code)}>{asNumber(count)}</button>;
             }) : pins.map(pin => {
                 const several = pin.groups.length > 1, group = pin.groups[0];
                 const title = several ? "Zoom to " + pin.groups.length + " groups · " + pin.groups.map(g => g.name).join(", ") : "BDG " + group.name;
@@ -115,7 +125,8 @@ export function World({ groups, current, activity, usage, select }: Props) {
             {!activity && !hasMap && <div className="bdg-online-note">{groups.length ? "Online · Open worldwide" : "No matching groups"}</div>}
         </div>
         <div className="bdg-map-foot">
-            <p id="map-help">{activity ? (selectedCountry ? countryName(selectedCountry[0]) + " · " + asNumber(selectedCountry[1]) + " browser-days" : "Opt-in playground use · Last 7 UTC dates") :
+            <p id="map-help">{activity ? (selectedCountry ? countryName(selectedCountry[0]) + " · " + asNumber(selectedCountry[1]) + " " + unit :
+                reports.length ? asNumber(global) + " browsers worldwide" : "Opt-in playground runs only") :
                 view.zoom > 1 ? "Drag or use arrow keys to move the map." : "Select a logo or zoom into a number."}</p>
             <div>
                 <button type="button" aria-label="Zoom out" disabled={view.zoom === 1} onClick={() => zoom(.5)}><Minus size={18}/></button>

@@ -27,6 +27,34 @@
 .run-toolbar input {
 	accent-color: var(--teal);
 }
+.playground-activity {
+	scroll-margin-top: 150px;
+	padding: 11px 14px;
+	background: #edf6f0;
+	border-top: 1px solid var(--rule);
+	color: #254d49;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.playground-activity, .playground-activity div {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 5px 15px;
+}
+.playground-activity label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-right: auto;
+	cursor: pointer;
+}
+.playground-activity input {
+	accent-color: var(--teal);
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
 .run-sharing:not(:empty) {
 	padding: 0 14px 12px;
 }

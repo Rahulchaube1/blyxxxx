@@ -57,7 +57,9 @@ Rahul Chaube leads the Blyx project. For site corrections, include the page URL,
 
 ## Blyx Developer Groups
 
-The chapter list in `src/app/community/bdg/chapters.ts` drives the directory, map, share links and application validation. Add a matching `public/bdg/<slug>.webp` sticker for each new chapter. Keep published slugs stable so existing invitations continue to work. A chapter pin represents a proposed meeting area. The usage layer reads opt-in data from `/api/adoption` and suppresses countries below five browser-days in the reporting week.
+The chapter list in `src/app/community/bdg/chapters.ts` drives the directory, map, share links and application validation. Add a matching `public/bdg/<slug>.webp` sticker for each new chapter. Keep published slugs stable so existing invitations continue to work. A chapter pin represents a proposed meeting area.
+
+The live view at `/community/bdg?view=live` polls `/api/playground/activity?view=map` every 15 seconds while visible. This endpoint reads the current activity window independently of registry counters and the homepage idle cache. A live country marker requires five distinct participating browser slots in 15 minutes. The weekly layer requires five browser-days. The Blob fallback has daily country totals only, so it supplies the global live count and weekly layer without live country estimates.
 
 Set `BDG_FORM_ID` to the activated FormSubmit browser action alias in production. Never use an API key or an email address here. The same-origin join endpoint validates the application and uses private Blob rate limits in a separate namespace from the discussion boards. It returns the public form alias and a short reference. The browser sends the application directly to FormSubmit and waits for an acknowledgement. Applicants can minimize the progress dialog and continue browsing the directory. Check the organizer’s inbox and Spam folder after a release. Keep application content out of logs.
 
