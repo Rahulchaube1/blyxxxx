@@ -24,6 +24,8 @@ declare module 'lucide-react' {
   export const Copy: any;
   export const Shield: any;
   export const ChevronRight: any;
+  export const ChevronLeft: typeof ChevronRight;
+  export const Youtube: typeof Play;
   export const Calendar: any;
   export const User: any;
   export const MessageSquare: any;

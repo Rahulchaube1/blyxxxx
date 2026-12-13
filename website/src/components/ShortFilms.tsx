@@ -108,7 +108,7 @@ export default function ShortFilms() {
         <section id="films" aria-labelledby="films-title" className={styles.series}>
             <div className={styles.heading}>
                 <h2 id="films-title">Blyx in three short videos</h2>
-                <a href="#watch">Watch the 10-minute lesson →</a>
+                <a href="#watch">Browse video lessons →</a>
             </div>
             <div className={styles.grid}>
                 {films.map((film) => <Lesson key={film.id} film={film} />)}

@@ -1,14 +1,62 @@
+.collection {
+    margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.header, .controls, .channel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header {
+    justify-content: space-between;
+    min-height: 44px;
+    margin-bottom: 18px;
+}
+
+.channel {
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.channel:hover { text-decoration: underline; }
+
+.controls span {
+    margin-right: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--teal);
+    border: 1px solid var(--rule);
+    background: var(--card);
+    border-radius: 50%;
+}
+
+.controls button:is(:hover, :focus-visible) {
+    background: var(--teal);
+    color: white;
+}
+
 .intro {
     display: grid;
     grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 4vw, 56px);
-    margin-bottom: clamp(32px, 4vw, 52px);
 }
 
 .player {
     aspect-ratio: 16 / 9;
     container-type: inline-size;
+}
+
+.player button {
+    touch-action: pan-y pinch-zoom;
 }
 
 .player :is(button, a, iframe) {
@@ -31,7 +79,7 @@
 
 .play {
     position: absolute;
-    top: 79%;
+    top: 83%;
     left: 50%;
     transform: translate(-50%, -50%);
     display: inline-flex;
@@ -58,6 +106,7 @@
 
 .copy h2 {
     text-wrap: balance;
+    margin-top: 12px;
 }
 
 .copy p {
@@ -70,14 +119,99 @@
     color: var(--teal);
 }
 
-.copy > div {
+.copy :global(.actions) {
     margin-top: 6px;
     column-gap: 20px;
     font-size: 15px;
 }
 
+.strip {
+    --visible: 5;
+    position: relative;
+    display: flex;
+    gap: 10px;
+    margin: 18px -5px 0;
+    padding: 6px 5px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 5px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #94b9ae transparent;
+}
+
+.strip a {
+    flex: 0 0 calc((100% + 10px) / var(--visible) - 10px);
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    line-height: 1.35;
+    text-decoration: none;
+    scroll-snap-align: start;
+}
+
+.strip a > span {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.strip strong {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.strip svg { color: var(--teal); }
+.strip a:is(:hover, :focus-visible) { border-color: var(--teal); }
+.strip a[aria-current] {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: white;
+}
+.strip a[aria-current] :is(span, svg) { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .strip { scroll-behavior: smooth; }
+}
+
 @media (max-width: 800px) {
     .intro {
         grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
     }
+    .copy { gap: 10px; }
+    .copy h2 { margin-top: 7px; }
+}
+
+@media (max-width: 980px) {
+    .strip { --visible: 4; }
+}
+@media (max-width: 780px) {
+    .strip { --visible: 3; }
+}
+@media (max-width: 580px) {
+    .strip { --visible: 2; }
+}
+@media (max-width: 420px) {
+    .controls span { margin-right: 0; font-size: 13px; }
+    .channel { font-size: 14px; gap: 5px; }
+    .header { margin-bottom: 12px; }
+    .play { padding: .45em .9em; font-size: 12px; }
+    .strip a { padding-inline: 10px; }
+    .strip strong { font-size: 14px; gap: 5px; }
+}
+@media (max-width: 365px) {
+    .controls span { display: none; }
+    .strip a { padding-inline: 7px; }
+    .strip a > span { font-size: 12px; }
+    .strip strong { font-size: 13px; }
 }

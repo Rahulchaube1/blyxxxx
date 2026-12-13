@@ -57,6 +57,7 @@ export default function GuideIndex({ course = false, children }: { course?: bool
                     >
                         Language reference
                     </a>
+                    {course && <a href="#watch">Watch video lessons →</a>}
                 </div>
             </header>
             {children}
