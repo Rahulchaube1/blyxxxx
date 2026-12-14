@@ -35,24 +35,13 @@ export default function PldbNotice({ initial }: { initial: PldbReading | null })
         };
     }, [initial]);
 
-    return <section id="news" className={"block " + styles.notice} aria-labelledby="news-title">
-        <div>
-            <h2 id="news-title">Blyx news</h2>
-            <p>The Programming Language DataBase (PLDB) lists Blyx as an open-source language created by Rahul Chaube (born 2006, Nepal) — the first creator from Nepal indexed in PLDB and currently the youngest creator by recorded birth year on PLDB.</p>
-            <div className="actions">
-                <a href={pldbEntry}>View the Blyx entry on PLDB →</a>
-                <a href="https://pldb.io/lists/creators.html#q=Rahul%20Chaube">PLDB creators list</a>
-                <a href="https://rosettacode.org/wiki/Category:Blyx">Rosetta Code</a>
-                <a href="https://pldb.io/pages/the-rankings-algorithm.html">How PLDB ranks languages</a>
-            </div>
-        </div>
-        <div className={styles.reading}>
-            <h3>PLDB rank</h3>
+    return <aside className={styles.reading} aria-labelledby="pldb-heading">
+            <h3 id="pldb-heading"><a href={pldbEntry}>PLDB rank</a></h3>
             {reading ? <>
                 <strong className={styles.rank}>#{reading.rank.toLocaleString("en-US")}</strong>
                 <small>Last verified <time dateTime={reading.checkedAt}>{reading.checkedAt.slice(0,16).replace("T", " ")} UTC</time></small>
             </> : <p>Rank temporarily unavailable.</p>}
-            <small>Checks PLDB every 15 minutes while this page is open.</small>
-        </div>
-    </section>;
+            <small>Checks every 15 minutes while this page is open.</small>
+            <a href="https://pldb.io/pages/the-rankings-algorithm.html">How PLDB ranks languages →</a>
+    </aside>;
 }

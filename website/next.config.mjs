@@ -70,6 +70,7 @@ const config = {
                     "compiler",
                     "benchmarks",
                     "blog",
+                    "news",
                     "community",
                     "community/bdg",
                     "security",

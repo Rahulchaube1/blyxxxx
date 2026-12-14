@@ -1,0 +1,255 @@
+[
+  {
+    "title": "Parsers and grammars",
+    "id": "parsers",
+    "items": [
+      {
+        "id": "npm",
+        "title": "Node.js on npm",
+        "summary": "Build an editor tool that recognizes Blyx functions as you type. The Node.js binding ships the generated parser and scanner and needs native build tools.",
+        "label": "npm package",
+        "href": "https://www.npmjs.com/package/tree-sitter-blyx/v/0.2.1"
+      },
+      {
+        "id": "pypi",
+        "title": "Python on PyPI",
+        "summary": "Inspect a syntax tree or query definitions from a Python script. PyPI has wheels for Windows x64 and macOS universal2, plus source for Linux builds.",
+        "label": "PyPI project",
+        "href": "https://pypi.org/project/tree-sitter-blyx/0.2.1/"
+      },
+      {
+        "id": "rust-parser",
+        "title": "Rust on crates.io",
+        "summary": "Use the LANGUAGE constant with a Tree-sitter parser. The crate includes queries for syntax highlighting and symbol tags.",
+        "label": "Rust crate",
+        "href": "https://crates.io/crates/tree-sitter-blyx/0.2.1"
+      },
+      {
+        "id": "parser-release",
+        "title": "Tree-sitter for Blyx 0.2.1",
+        "summary": "Get all three language bindings, a TextMate bundle and SHA-256 checksums in one release. This version aligns the parser and binding versions.",
+        "label": "GitHub release",
+        "href": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.1"
+      },
+      {
+        "id": "parser-directory",
+        "title": "Blyx in the Tree-sitter directory",
+        "summary": "Find the grammar repository under Blyx in the upstream list of parsers. The entry identifies the parser ABI for compatibility checks.",
+        "label": "Parser directory",
+        "href": "https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers"
+      },
+      {
+        "id": "antlr",
+        "title": "Blyx grammar in ANTLR",
+        "summary": "The grammars-v4 project merged the Blyx grammar. Examples cover declarations, control flow and vectors for developers building source tools.",
+        "label": "Grammar and examples",
+        "href": "https://github.com/antlr/grammars-v4/tree/master/blyx",
+        "status": "Merged upstream"
+      }
+    ]
+  },
+  {
+    "title": "Editors and code tools",
+    "id": "editors",
+    "items": [
+      {
+        "id": "vscode",
+        "title": "Blyx Language for VS Code",
+        "summary": "Run a standalone file with the bundled interpreter. Version 1.9.0 runs the portable virtual machine in a worker and supports the timer examples.",
+        "label": "Visual Studio Marketplace",
+        "href": "https://marketplace.visualstudio.com/items?itemName=RahulChaube.blyx-language"
+      },
+      {
+        "id": "open-vsx",
+        "title": "Blyx Language on Open VSX",
+        "summary": "Find version 1.9.0 under RahulChaube in editors that use Open VSX. The extension ID is RahulChaube.blyx-language.",
+        "label": "Open VSX listing",
+        "href": "https://open-vsx.org/extension/RahulChaube/blyx-language"
+      },
+      {
+        "id": "textmate",
+        "title": "TextMate bundle for JetBrains IDEs",
+        "summary": "Import the extracted Blyx.tmbundle folder through the TextMate Bundles settings in a compatible IDE to highlight .blyx files.",
+        "label": "Download the ZIP",
+        "href": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/download/v0.2.1/Blyx.tmbundle.zip",
+        "status": "Manual install"
+      },
+      {
+        "id": "neovim",
+        "title": "A file icon for Neovim",
+        "summary": "The nvim-web-devicons project merged an icon for .blyx files in its light and dark icon tables. Your plugin version determines when it appears.",
+        "label": "See the icon change",
+        "href": "https://github.com/nvim-tree/nvim-web-devicons/pull/663",
+        "status": "Merged upstream"
+      },
+      {
+        "id": "cloc",
+        "title": "Blyx support in cloc",
+        "summary": "The cloc project merged a rule for .blyx files. Builds that include the change can separate code, comments and blank lines in Blyx sources.",
+        "label": "View the cloc change",
+        "href": "https://github.com/AlDanial/cloc/pull/1009",
+        "status": "Merged upstream"
+      },
+      {
+        "id": "scc",
+        "title": "Blyx support in scc",
+        "summary": "The scc project merged a language definition and test for Blyx. Builds with the change can list Blyx separately in a multilingual repository.",
+        "label": "View the scc change",
+        "href": "https://github.com/boyter/scc/pull/849",
+        "status": "Merged upstream"
+      }
+    ]
+  },
+  {
+    "title": "Compilers and packages",
+    "id": "releases",
+    "items": [
+      {
+        "id": "compiler",
+        "title": "Blyx CLI 0.6.0",
+        "summary": "Create a project, run local modules and use the language server. Prebuilt downloads cover Windows x64, Linux x64 and ARM64, and Intel and Apple silicon Macs.",
+        "label": "Download the CLI",
+        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0"
+      },
+      {
+        "id": "cargo",
+        "title": "Install blyxc with Cargo",
+        "summary": "Build the 0.6.0 command-line tools from the published crate using the locked dependencies. The installed commands are blyx and blyxc.",
+        "label": "Compiler crate",
+        "href": "https://crates.io/crates/blyxc/0.6.0"
+      },
+      {
+        "id": "nest",
+        "title": "Compiler on Blyx Nest",
+        "summary": "Look up the compiler alongside Blyx packages and tools. Its Nest listing links to the release so you can check the version before starting a project.",
+        "label": "Nest compiler listing",
+        "href": "https://nest.blyx-lang.space/tools/blyxc.html"
+      },
+      {
+        "id": "direct",
+        "title": "Blyx Direct 0.6.0",
+        "summary": "The compiler written in Blyx builds supported programs for x86-64 Linux and Windows. Its archives include source and examples.",
+        "label": "Download Blyx Direct",
+        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/direct-v0.6.0"
+      },
+      {
+        "id": "nightly",
+        "title": "A dated compiler preview",
+        "summary": "Use blyxup to test the 9 December 2026 build by its exact tag. The release includes a source revision, checksums and signed build provenance.",
+        "label": "Get the nightly build",
+        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/nightly-2026-12-09",
+        "status": "Preview"
+      },
+      {
+        "id": "sources",
+        "title": "424 package projects in one ZIP",
+        "summary": "The 5 December source collection pairs runnable Blyx examples with their expected output. Download the collection once for offline use.",
+        "label": "Source collection",
+        "href": "https://github.com/Rahulchaube1/blyx-packages/releases/tag/v2026.12.05"
+      },
+      {
+        "id": "workflows",
+        "title": "51 native workflow commands",
+        "summary": "Release 0.3.1 accepts tab-separated batches, reads columns by name and reports malformed rows while continuing with later ones.",
+        "label": "Workflow downloads",
+        "href": "https://github.com/Rahulchaube1/blyxxxx/releases/tag/ecosystem-v0.3.1"
+      }
+    ]
+  },
+  {
+    "title": "Installation and environments",
+    "id": "installation",
+    "items": [
+      {
+        "id": "docker",
+        "title": "Blyx in a Linux container",
+        "summary": "The 0.6.0 compiler image on GitHub Container Registry supports AMD64 and ARM64. Use the version tag or pin the image digest in a build.",
+        "label": "Image and commands",
+        "href": "https://www.blyx-lang.space/download#container"
+      },
+      {
+        "id": "homebrew",
+        "title": "Blyx via Homebrew",
+        "summary": "The Blyx tap installs a checksum-verified release on macOS and Linux. Use the full formula name to select the project tap.",
+        "label": "Homebrew formula",
+        "href": "https://github.com/Rahulchaube1/homebrew-blyx/blob/HEAD/Formula/blyx.rb",
+        "status": "Project tap"
+      },
+      {
+        "id": "scoop",
+        "title": "Blyx via Scoop",
+        "summary": "Add the Blyx bucket once in PowerShell, then install the Windows x64 compiler by name. The manifest lists the version, download and hash.",
+        "label": "Scoop manifest",
+        "href": "https://github.com/Rahulchaube1/scoop-blyx/blob/HEAD/bucket/blyx.json",
+        "status": "Project bucket"
+      },
+      {
+        "id": "conda",
+        "title": "Blyx in a Conda environment",
+        "summary": "Install blyxc 0.6.0 in an isolated environment using the Blyx project channel. Packages cover Windows x64, Linux x64 and ARM64, and both Mac architectures.",
+        "label": "Conda instructions",
+        "href": "https://www.blyx-lang.space/download#conda",
+        "status": "Project channel"
+      },
+      {
+        "id": "asdf",
+        "title": "Choose a compiler with asdf",
+        "summary": "Add the plugin by its Git URL, then pin a stable compiler version in your project on supported Linux and macOS systems.",
+        "label": "Plugin instructions",
+        "href": "https://github.com/Blyx-Programming-Language/blyx-distribution#asdf-and-mise",
+        "status": "Project plugin"
+      },
+      {
+        "id": "mise",
+        "title": "Pin Blyx in mise.toml",
+        "summary": "The project configuration pairs each platform archive with a SHA-256 checksum. Inspect the URLs and hashes before using the file in a project.",
+        "label": "View mise.toml",
+        "href": "https://github.com/Blyx-Programming-Language/blyx-distribution/blob/main/packaging/mise/mise.toml",
+        "status": "Project configuration"
+      },
+      {
+        "id": "nix",
+        "title": "A Nix derivation for Blyx",
+        "summary": "Build from the derivation in the Blyx distribution repository. Its installation check runs a sample Blyx program.",
+        "label": "Nix derivation",
+        "href": "https://github.com/Blyx-Programming-Language/blyx-distribution/blob/main/packaging/nix/default.nix",
+        "status": "Project recipe"
+      },
+      {
+        "id": "arch",
+        "title": "Arch Linux package recipe",
+        "summary": "On x86-64 Arch Linux, review the project’s PKGBUILD and install locally with makepkg. The recipe checks the download and runs a program that must print 42.",
+        "label": "Arch instructions",
+        "href": "https://www.blyx-lang.space/download#arch-linux",
+        "status": "Project recipe"
+      }
+    ]
+  },
+  {
+    "title": "Public references",
+    "id": "references",
+    "items": [
+      {
+        "id": "pldb",
+        "title": "Blyx in PLDB",
+        "summary": "The Programming Language DataBase credits Rahul Chaube as creator and links to the language specification and tools. The homepage displays the latest available rank.",
+        "label": "View the PLDB entry",
+        "href": "https://pldb.io/concepts/blyx.html"
+      },
+      {
+        "id": "rosetta",
+        "title": "Blyx on Rosetta Code",
+        "summary": "Explore 18 worked tasks, including binary search, FizzBuzz and sum of squares. Compare the Blyx code with other implementations of the same problem.",
+        "label": "Browse the tasks",
+        "href": "https://rosettacode.org/wiki/Category:Blyx"
+      },
+      {
+        "id": "wikidata",
+        "title": "A Wikidata ID for Blyx",
+        "summary": "The programming language has its own entry, Q142447781. The identifier lets catalogs distinguish the language from other projects with a similar name.",
+        "label": "View the Wikidata item",
+        "href": "https://www.wikidata.org/wiki/Q142447781"
+      }
+    ]
+  }
+]

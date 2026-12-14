@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               "articles/blyxtorch-portable-training",
               "articles/training-in-factors",
               "blog",
+              "news",
               "about",
               "adoption",
               "security",
