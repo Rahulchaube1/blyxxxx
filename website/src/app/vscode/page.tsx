@@ -80,6 +80,18 @@ const sections = [
         href: "https://open-vsx.org/extension/RahulChaube/blyx-direct",
     },
     {
+        heading: "Use another editor",
+        body: "Helix and Neovim can start the same language server with blyx lsp. The handbook includes the settings for both editors and a TextMate bundle for syntax highlighting in IntelliJ IDEA.",
+        label: "Open editor setup instructions",
+        href: guideLink("editor"),
+    },
+    {
+        heading: "Build your own editor tool",
+        body: "Tree-sitter for Blyx 0.2.1 parses .blyx files and includes queries for highlighting and symbol lookup. Choose the Rust crate, Node.js archive or Python package and check the release checksums.",
+        label: "Get the parser and queries",
+        href: "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.1",
+    },
+    {
         heading: "Install a framework",
         body: "Install a framework’s editor and the numerical Blyx CLI. In a trusted desktop workspace, choose Blyx: Run Installed Framework Example. The command runs a fresh copy and compares its output with the reference shipped in that extension. If a line differs, the output panel shows where.",
         label: "Browse framework extensions",
