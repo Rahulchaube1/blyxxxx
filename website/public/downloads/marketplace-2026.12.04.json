@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T12:02:37.527593+00:00",
+  "verifiedAt": "2026-12-14T00:54:58.756743+00:00",
   "packagesExpected": 220,
-  "packagesVerified": 117,
+  "packagesVerified": 123,
   "packages": [
     {
       "name": "blyx-accessible-images",
@@ -596,6 +596,60 @@
       "sha256": "e7ba8f8e8fa060f423648774e756ce308c3bec16afce1a196d14c9c4ab28fbb8",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-cosine-fit-0.3.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-cosine-fit/0.3.0/1797163118694/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-dice-fit",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 92742,
+      "sha256": "4ed56d0ba2fbd87623c4de98c13e993d43f75536684a7e15500267efd2b5c902",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-dice-fit-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-dice-fit/0.3.0/1797209538704/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-error-feedback",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 82494,
+      "sha256": "9bb16ed1d7725544f2388fce3db755122cfaf0d202235ddcc61ecffceaf6876c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-error-feedback-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-error-feedback/0.3.0/1797209540118/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-geglu-backward",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 75226,
+      "sha256": "4acb28f1be179bbfc5002637892b7f5992083e8b592bd187f10c0985dde21b30",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-geglu-backward-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-geglu-backward/0.3.0/1797209541411/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-glu-backward",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 87488,
+      "sha256": "f05b7fa8485a5d856370ba64c307d1a886e46657157dc90b130a4eb2d68a6b00",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-glu-backward-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-glu-backward/0.3.0/1797209542914/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-gradient-conflict",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 129753,
+      "sha256": "357c4edf26b1258dc589fb4a0ccac8cf167e8730683168c5fd09d73c3aefbd76",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-gradient-conflict-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-gradient-conflict/0.3.0/1797209544303/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-guidance-mix",
+      "version": "0.3.0",
+      "platform": "universal",
+      "bytes": 77098,
+      "sha256": "e8e98333a8e3e018cc8e4b0e355ec803f5dfd43efbec75187c484f3a4e764cac",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.04/blyx-fd-guidance-mix-0.3.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-guidance-mix/0.3.0/1797209546901/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-flamingo",
