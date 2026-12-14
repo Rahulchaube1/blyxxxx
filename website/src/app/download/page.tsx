@@ -51,7 +51,7 @@ export default function Download() {
                 <pre><code>{"& ([scriptblock]::Create((Invoke-RestMethod 'https://www.blyx-lang.space/install.ps1')))"}</code></pre>
                 <a href="/install.ps1">Read the PowerShell installer</a>
             </section>
-            <p>A Windows runner installed CLI {releases.languageWinGetCheck.version} from the local WinGet manifest and compiled a program through its installed command. <a href={"https://github.com/Rahulchaube1/blyxxxx/actions/runs/" + releases.languageWinGetCheck.run}>Read the installation test</a>. Microsoft tracks catalog availability separately in <a href="https://github.com/microsoft/winget-pkgs/pull/497267">the WinGet submission</a>.</p>
+            <p>A Windows runner installed CLI {releases.languageWinGetCheck.version} from the local WinGet manifest and compiled a program through its installed command. <a href={"https://github.com/Rahulchaube1/blyxxxx/actions/runs/" + releases.languageWinGetCheck.run}>Read the installation test</a>. The <a href="https://github.com/microsoft/winget-pkgs/pull/501767">WinGet submission for <code>Blyx.Blyx</code> {releases.languageWinGetCheck.version}</a> is under review. Use the Windows download above until Microsoft lists the package.</p>
             <section className="prose block" id="nightly">
                 <h2>Try a signed nightly</h2>
                 <p>Use the dated compiler to read quoted CSV, query JSON and index Unicode text on your own computer. On Windows and Linux x64, its self-hosted compiler also reuses short-lived vectors in numerical reductions. <a href="/benchmarks#stream-score">See the million-row example and memory measurements.</a> The release includes archives for the same five platforms as stable. Run the extracted <code>blyx</code> executable with <code>--version</code> and check for <code>{releases.nightlyVersion}</code>.</p>
@@ -118,12 +118,12 @@ export default function Download() {
                     <h2>Install on Arch Linux</h2>
                     <p>On x86-64 Arch Linux, install Blyx from the project’s GitHub package recipe. The AUR listing is pending. Run these commands as your regular user.</p>
                     <pre>{`sudo pacman -Syu --needed base-devel git
-git clone --depth 1 https://github.com/Blyx-lang-space/blyx-distribution.git
+git clone --depth 1 https://github.com/Blyx-Programming-Language/blyx-distribution.git
 cd blyx-distribution/packaging/aur/blyx-bin
 less PKGBUILD
 makepkg -si
 blyxc --version`}</pre>
-                    <p>Press <kbd>q</kbd> after reviewing the recipe. The build checks the release checksum and runs a Blyx program that must print <code>42</code> before pacman installs the package. <a href="https://github.com/Blyx-lang-space/blyx-distribution/tree/main/packaging/aur/blyx-bin">View the Arch package recipe</a>.</p>
+                    <p>Press <kbd>q</kbd> after reviewing the recipe. The build checks the release checksum and runs a Blyx program that must print <code>42</code> before pacman installs the package. <a href="https://github.com/Blyx-Programming-Language/blyx-distribution/tree/main/packaging/aur/blyx-bin">View the Arch package recipe</a>.</p>
                 </section>
                 <section id="conda"><h2>Install the compiler with Conda</h2>
                     <p>The official Blyx channel ships a native compiler for Windows x64, Linux x64 and ARM64, and Intel and Apple Silicon macOS. Create an isolated environment and run its project command.</p>
@@ -132,10 +132,10 @@ blyxc --version`}</pre>
                 </section>
                 <section id="container"><h2>Run the compiler in a container</h2>
                     <p>The public organization image contains the CLI for Linux AMD64 and ARM64. Docker selects the architecture and runs <code>blyxc</code> as the entry point.</p>
-                    <pre>{`docker run --rm ghcr.io/blyx-lang-space/blyx:${releases.containerCli} --version`}</pre>
+                    <pre>{`docker run --rm ghcr.io/blyx-programming-language/blyx:${releases.containerCli} --version`}</pre>
                     <p>For a reproducible build, pin the image index by digest. Docker can also load a downloaded architecture-specific archive for offline use.</p>
-                    <pre>{`ghcr.io/blyx-lang-space/blyx@${releases.containerDigest}`}</pre>
-                    <a href={"https://github.com/Blyx-lang-space/blyx-distribution/releases/tag/container-v"+releases.containerCli}>Download the Docker load archives</a>
+                    <pre>{`docker run --rm ghcr.io/blyx-programming-language/blyx@${releases.containerDigest} --version`}</pre>
+                    <a href={"https://github.com/Blyx-Programming-Language/blyx-distribution/releases/tag/container-v"+releases.containerCli}>Download the Docker load archives</a>
                 </section>
                 <section>
                     <h2>Verify and run</h2>
