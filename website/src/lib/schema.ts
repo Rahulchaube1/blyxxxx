@@ -17,7 +17,7 @@ export const languageSameAs = [
     "https://rosettacode.org/wiki/Category:Blyx",
     repository,
     nestRegistry,
-    "https://github.com/Rahulchaube1/tree-sitter-blyx",
+    "https://github.com/Blyx-Programming-Language/tree-sitter-blyx",
     "https://github.com/Rahulchaube1/codemirror-lang-blyx",
     "https://github.com/Rahulchaube1/highlightjs-blyx",
     "https://github.com/Rahulchaube1/homebrew-tap",

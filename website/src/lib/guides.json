@@ -8045,6 +8045,48 @@
             {
                 "heading": "Use the language server and bytecode debugger",
                 "text": "The project CLI starts the language server with blyx lsp and a Debug Adapter Protocol server with blyx dap. Connect a compatible client over standard input and output. The debugger accepts single-file bytecode statements and supports source breakpoints, stepping and local variables. Debugging native executables or imported projects requires a different tool."
+            },
+            {
+                "heading": "Set up Helix or Neovim",
+                "text": "Install the Blyx CLI and run blyx --version in a terminal. For Helix, merge the language settings, copy the query files, then run hx --grammar fetch and hx --grammar build. Check hx --health blyx. For Neovim 0.11 or later, load the Lua configuration from init.lua before opening a .blyx file. Run :checkhealth vim.lsp to check the connection. Both setups use blyx lsp over standard input and output. Open a project with Blyx.toml to rename public functions across files.",
+                "links": [
+                    {
+                        "text": "Helix configuration",
+                        "href": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/tree/v0.2.1/editors/helix"
+                    },
+                    {
+                        "text": "Neovim configuration",
+                        "href": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/tree/v0.2.1/editors/neovim"
+                    }
+                ]
+            },
+            {
+                "heading": "Highlight Blyx in IntelliJ IDEA",
+                "text": "Download Blyx.tmbundle.zip from the parser release and extract it. Enable the TextMate Bundles plugin. Under Settings → Editor → TextMate Bundles, add the extracted Blyx.tmbundle folder. Open a .blyx file to see syntax highlighting. This manual import provides highlighting only.",
+                "links": [
+                    {
+                        "text": "Download the TextMate bundle",
+                        "href": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/download/v0.2.1/Blyx.tmbundle.zip"
+                    },
+                    {
+                        "text": "JetBrains import guide",
+                        "href": "https://www.jetbrains.com/help/idea/textmate.html"
+                    }
+                ]
+            },
+            {
+                "heading": "Parse source from another tool",
+                "text": "Use tree-sitter-blyx 0.2.1 to inspect syntax trees and find definitions. Rust projects can use cargo add tree-sitter-blyx@0.2.1. The Node.js archive, Python wheels, source distribution and SHA256SUMS are available on GitHub. The parser recognizes source structure. Use blyx check to get compiler diagnostics.",
+                "links": [
+                    {
+                        "text": "Parser packages and checksums",
+                        "href": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.1"
+                    },
+                    {
+                        "text": "Installation examples",
+                        "href": "https://github.com/Blyx-Programming-Language/tree-sitter-blyx/tree/v0.2.1#bindings-and-editor-setup"
+                    }
+                ]
             }
         ],
         "exercise": {

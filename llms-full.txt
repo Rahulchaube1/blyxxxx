@@ -18337,6 +18337,24 @@ Install the numerical Blyx CLI, Blyx Language 1.9.0 and a framework editor. In a
 
 The project CLI starts the language server with blyx lsp and a Debug Adapter Protocol server with blyx dap. Connect a compatible client over standard input and output. The debugger accepts single-file bytecode statements and supports source breakpoints, stepping and local variables. Debugging native executables or imported projects requires a different tool.
 
+#### Set up Helix or Neovim
+
+Install the Blyx CLI and run blyx --version in a terminal. For Helix, merge the language settings, copy the query files, then run hx --grammar fetch and hx --grammar build. Check hx --health blyx. For Neovim 0.11 or later, load the Lua configuration from init.lua before opening a .blyx file. Run :checkhealth vim.lsp to check the connection. Both setups use blyx lsp over standard input and output. Open a project with Blyx.toml to rename public functions across files.
+
+[Helix configuration](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/tree/v0.2.1/editors/helix) · [Neovim configuration](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/tree/v0.2.1/editors/neovim)
+
+#### Highlight Blyx in IntelliJ IDEA
+
+Download Blyx.tmbundle.zip from the parser release and extract it. Enable the TextMate Bundles plugin. Under Settings → Editor → TextMate Bundles, add the extracted Blyx.tmbundle folder. Open a .blyx file to see syntax highlighting. This manual import provides highlighting only.
+
+[Download the TextMate bundle](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/download/v0.2.1/Blyx.tmbundle.zip) · [JetBrains import guide](https://www.jetbrains.com/help/idea/textmate.html)
+
+#### Parse source from another tool
+
+Use tree-sitter-blyx 0.2.1 to inspect syntax trees and find definitions. Rust projects can use cargo add tree-sitter-blyx@0.2.1. The Node.js archive, Python wheels, source distribution and SHA256SUMS are available on GitHub. The parser recognizes source structure. Use blyx check to get compiler diagnostics.
+
+[Parser packages and checksums](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/releases/tag/v0.2.1) · [Installation examples](https://github.com/Blyx-Programming-Language/tree-sitter-blyx/tree/v0.2.1#bindings-and-editor-setup)
+
 #### Practice
 
 Change a string without saving. Compare an editor run with a terminal run before and after saving.
