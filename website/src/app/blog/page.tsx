@@ -42,7 +42,7 @@ export default async function Blog() {
                     repository.
                 </p>
             </header>
-            <div className="actions block"><a href="/articles/native-vectors">Blyx 0.5.0 release study and posters</a><a href="/articles">All engineering articles →</a></div>
+            <div className="actions block"><a href="/news">Blyx news and published integrations →</a><a href="/articles/native-vectors">Blyx 0.5.0 release study and posters</a><a href="/articles">All engineering articles →</a></div>
             {releases?.length ? (
                 <div className="grid">
                     {releases.map((r) => (
