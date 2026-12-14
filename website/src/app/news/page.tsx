@@ -35,7 +35,10 @@ export default function NewsPage() {
                     </div>
                 </section>
             ))}
-            <a href="/blog">Browse compiler release notes →</a>
+            <div className="actions">
+                <a href="/blog">Compiler release notes →</a>
+                <a href="https://rahulchaube1.github.io/blyx-packages/news/">14 December edition on GitHub Pages ↗</a>
+            </div>
         </main>
     );
 }
