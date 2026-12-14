@@ -165,7 +165,7 @@
         "title": "Blyx in a Linux container",
         "summary": "The 0.6.0 compiler image on GitHub Container Registry supports AMD64 and ARM64. Use the version tag or pin the image digest in a build.",
         "label": "Image and commands",
-        "href": "https://github.com/Blyx-Programming-Language/blyx-distribution#containers"
+        "href": "https://www.blyx-lang.space/download#container"
       },
       {
         "id": "homebrew",
@@ -187,8 +187,8 @@
         "id": "conda",
         "title": "Blyx in a Conda environment",
         "summary": "Install blyxc 0.6.0 in an isolated environment using the Blyx project channel. Packages cover Windows x64, Linux x64 and ARM64, and both Mac architectures.",
-        "label": "Blyx Conda channel",
-        "href": "https://rahulchaube1.github.io/blyx-packages/",
+        "label": "Conda instructions",
+        "href": "https://www.blyx-lang.space/download#conda",
         "status": "Project channel"
       },
       {
@@ -219,8 +219,8 @@
         "id": "arch",
         "title": "Arch Linux package recipe",
         "summary": "On x86-64 Arch Linux, review the project’s PKGBUILD and install locally with makepkg. The recipe checks the download and runs a program that must print 42.",
-        "label": "View the PKGBUILD",
-        "href": "https://github.com/Blyx-Programming-Language/blyx-distribution/tree/main/packaging/aur/blyx-bin",
+        "label": "Arch instructions",
+        "href": "https://www.blyx-lang.space/download#arch-linux",
         "status": "Project recipe"
       }
     ]
