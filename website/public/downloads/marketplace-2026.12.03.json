@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-14T00:42:45.444967+00:00",
-  "packagesVerified": 123,
+  "verifiedAt": "2026-12-15T00:29:14.251087+00:00",
+  "packagesVerified": 129,
   "packagesExpected": 220,
   "packages": [
     {
@@ -650,6 +650,60 @@
       "sha256": "8232c60bf25f54c0cbfeb2ba49bb57e4f25e12b163c3ada14f08b9e213fb3492",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-guidance-mix-0.2.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-guidance-mix/0.2.0/1797208881814/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-huber-fit",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 109558,
+      "sha256": "ff91ac36db041f325621c7af8c33a96a69a1278df694bf36e1f5cb6bf8297f43",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-huber-fit-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-huber-fit/0.2.0/1797294471338/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-int8-roundtrip",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 98739,
+      "sha256": "0d0de8462c08ca18f7b8916a4ba637ba53a06b5597f21d9a4d14b83e0db2f06a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-int8-roundtrip-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-int8-roundtrip/0.2.0/1797294473817/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-lars-step",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 63990,
+      "sha256": "d3cd0c57fa44ea57b6a25f3766f9dd8fc18fcf4a5c7331cc99c3f595b16005a6",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-lars-step-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-lars-step/0.2.0/1797294475743/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-layernorm-backward",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 105255,
+      "sha256": "c184879e7c9f386e03f645cfeb15eedd319d366c970037f966818c8f6055ca30",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-layernorm-backward-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-layernorm-backward/0.2.0/1797294477493/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-lion-step",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 81313,
+      "sha256": "4ec2a861ba3a12050f6800b325591271ffade0fc7333d914081e86412d5d068c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-lion-step-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-lion-step/0.2.0/1797294479412/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-listwise-fit",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 73849,
+      "sha256": "a6aea7a0aa78ef430d8cf158c3ce3501d8f1dcc2ab1ecf7f3e0945285c53c9ab",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-listwise-fit-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-listwise-fit/0.2.0/1797294481220/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-flamingo",
