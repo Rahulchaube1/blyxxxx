@@ -162,6 +162,21 @@ export default async function Home() {
                     <a href="/articles/flightdeck">Read the Flightdeck study →</a>
                     <div className="actions"><a href="/articles/training-in-factors">Read the matrix and circuit study →</a><a href="/articles/blyxtorch-portable-training">One checkpoint, two processors</a><a href="/articles">All articles</a></div>
                 </section>
+                <section className="block" id="sponsors" aria-labelledby="sponsors-heading">
+                    <h2 id="sponsors-heading">Sponsors</h2>
+                    <div className="sponsor-logos">
+                        <a href="https://sentry.io/for/good/">
+                            <img src="/sponsors/sentry.svg" alt="Sentry" width="210" height="63" />
+                        </a>
+                        <a href="https://www.browserstack.com/open-source">
+                            <img src="/sponsors/browserstack.svg" alt="BrowserStack" width="244" height="42" />
+                        </a>
+                        <a className="everestqai" href="https://www.everestqai.com/">
+                            <img src="/sponsors/everestqai.webp" alt="" width="68" height="68" />
+                            EverestQai
+                        </a>
+                    </div>
+                </section>
                 <section className="sponsor-section block" id="sponsor" aria-labelledby="sponsor-heading">
                     <div>
                         <h2 id="sponsor-heading">Support Blyx development</h2>
