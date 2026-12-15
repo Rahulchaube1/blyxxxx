@@ -189,6 +189,9 @@ node tools/test-editor-runtime.mjs
 
 The editor test checks the browser examples against their source files and expected output, then exercises the editor worker. CI also runs compiler tests on Linux, macOS, and Windows. [Test harness](tools/test-editor-runtime.mjs) · [CI runs](https://github.com/Rahulchaube1/blyxxxx/actions/workflows/ci.yml)
 
+This project is tested with BrowserStack.
+We use [SpeedLab](https://www.browserstack.com/speedlab) to measure how quickly the [Blyx playground](https://www.blyx-lang.space/play) loads.
+
 **Model evaluation.** The ModelGate benchmark reads 100,000 paired predictions, checks all JSON metrics and the exit decision against a Python CSV implementation, and times new processes in rotating order. Reproduce it with the release binary and `python tools/bench_modelgate.py --modelgate ./modelgate`. [Benchmark harness](tools/bench_modelgate.py) · [Raw samples and hashes](website/public/data/modelgate-benchmark.json) · [Measured timings](https://www.blyx-lang.space/benchmarks#modelgate)
 
 **Regression training.** The LinearFit benchmark fits one ridge model on 100,000 rows and checks every result against exact rational arithmetic. It times two Blyx releases, standard-library Python, NumPy reading a CSV, and NumPy with arrays already loaded. [Benchmark harness](tools/bench_linearfit.py) · [Raw samples and executable hashes](website/public/data/linearfit-benchmark.json) · [Timing boundaries and results](https://www.blyx-lang.space/benchmarks#linearfit)
