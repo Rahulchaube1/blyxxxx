@@ -171,6 +171,10 @@ export default async function Home() {
                         <a href="https://www.browserstack.com/open-source">
                             <img src="/sponsors/browserstack.svg" alt="BrowserStack" width="244" height="42" />
                         </a>
+                        <a className="everestqai" href="https://www.everestqai.com/">
+                            <img src="/sponsors/everestqai.webp" alt="" width="68" height="68" />
+                            EverestQai
+                        </a>
                     </div>
                 </section>
                 <section className="sponsor-section block" id="sponsor" aria-labelledby="sponsor-heading">

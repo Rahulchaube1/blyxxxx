@@ -338,18 +338,33 @@ button.primary {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	gap: clamp(16px, 6vw, 76px);
+	gap: clamp(24px, 5vw, 72px);
 	margin-top: 24px;
 }
 .sponsor-logos a {
-	display: grid;
-	place-items: center;
+	display: flex;
+	align-items: center;
 	min-width: 0;
 	min-height: 48px;
 }
 .sponsor-logos img {
 	max-width: 100%;
 	height: auto;
+}
+.sponsor-logos .everestqai {
+	flex-shrink: 0;
+	gap: 4px;
+	color: var(--ink);
+	font-size: 32px;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	text-decoration: none;
+}
+@media (max-width: 700px) {
+	.sponsor-logos {
+		flex-direction: column;
+		gap: 18px;
+	}
 }
 .sponsor-section {
 	display: flex;
