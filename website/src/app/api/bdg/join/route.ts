@@ -1,8 +1,24 @@
+import { neon } from "@neondatabase/serverless";
 import { validate } from "@/app/community/bdg/application";
 import { authorKey, PostingLimit, reservePost } from "@/app/community/storage";
 import { bookEdition, website } from "@/lib/site";
 
-const problem = (error: string, status: number) => Response.json({ error }, { status });
+const noStore = { "Cache-Control": "no-store" };
+const problem = (error: string, status: number) => Response.json({ error }, { status, headers: noStore });
+
+async function reserveJoin(network: string, id: string) {
+    const database = process.env.BLYX_ACTIVITY_DATABASE_URL;
+    if (!database) return reservePost("bdg:" + network, id);
+
+    // Use one shared, atomic limit across Vercel instances. An unavailable
+    // limiter must never be mistaken for a first request or a successful send.
+    const key = authorKey("network:bdg:" + network);
+    const sql = neon(database, { fetchOptions: { cache: "no-store", signal: AbortSignal.timeout(10000) } });
+    const [row] = await sql`SELECT blyx_bdg.reserve_join(${key}, ${id}) AS decision`;
+    if (row?.decision === "wait") throw new PostingLimit("Wait 15 seconds before sending a different request.");
+    if (row?.decision === "daily") throw new PostingLimit("This network has reached its daily limit. Please try again tomorrow.");
+    if (row?.decision !== "ok") throw new Error("Unexpected invitation limit response");
+}
 
 export async function POST(request: Request) {
     const origin = process.env.VERCEL ? website : new URL(request.url).origin;
@@ -21,12 +37,12 @@ export async function POST(request: Request) {
     try {
         const network = request.headers.get("x-vercel-forwarded-for") ?? request.headers.get("x-forwarded-for") ?? "unknown";
         const id = authorKey("bdg:" + JSON.stringify(application));
-        await reservePost("bdg:" + network.split(",")[0].trim(), id);
+        await reserveJoin(network.split(",")[0].trim(), id);
         // FormSubmit provides a public action alias for browser forms. Never expose the inbox address.
         // This response only prepares delivery. The UI waits for the provider's acknowledgement.
-        return Response.json({ form, reference: id.slice(0, 10) }, { headers: { "Cache-Control": "no-store" } });
+        return Response.json({ form, reference: id.slice(0, 10) }, { headers: noStore });
     } catch (error) {
-        if (error instanceof PostingLimit) return problem("Please wait before sending another request from this network.", 429);
+        if (error instanceof PostingLimit) return problem(error.message, 429);
         console.error("BDG request rate limit unavailable.");
         return unavailable();
     }

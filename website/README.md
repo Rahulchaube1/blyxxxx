@@ -61,7 +61,11 @@ The chapter list in `src/app/community/bdg/chapters.ts` drives the directory, ma
 
 The live view at `/community/bdg?view=live` polls `/api/playground/activity?view=map` every 15 seconds while visible. This endpoint reads the current activity window independently of registry counters and the homepage idle cache. A live country marker requires five distinct participating browser slots in 15 minutes. The weekly layer requires five browser-days. The Blob fallback has daily country totals only, so it supplies the global live count and weekly layer without live country estimates.
 
-Set `BDG_FORM_ID` to the activated FormSubmit browser action alias in production. Never use an API key or an email address here. The same-origin join endpoint validates the application and uses private Blob rate limits in a separate namespace from the discussion boards. It returns the public form alias and a short reference. The browser sends the application directly to FormSubmit and waits for an acknowledgement. Applicants can minimize the progress dialog and continue browsing the directory. Check the organizer’s inbox and Spam folder after a release. Keep application content out of logs.
+Set `BDG_FORM_ID` to the activated FormSubmit browser action alias in production. Never use an API key or an email address here. The same-origin join endpoint validates the application and returns the public form alias and a short reference. The browser sends the application directly to FormSubmit and waits for an acknowledgement. Applicants can minimize the progress dialog and continue browsing the directory.
+
+Apply [db/bdg-join.sql](db/bdg-join.sql) once to the private PostgreSQL database behind `BLYX_ACTIVITY_DATABASE_URL` before deploying. The website uses its existing `BLOB_READ_WRITE_TOKEN` locally to generate keyed hashes. The database stores only the network and request hashes, count and timestamp in the private `blyx_bdg` schema. It removes records older than 24 hours on the next request. Each network can start 40 requests per UTC day with 15 seconds between different requests. Retrying the latest request within five minutes keeps the same slot. Installations without a database URL retain the private Blob limiter.
+
+Run [db/test-bdg-join.sql](db/test-bdg-join.sql) after the migration in an empty test schema. Check the organizer’s inbox and Spam folder after a live delivery test. Keep application content out of logs.
 
 ## Connect with Rahul Chaube
 
