@@ -1,14 +1,14 @@
 {
-  "observed": "2026-12-14T07:10:07+00:00",
+  "observed": "2026-12-15T03:45:01+00:00",
   "channels": {
-    "openVsx": 124134,
-    "marketplace": 820,
-    "github": 13657,
-    "cargo": 3742
+    "openVsx": 125656,
+    "marketplace": 833,
+    "github": 15225,
+    "cargo": 3764
   },
-  "total": 142353,
+  "total": 145478,
   "cliRelease": {
     "tag": "v0.6.0",
-    "downloads": 119
+    "downloads": 136
   }
 }
