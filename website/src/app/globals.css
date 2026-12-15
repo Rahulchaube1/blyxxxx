@@ -351,12 +351,18 @@ button.primary {
 	max-width: 100%;
 	height: auto;
 }
+/* Bricolage Grotesque subset for the EverestQai wordmark. */
+@font-face {
+	font-family: "Bricolage Grotesque";
+	src: url("/sponsors/bricolage-grotesque-everestqai.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+}
 .sponsor-logos .everestqai {
 	flex-shrink: 0;
 	gap: 4px;
 	color: var(--ink);
-	font-size: 32px;
-	font-weight: 700;
+	font: 400 32px/1.5 "Bricolage Grotesque", system-ui, sans-serif;
 	letter-spacing: -0.04em;
 	text-decoration: none;
 }
