@@ -16,10 +16,16 @@ const sections = [
         href: "https://pldb.io/lists/creators.html#q=Rahul%20Chaube",
     },
     {
-        heading: "Independent public registries",
-        body: "Blyx is indexed in the Programming Language DataBase (PLDB), documented with executable tasks on Rosetta Code, and supported upstream in Al Danial's cloc code counter.",
+        heading: "Independent public registries and upstream support",
+        body: "Blyx is indexed at #219 on the Programming Language DataBase (PLDB), registered on Wikidata (Q142447781), listed on GitHub Marketplace (Setup Blyx) and crates.io (blyxc), documented on Rosetta Code, and merged upstream in cloc, scc, ANTLR4 grammars-v4, and nvim-web-devicons.",
         label: "View Blyx on PLDB",
         href: "https://pldb.io/concepts/blyx.html",
+    },
+    {
+        heading: "Start a Blyx repository on GitHub",
+        body: "Create a public .blyx repository in one click using the official starter template with cross-platform Linux, macOS, and Windows CI powered by the Setup Blyx GitHub Marketplace Action, then share your project in the community showcase.",
+        label: "Use the Blyx starter template",
+        href: "https://github.com/Rahulchaube1/blyx-starter",
     },
     {
         heading: "Rosetta Code examples",
