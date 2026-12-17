@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "Rahulchaube1",
-  "fetched_at": "2026-12-17T11:39:11Z",
+  "fetched_at": "2026-12-17T15:27:04Z",
   "window_days": 14,
   "traffic_retry_after_unix": null,
   "totals": {
@@ -15,7 +15,7 @@
       "unavailable": 0
     },
     "clones": {
-      "count": 5952,
+      "count": 5769,
       "current": 10,
       "stale": 0,
       "unavailable": 0
@@ -30,16 +30,16 @@
       "views": {
         "count": 2,
         "uniques": 2,
-        "observed_at": "2026-12-17T11:38:54Z",
-        "attempted_at": "2026-12-17T11:38:54Z",
+        "observed_at": "2026-12-17T15:26:47Z",
+        "attempted_at": "2026-12-17T15:26:47Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 160,
         "uniques": 66,
-        "observed_at": "2026-12-17T11:39:01Z",
-        "attempted_at": "2026-12-17T11:39:01Z",
+        "observed_at": "2026-12-17T15:26:54Z",
+        "attempted_at": "2026-12-17T15:26:54Z",
         "status": "current",
         "reason": null
       }
@@ -52,16 +52,16 @@
       "views": {
         "count": 1,
         "uniques": 1,
-        "observed_at": "2026-12-17T11:39:01Z",
-        "attempted_at": "2026-12-17T11:39:01Z",
+        "observed_at": "2026-12-17T15:26:55Z",
+        "attempted_at": "2026-12-17T15:26:55Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 148,
         "uniques": 46,
-        "observed_at": "2026-12-17T11:39:02Z",
-        "attempted_at": "2026-12-17T11:39:02Z",
+        "observed_at": "2026-12-17T15:26:56Z",
+        "attempted_at": "2026-12-17T15:26:56Z",
         "status": "current",
         "reason": null
       }
@@ -74,16 +74,16 @@
       "views": {
         "count": 1,
         "uniques": 1,
-        "observed_at": "2026-12-17T11:38:52Z",
-        "attempted_at": "2026-12-17T11:38:52Z",
+        "observed_at": "2026-12-17T15:26:45Z",
+        "attempted_at": "2026-12-17T15:26:45Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 59,
         "uniques": 36,
-        "observed_at": "2026-12-17T11:38:53Z",
-        "attempted_at": "2026-12-17T11:38:53Z",
+        "observed_at": "2026-12-17T15:26:46Z",
+        "attempted_at": "2026-12-17T15:26:46Z",
         "status": "current",
         "reason": null
       }
@@ -95,17 +95,17 @@
       "forks": 3,
       "views": {
         "count": 177,
-        "uniques": 97,
-        "observed_at": "2026-12-17T11:39:04Z",
-        "attempted_at": "2026-12-17T11:39:04Z",
+        "uniques": 98,
+        "observed_at": "2026-12-17T15:26:58Z",
+        "attempted_at": "2026-12-17T15:26:58Z",
         "status": "current",
         "reason": null
       },
       "clones": {
-        "count": 5088,
-        "uniques": 1483,
-        "observed_at": "2026-12-17T11:39:05Z",
-        "attempted_at": "2026-12-17T11:39:05Z",
+        "count": 4905,
+        "uniques": 1400,
+        "observed_at": "2026-12-17T15:26:59Z",
+        "attempted_at": "2026-12-17T15:26:59Z",
         "status": "current",
         "reason": null
       }
@@ -118,16 +118,16 @@
       "views": {
         "count": 0,
         "uniques": 0,
-        "observed_at": "2026-12-17T11:38:55Z",
-        "attempted_at": "2026-12-17T11:38:55Z",
+        "observed_at": "2026-12-17T15:26:48Z",
+        "attempted_at": "2026-12-17T15:26:48Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 26,
         "uniques": 20,
-        "observed_at": "2026-12-17T11:38:56Z",
-        "attempted_at": "2026-12-17T11:38:56Z",
+        "observed_at": "2026-12-17T15:26:49Z",
+        "attempted_at": "2026-12-17T15:26:49Z",
         "status": "current",
         "reason": null
       }
@@ -140,16 +140,16 @@
       "views": {
         "count": 0,
         "uniques": 0,
-        "observed_at": "2026-12-17T11:38:57Z",
-        "attempted_at": "2026-12-17T11:38:57Z",
+        "observed_at": "2026-12-17T15:26:49Z",
+        "attempted_at": "2026-12-17T15:26:49Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 29,
         "uniques": 22,
-        "observed_at": "2026-12-17T11:38:59Z",
-        "attempted_at": "2026-12-17T11:38:59Z",
+        "observed_at": "2026-12-17T15:26:52Z",
+        "attempted_at": "2026-12-17T15:26:52Z",
         "status": "current",
         "reason": null
       }
@@ -162,16 +162,16 @@
       "views": {
         "count": 1,
         "uniques": 1,
-        "observed_at": "2026-12-17T11:39:06Z",
-        "attempted_at": "2026-12-17T11:39:06Z",
+        "observed_at": "2026-12-17T15:27:00Z",
+        "attempted_at": "2026-12-17T15:27:00Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 183,
         "uniques": 101,
-        "observed_at": "2026-12-17T11:39:07Z",
-        "attempted_at": "2026-12-17T11:39:07Z",
+        "observed_at": "2026-12-17T15:27:00Z",
+        "attempted_at": "2026-12-17T15:27:00Z",
         "status": "current",
         "reason": null
       }
@@ -184,16 +184,16 @@
       "views": {
         "count": 0,
         "uniques": 0,
-        "observed_at": "2026-12-17T11:38:58Z",
-        "attempted_at": "2026-12-17T11:38:58Z",
+        "observed_at": "2026-12-17T15:26:51Z",
+        "attempted_at": "2026-12-17T15:26:51Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 19,
         "uniques": 16,
-        "observed_at": "2026-12-17T11:38:58Z",
-        "attempted_at": "2026-12-17T11:38:58Z",
+        "observed_at": "2026-12-17T15:26:52Z",
+        "attempted_at": "2026-12-17T15:26:52Z",
         "status": "current",
         "reason": null
       }
@@ -206,16 +206,16 @@
       "views": {
         "count": 0,
         "uniques": 0,
-        "observed_at": "2026-12-17T11:39:08Z",
-        "attempted_at": "2026-12-17T11:39:08Z",
+        "observed_at": "2026-12-17T15:27:02Z",
+        "attempted_at": "2026-12-17T15:27:02Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 210,
         "uniques": 94,
-        "observed_at": "2026-12-17T11:39:09Z",
-        "attempted_at": "2026-12-17T11:39:09Z",
+        "observed_at": "2026-12-17T15:27:03Z",
+        "attempted_at": "2026-12-17T15:27:03Z",
         "status": "current",
         "reason": null
       }
@@ -228,16 +228,16 @@
       "views": {
         "count": 0,
         "uniques": 0,
-        "observed_at": "2026-12-17T11:39:00Z",
-        "attempted_at": "2026-12-17T11:39:00Z",
+        "observed_at": "2026-12-17T15:26:53Z",
+        "attempted_at": "2026-12-17T15:26:53Z",
         "status": "current",
         "reason": null
       },
       "clones": {
         "count": 30,
         "uniques": 23,
-        "observed_at": "2026-12-17T11:39:03Z",
-        "attempted_at": "2026-12-17T11:39:03Z",
+        "observed_at": "2026-12-17T15:26:57Z",
+        "attempted_at": "2026-12-17T15:26:57Z",
         "status": "current",
         "reason": null
       }
