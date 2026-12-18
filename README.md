@@ -1,11 +1,11 @@
 # Blyx repository traffic
 
-GitHub traffic for 10 public Blyx repositories. Last collection **2026-12-17 16:38:35 UTC**.
+GitHub traffic for 10 public Blyx repositories. Last collection **2026-12-18 05:55:22 UTC**.
 
 | Metric | Total | Coverage |
 | --- | ---: | --- |
 | Page views over 14 days | 182 | 10 updated, 0 cached, 0 unavailable |
-| Clones over 14 days | 5,769 | 10 updated, 0 cached, 0 unavailable |
+| Clones over 14 days | 5,754 | 10 updated, 0 cached, 0 unavailable |
 | Stars | 4 | 10 repositories |
 | Forks | 3 | 10 repositories |
 
@@ -15,13 +15,13 @@ Times below are UTC and indicate when GitHub last returned each metric. A cached
 
 | Repository | Views | Unique visitors | Clones | Unique cloners | Stars | Forks | Views observed (UTC) | Clones observed (UTC) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 2 | 2 | 160 | 66 | 0 | 0 | 2026-12-17 16:38:20 | 2026-12-17 16:38:27 |
-| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 1 | 1 | 148 | 46 | 0 | 0 | 2026-12-17 16:38:28 | 2026-12-17 16:38:28 |
-| <a name="blyx-starter"></a>[blyx-starter](https://github.com/Rahulchaube1/blyx-starter) | 1 | 1 | 59 | 36 | 0 | 0 | 2026-12-17 16:38:19 | 2026-12-17 16:38:20 |
-| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 177 | 98 | 4,905 | 1,400 | 4 | 3 | 2026-12-17 16:38:30 | 2026-12-17 16:38:31 |
-| <a name="codemirror-lang-blyx"></a>[codemirror-lang-blyx](https://github.com/Rahulchaube1/codemirror-lang-blyx) | 0 | 0 | 26 | 20 | 0 | 0 | 2026-12-17 16:38:21 | 2026-12-17 16:38:22 |
-| <a name="highlightjs-blyx"></a>[highlightjs-blyx](https://github.com/Rahulchaube1/highlightjs-blyx) | 0 | 0 | 29 | 22 | 0 | 0 | 2026-12-17 16:38:23 | 2026-12-17 16:38:24 |
-| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 1 | 1 | 183 | 101 | 0 | 0 | 2026-12-17 16:38:32 | 2026-12-17 16:38:33 |
-| <a name="homebrew-tap"></a>[homebrew-tap](https://github.com/Rahulchaube1/homebrew-tap) | 0 | 0 | 19 | 16 | 0 | 0 | 2026-12-17 16:38:23 | 2026-12-17 16:38:25 |
-| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 0 | 0 | 210 | 94 | 0 | 0 | 2026-12-17 16:38:33 | 2026-12-17 16:38:34 |
-| <a name="tree-sitter-blyx"></a>[tree-sitter-blyx](https://github.com/Rahulchaube1/tree-sitter-blyx) | 0 | 0 | 30 | 23 | 0 | 0 | 2026-12-17 16:38:26 | 2026-12-17 16:38:29 |
+| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 2 | 2 | 140 | 58 | 0 | 0 | 2026-12-18 05:54:52 | 2026-12-18 05:55:01 |
+| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 1 | 1 | 148 | 46 | 0 | 0 | 2026-12-18 05:55:04 | 2026-12-18 05:55:05 |
+| <a name="blyx-starter"></a>[blyx-starter](https://github.com/Rahulchaube1/blyx-starter) | 1 | 1 | 59 | 36 | 0 | 0 | 2026-12-18 05:54:51 | 2026-12-18 05:54:53 |
+| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 177 | 98 | 4,905 | 1,400 | 4 | 3 | 2026-12-18 05:55:06 | 2026-12-18 05:55:07 |
+| <a name="codemirror-lang-blyx"></a>[codemirror-lang-blyx](https://github.com/Rahulchaube1/codemirror-lang-blyx) | 0 | 0 | 26 | 20 | 0 | 0 | 2026-12-18 05:54:53 | 2026-12-18 05:54:55 |
+| <a name="highlightjs-blyx"></a>[highlightjs-blyx](https://github.com/Rahulchaube1/highlightjs-blyx) | 0 | 0 | 31 | 23 | 0 | 0 | 2026-12-18 05:54:56 | 2026-12-18 05:54:58 |
+| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 1 | 1 | 183 | 101 | 0 | 0 | 2026-12-18 05:55:08 | 2026-12-18 05:55:09 |
+| <a name="homebrew-tap"></a>[homebrew-tap](https://github.com/Rahulchaube1/homebrew-tap) | 0 | 0 | 19 | 16 | 0 | 0 | 2026-12-18 05:54:57 | 2026-12-18 05:54:59 |
+| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 0 | 0 | 210 | 94 | 0 | 0 | 2026-12-18 05:55:10 | 2026-12-18 05:55:11 |
+| <a name="tree-sitter-blyx"></a>[tree-sitter-blyx](https://github.com/Rahulchaube1/tree-sitter-blyx) | 0 | 0 | 33 | 25 | 0 | 0 | 2026-12-18 05:55:00 | 2026-12-18 05:55:06 |
