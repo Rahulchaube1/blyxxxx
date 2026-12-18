@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-15T00:29:14.251087+00:00",
-  "packagesVerified": 129,
+  "verifiedAt": "2026-12-18T06:05:45.638088+00:00",
+  "packagesVerified": 135,
   "packagesExpected": 220,
   "packages": [
     {
@@ -704,6 +704,60 @@
       "sha256": "a6aea7a0aa78ef430d8cf158c3ce3501d8f1dcc2ab1ecf7f3e0945285c53c9ab",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-listwise-fit-0.2.0.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-listwise-fit/0.2.0/1797294481220/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-log-cosh",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 86529,
+      "sha256": "1c19c20ca97adeee25a868d0039520eaad36e2b4e3f20defee37daa8af6f4457",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-log-cosh-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-log-cosh/0.2.0/1797573886624/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-logistic-loss",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 71296,
+      "sha256": "c89fc0f04d8d7a413ee52dd13613e70692a2b8948747e29c216d59ba003d5631",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-logistic-loss-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-logistic-loss/0.2.0/1797573888713/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-logit-ensemble",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 90615,
+      "sha256": "79284abcbfb3218d46c525944109efdcc4b7bd03506ed28b855e06fc1d443834",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-logit-ensemble-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-logit-ensemble/0.2.0/1797573890397/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-logsoftmax-backward",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 96954,
+      "sha256": "fc964b2390e3363b8d808223d4dfa67635fa4821f1ffd9744ffe3d2814882812",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-logsoftmax-backward-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-logsoftmax-backward/0.2.0/1797573892182/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-lookahead-sync",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 91950,
+      "sha256": "65d968ae6b4405a2ef6b6544e711c53bf613642a286f4aa2cac62aed9716b63a",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-lookahead-sync-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-lookahead-sync/0.2.0/1797573894087/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-masked-attention",
+      "version": "0.2.0",
+      "platform": "universal",
+      "bytes": 96809,
+      "sha256": "11f929e3cccc73131aae39b71568aea525d217308e3a2f2b0847a42b9ae74a05",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.03/blyx-fd-masked-attention-0.2.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-masked-attention/0.2.0/1797573895974/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-flamingo",
