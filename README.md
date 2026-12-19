@@ -1,6 +1,6 @@
 # Blyx repository traffic
 
-GitHub traffic for 10 public Blyx repositories. Last collection **2026-12-19 07:38:35 UTC**.
+GitHub traffic for 10 public Blyx repositories. Last collection **2026-12-19 10:26:28 UTC**.
 
 | Metric | Total | Coverage |
 | --- | ---: | --- |
@@ -15,13 +15,13 @@ Times below are UTC and indicate when GitHub last returned each metric. A cached
 
 | Repository | Views | Unique visitors | Clones | Unique cloners | Stars | Forks | Views observed (UTC) | Clones observed (UTC) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 2 | 2 | 140 | 58 | 0 | 0 | 2026-12-19 07:38:17 | 2026-12-19 07:38:26 |
-| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 2 | 2 | 107 | 30 | 0 | 0 | 2026-12-19 07:38:26 | 2026-12-19 07:38:27 |
-| <a name="blyx-starter"></a>[blyx-starter](https://github.com/Rahulchaube1/blyx-starter) | 1 | 1 | 60 | 37 | 0 | 0 | 2026-12-19 07:38:18 | 2026-12-19 07:38:19 |
-| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 165 | 89 | 4,740 | 1,353 | 4 | 3 | 2026-12-19 07:38:28 | 2026-12-19 07:38:29 |
-| <a name="codemirror-lang-blyx"></a>[codemirror-lang-blyx](https://github.com/Rahulchaube1/codemirror-lang-blyx) | 0 | 0 | 26 | 20 | 0 | 0 | 2026-12-19 07:38:19 | 2026-12-19 07:38:20 |
-| <a name="highlightjs-blyx"></a>[highlightjs-blyx](https://github.com/Rahulchaube1/highlightjs-blyx) | 0 | 0 | 31 | 23 | 0 | 0 | 2026-12-19 07:38:22 | 2026-12-19 07:38:22 |
-| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 1 | 1 | 152 | 86 | 0 | 0 | 2026-12-19 07:38:30 | 2026-12-19 07:38:31 |
-| <a name="homebrew-tap"></a>[homebrew-tap](https://github.com/Rahulchaube1/homebrew-tap) | 0 | 0 | 19 | 16 | 0 | 0 | 2026-12-19 07:38:23 | 2026-12-19 07:38:24 |
-| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 0 | 0 | 89 | 44 | 0 | 0 | 2026-12-19 07:38:32 | 2026-12-19 07:38:33 |
-| <a name="tree-sitter-blyx"></a>[tree-sitter-blyx](https://github.com/Rahulchaube1/tree-sitter-blyx) | 0 | 0 | 34 | 26 | 0 | 0 | 2026-12-19 07:38:25 | 2026-12-19 07:38:29 |
+| <a name="blyx-nest"></a>[blyx-nest](https://github.com/Rahulchaube1/blyx-nest) | 2 | 2 | 140 | 58 | 0 | 0 | 2026-12-19 10:26:11 | 2026-12-19 10:26:19 |
+| <a name="blyx-packages"></a>[blyx-packages](https://github.com/Rahulchaube1/blyx-packages) | 2 | 2 | 107 | 30 | 0 | 0 | 2026-12-19 10:26:20 | 2026-12-19 10:26:21 |
+| <a name="blyx-starter"></a>[blyx-starter](https://github.com/Rahulchaube1/blyx-starter) | 1 | 1 | 60 | 37 | 0 | 0 | 2026-12-19 10:26:12 | 2026-12-19 10:26:13 |
+| <a name="blyxxxx"></a>[blyxxxx](https://github.com/Rahulchaube1/blyxxxx) | 165 | 89 | 4,740 | 1,353 | 4 | 3 | 2026-12-19 10:26:22 | 2026-12-19 10:26:23 |
+| <a name="codemirror-lang-blyx"></a>[codemirror-lang-blyx](https://github.com/Rahulchaube1/codemirror-lang-blyx) | 0 | 0 | 26 | 20 | 0 | 0 | 2026-12-19 10:26:14 | 2026-12-19 10:26:14 |
+| <a name="highlightjs-blyx"></a>[highlightjs-blyx](https://github.com/Rahulchaube1/highlightjs-blyx) | 0 | 0 | 31 | 23 | 0 | 0 | 2026-12-19 10:26:15 | 2026-12-19 10:26:16 |
+| <a name="homebrew-blyx"></a>[homebrew-blyx](https://github.com/Rahulchaube1/homebrew-blyx) | 1 | 1 | 152 | 86 | 0 | 0 | 2026-12-19 10:26:24 | 2026-12-19 10:26:25 |
+| <a name="homebrew-tap"></a>[homebrew-tap](https://github.com/Rahulchaube1/homebrew-tap) | 0 | 0 | 19 | 16 | 0 | 0 | 2026-12-19 10:26:17 | 2026-12-19 10:26:18 |
+| <a name="scoop-blyx"></a>[scoop-blyx](https://github.com/Rahulchaube1/scoop-blyx) | 0 | 0 | 89 | 44 | 0 | 0 | 2026-12-19 10:26:26 | 2026-12-19 10:26:27 |
+| <a name="tree-sitter-blyx"></a>[tree-sitter-blyx](https://github.com/Rahulchaube1/tree-sitter-blyx) | 0 | 0 | 34 | 26 | 0 | 0 | 2026-12-19 10:26:18 | 2026-12-19 10:26:23 |
