@@ -137,10 +137,8 @@ pub fn format_code(code: &str) -> String {
     use_stmts.dedup();
 
     // Trim leading blank lines from body so imports and body have consistent spacing.
-    let first_non_empty = other_lines
-        .iter()
-        .position(|l| !l.trim().is_empty())
-        .unwrap_or(other_lines.len());
+    let first_non_empty =
+        other_lines.iter().position(|l| !l.trim().is_empty()).unwrap_or(other_lines.len());
     let body_lines = &other_lines[first_non_empty..];
 
     let mut result = String::new();
@@ -175,11 +173,7 @@ pub fn format_code(code: &str) -> String {
     }
 
     let trimmed = result.trim_end();
-    if trimmed.is_empty() {
-        String::new()
-    } else {
-        format!("{}\n", trimmed)
-    }
+    if trimmed.is_empty() { String::new() } else { format!("{}\n", trimmed) }
 }
 
 #[cfg(test)]
