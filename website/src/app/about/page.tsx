@@ -17,7 +17,7 @@ const sections = [
     },
     {
         heading: "Independent public registries and upstream support",
-        body: "Blyx is indexed at #219 on the Programming Language DataBase (PLDB), registered on Wikidata (Q142447781), listed on GitHub Marketplace (Setup Blyx) and crates.io (blyxc), documented on Rosetta Code, and merged upstream in cloc, scc, ANTLR4 grammars-v4, and nvim-web-devicons.",
+        body: "Blyx is indexed at #215 on the Programming Language DataBase (PLDB), registered on Wikidata (Q142447781), listed on GitHub Marketplace (Setup Blyx) and crates.io (blyxc), documented on Rosetta Code, and merged upstream in cloc, scc, ANTLR4 grammars-v4, and nvim-web-devicons.",
         label: "View Blyx on PLDB",
         href: "https://pldb.io/concepts/blyx.html",
     },

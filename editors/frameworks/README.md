@@ -4,11 +4,11 @@ Each framework has its own VS Code extension ID, bird artwork and installation c
 
 ## Try a framework
 
-1. Install Blyx Language 1.6.0 and your chosen framework editor. For a downloaded VSIX, choose **Extensions: Install from VSIX**. [Blyx Language editor](https://github.com/Rahulchaube1/blyxxxx/releases/tag/editor-v1.6.0)
+1. Install Blyx Language 1.9.0 and your chosen framework editor. For a downloaded VSIX, choose **Extensions: Install from VSIX**. [Blyx Language editor](https://github.com/Rahulchaube1/blyxxxx/releases/tag/editor-v1.9.0)
 2. Install the general Blyx CLI and its native toolchain. Open a trusted workspace, then choose **Blyx: Run Installed Framework Example**. Select the framework and choose **Starter example**, **Batch example** or **Window example**. Older installed editions show the examples they supply.
 3. See the program's stdout in the Blyx output channel. The editor compares it with the expected result from that same package. If they differ, it shows the first differing line and column. You can set the general CLI executable in your user settings if it is installed outside PATH.
 
-The workspace tasks also work independently. In an empty `.vscode/tasks.json`, choose **Snippets: Fill File with Snippet â†’ Verify [framework] (workspace tasks)**. Choose **Tasks: Run Task â†’ Blyx: Verify bundled [framework]** to run its installation checks. The snippets also support projects with a Nest dependency in `vendor` or `src/vendor`. To edit examples, copy the extensionâ€™s `starter` directory to a writable location. [Blyx CLI installation](https://www.blyx-lang.space/download) Â· [Blyx Nest](https://nest.blyx-lang.space/)
+The workspace tasks also work independently. In an empty `.vscode/tasks.json`, choose **Snippets: Fill File with Snippet -> Verify [framework] (workspace tasks)**. Choose **Tasks: Run Task -> Blyx: Verify bundled [framework]** to run its installation checks. The snippets also support projects with a Nest dependency in `vendor` or `src/vendor`. To edit examples, copy the extension's `starter` directory to a writable location. [Blyx CLI installation](https://www.blyx-lang.space/download) · [Blyx Nest](https://nest.blyx-lang.space/)
 
 ## Test the copied project
 
