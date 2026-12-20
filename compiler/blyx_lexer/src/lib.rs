@@ -835,4 +835,40 @@ mod tests {
         assert_eq!(attr.next_token().kind, TokenKind::Bang);
         assert_eq!(attr.next_token().kind, TokenKind::LBrack);
     }
+
+    #[test]
+    fn test_compound_operators_and_range_punctuation() {
+        let mut lexer = BlyxLexer::new("+= -= *= /= == != <= >= -> => :: .. ..= ...");
+        let expected = [
+            TokenKind::PlusEq,
+            TokenKind::MinusEq,
+            TokenKind::StarEq,
+            TokenKind::SlashEq,
+            TokenKind::EqEq,
+            TokenKind::BangEq,
+            TokenKind::LtEq,
+            TokenKind::GtEq,
+            TokenKind::Arrow,
+            TokenKind::FatArrow,
+            TokenKind::ColonColon,
+            TokenKind::DotDot,
+            TokenKind::DotDotEq,
+            TokenKind::DotDotDot,
+            TokenKind::Eof,
+        ];
+        for kind in expected {
+            assert_eq!(lexer.next_token().kind, kind);
+        }
+    }
+
+    #[test]
+    fn test_nested_block_comments_and_crlf_line_numbers() {
+        let mut lexer = BlyxLexer::new("/* outer /* inner */ still outer */\r\nlet x = 1;\r\n");
+        let first = lexer.next_token();
+        assert_eq!(first.kind, TokenKind::Let);
+        assert_eq!((first.span.line, first.span.column), (2, 1));
+        assert_eq!(lexer.next_token().kind, TokenKind::Ident("x".to_string()));
+        assert_eq!(lexer.next_token().kind, TokenKind::Eq);
+        assert_eq!(lexer.next_token().kind, TokenKind::IntLit(1));
+    }
 }

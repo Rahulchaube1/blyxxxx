@@ -140,3 +140,20 @@ fn direct_codegen_reports_real_annotation_mismatches_and_visible_names() {
         assert!(!root.join("out").exists());
     }
 }
+
+#[test]
+fn malformed_snippets_emit_structured_diagnostics_with_locations() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    let main = root.join("bad.blyx");
+    for (snippet, expected_fragment) in [
+        ("fn main() { let s = \"unterminated; }", "bad.blyx:1:"),
+        ("fn main( { }", "bad.blyx:1:"),
+        ("fn main() {\n    let x = ;\n}", "bad.blyx:2:"),
+    ] {
+        fs::write(&main, snippet).unwrap();
+        let (_, err) = cli(root, &["check", "bad.blyx"], 1);
+        assert!(err.contains("error["), "missing error code for `{snippet}`: {err}");
+        assert!(err.contains(expected_fragment), "missing location `{expected_fragment}`: {err}");
+    }
+}

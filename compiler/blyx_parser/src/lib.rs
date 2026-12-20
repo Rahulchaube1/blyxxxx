@@ -1093,4 +1093,43 @@ mod assignment_tests {
             assert!(parser.has_errors(), "{source}");
         }
     }
+
+    #[test]
+    fn parses_nested_if_else_chains_and_vector_literals() {
+        let src = r#"
+fn score(x: i64) -> i64 {
+    let v = [1.0, 2.0, 3.0];
+    if x < 0 {
+        return -1;
+    } else if x == 0 {
+        return 0;
+    } else {
+        return 1;
+    }
+}
+"#;
+        let mut parser = BlyxParser::new(src);
+        let file = parser.parse_file("nested.blyx");
+        assert!(!parser.has_errors(), "{:?}", parser.errors());
+        assert_eq!(file.items.len(), 1);
+    }
+
+    #[test]
+    fn parses_struct_enum_and_match_arms_cleanly() {
+        let src = r#"
+struct Sample { value: f64 }
+enum Mode { Fast, Safe }
+fn classify(n: i64) -> i64 {
+    match n {
+        0 => 10,
+        1 => 20,
+        _ => 30,
+    }
+}
+"#;
+        let mut parser = BlyxParser::new(src);
+        let file = parser.parse_file("decl.blyx");
+        assert!(!parser.has_errors(), "{:?}", parser.errors());
+        assert_eq!(file.items.len(), 3);
+    }
 }
