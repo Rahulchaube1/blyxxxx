@@ -336,9 +336,10 @@ button.primary {
 }
 .sponsor-logos {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 	align-items: center;
-	gap: clamp(24px, 5vw, 72px);
+	gap: clamp(24px, 4vw, 56px);
 	margin-top: 24px;
 }
 .sponsor-logos a {

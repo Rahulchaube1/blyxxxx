@@ -171,6 +171,9 @@ export default async function Home() {
                         <a href="https://www.browserstack.com/open-source">
                             <img src="/sponsors/browserstack.svg" alt="BrowserStack" width="244" height="42" />
                         </a>
+                        <a href="https://www.backblaze.com/contact-sales/startup">
+                            <img src="/sponsors/backblaze.svg" alt="Backblaze" width="198" height="43" />
+                        </a>
                         <a className="everestqai" href="https://www.everestqai.com/">
                             <img src="/sponsors/everestqai.webp" alt="" width="68" height="68" />
                             EverestQai
