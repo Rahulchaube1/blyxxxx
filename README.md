@@ -1,34 +1,31 @@
-<p align="center"><img src="website/public/blyx.png" alt="Blyx" width="168"></p>
+<p align="center"><img src="website/public/blyx.png" alt="Blyx" width="148"></p>
 
-# Blyx programming language
+<h1 align="center">Blyx</h1>
 
-Blyx is an open-source programming language created in 2026 by [Rahul Chaube](https://www.rahulchaube1.com/) (born 2006, Nepal). Run a `.blyx` file on the bytecode VM, work with numerical vectors, or build a native executable. The language CLI ships for Windows x64, Linux x64 and ARM64, and Intel and Apple Silicon macOS. The playground runs the same portable VM in a browser.
+<p align="center">
+  <strong>An open-source compiled language for numerical workflows — portable bytecode VM, byte-for-byte self-hosted x86-64 native compiler, and zero-install WebAssembly playground.</strong>
+</p>
 
-[Try the playground](https://www.blyx-lang.space/play) · [Read the language guide](https://doc.blyx-lang.space/) · [Download Blyx](https://www.blyx-lang.space/download) · [Project website](https://www.blyx-lang.space/) · [Starter template](https://github.com/Rahulchaube1/blyx-starter) · [GitHub Action](https://github.com/Rahulchaube1/setup-blyx) · [PLDB entry](https://pldb.io/concepts/blyx.html) · [PLDB creators](https://pldb.io/lists/creators.html#q=Rahul%20Chaube) · [Wikidata](https://www.wikidata.org/wiki/Q142447781) · [Rosetta Code](https://rosettacode.org/wiki/Category:Blyx) · [cloc](https://github.com/AlDanial/cloc/pull/1009) · [scc](https://github.com/boyter/scc/pull/849) · [Zed](https://github.com/Rahulchaube1/zed-blyx)
+<p align="center">
+  <a href="https://github.com/Rahulchaube1/blyxxxx/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Rahulchaube1/blyxxxx/ci.yml?branch=blyx-main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0"><img src="https://img.shields.io/github/v/release/Rahulchaube1/blyxxxx?style=flat-square" alt="Latest release"></a>
+  <a href="https://crates.io/crates/blyxc"><img src="https://img.shields.io/crates/v/blyxc?style=flat-square&label=crates.io" alt="crates.io"></a>
+  <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue?style=flat-square" alt="MIT or Apache-2.0"></a>
+</p>
 
-<!-- blyx-repository-traffic -->
-[![Blyx repository traffic for the last 14 days](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxxxx.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxxxx)
+<p align="center">
+  <a href="https://www.blyx-lang.space/play"><strong>Try the Browser Playground</strong></a> &nbsp;·&nbsp;
+  <a href="https://doc.blyx-lang.space/">Language Guide</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#measured-performance">Benchmarks</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0">Releases</a>
+</p>
 
-Blyx 0.6.0 adds the `blyx` project CLI. Create a project with `blyx new hello`, then run `blyx run` in its directory. Use the language server for definitions and rename, or step through a single file in the bytecode debugger. Native applications can embed the VM through the C header and Python binding. [Project commands](docs/project-tools.md) · [Embedding API](library/bindings) · [Verified release archives](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0)
+---
 
-Blyx builds supported numerical programs using a compiler written in Blyx on Windows and Linux x64. Use `blyxc build centroid.blyx --backend selfhost` to turn vector arithmetic into a native executable. The release study includes six original posters, raw timings and programs you can run yourself. [Try the nearest-centroid example](https://www.blyx-lang.space/play?example=nearest-centroid) · [Read the release study](https://www.blyx-lang.space/articles/native-vectors)
+## Blyx in 6 lines
 
-## Learn Blyx
-
-Each of the 215 frameworks includes a runnable batch example, its expected output and an installation check. To try weighted binary cross-entropy, run the following in an empty project with Nest and the numerical CLI installed.
-
-```sh
-nest add blyxtorch@0.7.0
-blyxc native-run vendor/blyxtorch/batch_example.blyx
-```
-
-The 100 Workbench frameworks can replay overlapping windows of an immutable event stream from a saved cursor. The 65 standalone frameworks bind tab-separated columns by name. The 50 Flightdeck frameworks report tensor input and output bytes before export. In Blyx Language 1.7.0, **Run File** opens imported project modules through the numerical CLI in a trusted desktop workspace. [Browse frameworks on Nest](https://nest.blyx-lang.space/) · [Download framework editors and check store versions](https://www.blyx-lang.space/frameworks/editors) · [Install the Conda source collection](https://rahulchaube1.github.io/blyx-packages/)
-
-Start with a greeting you can run in your browser. The handbook takes you through decisions, functions, vectors, numerical models, tests, and a sensor-report project. Each chapter includes practice and a worked answer. [Begin the course](https://www.blyx-lang.space/learn) · [Build the sensor report](https://doc.blyx-lang.space/guide/sensor-report) · [Language reference](https://doc.blyx-lang.space/guide/language-reference) · [Plain-text handbook](https://doc.blyx-lang.space/llms-full.txt)
-
-## Your first program
-
-Save this as `readings.blyx`. The last reading has twice the weight of either of the first two. `dot` computes the weighted total and `sum` computes the total weight.
+Built-in numeric vectors (`len`, `at`, `sum`, `dot`) run identically on the WebAssembly playground, the bytecode VM, and the self-hosted native x86-64 backend:
 
 ```blyx
 fn main() {
@@ -38,40 +35,52 @@ fn main() {
 }
 ```
 
-The program prints **`7.5`**. You can change a weight in the browser and see the new result, or run the same example locally. [Run this example](https://www.blyx-lang.space/play?example=weighted-mean) · [Source file](examples/numerics/weighted_mean.blyx)
+Outputs **`7.5`**. [Run and edit in your browser](https://www.blyx-lang.space/play?example=weighted-mean) · [Source file](examples/numerics/weighted_mean.blyx) · [Nearest-centroid native example](https://www.blyx-lang.space/play?example=nearest-centroid)
 
-### Run it locally
+## Why Blyx?
 
-On Windows x64 with Scoop, install the compiler from the project bucket.
+- **Self-hosted native compiler:** `blyxc build file.blyx --backend selfhost` compiles numerical and scalar Blyx programs directly to standalone Linux and Windows x64 executables—and the Direct compiler rebuilds itself byte for byte from Blyx source.
+- **One toolchain, multiple targets:** Start in the browser WASM VM, run locally on the bytecode VM (`blyx run`), embed via C headers or Python bindings, or compile natively (`--backend selfhost` or `--backend rustc`).
+- **Complete developer tooling in v0.6.0:** `blyx new` / `blyx run` project CLI, Language Server (definitions & rename), bytecode debugger, VS Code & Zed extensions, and SHA-256 verified release archives across Windows, Linux, and macOS.
 
-```powershell
+## Quick start
+
+```sh
+# macOS / Linux (Homebrew)
+brew install rahulchaube1/blyx/blyx
+
+# Windows x64 (Scoop)
 scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx
 scoop install blyx/blyx
-```
 
-The same bucket distributes the BlyxTorch, LinearFit, ResidualWatch, ModelGate, Albatross, Kinglet and Chaffinch executables. [Windows commands and example](https://github.com/Rahulchaube1/scoop-blyx)
-
-On macOS or Linux with an Intel/AMD x64 or ARM64 processor, install the compiler with Homebrew.
-
-```sh
-brew install rahulchaube1/blyx/blyx
-```
-
-With Rust and a host linker installed, build the hosted CLI from its published source. It includes the bytecode VM, Linux ELF emitter and selectable native backends. [Hosted CLI on crates.io](https://crates.io/crates/blyxc/0.6.0)
-
-```sh
+# Any platform with Rust (crates.io)
 cargo install --locked --version 0.6.0 blyxc
 ```
 
-Download the **Blyx 0.6.0** archive for Windows x64, Linux x64/ARM64 or macOS Intel/Apple Silicon. Verify its SHA-256 digest against the release, extract it and add the directory containing `blyxc` to your `PATH`. [Release archives and checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0)
+Create and run a project, or check/run/compile a single file:
 
 ```sh
-blyxc --version
+blyx new hello && cd hello && blyx run
 blyxc check readings.blyx
 blyxc run readings.blyx
+blyxc build readings.blyx --backend selfhost
 ```
 
-`check` checks syntax and `run` executes the program on the bytecode VM. For a native numerical program on Windows or Linux x64, use `blyxc build readings.blyx --backend selfhost`. Apple silicon macOS and projects using package imports can use `--backend rustc` with a Rust compiler and host linker installed. Start the result with `./readings` on Linux or macOS, or `.\readings.exe` in PowerShell. [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
+Need a CI runner, starter repo, or raw binaries? [Release archives & SHA-256 checksums](https://github.com/Rahulchaube1/blyxxxx/releases/tag/v0.6.0) · [Starter template](https://github.com/Rahulchaube1/blyx-starter) · [GitHub Action (`setup-blyx`)](https://github.com/Rahulchaube1/setup-blyx) · [Project commands](docs/project-tools.md) · [Embedding API (C & Python)](library/bindings) · [Native build guide](https://doc.blyx-lang.space/guide/native-builds)
+
+## Measured performance
+
+Reproducible timings captured on Linux x86-64 (each timing includes process startup and verifies output):
+
+| Benchmark | Execution path | Median time | Reproduce |
+| --- | --- | ---: | --- |
+| Recursive `Fibonacci(22)` | Blyx 0.4.0 bytecode VM (vs. `13.42 ms` in 0.3.0) | **2.96 ms** | [Harness](tools/benchmarks/execution-paths) |
+| Recursive `Fibonacci(35)` | Hosted direct native executable | **73.79 ms** | [Raw data](website/public/articles/execution-paths/linux-x64.json) |
+| Recursive `Fibonacci(35)` | `rustc`-backed native executable | **49.19 ms** | [Study & graphs](https://www.blyx-lang.space/articles/execution-paths) |
+| `LinearFit` (100,000 rows) | Native ridge regression vs. Python / NumPy | [Measured results](https://www.blyx-lang.space/benchmarks#linearfit) | [bench_linearfit.py](tools/bench_linearfit.py) |
+| `ModelGate` (100,000 rows) | Binary classifier gate vs. Python CSV | [Measured results](https://www.blyx-lang.space/benchmarks#modelgate) | [bench_modelgate.py](tools/bench_modelgate.py) |
+
+[Native vectors release study](https://www.blyx-lang.space/articles/native-vectors) · [Begin the interactive handbook](https://www.blyx-lang.space/learn) · [Sensor-report walkthrough](https://doc.blyx-lang.space/guide/sensor-report) · [Plain-text handbook (`llms-full.txt`)](https://doc.blyx-lang.space/llms-full.txt)
 
 ## A small machine-learning example
 
@@ -198,9 +207,27 @@ We use [SpeedLab](https://www.browserstack.com/speedlab) to measure how quickly 
 
 **Language measurements.** On a Linux x86-64 runner, Blyx 0.4.0 ran recursive Fibonacci(22) in a median of **2.96 ms**, compared with **13.42 ms** for the published 0.3.0 interpreter. Each timing includes startup. For Fibonacci(35), the hosted direct executable took **73.79 ms** and the rustc-backed executable took **49.19 ms**. Every sample checked the expected answer. The same study measures compiler self-builds, vector reductions and 64 short deadlines. [Benchmark harness](tools/benchmarks/execution-paths) · [Raw observations](website/public/articles/execution-paths/linux-x64.json) · [Article and graphs](https://www.blyx-lang.space/articles/execution-paths)
 
-## Community projects and GitHub language recognition
+## Community, recognition & star the repo
+
+If Blyx is useful or interesting to you, **[star the repository](https://github.com/Rahulchaube1/blyxxxx)** to follow compiler releases and help more developers discover it.
 
 Building an independent Blyx project? Share a public repository with reproducible build/run instructions in [community showcase issue #18](https://github.com/Rahulchaube1/blyxxxx/issues/18). We welcome real projects and useful bug reports, not artificially generated files or mirrored examples. [Read the public adoption evidence](docs/linguist-adoption-evidence-2026-11-20.md) and [the official registration requirements](docs/linguist-readiness.md). GitHub Linguist language registration is **not yet complete**.
+
+**Catalogs, editor support & references:** [Project website](https://www.blyx-lang.space/) · [Nest package registry](https://nest.blyx-lang.space/) · [Conda source collection](https://rahulchaube1.github.io/blyx-packages/) · [Zed extension](https://github.com/Rahulchaube1/zed-blyx) · [PLDB entry](https://pldb.io/concepts/blyx.html) · [PLDB creators](https://pldb.io/lists/creators.html#q=Rahul%20Chaube) · [Wikidata](https://www.wikidata.org/wiki/Q142447781) · [Rosetta Code](https://rosettacode.org/wiki/Category:Blyx) · [cloc PR](https://github.com/AlDanial/cloc/pull/1009) · [scc PR](https://github.com/boyter/scc/pull/849)
+
+<details>
+  <summary>Public 14-day repository traffic & framework collection overview</summary>
+  <br />
+  <!-- blyx-repository-traffic -->
+  <p>
+    <a href="https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxxxx">
+      <img src="https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxxxx.svg" alt="Blyx repository traffic for the last 14 days">
+    </a>
+  </p>
+  <p>
+    The broader ecosystem on <a href="https://nest.blyx-lang.space/">Nest</a> spans 215 frameworks (100 Workbench event-window frameworks, 65 standalone TSV frameworks, and 50 Flightdeck tensor-export frameworks), each with a runnable batch example and installation check. Try <code>nest add blyxtorch@0.7.0 &amp;&amp; blyxc native-run vendor/blyxtorch/batch_example.blyx</code> or <a href="https://www.blyx-lang.space/frameworks/editors">browse framework editors</a>.
+  </p>
+</details>
 
 ## Project and people
 
