@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-18T15:44:38.185073+00:00",
+  "verifiedAt": "2026-12-23T13:10:37.111792+00:00",
   "packagesExpected": 217,
-  "packagesVerified": 132,
+  "packagesVerified": 138,
   "packages": [
     {
       "name": "blyx-accessible-images",
@@ -146,15 +146,6 @@
       "sha256": "1e3a5803f6c0d3211cca06ccef448eedf1db177c4f777a9c04e7e1310c806664",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-blackbird-0.3.1.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-blackbird/0.3.1/1796469221607/Microsoft.VisualStudio.Services.VSIXPackage"
-    },
-    {
-      "name": "blyxtorch",
-      "version": "0.7.0",
-      "platform": "universal",
-      "bytes": 1214927,
-      "sha256": "738aff653d199f164a54cc2fcac47b0263712e94db4adb50c61071d4f2577e6b",
-      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyxtorch-0.7.0.vsix",
-      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyxtorch/0.7.0/1796401644624/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-bowerbird",
@@ -751,6 +742,60 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-masked-attention/0.4.0/1797608564126/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-fd-momentum-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 94882,
+      "sha256": "99a3063cb9d3c07a0c5bb65a3159e992ddc5682b94be0c03bb990778f0b9b5c1",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-momentum-step-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-momentum-step/0.4.0/1798031215506/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-nesterov-step",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 86904,
+      "sha256": "1983126ada76e232086e0b087af088762f38562c5712ade7414dc6e319425adf",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-nesterov-step-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-nesterov-step/0.4.0/1798031219712/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-pairwise-rank",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 72482,
+      "sha256": "910253583bf091db579aabb9977340dafc6ba650e40f49a892fa63e345e1bb9d",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-pairwise-rank-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-pairwise-rank/0.4.0/1798031221406/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-poisson-fit",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 112089,
+      "sha256": "00731f410a4766600c881e32e66eb8bcd39865aa4dcd84134478380704fede1c",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-poisson-fit-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-poisson-fit/0.4.0/1798031222991/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-policy-ratio",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 95535,
+      "sha256": "dd76c935527b5b1e4c33d636afb1da54b164d6c293e293d8c03420d9ce56e3ff",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-policy-ratio-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-policy-ratio/0.4.0/1798031224679/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-fd-preference-dpo",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 74146,
+      "sha256": "d3bd4225860c15227ecee416d9db550a96a2233d35a7eab641466efb39eda9f9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-fd-preference-dpo-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-fd-preference-dpo/0.4.0/1798031226407/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-flamingo",
       "version": "0.3.1",
       "platform": "universal",
@@ -758,6 +803,15 @@
       "sha256": "e41ce228ed3341a230d221c826367fafcaec383574619fe8cd8aa72a02000e36",
       "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-flamingo-0.3.1.vsix",
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-flamingo/0.3.1/1796469252232/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
+      "name": "blyx-flightdeck",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 1938473,
+      "sha256": "08aa39cc4c212b51d25341fb5bb338ff849c85ed91217164bb41970bbc6b401f",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-flightdeck-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-flightdeck/0.4.0/1796469072977/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
       "name": "blyx-fulmar",
@@ -1165,6 +1219,15 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-weaver/0.3.1/1796469338411/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
+      "name": "blyx-workbench",
+      "version": "0.4.0",
+      "platform": "universal",
+      "bytes": 527664,
+      "sha256": "5b9888b9c32ed4ba74c064bc4284218f83db8b3303489cae52d54e74496479e9",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-workbench-0.4.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-workbench/0.4.0/1796469165714/Microsoft.VisualStudio.Services.VSIXPackage"
+    },
+    {
       "name": "blyx-wren",
       "version": "0.3.1",
       "platform": "universal",
@@ -1174,22 +1237,13 @@
       "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-wren/0.3.1/1796469340302/Microsoft.VisualStudio.Services.VSIXPackage"
     },
     {
-      "name": "blyx-flightdeck",
-      "version": "0.4.0",
+      "name": "blyxtorch",
+      "version": "0.7.0",
       "platform": "universal",
-      "bytes": 1938473,
-      "sha256": "08aa39cc4c212b51d25341fb5bb338ff849c85ed91217164bb41970bbc6b401f",
-      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-flightdeck-0.4.0.vsix",
-      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-flightdeck/0.4.0/1796469072977/Microsoft.VisualStudio.Services.VSIXPackage"
-    },
-    {
-      "name": "blyx-workbench",
-      "version": "0.4.0",
-      "platform": "universal",
-      "bytes": 527664,
-      "sha256": "5b9888b9c32ed4ba74c064bc4284218f83db8b3303489cae52d54e74496479e9",
-      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyx-workbench-0.4.0.vsix",
-      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyx-workbench/0.4.0/1796469165714/Microsoft.VisualStudio.Services.VSIXPackage"
+      "bytes": 1214927,
+      "sha256": "738aff653d199f164a54cc2fcac47b0263712e94db4adb50c61071d4f2577e6b",
+      "github": "https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-2026.12.05/blyxtorch-0.7.0.vsix",
+      "url": "https://RahulChaube.gallerycdn.vsassets.io/extensions/rahulchaube/blyxtorch/0.7.0/1796401644624/Microsoft.VisualStudio.Services.VSIXPackage"
     }
   ]
 }
