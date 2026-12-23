@@ -138,6 +138,7 @@ export default async function Home() {
                     <div className="actions">
                         <a className="button secondary" href="/packages">Explore the Blyx ecosystem →</a>
                         <a href="/packages/blyxtorch">Train a neural network with BlyxTorch</a>
+                        <a href="/frameworks/blyxpulse">Build reactive UI state with BlyxPulse</a>
                         <a href={guideLink("training-and-monitoring")}>Work through the tutorial</a>
                     </div>
                 </section>

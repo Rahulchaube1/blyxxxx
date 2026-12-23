@@ -1,0 +1,44 @@
+// BlyxPulse: Zero-Virtual-DOM fine-grained reactive signal propagation example.
+fn pulse_commit(prev_count: i64, next_count: i64, prev_filter: i64, next_filter: i64) -> i64 {
+    let mut dirty_mask = 0;
+    let mut commits = 0;
+
+    if next_count != prev_count {
+        dirty_mask += 1;
+        commits += 1;
+    }
+    if next_filter != prev_filter {
+        dirty_mask += 2;
+        commits += 1;
+    }
+
+    let mut derived_sum = 0;
+    if dirty_mask != 0 {
+        let badge = (next_count * 3) + (next_filter * 5);
+        derived_sum += badge;
+        commits += 1;
+    }
+
+    if (dirty_mask % 2) == 1 {
+        derived_sum += next_count;
+        commits += 1;
+    }
+
+    derived_sum + commits
+}
+
+fn main() {
+    let mut checksum = 0;
+    let mut prev_count = 0;
+    let mut prev_filter = 0;
+
+    for frame in 1..17 {
+        let next_count = if (frame % 3) == 0 { prev_count } else { prev_count + frame };
+        let next_filter = if (frame % 4) == 0 { (prev_filter + 1) % 3 } else { prev_filter };
+        checksum += pulse_commit(prev_count, next_count, prev_filter, next_filter);
+        prev_count = next_count;
+        prev_filter = next_filter;
+    }
+
+    println!(checksum);
+}
