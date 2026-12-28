@@ -36,6 +36,10 @@ function Resources() {
             <h2>Project resources</h2>
             <Link href="/community/bdg">Blyx Developer Groups</Link>
             <a href="https://discord.gg/ZPNWqNsvC">Join the Blyx Language Discord ↗</a>
+            <a href={repository}>Star Blyx on GitHub ↗</a>
+            <a href="https://github.com/Rahulchaube1/blyx-starter">Start a .blyx repo (blyx-starter) ↗</a>
+            <a href={repository + "/issues/18"}>Share your Blyx project in the showcase ↗</a>
+            <a href="https://www.youtube.com/@Blyx-Lang">Watch Blyx lessons on YouTube ↗</a>
             <a href="https://nest.blyx-lang.space/">Browse packages on Blyx Nest ↗</a>
             <a href={repository + "/issues"}>Report a compiler bug ↗</a>
             <a href={repository + "/tree/blyx-main/RFC"}>Language proposals ↗</a>
