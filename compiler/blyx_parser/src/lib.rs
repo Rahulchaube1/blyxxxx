@@ -1064,6 +1064,51 @@ mod tests {
 }
 
 #[cfg(test)]
+mod paren_or_tuple_tests {
+    use super::*;
+
+    fn parse_expression(source: &str) -> Expr {
+        let mut parser = BlyxParser::new(source);
+        let expr = parser.parse_expr(0);
+        assert!(!parser.has_errors(), "{source}: {:?}", parser.errors());
+        assert!(parser.is_at_end(), "unconsumed tokens in {source}");
+        expr
+    }
+
+    #[test]
+    fn empty_parentheses_form_an_empty_tuple() {
+        assert!(matches!(parse_expression("()"), Expr::TupleLit(items, _) if items.is_empty()));
+    }
+
+    #[test]
+    fn parentheses_without_a_comma_preserve_the_inner_expression() {
+        assert!(matches!(parse_expression("(x)"), Expr::Ident(name, _) if name == "x"));
+    }
+
+    #[test]
+    fn a_comma_after_one_element_forms_a_singleton_tuple() {
+        let Expr::TupleLit(items, _) = parse_expression("(x,)") else {
+            panic!("expected a singleton tuple");
+        };
+        assert!(matches!(items.as_slice(), [Expr::Ident(name, _)] if name == "x"));
+    }
+
+    #[test]
+    fn nested_tuple_with_trailing_comma_preserves_element_order() {
+        let Expr::TupleLit(items, _) = parse_expression("((1, 2), 3,)") else {
+            panic!("expected an outer tuple");
+        };
+        let [Expr::TupleLit(inner, _), Expr::Literal(Lit::Int(3), _)] = items.as_slice() else {
+            panic!("expected the inner tuple followed by 3");
+        };
+        assert!(matches!(
+            inner.as_slice(),
+            [Expr::Literal(Lit::Int(1), _), Expr::Literal(Lit::Int(2), _)]
+        ));
+    }
+}
+
+#[cfg(test)]
 mod assignment_tests {
     use super::*;
 
